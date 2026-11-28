@@ -1,4 +1,5 @@
 import {
+  AlertCircle,
   BookOpenCheck,
   Check,
   ChevronDown,
@@ -6,12 +7,13 @@ import {
   FlaskConical,
   LoaderCircle,
   Radar,
+  RotateCcw,
   Search,
   ShieldCheck,
   Sparkles,
   UsersRound,
 } from 'lucide-react';
-import type { AiMode, Locale, WorkflowState, ZhihuInsightPack } from '@/domain/types';
+import type { AiMode, Locale, WorkflowState, ZhihuDegradedReason, ZhihuErrorCode, ZhihuInsightPack } from '@/domain/types';
 import { Empty, formatDimension, PaneHeading, Skeleton, translate } from './common';
 import { Button } from './ui/button';
 
@@ -24,7 +26,10 @@ export function Intelligence({
   zhihuInsights,
   zhihuLoading,
   zhidaLoading,
+  zhihuError,
+  zhidaError,
   onSelectZhihuQuery,
+  onRetryZhihuSearch,
   onAskZhida,
   onTest,
   onRefine,
@@ -37,7 +42,10 @@ export function Intelligence({
   zhihuInsights?: ZhihuInsightPack;
   zhihuLoading: boolean;
   zhidaLoading: boolean;
+  zhihuError?: ZhihuErrorCode;
+  zhidaError?: ZhihuErrorCode;
   onSelectZhihuQuery: (query: string) => void;
+  onRetryZhihuSearch: () => void;
   onAskZhida: () => void;
   onTest: () => void;
   onRefine: () => void;
@@ -51,14 +59,34 @@ export function Intelligence({
   const levels = ['High', 'Medium', 'Low'] as const;
   const isLive = aiMode === 'live' && getrunConfigured;
 
-  const fallbackBadgeLabel =
-    zhihuInsights?.degradedReason === 'quota'
-      ? t('Quota reached · Curated', '今日额度已满 · 精选参考')
-      : zhihuInsights?.degradedReason === 'empty'
-        ? t('Broadened · Curated', '无精确命中 · 相关参考')
-        : zhihuInsights?.degradedReason === 'unconfigured'
-          ? t('Curated cases', '精选出海参考')
-          : t('Offline · Curated', '接口降级 · 精选参考');
+  const formatDegradedBadge = (reason?: ZhihuDegradedReason) => {
+    switch (reason) {
+      case 'quota':
+        return t('Quota or rate limited · Built-in guide', '额度或频率受限 · 内置示例建议');
+      case 'credentials':
+        return t('Invalid key · Built-in guide', '密钥无效 · 内置示例建议');
+      case 'empty':
+        return t('No exact match · Built-in guide', '无精确命中 · 内置示例建议');
+      case 'unconfigured':
+        return t('Not configured · Built-in guide', '未配密钥 · 内置示例建议');
+      default:
+        return t('API offline · Built-in guide', '接口异常 · 内置示例建议');
+    }
+  };
+
+  const formatRequestError = (code: ZhihuErrorCode, scope: 'search' | 'zhida') => {
+    if (code === 'quota') {
+      return scope === 'search'
+        ? t('Rate limit reached for Zhihu search. Please retry later.', '知乎检索触发频率限制，请稍后重试。')
+        : t('Rate limit reached for Zhihu Zhida. Please retry later.', '知乎直答触发频率限制，请稍后重试。');
+    }
+    if (code === 'network') {
+      return t('Network error while contacting server. Check connection and retry.', '网络连接中断，请检查网络后重试。');
+    }
+    return scope === 'search'
+      ? t('Zhihu search request did not complete.', '知乎实战引证请求未完成，请重试。')
+      : t('Zhihu Zhida request did not complete.', '知乎直答提炼请求未完成，请重试。');
+  };
 
   return (
     <aside className="pane intelligence" aria-label={t('Cultural Intelligence', '跨文化洞察')}>
@@ -133,10 +161,23 @@ export function Intelligence({
                 {zhihuLoading && <LoaderCircle size={11} className="spin" />}
                 {zhihuInsights.source === 'live'
                   ? t('Zhihu OpenAPI · Live', '知乎开放平台 · 实时')
-                  : fallbackBadgeLabel}
+                  : formatDegradedBadge(zhihuInsights.degradedReason)}
               </span>
             )}
           </header>
+
+          {zhihuError && (
+            <div className="zhihu-error-banner" role="alert">
+              <span>
+                <AlertCircle size={13} />
+                {formatRequestError(zhihuError, 'search')}
+              </span>
+              <button type="button" className="zhihu-retry-btn" disabled={zhihuLoading} onClick={onRetryZhihuSearch}>
+                <RotateCcw size={11} />
+                {t('Retry', '重试')}
+              </button>
+            </div>
+          )}
 
           {flow.status === 'analyzing' || (zhihuLoading && !zhihuInsights) ? (
             <Skeleton label={t('Searching Zhihu Open Platform for seller posts…', '正在通过知乎开放平台检索出海一线实战贴…')} />
@@ -159,35 +200,58 @@ export function Intelligence({
               </div>
 
               <div className="zhihu-list">
-                {zhihuInsights.items.map(item => (
-                  <article key={item.id} className="zhihu-card">
-                    <a href={item.url} target="_blank" rel="noopener noreferrer" className="zhihu-card-title">
-                      <span>{item.title}</span>
-                      <ExternalLink size={12} aria-hidden="true" />
-                    </a>
-                    <p className="zhihu-card-excerpt">{item.excerpt}</p>
-                    <footer className="zhihu-card-meta">
-                      <span className="zhihu-type">
-                        {item.contentType === 'Answer' ? t('Answer', '回答') : t('Column', '专栏')}
-                      </span>
-                      <span className="zhihu-author" title={item.authorBadge || item.author}>
-                        {item.author}
-                        {item.authorBadge ? ` · ${item.authorBadge}` : ''}
-                      </span>
-                      {item.voteUpCount > 0 ? (
-                        <span className="zhihu-stat">
-                          ▲ {item.voteUpCount} {t('upvotes', '赞同')}
-                        </span>
-                      ) : item.authorityLevel === '3' || item.authorityLevel === '4' ? (
-                        <span className="zhihu-stat">{t('Verified insight', '高专度内容')}</span>
-                      ) : null}
-                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="zhihu-open-link">
-                        {t('Post ↗', '原帖 ↗')}
+                {zhihuInsights.items.map(item => {
+                  const isFallback = zhihuInsights.source === 'fallback';
+                  return (
+                    <article key={item.id} className="zhihu-card">
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="zhihu-card-title">
+                        <span>{item.title}</span>
+                        <ExternalLink size={12} aria-hidden="true" />
                       </a>
-                    </footer>
-                  </article>
-                ))}
+                      <p className="zhihu-card-excerpt">{item.excerpt}</p>
+                      <footer className="zhihu-card-meta">
+                        <span className="zhihu-type">
+                          {isFallback
+                            ? t('Built-in guide', '内置示例')
+                            : item.contentType === 'Answer'
+                              ? t('Answer', '回答')
+                              : t('Column', '专栏')}
+                        </span>
+                        {!isFallback && item.author && (
+                          <span className="zhihu-author" title={item.authorBadge || item.author}>
+                            {item.author}
+                            {item.authorBadge ? ` · ${item.authorBadge}` : ''}
+                          </span>
+                        )}
+                        {!isFallback &&
+                          (item.voteUpCount > 0 ? (
+                            <span className="zhihu-stat">
+                              ▲ {item.voteUpCount} {t('upvotes', '赞同')}
+                            </span>
+                          ) : item.authorityLevel === '3' || item.authorityLevel === '4' ? (
+                            <span className="zhihu-stat">{t('Verified insight', '高专度内容')}</span>
+                          ) : null)}
+                        <a href={item.url} target="_blank" rel="noopener noreferrer" className="zhihu-open-link">
+                          {isFallback ? t('Search on Zhihu ↗', '到知乎搜索 ↗') : t('Post ↗', '原帖 ↗')}
+                        </a>
+                      </footer>
+                    </article>
+                  );
+                })}
               </div>
+
+              {zhidaError && (
+                <div className="zhihu-error-banner" role="alert">
+                  <span>
+                    <AlertCircle size={13} />
+                    {formatRequestError(zhidaError, 'zhida')}
+                  </span>
+                  <button type="button" className="zhihu-retry-btn" disabled={zhidaLoading} onClick={onAskZhida}>
+                    <RotateCcw size={11} />
+                    {t('Retry', '重试')}
+                  </button>
+                </div>
+              )}
 
               {zhihuInsights.zhidaBrief ? (
                 <div className="zhida-box">
@@ -197,21 +261,25 @@ export function Intelligence({
                       <strong>{t('Zhihu Zhida · Actionable Playbook', '知乎直答 · 实操避坑提炼')}</strong>
                     </span>
                     <small>
-                      {zhihuInsights.zhidaSource === 'live' ? 'zhida-fast-1p5' : t('Fallback', '离线参考')}
+                      {zhihuInsights.zhidaSource === 'live'
+                        ? 'zhida-fast-1p5'
+                        : formatDegradedBadge(zhihuInsights.zhidaDegradedReason)}
                     </small>
                   </div>
                   <p className="zhida-text">{zhihuInsights.zhidaBrief}</p>
-                  {zhihuInsights.zhidaLocale && zhihuInsights.zhidaLocale !== locale && (
-                    <button
-                      type="button"
-                      className="skip-link zhida-refresh"
-                      disabled={zhidaLoading}
-                      onClick={onAskZhida}
-                    >
-                      {zhidaLoading ? <LoaderCircle size={12} className="spin" /> : <Sparkles size={12} />}
-                      {t('Refresh summary in English', '切换为中文避坑总结')}
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    className="skip-link zhida-refresh"
+                    disabled={zhidaLoading}
+                    onClick={onAskZhida}
+                  >
+                    {zhidaLoading ? <LoaderCircle size={12} className="spin" /> : <RotateCcw size={12} />}
+                    {zhidaLoading
+                      ? t('Synthesizing via Zhihu Zhida…', '正在重新调用知乎直答…')
+                      : zhihuInsights.zhidaLocale && zhihuInsights.zhidaLocale !== locale
+                        ? t('Refresh summary in English', '切换为中文避坑总结')
+                        : t('Re-synthesize via Zhihu Zhida', '重新提炼')}
+                  </button>
                 </div>
               ) : (
                 <Button
@@ -227,14 +295,14 @@ export function Intelligence({
                 </Button>
               )}
             </>
-          ) : (
+          ) : !zhihuError ? (
             <Empty icon={BookOpenCheck} title={t('Zhihu seller cases standby', '等待匹配知乎出海实战案例')}>
               {t(
                 'Diagnose a brief to pull real Zhihu cross-border seller discussions & compliance takeaways.',
                 '启动本地化或加载案例后，自动检索知乎跨境一线答主的真实踩坑贴与原帖引证。',
               )}
             </Empty>
-          )}
+          ) : null}
         </section>
 
         <section className="intelligence-module focus-group">

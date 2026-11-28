@@ -124,15 +124,19 @@ export interface ZhihuReference {
   authorityLevel?: string;
 }
 
+export type ZhihuDegradedReason = 'unconfigured' | 'credentials' | 'quota' | 'empty' | 'upstream';
+export type ZhihuErrorCode = 'quota' | 'network' | 'origin' | 'upstream';
+
 export interface ZhihuInsightPack {
   source: 'live' | 'fallback';
-  degradedReason?: 'unconfigured' | 'credentials' | 'quota' | 'empty' | 'upstream';
+  degradedReason?: ZhihuDegradedReason;
   activeQuery: string;
   suggestedQueries: string[];
   items: ZhihuReference[];
   zhidaBrief?: string;
   zhidaLocale?: Locale;
   zhidaSource?: 'live' | 'fallback';
+  zhidaDegradedReason?: ZhihuDegradedReason;
 }
 
 export interface LocalizationResult {

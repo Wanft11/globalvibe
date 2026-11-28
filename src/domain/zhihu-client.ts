@@ -3,8 +3,26 @@ import type {
   Locale,
   LocalizationConfig,
   ProductProfile,
+  ZhihuDegradedReason,
+  ZhihuErrorCode,
   ZhihuInsightPack,
 } from './types';
+
+export class ZhihuClientError extends Error {
+  code: ZhihuErrorCode;
+
+  constructor(code: ZhihuErrorCode) {
+    super(code);
+    this.name = 'ZhihuClientError';
+    this.code = code;
+  }
+}
+
+function mapHttpError(status: number, bodyError?: string): ZhihuErrorCode {
+  if (status === 429 || bodyError === 'quota') return 'quota';
+  if (status === 403 || bodyError === 'origin') return 'origin';
+  return 'upstream';
+}
 
 export async function fetchZhihuInsights(
   params: {
@@ -15,28 +33,36 @@ export async function fetchZhihuInsights(
     query?: string;
   },
   signal?: AbortSignal,
-): Promise<ZhihuInsightPack | undefined> {
-  const res = await fetch('/api/zhihu', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      stage: 'search',
-      query: params.query,
-      marketId: params.config.market.id,
-      marketZh: params.config.market.zh,
-      productNameZh: params.profile.nameZh ?? params.profile.name,
-      description: params.description,
-      channels: params.config.channels,
-      risks: params.risks
-        .filter(r => r.level === 'High' || r.level === 'Medium')
-        .slice(0, 5)
-        .map(r => ({ dimension: r.dimension, level: r.level, original: r.original })),
-    }),
-    signal,
-  });
+): Promise<ZhihuInsightPack> {
+  let res: Response;
+  try {
+    res = await fetch('/api/zhihu', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        stage: 'search',
+        query: params.query,
+        marketId: params.config.market.id,
+        marketZh: params.config.market.zh,
+        productNameZh: params.profile.nameZh ?? params.profile.name,
+        description: params.description,
+        channels: params.config.channels,
+        risks: params.risks
+          .filter(r => r.level === 'High' || r.level === 'Medium')
+          .slice(0, 5)
+          .map(r => ({ dimension: r.dimension, level: r.level, original: r.original })),
+      }),
+      signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') throw err;
+    throw new ZhihuClientError('network');
+  }
 
-  if (!res.ok) return undefined;
-  const data = (await res.json()) as { result?: ZhihuInsightPack };
+  const data = (await res.json().catch(() => null)) as { result?: ZhihuInsightPack; error?: string } | null;
+  if (!res.ok || !data?.result) {
+    throw new ZhihuClientError(mapHttpError(res.status, data?.error));
+  }
   return data.result;
 }
 
@@ -48,7 +74,7 @@ export async function fetchZhidaSummary(
     risks: CulturalRisk[];
   },
   signal?: AbortSignal,
-): Promise<{ summary: string; source: 'live' | 'fallback'; degradedReason?: string } | undefined> {
+): Promise<{ summary: string; source: 'live' | 'fallback'; degradedReason?: ZhihuDegradedReason }> {
   const topRisks = params.risks
     .filter(r => r.level === 'High' || r.level === 'Medium')
     .slice(0, 3)
@@ -59,23 +85,32 @@ export async function fetchZhidaSummary(
     )
     .join('；');
 
-  const res = await fetch('/api/zhihu', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      stage: 'zhida',
-      locale: params.locale,
-      marketName: params.locale === 'zh' ? params.config.market.zh : params.config.market.name,
-      productName: params.locale === 'zh' ? params.profile.nameZh ?? params.profile.name : params.profile.name,
-      channels: params.config.channels,
-      risksSummary: topRisks || 'Cross-border marketing localization & compliance',
-    }),
-    signal,
-  });
+  let res: Response;
+  try {
+    res = await fetch('/api/zhihu', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        stage: 'zhida',
+        locale: params.locale,
+        marketName: params.locale === 'zh' ? params.config.market.zh : params.config.market.name,
+        productName: params.locale === 'zh' ? params.profile.nameZh ?? params.profile.name : params.profile.name,
+        channels: params.config.channels,
+        risksSummary: topRisks || 'Cross-border marketing localization & compliance',
+      }),
+      signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') throw err;
+    throw new ZhihuClientError('network');
+  }
 
-  if (!res.ok) return undefined;
-  const data = (await res.json()) as {
-    result?: { summary: string; source: 'live' | 'fallback'; degradedReason?: string };
-  };
+  const data = (await res.json().catch(() => null)) as {
+    result?: { summary: string; source: 'live' | 'fallback'; degradedReason?: ZhihuDegradedReason };
+    error?: string;
+  } | null;
+  if (!res.ok || !data?.result) {
+    throw new ZhihuClientError(mapHttpError(res.status, data?.error));
+  }
   return data.result;
 }

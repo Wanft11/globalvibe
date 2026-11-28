@@ -28,7 +28,7 @@ import {
 import { audiences, channels, demoList, demoPresets, findDemoPreset, markets } from '@/domain/mock-data';
 import { mockServices } from '@/domain/mock-services';
 import { localizationServices } from '@/domain/services';
-import { fetchZhidaSummary, fetchZhihuInsights } from '@/domain/zhihu-client';
+import { fetchZhidaSummary, fetchZhihuInsights, ZhihuClientError } from '@/domain/zhihu-client';
 import type {
   AiMode,
   Channel,
@@ -41,6 +41,7 @@ import type {
   ProductProfile,
   VisualTheme,
   WorkflowState,
+  ZhihuErrorCode,
   ZhihuInsightPack,
 } from '@/domain/types';
 import { compressImageToDataUrl } from '@/lib/export-assets';
@@ -82,10 +83,13 @@ export function Studio() {
   const [zhihuInsights, setZhihuInsights] = useState<ZhihuInsightPack>();
   const [zhihuLoading, setZhihuLoading] = useState(false);
   const [zhidaLoading, setZhidaLoading] = useState(false);
+  const [zhihuError, setZhihuError] = useState<ZhihuErrorCode>();
+  const [zhidaError, setZhidaError] = useState<ZhihuErrorCode>();
 
   const campaignRequest = useRef<AbortController>(null);
   const zhihuRequest = useRef<AbortController>(null);
   const zhidaRequest = useRef<AbortController>(null);
+  const zhihuLastQuery = useRef<string | undefined>(undefined);
   const zhihuContext = useRef<{
     profile: ProductProfile;
     description: string;
@@ -182,9 +186,12 @@ export function Studio() {
     zhihuRequest.current?.abort();
     zhidaRequest.current?.abort();
     zhihuContext.current = null;
+    zhihuLastQuery.current = undefined;
     setZhihuInsights(undefined);
     setZhihuLoading(false);
     setZhidaLoading(false);
+    setZhihuError(undefined);
+    setZhidaError(undefined);
   }
 
   async function triggerZhihuSearch(
@@ -199,20 +206,23 @@ export function Studio() {
       zhihuProductEpoch.current++;
       zhidaRequest.current?.abort();
       setZhidaLoading(false);
+      setZhidaError(undefined);
       setZhihuInsights(undefined);
     }
     const searchOp = ++zhihuSearchOp.current;
     zhihuRequest.current?.abort();
     zhihuContext.current = { profile, description, config, risks };
+    zhihuLastQuery.current = customQuery;
     const controller = new AbortController();
     zhihuRequest.current = controller;
+    setZhihuError(undefined);
     setZhihuLoading(true);
     try {
       const pack = await fetchZhihuInsights(
         { profile, description, config, risks, query: customQuery },
         controller.signal,
       );
-      if (searchOp !== zhihuSearchOp.current || !pack) return;
+      if (searchOp !== zhihuSearchOp.current) return;
       setZhihuInsights(prev =>
         keepExisting && prev?.zhidaBrief
           ? {
@@ -220,11 +230,15 @@ export function Studio() {
               zhidaBrief: prev.zhidaBrief,
               zhidaLocale: prev.zhidaLocale,
               zhidaSource: prev.zhidaSource,
+              zhidaDegradedReason: prev.zhidaDegradedReason,
             }
           : pack,
       );
-    } catch {
-      // Ignore abort or transient network error
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      if (searchOp === zhihuSearchOp.current) {
+        setZhihuError(err instanceof ZhihuClientError ? err.code : 'upstream');
+      }
     } finally {
       if (searchOp === zhihuSearchOp.current) setZhihuLoading(false);
     }
@@ -232,8 +246,21 @@ export function Studio() {
 
   function selectZhihuQuery(query: string) {
     const ctx = zhihuContext.current;
-    if (!ctx || query === zhihuInsights?.activeQuery) return;
+    if (!ctx || (query === zhihuInsights?.activeQuery && !zhihuError)) return;
     void triggerZhihuSearch(ctx.profile, ctx.description, ctx.config, ctx.risks, query, true);
+  }
+
+  function retryZhihuSearch() {
+    const ctx = zhihuContext.current;
+    if (!ctx || zhihuLoading) return;
+    void triggerZhihuSearch(
+      ctx.profile,
+      ctx.description,
+      ctx.config,
+      ctx.risks,
+      zhihuLastQuery.current ?? zhihuInsights?.activeQuery,
+      Boolean(zhihuInsights),
+    );
   }
 
   async function askZhida() {
@@ -243,18 +270,30 @@ export function Studio() {
     zhidaRequest.current?.abort();
     const controller = new AbortController();
     zhidaRequest.current = controller;
+    setZhidaError(undefined);
     setZhidaLoading(true);
     try {
       const res = await fetchZhidaSummary(
         { locale, profile: ctx.profile, config: ctx.config, risks: ctx.risks },
         controller.signal,
       );
-      if (epochSnapshot !== zhihuProductEpoch.current || !res) return;
+      if (epochSnapshot !== zhihuProductEpoch.current) return;
       setZhihuInsights(prev =>
-        prev ? { ...prev, zhidaBrief: res.summary, zhidaLocale: locale, zhidaSource: res.source } : prev,
+        prev
+          ? {
+              ...prev,
+              zhidaBrief: res.summary,
+              zhidaLocale: locale,
+              zhidaSource: res.source,
+              zhidaDegradedReason: res.degradedReason,
+            }
+          : prev,
       );
-    } catch {
-      // Ignore abort
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      if (epochSnapshot === zhihuProductEpoch.current) {
+        setZhidaError(err instanceof ZhihuClientError ? err.code : 'upstream');
+      }
     } finally {
       if (epochSnapshot === zhihuProductEpoch.current) setZhidaLoading(false);
     }
@@ -809,7 +848,10 @@ export function Studio() {
           zhihuInsights={zhihuInsights}
           zhihuLoading={zhihuLoading}
           zhidaLoading={zhidaLoading}
+          zhihuError={zhihuError}
+          zhidaError={zhidaError}
           onSelectZhihuQuery={selectZhihuQuery}
+          onRetryZhihuSearch={retryZhihuSearch}
           onAskZhida={askZhida}
           onTest={testConsumers}
           onRefine={refine}

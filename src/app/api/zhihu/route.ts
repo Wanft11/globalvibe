@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto';
 import { z } from 'zod';
-import type { Channel, ZhihuInsightPack, ZhihuReference } from '@/domain/types';
+import type { Channel, ZhihuDegradedReason, ZhihuInsightPack, ZhihuReference } from '@/domain/types';
 
 export const maxDuration = 30;
 
@@ -46,18 +47,40 @@ const zhidaCache = new Map<string, { expiresAt: number; summary: string }>();
 
 const ipWindowMs = 60 * 60 * 1000;
 const maxPublicRequestsPerHour = 45;
+const maxGlobalUpstreamPerHour = 300;
 const ipHits = new Map<string, { count: number; resetAt: number }>();
+let globalUpstreamWindow = { count: 0, resetAt: 0 };
 
-function checkPublicRateLimit(request: Request): boolean {
-  const host = request.headers.get('host') ?? new URL(request.url).hostname;
-  if (/^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(host)) {
+// Process-wide upstream fetch budget (counts every real Zhihu API fetch, never cache hits).
+// Multi-instance public deployments should back this with a shared rate-limit store.
+function consumeUpstreamBudget(): boolean {
+  const now = Date.now();
+  if (globalUpstreamWindow.resetAt <= now) {
+    globalUpstreamWindow = { count: 1, resetAt: now + ipWindowMs };
     return true;
   }
-  const ip =
-    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    request.headers.get('x-real-ip')?.trim() ||
-    'unknown';
+  if (globalUpstreamWindow.count >= maxGlobalUpstreamPerHour) return false;
+  globalUpstreamWindow.count += 1;
+  return true;
+}
+
+// Single-process per-IP inbound guard (for AI Works single-instance demo;
+// multi-instance public deployments should front this route with a shared edge/gateway limiter).
+function checkPublicRateLimit(request: Request): boolean {
+  const reqHostname = new URL(request.url).hostname;
+  if (process.env.NODE_ENV !== 'production' && /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(reqHostname)) {
+    return true;
+  }
+
   const now = Date.now();
+  const forwardedList = request.headers.get('x-forwarded-for')?.split(',').map(s => s.trim()).filter(Boolean);
+  const ip =
+    request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('cf-connecting-ip')?.trim() ||
+    request.headers.get('x-real-ip')?.trim() ||
+    forwardedList?.[forwardedList.length - 1] ||
+    'unknown';
+
   if (ipHits.size > 500) {
     for (const [k, v] of ipHits) {
       if (v.resetAt <= now) ipHits.delete(k);
@@ -218,27 +241,28 @@ export function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): str
 }
 
 function buildFallbackReferences(activeQuery: string, marketId = 'us'): ZhihuReference[] {
+  const searchUrl = (q: string) => `https://www.zhihu.com/search?type=content&q=${encodeURIComponent(q)}`;
   if (/中东|宗教|斋月/.test(activeQuery) || marketId === 'me') {
     return [
       {
         id: 'fb-me-1',
-        title: '中东跨境选品与视觉本地化避坑清单：酒精意象、着装规范与礼赠场景',
+        title: '中东跨境选品与视觉本地化避坑要点：酒精意象、着装规范与礼赠场景',
         excerpt: '进入阿联酋与沙特市场时，含酒精联想要彻底剥离（包括高脚酒杯器型比喻），视觉宜转向家庭待客（Majlis）与节庆礼赠语境。',
-        url: 'https://www.zhihu.com/search?type=content&q=%E4%B8%AD%E4%B8%9C%20%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86%20%E9%80%89%E5%93%81%20%E7%A6%81%E5%BF%8C',
-        author: '跨境合规研究笔记',
-        contentType: 'Article',
-        voteUpCount: 86,
-        commentCount: 12,
+        url: searchUrl('中东 跨境电商 选品 禁忌'),
+        author: '',
+        contentType: 'Post',
+        voteUpCount: 0,
+        commentCount: 0,
       },
       {
         id: 'fb-me-2',
-        title: '中国消费品牌出海中东：如何把参数卖点转化为家庭仪式感叙事',
+        title: '中国消费品牌出海中东：将参数卖点转化为家庭仪式感叙事',
         excerpt: '中东高客单人群对礼盒质感、真实材质说明高度敏感，避免虚构清真或无醇认证，如实标注成分并重构器型美学更稳妥。',
-        url: 'https://www.zhihu.com/search?type=content&q=%E5%87%BA%E6%B5%B7%20%E4%B8%AD%E4%B8%9C%20%E6%9C%AC%E5%9C%9F%E5%8C%96%20%E8%90%A5%E9%94%80',
-        author: 'MENA出海观察',
-        contentType: 'Answer',
-        voteUpCount: 54,
-        commentCount: 9,
+        url: searchUrl('出海 中东 本土化 营销'),
+        author: '',
+        contentType: 'Post',
+        voteUpCount: 0,
+        commentCount: 0,
       },
     ];
   }
@@ -246,23 +270,23 @@ function buildFallbackReferences(activeQuery: string, marketId = 'us'): ZhihuRef
     return [
       {
         id: 'fb-beauty-1',
-        title: '美妆个护出海欧美如何避开功效宣称红线与 Whitening 文化雷区？',
+        title: '美妆个护出海欧美避坑要点：功效宣称红线与 Whitening 文化雷区',
         excerpt: '欧美市场严禁无临床支撑的医疗级承诺，且“美白（Whitening）”易触发肤色议题反感，主流 DTC 品牌普遍改用 Radiant Glow / Even-Toned。',
-        url: 'https://www.zhihu.com/search?type=content&q=%E7%BE%8E%E5%A6%86%20%E5%87%BA%E6%B5%B7%20%E5%8A%9F%E6%95%88%E5%AE%A3%E7%A7%B0%20%E5%90%88%E8%A7%84',
-        author: '欧美DTC品牌主理人',
-        contentType: 'Article',
-        voteUpCount: 112,
-        commentCount: 19,
+        url: searchUrl('美妆 出海 功效宣称 合规'),
+        author: '',
+        contentType: 'Post',
+        voteUpCount: 0,
+        commentCount: 0,
       },
       {
         id: 'fb-beauty-2',
         title: '家用美容仪独立站与社媒投放：从功能堆砌到日常护肤仪式感',
         excerpt: '不要出现“媲美医美院线”等易触发 FDA 审核的表述，聚焦温感按摩体验、可验证波长参数与极简视觉更有信服力。',
-        url: 'https://www.zhihu.com/search?type=content&q=%E7%BE%8E%E5%AE%B9%E4%BB%AA%20%E5%87%BA%E6%B5%B7%20%E5%90%88%E8%A7%84',
-        author: '老林做独立站',
-        contentType: 'Answer',
-        voteUpCount: 67,
-        commentCount: 8,
+        url: searchUrl('美容仪 出海 合规'),
+        author: '',
+        contentType: 'Post',
+        voteUpCount: 0,
+        commentCount: 0,
       },
     ];
   }
@@ -270,46 +294,46 @@ function buildFallbackReferences(activeQuery: string, marketId = 'us'): ZhihuRef
     return [
       {
         id: 'fb-reddit-1',
-        title: 'Reddit 出海实测复盘：为什么硬广秒删，透明亮明品牌身份反而高赞？',
-        excerpt: 'Subreddit 版主与老用户极度排斥伪装素人的软文和营销口号，主动披露品牌团队身份、坦诚分享参数取舍并开放 AMA 答疑才是正道。',
-        url: 'https://www.zhihu.com/search?type=content&q=Reddit%20%E6%B5%B7%E5%A4%96%E6%8E%A8%E5%B9%BF%20%E9%98%B2%E5%B0%81%E5%8F%B7',
-        author: '老马聊出海',
-        contentType: 'Article',
-        voteUpCount: 94,
-        commentCount: 16,
+        title: 'Reddit 出海推广避坑要点：透明亮明品牌身份替代隐性硬广',
+        excerpt: 'Subreddit 版主与老用户极度排斥伪装素人的软文和营销口号，主动披露品牌团队身份、坦诚分享参数取舍并开放 AMA 答疑更稳妥。',
+        url: searchUrl('Reddit 海外推广 防封号'),
+        author: '',
+        contentType: 'Post',
+        voteUpCount: 0,
+        commentCount: 0,
       },
       {
         id: 'fb-reddit-2',
         title: '海外社区冷启动避坑：新号养号、版规核查与非促销沟通模板',
         excerpt: '发帖前务必阅读对应板块置顶规则，杜绝“买一送一/清仓”字眼，用真实工程细节换取首批核心用户反馈。',
-        url: 'https://www.zhihu.com/search?type=content&q=Reddit%20%E5%85%BB%E5%8F%B7%20%E9%81%BF%E5%9D%91',
-        author: '佳佳SEO',
-        contentType: 'Article',
-        voteUpCount: 52,
-        commentCount: 14,
+        url: searchUrl('Reddit 养号 避坑'),
+        author: '',
+        contentType: 'Post',
+        voteUpCount: 0,
+        commentCount: 0,
       },
     ];
   }
   return [
     {
       id: 'fb-gen-1',
-      title: '跨境电商 3C 与小家电出海欧美：常见广告法违规词与参数本地化指南',
+      title: '跨境电商 3C 与小家电出海欧美：广告法违规词与参数本地化要点',
       excerpt: '“销冠王”“100%绝不发热”“防爆”等国内电商高频词在北美极易触发平台下架或安全恐慌，建议切换为瓦时（Wh）登机规范与英制尺寸对照。',
-      url: 'https://www.zhihu.com/search?type=content&q=%E8%B7%A8%E5%A2%83%E7%94%B5%E5%95%86%20%E5%87%BA%E6%B5%B7%20%E5%90%88%E8%A7%84%20%E6%96%87%E6%A1%88',
-      author: '北美跨境实战派',
-      contentType: 'Article',
-      voteUpCount: 138,
-      commentCount: 24,
+      url: searchUrl('跨境电商 出海 合规 文案'),
+      author: '',
+      contentType: 'Post',
+      voteUpCount: 0,
+      commentCount: 0,
     },
     {
       id: 'fb-gen-2',
-      title: '从工厂卖点堆砌到海外 DTC 品牌叙事：高转化落地页改写拆解',
+      title: '从工厂卖点堆砌到海外 DTC 品牌叙事：落地页改写参考',
       excerpt: '海外消费者更看重具体生活场景（通勤差旅、桌面整洁、晨间萃取）与透明规格，砍掉感叹号轰炸能显著提升独立站信任度。',
-      url: 'https://www.zhihu.com/search?type=content&q=%E8%B7%A8%E5%A2%83%20%E7%8B%AC%E7%AB%8B%E7%AB%99%20%E6%9C%AC%E5%9C%9F%E5%8C%96%20%E6%96%87%E6%A1%88',
-      author: 'DTC增长笔记',
-      contentType: 'Answer',
-      voteUpCount: 79,
-      commentCount: 11,
+      url: searchUrl('跨境 独立站 本土化 文案'),
+      author: '',
+      contentType: 'Post',
+      voteUpCount: 0,
+      commentCount: 0,
     },
   ];
 }
@@ -368,6 +392,10 @@ async function queryZhihuSearch(
   const cached = searchCache.get(query);
   if (cached && cached.expiresAt > now) {
     return { ok: true, items: cached.items };
+  }
+
+  if (!consumeUpstreamBudget()) {
+    return { ok: false, reason: 'quota' };
   }
 
   const controller = new AbortController();
@@ -478,15 +506,20 @@ export async function POST(request: Request) {
       const backupQuery = '跨境电商 品牌出海 本土化 避坑';
       if (backupQuery !== activeQuery) {
         const retry = await queryZhihuSearch(secret, backupQuery, request.signal);
-        if (retry.ok && retry.items.length > 0) {
+        if (!retry.ok) {
+          searchRes = retry;
+        } else if (retry.items.length > 0) {
           searchRes = retry;
           resolvedQuery = backupQuery;
+          if (!suggestedQueries.includes(backupQuery)) {
+            suggestedQueries.splice(0, suggestedQueries.length, backupQuery, ...suggestedQueries.slice(0, 2));
+          }
         }
       }
     }
 
     if (!searchRes.ok || searchRes.items.length === 0) {
-      const degradedReason = !searchRes.ok ? searchRes.reason : 'empty';
+      const degradedReason: ZhihuDegradedReason = !searchRes.ok ? searchRes.reason : 'empty';
       const fallbackPack: ZhihuInsightPack = {
         source: 'fallback',
         degradedReason,
@@ -507,7 +540,17 @@ export async function POST(request: Request) {
   }
 
   // payload.stage === 'zhida' (Do NOT auto-retry POST per Zhihu Open Platform spec)
-  const cacheKey = `${payload.locale}|${payload.marketName}|${payload.productName}|${payload.channels.join(',')}|${payload.risksSummary.slice(0, 240)}`;
+  const cacheKey = createHash('sha256')
+    .update(
+      JSON.stringify({
+        locale: payload.locale,
+        marketName: payload.marketName,
+        productName: payload.productName,
+        channels: [...payload.channels].sort(),
+        risksSummary: payload.risksSummary,
+      }),
+    )
+    .digest('hex');
   const cachedZhida = zhidaCache.get(cacheKey);
   if (cachedZhida && cachedZhida.expiresAt > Date.now()) {
     return Response.json({ result: { summary: cachedZhida.summary, source: 'live' as const } });
@@ -521,6 +564,12 @@ export async function POST(request: Request) {
   if (!secret) {
     return Response.json({
       result: { summary: fallbackSummary, source: 'fallback' as const, degradedReason: 'unconfigured' as const },
+    });
+  }
+
+  if (!consumeUpstreamBudget()) {
+    return Response.json({
+      result: { summary: fallbackSummary, source: 'fallback' as const, degradedReason: 'quota' as const },
     });
   }
 
