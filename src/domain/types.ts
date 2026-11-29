@@ -1,5 +1,6 @@
 export type Channel = 'TikTok' | 'Instagram' | 'Reddit' | 'Website' | 'B2B Email';
 export type Locale = 'en' | 'zh';
+export type TextSizeMode = 'compact' | 'comfortable';
 export type VisualTheme = 'indigo' | 'travertine' | 'obsidian';
 export type DemoCaseId = 'powerbank' | 'beauty' | 'coffee';
 export type AiMode = 'live' | 'mock';
@@ -145,6 +146,29 @@ export interface LocalizationResult {
   image?: ProductImage;
   risks: CulturalRisk[];
   versions: ContentVersion[];
+}
+
+export interface CopilotEdit {
+  label: string;
+  oldText?: string;
+  newText: string;
+  reason: string;
+}
+
+export interface CopilotMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  blockedReason?: string;
+  edits?: CopilotEdit[];
+  targetChannel?: Channel;
+  targetVersion?: 1 | 2;
+  snapshotKey?: string;
+  applied?: boolean;
+  source?: 'live' | 'simulation';
+  errorCode?: string;
+  retryInstruction?: string;
+  retryRequestId?: string;
 }
 
 export type WorkflowState =

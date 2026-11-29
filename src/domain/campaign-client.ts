@@ -1,6 +1,8 @@
 import type {
+  Channel,
   ConsumerFeedback,
   ContentVersion,
+  CopilotEdit,
   CulturalRisk,
   Locale,
   LocalizationConfig,
@@ -8,6 +10,7 @@ import type {
   ProductInput,
   ProductProfile,
   SellingPoint,
+  ZhihuInsightPack,
 } from './types';
 
 export class CampaignError extends Error {}
@@ -204,4 +207,63 @@ export async function runGetRunRefine(
     changes: res.changes,
     ...(res.changesZh ? { changesZh: res.changesZh } : {}),
   };
+}
+
+export async function runGetRunCopilot(
+  params: {
+    locale: Locale;
+    requestId: string;
+    profile: ProductProfile;
+    description: string;
+    config: LocalizationConfig;
+    channel: Channel;
+    asset: PlatformAsset;
+    risks: CulturalRisk[];
+    zhihuInsights?: ZhihuInsightPack;
+    feedback?: ConsumerFeedback[];
+    history: Array<{ role: 'user' | 'assistant'; content: string }>;
+    instruction: string;
+  },
+  signal: AbortSignal,
+): Promise<{ reply: string; blockedReason?: string; edits: CopilotEdit[] } | null> {
+  const highRisks = params.risks
+    .filter(r => r.level === 'High' || r.level === 'Medium')
+    .slice(0, 5)
+    .map(r => ({
+      dimension: r.dimension,
+      original: r.original,
+      recommendation: r.recommendation,
+    }));
+
+  const zhihuContext = params.zhihuInsights
+    ? {
+        source: params.zhihuInsights.source,
+        brief: params.zhihuInsights.zhidaBrief?.slice(0, 600),
+        snippets: params.zhihuInsights.items.slice(0, 3).map(item => `${item.title}: ${item.excerpt}`.slice(0, 180)),
+      }
+    : undefined;
+
+  const focusGroupCritiques = params.feedback
+    ?.slice(0, 3)
+    .map(f => `${f.persona.profile}: ${f.trustConcerns}`.slice(0, 240));
+
+  return postStage<{ reply: string; blockedReason?: string; edits: CopilotEdit[] }>(
+    {
+      stage: 'copilot',
+      locale: params.locale,
+      requestId: params.requestId,
+      market: params.config.market.name,
+      audience: params.config.audience.name,
+      channel: params.channel,
+      productName: params.profile.name,
+      description: params.description.trim() || params.profile.name,
+      currentSections: params.asset.sections,
+      highRisks,
+      zhihuContext,
+      focusGroupCritiques,
+      history: params.history.slice(-8).map(m => ({ role: m.role, content: m.content.slice(0, 600) })),
+      instruction: params.instruction.trim().slice(0, 500),
+    },
+    signal,
+  );
 }
