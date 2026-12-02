@@ -43,3 +43,9 @@ npm start
 ## 当前边界
 
 预设演示的原文与直译为预写内容。商品分析、诊断和消费者反馈使用模拟服务。图片上传和预览、表单操作、资产预览与复制都在浏览器内执行，视觉预览使用原图。页面刷新会清空工作状态，导出入口标为不可用。语言切换覆盖界面控件与状态文案，生成的营销内容仍是英文示例。详见 [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md)。
+
+## Welcome and visual design
+
+The bilingual welcome screen introduces “Go global. Feel local.” with a static tilted wireframe globe. Upload a product image, open the existing power-bank example campaign, or enter a written brief. Click the workspace wordmark to return to the welcome screen; in-memory campaign state is retained. The workspace uses a neutral system-font visual theme; campaign poster theme choices remain available.
+
+Verification: ESLint, TypeScript and production build with `next build --webpack` pass. The default Turbopack build could not complete in the local restricted environment because its CSS worker could not bind a port. Desktop and narrow-screen welcome layouts, both UI languages, and example-campaign entry were inspected in the browser. Live external AI services were not exercised.

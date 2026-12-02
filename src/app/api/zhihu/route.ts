@@ -183,7 +183,7 @@ function extractChineseNoun(productNameZh = '', description = ''): string {
   return match ? match[1].slice(-4) : '';
 }
 
-export function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
+function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
   const corpus = `${input.productNameZh ?? ''} ${input.description ?? ''} ${(input.risks ?? []).map(r => r.original).join(' ')}`;
   const marketId = input.marketId ?? 'us';
   const marketLabel =

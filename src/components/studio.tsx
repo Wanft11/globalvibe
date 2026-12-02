@@ -56,6 +56,7 @@ import { CopyCopilot } from './copy-copilot';
 import { CreativeWorkspace } from './creative-workspace';
 import { Intelligence } from './intelligence';
 import { ProductBrief } from './product-brief';
+import { Welcome } from './welcome';
 import { Button } from './ui/button';
 
 const emptyInput: ProductInput = { description: '' };
@@ -99,6 +100,7 @@ function getTextSizeServerSnapshot(): TextSizeMode {
 }
 
 export function Studio() {
+  const [welcome, setWelcome] = useState(true);
   const [locale, setLocale] = useState<Locale>('zh');
   const textSize = useSyncExternalStore(subscribeTextSize, getTextSizeSnapshot, getTextSizeServerSnapshot);
   const [getrun, setGetrun] = useState<GetRunStatus>({ configured: false, model: null });
@@ -1064,18 +1066,22 @@ export function Studio() {
       }`
     : '';
 
+  if (welcome) return <Welcome locale={locale} onLanguage={() => setLocale(locale === 'en' ? 'zh' : 'en')}
+    onEnter={() => setWelcome(false)} onUpload={file => { setWelcome(false); void updateImage(file); }}
+    onDemo={() => { setWelcome(false); void loadDemo(); }} />;
+
   return (
     <div className="studio-shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="brand">
+          <button type="button" className="brand brand-home" onClick={() => setWelcome(true)} aria-label={t('GlobalVibe welcome', 'GlobalVibe 欢迎页')}>
             <span className="brand-icon">
               <Globe2 size={21} />
             </span>
             <strong>
               GlobalVibe<span>.</span>
             </strong>
-          </div>
+          </button>
           <div className="breadcrumb">
             <span>{t('Localization Studio', '跨境营销本地化工作台')}</span>
             <ChevronRight size={13} />
