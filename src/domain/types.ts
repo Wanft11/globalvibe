@@ -83,12 +83,30 @@ export interface PlatformAsset {
   culturalNotesZh?: string[];
 }
 
+export type PersonaArchetype = 'convenience' | 'skeptic' | 'specialist';
+
 export interface ConsumerPersona {
   id: string;
   name: string;
   profile: string;
   profileZh?: string;
   initials: string;
+  archetype?: PersonaArchetype;
+}
+
+export interface FeedbackScores {
+  clarity: number;
+  relevance: number;
+  trust: number;
+}
+
+export interface FeedbackIssue {
+  sectionLabel: string;
+  quote: string;
+  quoteVerified?: boolean;
+  severity: 'High' | 'Medium' | 'Low';
+  suggestedDirection: string;
+  suggestedDirectionZh?: string;
 }
 
 export interface ConsumerFeedback {
@@ -101,6 +119,18 @@ export interface ConsumerFeedback {
   messageClarityZh?: string;
   trustConcerns: string;
   trustConcernsZh?: string;
+  scores?: FeedbackScores;
+  issue?: FeedbackIssue;
+  testedChannel?: Channel;
+  testedSnapshotKey?: string;
+}
+
+export interface CopilotTargetCritique {
+  personaName: string;
+  sectionLabel: string;
+  quote?: string;
+  concern: string;
+  suggestedDirection: string;
 }
 
 export interface ContentVersion {
@@ -169,6 +199,7 @@ export interface CopilotMessage {
   errorCode?: string;
   retryInstruction?: string;
   retryRequestId?: string;
+  retryTargetCritique?: CopilotTargetCritique;
 }
 
 export type WorkflowState =

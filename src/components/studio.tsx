@@ -37,10 +37,12 @@ import type {
   ConsumerFeedback,
   CopilotEdit,
   CopilotMessage,
+  CopilotTargetCritique,
   CulturalRisk,
   DemoCaseId,
   Locale,
   LocalizationConfig,
+  PersonaArchetype,
   PlatformAsset,
   ProductInput,
   ProductProfile,
@@ -127,6 +129,7 @@ export function Studio() {
   const [zhidaLoading, setZhidaLoading] = useState(false);
   const [zhihuError, setZhihuError] = useState<ZhihuErrorCode>();
   const [zhidaError, setZhidaError] = useState<ZhihuErrorCode>();
+  const [copilotOpen, setCopilotOpen] = useState(false);
   const [copilotMessages, setCopilotMessages] = useState<CopilotMessage[]>([]);
   const [copilotLoading, setCopilotLoading] = useState(false);
   const [copilotUndo, setCopilotUndo] = useState<{
@@ -337,27 +340,46 @@ export function Studio() {
   async function sendCopilotInstruction(
     instruction: string,
     retryMeta?: { errorMessageId: string; requestId?: string },
+    options?: {
+      targetCritique?: CopilotTargetCritique;
+      overrideChannel?: Channel;
+      overrideAsset?: PlatformAsset;
+      overrideSnapshotKey?: string;
+      forceReplace?: boolean;
+    },
   ) {
     const trimmed = instruction.trim();
-    if (!trimmed || copilotLoading || !result || !activeVersion || !activeAsset) return;
+    const targetChannel = options?.overrideChannel ?? channel;
+    const targetAsset = options?.overrideAsset ?? activeAsset;
+    const snapshotAtSend = options?.overrideSnapshotKey ?? copilotSnapshotKey;
+    if (!trimmed || (copilotLoading && !options?.forceReplace) || !result || !activeVersion || !targetAsset) return;
 
     const op = ++copilotOp.current;
-    const snapshotAtSend = copilotSnapshotKey;
-    const targetChannel = channel;
     const targetVersionNumber = activeVersion.number;
-    const targetAsset = activeAsset;
     const requestId =
       retryMeta?.requestId ?? `cp-${Date.now()}-${op}-${Math.random().toString(36).slice(2, 8)}`;
     const historyForModel = copilotMessages
-      .filter(m => !m.errorCode)
+      .filter((m, idx, arr) => {
+        if (m.errorCode) return false;
+        if (m.targetChannel !== targetChannel || m.targetVersion !== targetVersionNumber) return false;
+        if (m.role === 'user' && arr[idx + 1]?.errorCode) return false;
+        return true;
+      })
       .slice(-8)
       .map(m => ({ role: m.role, content: m.content }));
 
+    const appendBounded = (prev: CopilotMessage[], next: CopilotMessage) => [...prev, next].slice(-40);
+
     if (!retryMeta) {
-      setCopilotMessages(prev => [
-        ...prev,
-        { id: `u-${Date.now()}-${op}`, role: 'user', content: trimmed },
-      ]);
+      setCopilotMessages(prev =>
+        appendBounded(prev, {
+          id: `u-${Date.now()}-${op}`,
+          role: 'user',
+          content: trimmed,
+          targetChannel,
+          targetVersion: targetVersionNumber,
+        }),
+      );
     } else {
       setCopilotMessages(prev => prev.filter(m => m.id !== retryMeta.errorMessageId));
     }
@@ -365,9 +387,8 @@ export function Studio() {
     const useLive = aiMode === 'live' && getrun.configured;
     if (!useLive) {
       const sim = buildSimulatedCopilotReply(trimmed, targetAsset, locale);
-      setCopilotMessages(prev => [
-        ...prev,
-        {
+      setCopilotMessages(prev =>
+        appendBounded(prev, {
           id: `a-${Date.now()}-${op}`,
           role: 'assistant',
           content: sim.reply,
@@ -377,8 +398,8 @@ export function Studio() {
           targetVersion: targetVersionNumber,
           snapshotKey: snapshotAtSend,
           source: 'simulation',
-        },
-      ]);
+        }),
+      );
       return;
     }
 
@@ -393,13 +414,14 @@ export function Studio() {
           locale,
           requestId,
           profile: result.profile,
-          description: input.description || result.profile.name,
+          description: input.description,
           config: result.config,
           channel: targetChannel,
           asset: targetAsset,
           risks: result.risks,
           zhihuInsights,
           feedback,
+          targetCritique: options?.targetCritique,
           history: historyForModel,
           instruction: trimmed,
         },
@@ -407,26 +429,27 @@ export function Studio() {
       );
       if (op !== copilotOp.current) return;
       if (!res) {
-        setCopilotMessages(prev => [
-          ...prev,
-          {
+        setCopilotMessages(prev =>
+          appendBounded(prev, {
             id: `e-${Date.now()}-${op}`,
             role: 'assistant',
             content: '',
             errorCode: 'config',
+            targetChannel,
+            targetVersion: targetVersionNumber,
             retryInstruction: trimmed,
             retryRequestId: requestId,
-          },
-        ]);
+            retryTargetCritique: options?.targetCritique,
+          }),
+        );
         return;
       }
       const editsWithBaseline: CopilotEdit[] = res.edits.map(edit => ({
         ...edit,
         oldText: targetAsset.sections.find(s => s.label === edit.label)?.text,
       }));
-      setCopilotMessages(prev => [
-        ...prev,
-        {
+      setCopilotMessages(prev =>
+        appendBounded(prev, {
           id: `a-${Date.now()}-${op}`,
           role: 'assistant',
           content: res.reply,
@@ -436,27 +459,73 @@ export function Studio() {
           targetVersion: targetVersionNumber,
           snapshotKey: snapshotAtSend,
           source: 'live',
-        },
-      ]);
+        }),
+      );
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') return;
       if (op === copilotOp.current) {
         const code = err instanceof CampaignError ? err.message : 'upstream';
-        setCopilotMessages(prev => [
-          ...prev,
-          {
+        setCopilotMessages(prev =>
+          appendBounded(prev, {
             id: `e-${Date.now()}-${op}`,
             role: 'assistant',
             content: '',
             errorCode: code,
+            targetChannel,
+            targetVersion: targetVersionNumber,
             retryInstruction: trimmed,
             retryRequestId: requestId,
-          },
-        ]);
+            retryTargetCritique: options?.targetCritique,
+          }),
+        );
       }
     } finally {
       if (op === copilotOp.current) setCopilotLoading(false);
     }
+  }
+
+  function fixFeedbackWithCopilot(item: ConsumerFeedback) {
+    if (!result || !activeVersion) return;
+    const targetChannel = item.testedChannel ?? channel;
+    const targetAsset =
+      activeVersion.assets.find(a => a.channel === targetChannel) ??
+      activeAsset ??
+      activeVersion.assets[0];
+    if (!targetAsset) return;
+
+    const resolvedChannel = targetAsset.channel;
+    const targetSnapshotKey = `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${resolvedChannel}|${targetAsset.sections.map(s => `${s.label}:${s.text}`).join('\u0001')}`;
+    if (resolvedChannel !== channel) {
+      handleSelectChannel(resolvedChannel);
+    }
+    setCopilotOpen(true);
+
+    const sectionLabel = item.issue?.sectionLabel ?? targetAsset.sections[0]?.label ?? 'Copy';
+    const concern = locale === 'zh' ? item.trustConcernsZh ?? item.trustConcerns : item.trustConcerns;
+    const suggestedDirection =
+      locale === 'zh'
+        ? item.issue?.suggestedDirectionZh ?? item.issue?.suggestedDirection ?? concern
+        : item.issue?.suggestedDirection ?? concern;
+    const prompt =
+      locale === 'zh'
+        ? `请针对海外消费者「${item.persona.name}」对「${sectionLabel}」的槽点（${concern}）进行定向优化：${suggestedDirection}`
+        : `Resolve ${item.persona.name}'s critique on "${sectionLabel}" (${concern}): ${suggestedDirection}`;
+
+    const targetCritique: CopilotTargetCritique = {
+      personaName: item.persona.name,
+      sectionLabel,
+      ...(item.issue?.quoteVerified && item.issue.quote ? { quote: item.issue.quote } : {}),
+      concern: item.trustConcerns,
+      suggestedDirection: item.issue?.suggestedDirection ?? item.trustConcerns,
+    };
+
+    void sendCopilotInstruction(prompt, undefined, {
+      targetCritique,
+      overrideChannel: resolvedChannel,
+      overrideAsset: targetAsset,
+      overrideSnapshotKey: targetSnapshotKey,
+      forceReplace: true,
+    });
   }
 
   function applyCopilotEdits(messageId: string, edits: CopilotEdit[]) {
@@ -473,7 +542,7 @@ export function Studio() {
         ? {
             headline: updatedSections[0].text,
             benefits: updatedSections[2].text
-              .split('\n')
+              .split(/\n|;|•/)
               .map(line => line.trim().replace(/^[-•*]\s*/, ''))
               .filter(Boolean)
               .slice(0, 4),
@@ -653,20 +722,22 @@ export function Studio() {
     }
   }
 
-  function markEdited(nextInput = input) {
+  function markEdited(nextInput = input, productChanged = false) {
     operation.current++;
     campaignRequest.current?.abort();
     setCampaignError(undefined);
     setError(undefined);
     setRefining(false);
     const hasBrief = Boolean(nextInput.image || nextInput.description.trim());
-    if (!result) {
+    if (productChanged || !result || flow.status === 'creating') {
       resetZhihuState();
+      resetCopilotState();
       setDirty(false);
+      setVersion(1);
       setFlow({ status: hasBrief ? 'ready' : 'empty' });
       return;
     }
-    if (flow.status === 'creating' || flow.status === 'testing') {
+    if (flow.status === 'testing') {
       setFlow({ status: 'generated', result });
     }
     setDirty(true);
@@ -674,7 +745,7 @@ export function Studio() {
 
   function updateInput(next: ProductInput) {
     setInput(next);
-    markEdited(next);
+    markEdited(next, true);
   }
 
   async function updateImage(file?: File) {
@@ -689,8 +760,11 @@ export function Studio() {
     }
     const blobUrl = URL.createObjectURL(file);
     blobUrls.current.add(blobUrl);
+    updateInput({ ...input, image: { src: blobUrl, name: file.name } });
     const dataUrl = await compressImageToDataUrl(file);
-    updateInput({ ...input, image: { src: blobUrl, dataUrl, name: file.name } });
+    if (dataUrl) {
+      setInput(prev => (prev.image?.src === blobUrl ? { ...prev, image: { ...prev.image, dataUrl } } : prev));
+    }
   }
 
   async function loadDemo(caseId: DemoCaseId = 'powerbank') {
@@ -838,6 +912,7 @@ export function Studio() {
         const dataUrl = await compressImageToDataUrl(snapshotInput.image.src);
         if (dataUrl) readyInput = { ...snapshotInput, image: { ...snapshotInput.image, dataUrl } };
       }
+      if (run !== operation.current) return;
 
       const controller = new AbortController();
       campaignRequest.current = controller;
@@ -911,6 +986,12 @@ export function Studio() {
     const run = ++operation.current;
     const settings = result.config;
     const targetVersion = activeVersion ?? result.versions.at(-1)!;
+    const testedAsset =
+      targetVersion.assets.find(a => a.channel === channel) ?? targetVersion.assets[0];
+    const testedChannel = testedAsset?.channel ?? channel;
+    const testedSnapshotKey = testedAsset
+      ? `${result.profile.name}|${result.config.market.id}|v${targetVersion.number}|${testedChannel}|${testedAsset.sections.map(s => `${s.label}:${s.text}`).join('\u0001')}`
+      : copilotSnapshotKey;
     setError(undefined);
     setCampaignError(undefined);
     setFlow({ status: 'testing', result, feedback: [] });
@@ -920,7 +1001,15 @@ export function Studio() {
       const controller = new AbortController();
       campaignRequest.current = controller;
       try {
-        const liveFeedback = await runGetRunFocusGroup(result.profile, targetVersion, settings, locale, controller.signal);
+        const liveFeedback = await runGetRunFocusGroup(
+          result.profile,
+          targetVersion,
+          settings,
+          testedChannel,
+          testedSnapshotKey,
+          locale,
+          controller.signal,
+        );
         if (run !== operation.current) return;
         if (liveFeedback?.length) {
           setFlow(prev => ('result' in prev ? { status: 'feedback-ready', result: prev.result, feedback: liveFeedback } : prev));
@@ -934,9 +1023,42 @@ export function Studio() {
 
     try {
       const collected: ConsumerFeedback[] = [];
+      const fallbackArchetypes: PersonaArchetype[] = ['convenience', 'skeptic', 'specialist'];
+      const fallbackScores = [
+        { clarity: 4, relevance: 4, trust: 4 },
+        { clarity: 4, relevance: 3, trust: 3 },
+        { clarity: 4, relevance: 4, trust: 3 },
+      ];
+      let idx = 0;
       for await (const response of localizationServices.simulateConsumers(result.profile, targetVersion, settings)) {
         if (run !== operation.current) return;
-        collected.push(response);
+        const sec = testedAsset?.sections[idx % Math.max(1, testedAsset?.sections.length ?? 1)];
+        const rawSnippet = sec?.text.split(/[.!?\n]/).find(s => s.trim().length >= 8)?.trim() ?? sec?.text.slice(0, 88).trim() ?? '';
+        const quote = rawSnippet.slice(0, 110);
+        const enriched: ConsumerFeedback = {
+          ...response,
+          persona: {
+            ...response.persona,
+            archetype: response.persona.archetype ?? fallbackArchetypes[idx % 3],
+          },
+          scores: response.scores ?? fallbackScores[idx % 3],
+          issue:
+            response.issue ??
+            (sec
+              ? {
+                  sectionLabel: sec.label,
+                  quote,
+                  quoteVerified: Boolean(quote && sec.text.includes(quote)),
+                  severity: idx === 1 ? 'High' : 'Medium',
+                  suggestedDirection: response.trustConcerns,
+                  suggestedDirectionZh: response.trustConcernsZh ?? response.trustConcerns,
+                }
+              : undefined),
+          testedChannel,
+          testedSnapshotKey,
+        };
+        idx += 1;
+        collected.push(enriched);
         const snapshot = [...collected];
         setFlow(prev => ('result' in prev ? { status: 'testing', result: prev.result, feedback: snapshot } : prev));
       }
@@ -1056,6 +1178,7 @@ export function Studio() {
     quota: t('GetRun rate limit or quota reached.', 'GetRun 触发速率或额度限制。'),
     timeout: t('GetRun response timed out.', 'GetRun 响应超时。'),
     output: t('GetRun returned an unexpected format.', 'GetRun 返回结构解析异常。'),
+    integrity: t('GetRun copy contained unsupported product or market compliance claims.', '已拦截 GetRun 文案中缺少依据的商品或地区合规声明。'),
     upstream: t('GetRun live request did not complete.', 'GetRun 实时请求未完成。'),
   };
   const campaignMessage = campaignError
@@ -1233,9 +1356,12 @@ export function Studio() {
         <Intelligence
           locale={locale}
           flow={flow}
+          activeChannel={channel}
+          currentSnapshotKey={copilotSnapshotKey}
           aiMode={aiMode}
           getrunConfigured={getrun.configured}
           refining={refining}
+          copilotLoading={copilotLoading}
           zhihuInsights={zhihuInsights}
           zhihuLoading={zhihuLoading}
           zhidaLoading={zhidaLoading}
@@ -1244,6 +1370,7 @@ export function Studio() {
           onSelectZhihuQuery={selectZhihuQuery}
           onRetryZhihuSearch={retryZhihuSearch}
           onAskZhida={askZhida}
+          onFixWithCopilot={fixFeedbackWithCopilot}
           onTest={testConsumers}
           onRefine={refine}
         />
@@ -1268,6 +1395,8 @@ export function Studio() {
 
       <CopyCopilot
         locale={locale}
+        open={copilotOpen}
+        onOpenChange={setCopilotOpen}
         channel={channel}
         version={version}
         asset={activeAsset}
@@ -1285,8 +1414,12 @@ export function Studio() {
         )}
         undoLabel={copilotUndo ? `${copilotUndo.channel} · V${copilotUndo.versionNumber}` : undefined}
         onSend={instruction => void sendCopilotInstruction(instruction)}
-        onRetry={(errorMessageId, instruction, requestId) =>
-          void sendCopilotInstruction(instruction, { errorMessageId, requestId })
+        onRetry={(errorMessageId, instruction, requestId, targetCritique) =>
+          void sendCopilotInstruction(
+            instruction,
+            { errorMessageId, requestId },
+            targetCritique ? { targetCritique } : undefined,
+          )
         }
         onApply={applyCopilotEdits}
         onUndo={undoCopilotApply}

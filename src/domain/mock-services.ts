@@ -1,3 +1,4 @@
+import { flagMiddleEastMaterial } from './market-risks';
 import { buildGenericAssets, demoPresets, findDemoPreset } from './mock-data';
 import type { LocalizationServices } from './services';
 import type { ConsumerFeedback, CulturalRisk } from './types';
@@ -164,7 +165,7 @@ export const mockServices: LocalizationServices = {
         recommendationZh: market.guidanceZh,
       },
     ];
-    return risks;
+    return flagMiddleEastMaterial(risks, input.description, market.name);
   },
 
   async localizeSellingPoints(input, profile) {

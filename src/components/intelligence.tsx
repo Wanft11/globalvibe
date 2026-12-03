@@ -6,6 +6,7 @@ import {
   ExternalLink,
   FlaskConical,
   LoaderCircle,
+  MessageSquareText,
   Radar,
   RotateCcw,
   Search,
@@ -13,16 +14,29 @@ import {
   Sparkles,
   UsersRound,
 } from 'lucide-react';
-import type { AiMode, Locale, WorkflowState, ZhihuDegradedReason, ZhihuErrorCode, ZhihuInsightPack } from '@/domain/types';
+import type {
+  AiMode,
+  Channel,
+  ConsumerFeedback,
+  Locale,
+  PersonaArchetype,
+  WorkflowState,
+  ZhihuDegradedReason,
+  ZhihuErrorCode,
+  ZhihuInsightPack,
+} from '@/domain/types';
 import { Empty, formatDimension, PaneHeading, Skeleton, translate } from './common';
 import { Button } from './ui/button';
 
 export function Intelligence({
   locale,
   flow,
+  activeChannel,
+  currentSnapshotKey,
   aiMode,
   getrunConfigured,
   refining,
+  copilotLoading,
   zhihuInsights,
   zhihuLoading,
   zhidaLoading,
@@ -31,14 +45,18 @@ export function Intelligence({
   onSelectZhihuQuery,
   onRetryZhihuSearch,
   onAskZhida,
+  onFixWithCopilot,
   onTest,
   onRefine,
 }: {
   locale: Locale;
   flow: WorkflowState;
+  activeChannel: Channel;
+  currentSnapshotKey: string;
   aiMode: AiMode;
   getrunConfigured: boolean;
   refining: boolean;
+  copilotLoading: boolean;
   zhihuInsights?: ZhihuInsightPack;
   zhihuLoading: boolean;
   zhidaLoading: boolean;
@@ -47,6 +65,7 @@ export function Intelligence({
   onSelectZhihuQuery: (query: string) => void;
   onRetryZhihuSearch: () => void;
   onAskZhida: () => void;
+  onFixWithCopilot: (item: ConsumerFeedback) => void;
   onTest: () => void;
   onRefine: () => void;
 }) {
@@ -58,6 +77,21 @@ export function Intelligence({
   const canRefine = flow.status === 'feedback-ready';
   const levels = ['High', 'Medium', 'Low'] as const;
   const isLive = aiMode === 'live' && getrunConfigured;
+  const testedChannel = feedback[0]?.testedChannel;
+  const testedSnapshotKey = feedback[0]?.testedSnapshotKey;
+  const feedbackStale = Boolean(
+    feedback.length &&
+      testedSnapshotKey &&
+      currentSnapshotKey &&
+      testedSnapshotKey !== currentSnapshotKey,
+  );
+
+  const formatArchetype = (archetype?: PersonaArchetype) => {
+    if (archetype === 'convenience') return t('Convenience-first', '便利导向');
+    if (archetype === 'skeptic') return t('Claim-skeptic', '怀疑审视');
+    if (archetype === 'specialist') return t('Category-savvy', '品类内行');
+    return undefined;
+  };
 
   const formatDegradedBadge = (reason?: ZhihuDegradedReason) => {
     switch (reason) {
@@ -315,9 +349,24 @@ export function Intelligence({
           <p className="focus-label">
             <FlaskConical size={13} />
             {isLive
-              ? t('GetRun live persona simulation', 'GetRun 实时海外消费者模拟内测')
-              : t('Simulated local consumer personas', '目标市场典型消费者画像反馈')}
+              ? t(`GetRun live persona simulation · ${activeChannel}`, `GetRun 实时海外客群内测 · 当前渠道：${activeChannel}`)
+              : t(`Simulated local consumer personas · ${activeChannel}`, `目标市场典型消费者画像反馈 · 当前渠道：${activeChannel}`)}
           </p>
+
+          {feedback.length > 0 && (
+            <div className="focus-context-row">
+              {testedChannel && (
+                <span className="neutral-pill">
+                  {t(`Tested: ${testedChannel}`, `已测渠道：${testedChannel}`)}
+                </span>
+              )}
+              {feedbackStale && (
+                <span className="focus-stale-pill">
+                  {t('Copy updated — re-run to compare', '文案已更新，建议重新运行复测')}
+                </span>
+              )}
+            </div>
+          )}
 
           <div className="focus-actions">
             <Button disabled={!canTest || testing || refining} onClick={onTest}>
@@ -357,29 +406,85 @@ export function Intelligence({
             ))}
 
           <div className="feedback-list" aria-live="polite">
-            {feedback.map(item => (
-              <article key={item.persona.id} className="feedback">
-                <header>
-                  <span className="avatar" aria-hidden="true">
-                    {item.persona.initials}
-                  </span>
-                  <div>
-                    <strong>{item.persona.name}</strong>
-                    <p>{locale === 'zh' ? item.persona.profileZh ?? item.persona.profile : item.persona.profile}</p>
-                  </div>
-                </header>
-                <blockquote>“{item.comment}”</blockquote>
-                {locale === 'zh' && item.commentZh && <p className="feedback-zh">参考译文：{item.commentZh}</p>}
-                <dl>
-                  <dt>{t('Purchase interest', '购买意向')}</dt>
-                  <dd>{locale === 'zh' ? item.purchaseInterestZh ?? item.purchaseInterest : item.purchaseInterest}</dd>
-                  <dt>{t('Message clarity', '表达清晰度')}</dt>
-                  <dd>{locale === 'zh' ? item.messageClarityZh ?? item.messageClarity : item.messageClarity}</dd>
-                  <dt>{t('Trust concerns', '核心顾虑/槽点')}</dt>
-                  <dd>{locale === 'zh' ? item.trustConcernsZh ?? item.trustConcerns : item.trustConcerns}</dd>
-                </dl>
-              </article>
-            ))}
+            {feedback.map(item => {
+              const archetypeLabel = formatArchetype(item.persona.archetype);
+              return (
+                <article key={item.persona.id} className="feedback">
+                  <header>
+                    <span className="avatar" aria-hidden="true">
+                      {item.persona.initials}
+                    </span>
+                    <div className="feedback-persona-meta">
+                      <div className="feedback-persona-top">
+                        <strong>{item.persona.name}</strong>
+                        {archetypeLabel && <span className="persona-archetype">{archetypeLabel}</span>}
+                      </div>
+                      <p>{locale === 'zh' ? item.persona.profileZh ?? item.persona.profile : item.persona.profile}</p>
+                    </div>
+                  </header>
+
+                  {item.scores && (
+                    <div className="feedback-scores" aria-label={t('Simulated rubric scores (1-5)', '模拟评审参考分（1-5分）')}>
+                      <span>
+                        {t('Clarity', '清晰度')} <b>{item.scores.clarity}/5</b>
+                      </span>
+                      <span>
+                        {t('Relevance', '相关性')} <b>{item.scores.relevance}/5</b>
+                      </span>
+                      <span>
+                        {t('Trust', '可信度')} <b>{item.scores.trust}/5</b>
+                      </span>
+                      <small>{t('Simulated rubric', '模拟参考分')}</small>
+                    </div>
+                  )}
+
+                  <blockquote>“{item.comment}”</blockquote>
+                  {locale === 'zh' && item.commentZh && <p className="feedback-zh">参考译文：{item.commentZh}</p>}
+
+                  {item.issue && (
+                    <div className="feedback-issue">
+                      <div className="feedback-issue-head">
+                        <span className={`risk-level ${item.issue.severity.toLowerCase()}`}>
+                          {item.issue.sectionLabel}
+                        </span>
+                        {item.issue.quoteVerified && item.issue.quote && (
+                          <span className="feedback-quote-verified">{t('Verbatim quote', '原句举证')}</span>
+                        )}
+                      </div>
+                      {item.issue.quoteVerified && item.issue.quote && (
+                        <p className="feedback-issue-quote" lang="en">
+                          “{item.issue.quote}”
+                        </p>
+                      )}
+                      <p className="feedback-issue-dir">
+                        {locale === 'zh'
+                          ? item.issue.suggestedDirectionZh ?? item.issue.suggestedDirection
+                          : item.issue.suggestedDirection}
+                      </p>
+                    </div>
+                  )}
+
+                  <dl>
+                    <dt>{t('Purchase interest', '购买意向')}</dt>
+                    <dd>{locale === 'zh' ? item.purchaseInterestZh ?? item.purchaseInterest : item.purchaseInterest}</dd>
+                    <dt>{t('Message clarity', '表达清晰度')}</dt>
+                    <dd>{locale === 'zh' ? item.messageClarityZh ?? item.messageClarity : item.messageClarity}</dd>
+                    <dt>{t('Trust concerns', '核心顾虑/槽点')}</dt>
+                    <dd>{locale === 'zh' ? item.trustConcernsZh ?? item.trustConcerns : item.trustConcerns}</dd>
+                  </dl>
+
+                  <button
+                    type="button"
+                    className="feedback-fix-btn"
+                    disabled={testing || refining || copilotLoading}
+                    onClick={() => onFixWithCopilot(item)}
+                  >
+                    <MessageSquareText size={13} />
+                    {t('Fix this critique with Copy Copilot', '让文案助手修复此槽点')}
+                  </button>
+                </article>
+              );
+            })}
           </div>
 
           {testing && !!feedback.length && (

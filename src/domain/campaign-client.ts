@@ -3,6 +3,7 @@ import type {
   ConsumerFeedback,
   ContentVersion,
   CopilotEdit,
+  CopilotTargetCritique,
   CulturalRisk,
   Locale,
   LocalizationConfig,
@@ -132,14 +133,18 @@ export async function runGetRunFocusGroup(
   profile: ProductProfile,
   version: ContentVersion,
   config: LocalizationConfig,
+  channel: Channel,
+  snapshotKey: string,
   locale: Locale,
   signal: AbortSignal,
 ): Promise<ConsumerFeedback[] | null> {
-  const primaryAsset =
-    version.assets.find(a => config.channels.includes(a.channel)) ?? version.assets[0];
-  const sampleCopy = primaryAsset
-    ? `${primaryAsset.channel}: ${primaryAsset.sections.map(s => `${s.label}: ${s.text}`).join(' | ')}`
-    : version.sellingPoints.map(p => p.localized).join(' | ');
+  const targetAsset =
+    version.assets.find(a => a.channel === channel) ??
+    version.assets.find(a => config.channels.includes(a.channel)) ??
+    version.assets[0];
+  const resolvedChannel = targetAsset?.channel ?? channel;
+  const sections = targetAsset?.sections ?? [{ label: 'Selling Points', text: version.sellingPoints.map(p => p.localized).join('\n') }];
+  const sampleCopy = `${resolvedChannel}: ${sections.map(s => `${s.label}: ${s.text}`).join(' | ')}`;
 
   const res = await postStage<{ feedback: ConsumerFeedback[] }>(
     {
@@ -147,13 +152,20 @@ export async function runGetRunFocusGroup(
       locale,
       market: config.market.name,
       audience: config.audience.name,
+      channel: resolvedChannel,
       productName: profile.name,
       sellingPoints: version.sellingPoints.map(p => p.localized),
+      sections,
       sampleCopy: sampleCopy.slice(0, 2000),
     },
     signal,
   );
-  return res?.feedback ?? null;
+  if (!res?.feedback) return null;
+  return res.feedback.map(item => ({
+    ...item,
+    testedChannel: resolvedChannel,
+    testedSnapshotKey: snapshotKey,
+  }));
 }
 
 export async function runGetRunRefine(
@@ -221,6 +233,7 @@ export async function runGetRunCopilot(
     risks: CulturalRisk[];
     zhihuInsights?: ZhihuInsightPack;
     feedback?: ConsumerFeedback[];
+    targetCritique?: CopilotTargetCritique;
     history: Array<{ role: 'user' | 'assistant'; content: string }>;
     instruction: string;
   },
@@ -256,11 +269,12 @@ export async function runGetRunCopilot(
       audience: params.config.audience.name,
       channel: params.channel,
       productName: params.profile.name,
-      description: params.description.trim() || params.profile.name,
+      description: params.description.trim(),
       currentSections: params.asset.sections,
       highRisks,
       zhihuContext,
       focusGroupCritiques,
+      targetCritique: params.targetCritique,
       history: params.history.slice(-8).map(m => ({ role: m.role, content: m.content.slice(0, 600) })),
       instruction: params.instruction.trim().slice(0, 500),
     },

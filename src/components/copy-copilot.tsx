@@ -13,7 +13,15 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import type { AiMode, Channel, CopilotEdit, CopilotMessage, Locale, PlatformAsset } from '@/domain/types';
+import type {
+  AiMode,
+  Channel,
+  CopilotEdit,
+  CopilotMessage,
+  CopilotTargetCritique,
+  Locale,
+  PlatformAsset,
+} from '@/domain/types';
 import { translate } from './common';
 import { Button } from './ui/button';
 
@@ -22,6 +30,8 @@ const FOCUSABLE_SELECTOR =
 
 export function CopyCopilot({
   locale,
+  open,
+  onOpenChange,
   channel,
   version,
   asset,
@@ -38,6 +48,8 @@ export function CopyCopilot({
   onUndo,
 }: {
   locale: Locale;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   channel: Channel;
   version: 1 | 2;
   asset?: PlatformAsset;
@@ -49,12 +61,16 @@ export function CopyCopilot({
   canUndo: boolean;
   undoLabel?: string;
   onSend: (instruction: string) => void;
-  onRetry: (errorMessageId: string, instruction: string, requestId?: string) => void;
+  onRetry: (
+    errorMessageId: string,
+    instruction: string,
+    requestId?: string,
+    targetCritique?: CopilotTargetCritique,
+  ) => void;
   onApply: (messageId: string, edits: CopilotEdit[]) => void;
   onUndo: () => void;
 }) {
   const t = translate(locale);
-  const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const fabRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
@@ -92,7 +108,7 @@ export function CopyCopilot({
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         e.preventDefault();
-        setOpen(false);
+        onOpenChange(false);
         return;
       }
       if (e.key === 'Tab' && panelRef.current) {
@@ -126,7 +142,7 @@ export function CopyCopilot({
       mql.removeEventListener('change', syncScrollLock);
       document.body.style.overflow = prevOverflow;
     };
-  }, [open]);
+  }, [open, onOpenChange]);
 
   useEffect(() => {
     if (!open || !scrollRef.current) return;
@@ -154,7 +170,7 @@ export function CopyCopilot({
           ref={fabRef}
           type="button"
           className="copilot-fab"
-          onClick={() => setOpen(true)}
+          onClick={() => onOpenChange(true)}
           aria-label={t('Open Copy Copilot', '打开文案优化助手')}
         >
           <MessageSquareText size={18} />
@@ -164,7 +180,7 @@ export function CopyCopilot({
 
       {open && (
         <>
-          <div className="copilot-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
+          <div className="copilot-backdrop" aria-hidden="true" onClick={() => onOpenChange(false)} />
           <section
             ref={panelRef}
             className="copilot-panel"
@@ -190,7 +206,7 @@ export function CopyCopilot({
               <button
                 type="button"
                 className="copilot-close"
-                onClick={() => setOpen(false)}
+                onClick={() => onOpenChange(false)}
                 aria-label={t('Close Copy Copilot', '关闭文案优化助手')}
               >
                 <X size={16} />
@@ -252,7 +268,14 @@ export function CopyCopilot({
                                 type="button"
                                 className="zhihu-retry-btn"
                                 disabled={loading}
-                                onClick={() => onRetry(msg.id, msg.retryInstruction!, msg.retryRequestId)}
+                                onClick={() =>
+                                  onRetry(
+                                    msg.id,
+                                    msg.retryInstruction!,
+                                    msg.retryRequestId,
+                                    msg.retryTargetCritique,
+                                  )
+                                }
                               >
                                 <RotateCcw size={11} />
                                 {t('Retry', '重试')}

@@ -193,16 +193,16 @@ function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
   const candidates: string[] = [];
 
   // 1. Product + Market compliance/localization query
-  if (/充电宝|移动电源|毫安|mAh|Wh|快充|电芯/i.test(corpus)) {
+  if (/充电宝|移动电源|毫安|快充|电芯|power\s*bank|\d\s*(?:mAh|Wh)\b/i.test(corpus)) {
     candidates.push('充电宝 跨境 出海 合规');
     candidates.push('跨境电商 锂电池 空运 MSDS 合规');
-  } else if (/美白|淡斑|美容仪|护肤|精华|面霜|胶原|红光|导入|FDA/i.test(corpus)) {
-    candidates.push('护肤品 出海 欧美 宣传 合规');
+  } else if (/美白|淡斑|美容仪|护肤|精华|面霜|胶原|红光|skincare|beauty device/i.test(corpus)) {
+    candidates.push(`护肤品 出海 ${marketLabel} 宣传 合规`);
     candidates.push('美妆 出海 功效宣称 合规 红线');
   } else if (/咖啡|意式|萃取|研磨|奶泡|小家电|厨房/i.test(corpus)) {
     candidates.push('小家电 出海 独立站 营销');
     candidates.push('中国品牌 出海 本地化 文案 踩坑');
-  } else if (marketId === 'me' || /酒精|红酒|高脚杯|清真|斋月|中东/i.test(corpus)) {
+  } else if (marketId === 'me') {
     candidates.push('中东 跨境电商 选品 禁忌');
     candidates.push('出海 中东 宗教 文化 营销');
   } else {
@@ -214,12 +214,15 @@ function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
     candidates.push('中国品牌 出海 跨文化 营销 案例');
   }
 
-  if (marketId === 'me' && !candidates.some(q => q.includes('中东'))) {
-    candidates.splice(1, 0, '中东 跨境电商 选品 禁忌');
+  if (marketId === 'me' && !candidates.slice(0, 2).some(q => q.includes('中东'))) {
+    candidates.unshift('中东 跨境电商 选品 禁忌');
   }
 
   // 2. Channel-specific community playbook query
-  if (chs.includes('Reddit')) {
+  if (chs.length) candidates.splice(2);
+  if (marketId === 'me' && chs.includes('B2B Email')) {
+    candidates.push('外贸 B2B 开发信 海外 采购商');
+  } else if (chs.includes('Reddit')) {
     candidates.push('Reddit 海外推广 防封号 营销');
   } else if (chs.includes('TikTok')) {
     candidates.push('TikTok 出海 本土化 脚本 转化');

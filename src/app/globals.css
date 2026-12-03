@@ -202,6 +202,8 @@ select { appearance: none; padding-right: 30px; }
 .intelligence-module + .intelligence-module { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
 .focus-label, .module-note, .asset-note, .copy-status { color: var(--muted); font-size: var(--fs-sm); line-height: var(--lh-ui); }
 .focus-label { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; }
+.focus-context-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.focus-stale-pill { font-size: var(--fs-xs); font-weight: 650; padding: 3px 8px; border-radius: 5px; background: var(--medium-bg); color: var(--medium); border: 1px solid #f0d7a8; }
 .focus-actions { margin: 8px 0; display: grid; gap: 8px; }
 .product-summary { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; border-radius: 7px; background: var(--subtle); border: 1px solid var(--line); padding: 12px 14px; }
 .product-summary div { min-width: 0; overflow-wrap: break-word; }
@@ -296,13 +298,27 @@ mark { color: var(--accent); background: var(--accent-soft); padding-inline: 4px
 .feedback + .feedback { border-top: 1px solid var(--line); }
 .feedback { padding: 12px 0; }
 .feedback header { display: flex; align-items: center; gap: 8px; font-size: var(--fs-base); color: var(--ink); }
+.feedback-persona-meta { min-width: 0; }
+.feedback-persona-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.persona-archetype { font-size: var(--fs-xs); font-weight: 650; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
 .feedback header p { color: var(--muted); font-size: var(--fs-xs); line-height: var(--lh-ui); }
+.feedback-scores { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 9px; border-radius: 6px; background: var(--subtle); border: 1px solid var(--line); font-size: var(--fs-xs); color: var(--text); }
+.feedback-scores b { color: var(--ink); font-weight: 720; }
+.feedback-scores small { margin-left: auto; color: var(--muted); font-size: var(--fs-xs); }
 .avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: var(--fs-xs); font-weight: 750; flex: none; }
 .feedback blockquote { font-size: var(--fs-base); line-height: var(--lh-body); margin: 8px 0 6px; color: var(--ink); }
 .feedback-zh { font-size: var(--fs-base); line-height: var(--lh-body); color: var(--text); background: var(--subtle); border-left: 2px solid var(--accent-border); padding: 6px 10px; margin-bottom: 8px; border-radius: 0 4px 4px 0; }
+.feedback-issue { display: grid; gap: 5px; margin-bottom: 8px; padding: 8px 10px; border-radius: 6px; background: var(--subtle); border: 1px solid var(--line); }
+.feedback-issue-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.feedback-quote-verified { font-size: var(--fs-xs); font-weight: 640; color: var(--low); }
+.feedback-issue-quote { font-size: var(--fs-sm); color: var(--ink); font-style: italic; line-height: var(--lh-ui); overflow-wrap: break-word; }
+.feedback-issue-dir { font-size: var(--fs-sm); color: var(--text); line-height: var(--lh-ui); }
 .feedback dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 5px 10px; font-size: var(--fs-sm); line-height: var(--lh-ui); }
 .feedback dt { color: var(--ink); font-weight: 670; }
 .feedback dd { color: var(--text); }
+.feedback-fix-btn { margin-top: 9px; width: 100%; min-width: 0; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--accent-border); background: var(--surface); color: var(--accent); font-size: var(--fs-sm); font-weight: 650; white-space: normal; text-align: center; }
+.feedback-fix-btn:hover:not(:disabled) { background: var(--accent-soft); }
+.feedback-fix-btn:disabled { opacity: .55; }
 .test-progress { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: var(--fs-sm); }
 
 .asset-note { margin: 0 0 8px; }
