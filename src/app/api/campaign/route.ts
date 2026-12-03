@@ -576,6 +576,7 @@ function verifyCopilotEdits(
   guardReason?: string;
 } {
   const allowedLabels = new Set<string>(fields[payload.channel]);
+  const scopedLabel = payload.instruction.match(/^Edit only the section "([^"]+)"/)?.[1];
   const trustedCorpus = normalizeForGuard(payload.description);
   const trustedSalesTokens = extractVerifiedSalesDiscountTokens(trustedCorpus);
   const trustedMultipliers = extractVerifiedTokens(trustedCorpus, MULTIPLIER_RE);
@@ -594,7 +595,7 @@ function verifyCopilotEdits(
   const seenLabels = new Set<string>();
 
   for (const edit of rawEdits) {
-    if (!allowedLabels.has(edit.label)) continue;
+    if (!allowedLabels.has(edit.label) || (scopedLabel && edit.label !== scopedLabel)) continue;
     if (seenLabels.has(edit.label)) {
       const dupMsg = payload.locale === 'zh' ? `忽略重复字段建议（${edit.label}）` : `ignored duplicate edit for ${edit.label}`;
       if (!blockedLabels.includes(dupMsg)) blockedLabels.push(dupMsg);
@@ -1027,6 +1028,14 @@ Use only the merchant name, product name, campaign objective, deliverables and i
     if (!res.ok) return Response.json({ error: res.error }, { status: res.status });
     try {
       const draft = z.object({ subject: z.string().trim().min(1).max(180).refine(value => !/[\r\n]/.test(value)), body: enText.max(2400), reason: text }).parse(JSON.parse(res.rawJson));
+      const validated = verifyCopilotEdits({
+        stage: 'copilot', locale: payload.locale, requestId: 'creator-draft', market: payload.market,
+        audience: 'Creator partner', channel: 'B2B Email', productName: payload.productName,
+        description: [payload.productName, payload.objective, payload.deliverables, payload.budget].join(' '),
+        currentSections: [{ label: 'Subject Line', text: payload.productName }, { label: 'Email Body', text: payload.objective }],
+        highRisks: [], history: [], instruction: 'Draft a non-binding creator collaboration inquiry.',
+      }, [{ label: 'Subject Line', newText: draft.subject, reason: draft.reason }, { label: 'Email Body', newText: draft.body, reason: draft.reason }]);
+      if (validated.edits.length !== 2) return Response.json({ error: 'integrity' }, { status: 502 });
       return Response.json({ result: draft });
     } catch { return Response.json({ error: 'output' }, { status: 502 }); }
   }

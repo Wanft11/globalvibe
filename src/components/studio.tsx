@@ -1435,7 +1435,7 @@ export function Studio() {
         </span>
       </footer>
 
-      <CopyCopilot
+      {workspaceTab === 'campaign' && <CopyCopilot
         locale={locale}
         open={copilotOpen}
         onOpenChange={setCopilotOpen}
@@ -1470,7 +1470,7 @@ export function Studio() {
         }
         onApply={applyCopilotEdits}
         onUndo={undoCopilotApply}
-      />
+      />}
     </div>
   );
 }
