@@ -13,6 +13,7 @@ import type {
   SellingPoint,
   VersionRevisionTrace,
   ZhihuInsightPack,
+  ZhihuReference,
   ZhihuSourceRef,
 } from './types';
 
@@ -73,6 +74,7 @@ export async function runGetRunDiagnose(
     {
       stage: 'diagnose',
       locale,
+      copyLanguage: config.copyLanguage ?? 'en',
       market: config.market.name,
       audience: config.audience.name,
       channels: config.channels,
@@ -119,6 +121,7 @@ export async function runGetRunChannels(
     {
       stage: 'channels',
       locale,
+      copyLanguage: config.copyLanguage ?? 'en',
       market: config.market.name,
       audience: config.audience.name,
       channels: config.channels,
@@ -140,6 +143,7 @@ export async function runGetRunFocusGroup(
   locale: Locale,
   signal: AbortSignal,
   zhihuSources?: ZhihuSourceRef[],
+  zhihuPosts: ZhihuReference[] = [],
 ): Promise<ConsumerFeedback[] | null> {
   const targetAsset =
     version.assets.find(a => a.channel === channel) ??
@@ -153,7 +157,9 @@ export async function runGetRunFocusGroup(
   const res = await postStage<{ feedback: ConsumerFeedback[] }>(
     {
       stage: 'focus-group',
+      zhihuPosts: zhihuPosts.slice(0, 5).map(({ id, author, excerpt }) => ({ id, author, excerpt: excerpt.slice(0, 1200) })),
       locale,
+      copyLanguage: config.copyLanguage ?? 'en',
       market: config.market.name,
       audience: config.audience.name,
       channel: resolvedChannel,
@@ -183,6 +189,7 @@ export async function runGetRunRefine(
   options?: {
     description?: string;
     baselineVersion?: ContentVersion;
+    zhihuPosts?: ZhihuReference[];
   },
 ): Promise<ContentVersion | null> {
   const baseline = options?.baselineVersion ?? previous;
@@ -221,7 +228,7 @@ export async function runGetRunRefine(
   const mergedSources = [...sourceById.values()].slice(0, 3);
 
   const res = await postStage<{
-    sellingPoints: Array<{ localized: string; highlight: string; reason: string; reasonZh?: string }>;
+    sellingPoints: Array<{ localized: string; highlight: string; reason: string; reasonZh?: string; sourceIds: string[]; groundingStatus: 'grounded' | 'unverified_hypothesis' }>;
     assets: PlatformAsset[];
     changes: string[];
     changesZh?: string[];
@@ -229,7 +236,9 @@ export async function runGetRunRefine(
   }>(
     {
       stage: 'refine',
+      zhihuPosts: (options?.zhihuPosts ?? []).slice(0, 5).map(({ id, author, excerpt }) => ({ id, author, excerpt: excerpt.slice(0, 1200) })),
       locale,
+      copyLanguage: config.copyLanguage ?? 'en',
       market: config.market.name,
       audience: config.audience.name,
       channels: config.channels,
@@ -243,7 +252,7 @@ export async function runGetRunRefine(
       ...(previousAssets.length ? { previousAssets } : {}),
       ...(currentDraftAssets?.length ? { currentDraftAssets } : {}),
       feedback: feedback.map(
-        item => `${item.persona.profile}: "${item.comment}" | Trust concern: ${item.trustConcerns}`,
+        item => `${item.persona.profile}: "${item.comment}" | Trust concern: ${item.trustConcerns} | ${item.groundingStatus === 'grounded' ? `Source IDs: ${item.sourceIds.join(', ')}` : 'Unverified hypothesis / 待验证假设'}`,
       ),
       ...(feedbackItems.length ? { feedbackItems } : {}),
       ...(mergedSources.length ? { zhihuSources: mergedSources } : {}),
@@ -260,6 +269,8 @@ export async function runGetRunRefine(
       return {
         ...point,
         localized: sp.localized,
+        sourceIds: sp.sourceIds,
+        groundingStatus: sp.groundingStatus,
         highlight: sp.highlight,
         reason: sp.reason,
         ...(sp.reasonZh ? { reasonZh: sp.reasonZh } : {}),
@@ -316,6 +327,7 @@ export async function runGetRunCopilot(
     {
       stage: 'copilot',
       locale: params.locale,
+      copyLanguage: params.config.copyLanguage ?? 'en',
       requestId: params.requestId,
       market: params.config.market.name,
       audience: params.config.audience.name,

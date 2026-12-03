@@ -1,0 +1,4952 @@
+{
+  "Interface language": [
+    "Sprache der Oberfläche",
+    "Langue de l’interface",
+    "Idioma de la interfaz",
+    "Lingua dell’interfaccia",
+    "Grænsefladesprog",
+    "Idioma da interface",
+    "表示言語",
+    "인터페이스 언어"
+  ],
+  "Campaign language": [
+    "Kampagnensprache",
+    "Langue de la campagne",
+    "Idioma de la campaña",
+    "Lingua della campagna",
+    "Kampagnesprog",
+    "Idioma da campanha",
+    "キャンペーンの言語",
+    "캠페인 언어"
+  ],
+  "Campaign": [
+    "Kampagne",
+    "Campagne",
+    "Campaña",
+    "Campagna",
+    "Kampagne",
+    "Campanha",
+    "キャンペーン",
+    "캠페인"
+  ],
+  "Creator collaborations": [
+    "Creator-Kooperationen",
+    "Partenariats créateurs",
+    "Colaboraciones con creadores",
+    "Collaborazioni con creator",
+    "Creatorsamarbejder",
+    "Parcerias com criadores",
+    "クリエイター連携",
+    "크리에이터 협업"
+  ],
+  "CREATOR COLLABORATIONS": [
+    "CREATOR-KOOPERATIONEN",
+    "PARTENARIATS CRÉATEURS",
+    "COLABORACIONES",
+    "COLLABORAZIONI",
+    "CREATORSAMARBEJDER",
+    "PARCERIAS COM CRIADORES",
+    "クリエイター連携",
+    "크리에이터 협업"
+  ],
+  "LOCALIZATION PROJECT": [
+    "LOKALISIERUNGSPROJEKT",
+    "PROJET DE LOCALISATION",
+    "PROYECTO DE LOCALIZACIÓN",
+    "PROGETTO DI LOCALIZZAZIONE",
+    "LOKALISERINGSPROJEKT",
+    "PROJETO DE LOCALIZAÇÃO",
+    "ローカライズプロジェクト",
+    "현지화 프로젝트"
+  ],
+  "WELCOME TO GLOBALVIBE": [
+    "WILLKOMMEN BEI GLOBALVIBE",
+    "BIENVENUE SUR GLOBALVIBE",
+    "BIENVENIDO A GLOBALVIBE",
+    "BENVENUTO SU GLOBALVIBE",
+    "VELKOMMEN TIL GLOBALVIBE",
+    "BEM-VINDO AO GLOBALVIBE",
+    "GLOBALVIBEへようこそ",
+    "GLOBALVIBE에 오신 것을 환영합니다"
+  ],
+  "PRODUCT COLLECTION": [
+    "PRODUKTKOLLEKTION",
+    "COLLECTION DE PRODUITS",
+    "COLECCIÓN DE PRODUCTOS",
+    "COLLEZIONE DI PRODOTTI",
+    "PRODUKTSERIE",
+    "COLEÇÃO DE PRODUTOS",
+    "商品コレクション",
+    "제품 컬렉션"
+  ],
+  "Open studio": [
+    "Studio öffnen",
+    "Ouvrir l’atelier",
+    "Abrir estudio",
+    "Apri lo studio",
+    "Åbn studiet",
+    "Abrir estúdio",
+    "スタジオを開く",
+    "스튜디오 열기"
+  ],
+  "GlobalVibe welcome": [
+    "GlobalVibe Startseite",
+    "Accueil GlobalVibe",
+    "Inicio de GlobalVibe",
+    "Benvenuto su GlobalVibe",
+    "GlobalVibe-startside",
+    "Início do GlobalVibe",
+    "GlobalVibeホーム",
+    "GlobalVibe 홈"
+  ],
+  "Untitled project": [
+    "Unbenanntes Projekt",
+    "Projet sans titre",
+    "Proyecto sin título",
+    "Progetto senza titolo",
+    "Unavngivet projekt",
+    "Projeto sem título",
+    "名称未設定のプロジェクト",
+    "이름 없는 프로젝트"
+  ],
+  "Localization Studio": [
+    "Lokalisierungsstudio",
+    "Atelier de localisation",
+    "Estudio de localización",
+    "Studio di localizzazione",
+    "Lokaliseringsstudie",
+    "Estúdio de localização",
+    "ローカライズスタジオ",
+    "현지화 스튜디오"
+  ],
+  "Light": [
+    "Hell",
+    "Clair",
+    "Claro",
+    "Chiaro",
+    "Lys",
+    "Claro",
+    "ライト",
+    "라이트"
+  ],
+  "Dark": [
+    "Dunkel",
+    "Sombre",
+    "Oscuro",
+    "Scuro",
+    "Mørk",
+    "Escuro",
+    "ダーク",
+    "다크"
+  ],
+  "Switch to light mode": [
+    "Zum hellen Modus",
+    "Passer au mode clair",
+    "Cambiar al modo claro",
+    "Passa al tema chiaro",
+    "Skift til lyst tema",
+    "Mudar para modo claro",
+    "ライトモードに切り替え",
+    "라이트 모드로 전환"
+  ],
+  "Switch to dark mode": [
+    "Zum dunklen Modus",
+    "Passer au mode sombre",
+    "Cambiar al modo oscuro",
+    "Passa al tema scuro",
+    "Skift til mørkt tema",
+    "Mudar para modo escuro",
+    "ダークモードに切り替え",
+    "다크 모드로 전환"
+  ],
+  "Switch to Chinese": [
+    "Auf Chinesisch wechseln",
+    "Passer au chinois",
+    "Cambiar a chino",
+    "Passa al cinese",
+    "Skift til kinesisk",
+    "Mudar para chinês",
+    "中国語に切り替え",
+    "중국어로 전환"
+  ],
+  "Load Demo": [
+    "Demo laden",
+    "Charger une démo",
+    "Cargar demo",
+    "Carica demo",
+    "Indlæs demo",
+    "Carregar demo",
+    "デモを読み込む",
+    "데모 불러오기"
+  ],
+  "Reset": [
+    "Zurücksetzen",
+    "Réinitialiser",
+    "Restablecer",
+    "Reimposta",
+    "Nulstil",
+    "Repor",
+    "リセット",
+    "초기화"
+  ],
+  "Reset project": [
+    "Projekt zurücksetzen",
+    "Réinitialiser le projet",
+    "Restablecer proyecto",
+    "Reimposta progetto",
+    "Nulstil projekt",
+    "Repor projeto",
+    "プロジェクトをリセット",
+    "프로젝트 초기화"
+  ],
+  "Workflow": [
+    "Arbeitsablauf",
+    "Étapes",
+    "Flujo de trabajo",
+    "Flusso di lavoro",
+    "Arbejdsgang",
+    "Fluxo de trabalho",
+    "ワークフロー",
+    "작업 흐름"
+  ],
+  "Workflow progress": [
+    "Fortschritt",
+    "Avancement",
+    "Progreso",
+    "Avanzamento",
+    "Fremskridt",
+    "Progresso",
+    "進行状況",
+    "진행 상황"
+  ],
+  "Input": [
+    "Eingabe",
+    "Saisie",
+    "Entrada",
+    "Inserimento",
+    "Input",
+    "Entrada",
+    "入力",
+    "입력"
+  ],
+  "Diagnose": [
+    "Prüfen",
+    "Diagnostiquer",
+    "Diagnosticar",
+    "Diagnosi",
+    "Diagnosticér",
+    "Diagnosticar",
+    "診断",
+    "진단"
+  ],
+  "Create": [
+    "Erstellen",
+    "Créer",
+    "Crear",
+    "Crea",
+    "Opret",
+    "Criar",
+    "作成",
+    "생성"
+  ],
+  "Validate": [
+    "Validieren",
+    "Valider",
+    "Validar",
+    "Convalida",
+    "Validér",
+    "Validar",
+    "検証",
+    "검증"
+  ],
+  "GetRun AI Live": [
+    "GetRun KI live",
+    "IA GetRun en direct",
+    "IA GetRun en vivo",
+    "IA GetRun in tempo reale",
+    "GetRun AI live",
+    "IA GetRun em direto",
+    "GetRun AI ライブ",
+    "GetRun AI 실시간"
+  ],
+  "Simulation Mode": [
+    "Simulationsmodus",
+    "Mode simulation",
+    "Modo simulación",
+    "Modalità simulazione",
+    "Simulationstilstand",
+    "Modo de simulação",
+    "シミュレーションモード",
+    "시뮬레이션 모드"
+  ],
+  "Sim": [
+    "Demo",
+    "Démo",
+    "Demo",
+    "Demo",
+    "Demo",
+    "Demo",
+    "デモ",
+    "데모"
+  ],
+  "Live AI": [
+    "Live-KI",
+    "IA en direct",
+    "IA en vivo",
+    "IA in tempo reale",
+    "Live-AI",
+    "IA em direto",
+    "ライブAI",
+    "실시간 AI"
+  ],
+  "AI-generated draft": [
+    "KI-generierter Entwurf",
+    "Brouillon généré par IA",
+    "Borrador generado por IA",
+    "Bozza generata dall’IA",
+    "AI-genereret udkast",
+    "Rascunho gerado por IA",
+    "AI生成の下書き",
+    "AI 생성 초안"
+  ],
+  "Demo / simulated content": [
+    "Demo / simulierte Inhalte",
+    "Démo / contenu simulé",
+    "Demo / contenido simulado",
+    "Demo / contenuti simulati",
+    "Demo / simuleret indhold",
+    "Demo / conteúdo simulado",
+    "デモ／模擬コンテンツ",
+    "데모 / 모의 콘텐츠"
+  ],
+  "Project workspace": [
+    "Projektbereich",
+    "Espace du projet",
+    "Espacio del proyecto",
+    "Area del progetto",
+    "Projektområde",
+    "Área do projeto",
+    "プロジェクト作業スペース",
+    "프로젝트 작업 공간"
+  ],
+  "Product brief": [
+    "Produktbriefing",
+    "Brief produit",
+    "Brief del producto",
+    "Brief di prodotto",
+    "Produktbrief",
+    "Brief do produto",
+    "商品概要",
+    "제품 개요"
+  ],
+  "Product Brief": [
+    "Produktbriefing",
+    "Brief produit",
+    "Brief del producto",
+    "Brief di prodotto",
+    "Produktbrief",
+    "Brief do produto",
+    "商品概要",
+    "제품 개요"
+  ],
+  "Product Image": [
+    "Produktbild",
+    "Image du produit",
+    "Imagen del producto",
+    "Immagine del prodotto",
+    "Produktbillede",
+    "Imagem do produto",
+    "商品画像",
+    "제품 이미지"
+  ],
+  "Product Description": [
+    "Produktbeschreibung",
+    "Description du produit",
+    "Descripción del producto",
+    "Descrizione del prodotto",
+    "Produktbeskrivelse",
+    "Descrição do produto",
+    "商品説明",
+    "제품 설명"
+  ],
+  "Campaign editor": [
+    "Kampagneneditor",
+    "Éditeur de campagne",
+    "Editor de campaña",
+    "Editor della campagna",
+    "Kampagneeditor",
+    "Editor de campanha",
+    "キャンペーンエディター",
+    "캠페인 편집기"
+  ],
+  "Campaign Assets": [
+    "Kampagnenmaterial",
+    "Supports de campagne",
+    "Materiales de campaña",
+    "Materiali della campagna",
+    "Kampagnematerialer",
+    "Materiais da campanha",
+    "キャンペーン素材",
+    "캠페인 자료"
+  ],
+  "Campaign channels": [
+    "Kampagnenkanäle",
+    "Canaux de campagne",
+    "Canales de campaña",
+    "Canali della campagna",
+    "Kampagnekanaler",
+    "Canais da campanha",
+    "キャンペーンチャネル",
+    "캠페인 채널"
+  ],
+  "Target Market": [
+    "Zielmarkt",
+    "Marché cible",
+    "Mercado objetivo",
+    "Mercato di riferimento",
+    "Målmarked",
+    "Mercado-alvo",
+    "対象市場",
+    "대상 시장"
+  ],
+  "Target Audience": [
+    "Zielgruppe",
+    "Public cible",
+    "Público objetivo",
+    "Pubblico di riferimento",
+    "Målgruppe",
+    "Público-alvo",
+    "対象ユーザー",
+    "대상 고객"
+  ],
+  "Distribution Channels": [
+    "Vertriebskanäle",
+    "Canaux de diffusion",
+    "Canales de distribución",
+    "Canali di distribuzione",
+    "Distributionskanaler",
+    "Canais de distribuição",
+    "配信チャネル",
+    "배포 채널"
+  ],
+  "Custom audience description": [
+    "Eigene Zielgruppenbeschreibung",
+    "Description du public personnalisé",
+    "Descripción del público personalizado",
+    "Descrizione del pubblico personalizzato",
+    "Beskrivelse af egen målgruppe",
+    "Descrição do público personalizado",
+    "独自の対象ユーザーの説明",
+    "맞춤 고객 설명"
+  ],
+  "Describe your audience": [
+    "Zielgruppe beschreiben",
+    "Décrivez votre public",
+    "Describe a tu público",
+    "Descrivi il tuo pubblico",
+    "Beskriv din målgruppe",
+    "Descreva o seu público",
+    "対象ユーザーを説明",
+    "대상 고객을 설명하세요"
+  ],
+  "Describe your target audience.": [
+    "Beschreiben Sie Ihre Zielgruppe.",
+    "Décrivez votre public cible.",
+    "Describe a tu público objetivo.",
+    "Descrivi il pubblico di riferimento.",
+    "Beskriv din målgruppe.",
+    "Descreva o público-alvo.",
+    "対象ユーザーを説明してください。",
+    "대상 고객을 설명해 주세요."
+  ],
+  "Start Localization": [
+    "Lokalisierung starten",
+    "Lancer la localisation",
+    "Iniciar localización",
+    "Avvia localizzazione",
+    "Start lokalisering",
+    "Iniciar localização",
+    "ローカライズを開始",
+    "현지화 시작"
+  ],
+  "Re-localize Brief": [
+    "Briefing neu lokalisieren",
+    "Relocaliser le brief",
+    "Volver a localizar el brief",
+    "Rilocalizza il brief",
+    "Lokalisér brief igen",
+    "Localizar novamente o brief",
+    "概要を再ローカライズ",
+    "개요 다시 현지화"
+  ],
+  "Ready to localize": [
+    "Bereit zur Lokalisierung",
+    "Prêt à localiser",
+    "Listo para localizar",
+    "Pronto per la localizzazione",
+    "Klar til lokalisering",
+    "Pronto para localizar",
+    "ローカライズの準備完了",
+    "현지화 준비 완료"
+  ],
+  "Waiting for a product brief": [
+    "Warte auf Produktbriefing",
+    "En attente d’un brief produit",
+    "Esperando un brief del producto",
+    "In attesa del brief di prodotto",
+    "Afventer produktbrief",
+    "A aguardar o brief do produto",
+    "商品概要を待っています",
+    "제품 개요를 기다리는 중"
+  ],
+  "Source material and settings": [
+    "Ausgangsmaterial und Einstellungen",
+    "Sources et paramètres",
+    "Material de origen y ajustes",
+    "Materiali di partenza e impostazioni",
+    "Kildemateriale og indstillinger",
+    "Material de origem e definições",
+    "元の素材と設定",
+    "원본 자료 및 설정"
+  ],
+  "Edit product, audience & channels": [
+    "Produkt, Zielgruppe und Kanäle bearbeiten",
+    "Modifier produit, public et canaux",
+    "Editar producto, público y canales",
+    "Modifica prodotto, pubblico e canali",
+    "Redigér produkt, målgruppe og kanaler",
+    "Editar produto, público e canais",
+    "商品・対象ユーザー・チャネルを編集",
+    "제품·고객·채널 편집"
+  ],
+  "Click to upload": [
+    "Zum Hochladen klicken",
+    "Cliquer pour importer",
+    "Haz clic para subir",
+    "Fai clic per caricare",
+    "Klik for at uploade",
+    "Clique para carregar",
+    "クリックしてアップロード",
+    "클릭하여 업로드"
+  ],
+  " or drag and drop": [
+    " oder hier ablegen",
+    " ou glisser-déposer",
+    " o arrastra y suelta",
+    " o trascina qui",
+    " eller træk og slip",
+    " ou arraste e solte",
+    " またはドラッグ＆ドロップ",
+    " 또는 끌어서 놓기"
+  ],
+  "Replace": [
+    "Ersetzen",
+    "Remplacer",
+    "Reemplazar",
+    "Sostituisci",
+    "Erstat",
+    "Substituir",
+    "差し替え",
+    "교체"
+  ],
+  "Remove image": [
+    "Bild entfernen",
+    "Supprimer l’image",
+    "Eliminar imagen",
+    "Rimuovi immagine",
+    "Fjern billede",
+    "Remover imagem",
+    "画像を削除",
+    "이미지 삭제"
+  ],
+  "Upload product image": [
+    "Produktbild hochladen",
+    "Importer une image produit",
+    "Subir imagen del producto",
+    "Carica immagine del prodotto",
+    "Upload produktbillede",
+    "Carregar imagem do produto",
+    "商品画像をアップロード",
+    "제품 이미지 업로드"
+  ],
+  "Upload your product": [
+    "Produkt hochladen",
+    "Importer votre produit",
+    "Sube tu producto",
+    "Carica il tuo prodotto",
+    "Upload dit produkt",
+    "Carregue o seu produto",
+    "商品の画像をアップロード",
+    "제품 사진 업로드"
+  ],
+  "Product image area": [
+    "Produktbildbereich",
+    "Zone d’image du produit",
+    "Área de imagen del producto",
+    "Area immagine del prodotto",
+    "Område til produktbillede",
+    "Área da imagem do produto",
+    "商品画像エリア",
+    "제품 이미지 영역"
+  ],
+  "Source product image": [
+    "Originales Produktbild",
+    "Image produit d’origine",
+    "Imagen original del producto",
+    "Immagine originale del prodotto",
+    "Oprindeligt produktbillede",
+    "Imagem original do produto",
+    "元の商品画像",
+    "원본 제품 이미지"
+  ],
+  "Campaign product image": [
+    "Produktbild der Kampagne",
+    "Image produit de campagne",
+    "Imagen del producto de campaña",
+    "Immagine prodotto della campagna",
+    "Kampagnens produktbillede",
+    "Imagem do produto da campanha",
+    "キャンペーンの商品画像",
+    "캠페인 제품 이미지"
+  ],
+  "Demo poster": [
+    "Demo-Poster",
+    "Affiche de démonstration",
+    "Cartel de demo",
+    "Poster dimostrativo",
+    "Demoplakat",
+    "Cartaz de demonstração",
+    "デモポスター",
+    "데모 포스터"
+  ],
+  "Demo product visual": [
+    "Demo-Produktbild",
+    "Visuel produit de démonstration",
+    "Imagen de producto de demo",
+    "Immagine prodotto dimostrativa",
+    "Demoproduktbillede",
+    "Imagem de produto de demonstração",
+    "デモ商品画像",
+    "데모 제품 이미지"
+  ],
+  "Optional · Vision enabled": [
+    "Optional · Bilderkennung aktiv",
+    "Facultatif · Vision activée",
+    "Opcional · Visión activada",
+    "Facoltativo · Visione attiva",
+    "Valgfrit · Billedanalyse aktiveret",
+    "Opcional · Visão ativada",
+    "任意・画像認識に対応",
+    "선택 사항 · 이미지 인식 지원"
+  ],
+  "Chinese or English source copy": [
+    "Chinesischer oder englischer Ausgangstext",
+    "Texte source chinois ou anglais",
+    "Texto original en chino o inglés",
+    "Testo originale cinese o inglese",
+    "Kildetekst på kinesisk eller engelsk",
+    "Texto original em chinês ou inglês",
+    "中国語または英語の元の文案",
+    "중국어 또는 영어 원문"
+  ],
+  "Paste your original Chinese product copy or key selling points…": [
+    "Produkttext oder zentrale Verkaufsargumente einfügen…",
+    "Collez votre texte produit ou vos arguments clés…",
+    "Pega el texto del producto o sus ventajas principales…",
+    "Incolla il testo del prodotto o i vantaggi principali…",
+    "Indsæt produkttekst eller centrale salgsargumenter…",
+    "Cole o texto do produto ou os principais argumentos…",
+    "商品の説明文や主な訴求点を入力…",
+    "제품 설명 또는 핵심 판매 포인트를 입력하세요…"
+  ],
+  "Choose a PNG, JPG, or WebP image.": [
+    "Wählen Sie PNG, JPG oder WebP.",
+    "Choisissez une image PNG, JPG ou WebP.",
+    "Elige una imagen PNG, JPG o WebP.",
+    "Scegli un’immagine PNG, JPG o WebP.",
+    "Vælg et PNG-, JPG- eller WebP-billede.",
+    "Escolha uma imagem PNG, JPG ou WebP.",
+    "PNG、JPG、WebP画像を選択してください。",
+    "PNG, JPG 또는 WebP 이미지를 선택하세요."
+  ],
+  "Select at least one channel.": [
+    "Mindestens einen Kanal wählen.",
+    "Sélectionnez au moins un canal.",
+    "Selecciona al menos un canal.",
+    "Seleziona almeno un canale.",
+    "Vælg mindst én kanal.",
+    "Selecione pelo menos um canal.",
+    "チャネルを1つ以上選択してください。",
+    "채널을 하나 이상 선택하세요."
+  ],
+  "Add an image or description to start.": [
+    "Bild oder Beschreibung hinzufügen.",
+    "Ajoutez une image ou une description.",
+    "Añade una imagen o descripción.",
+    "Aggiungi un’immagine o una descrizione.",
+    "Tilføj et billede eller en beskrivelse.",
+    "Adicione uma imagem ou descrição.",
+    "画像または説明を追加してください。",
+    "이미지나 설명을 추가하세요."
+  ],
+  "Add a product brief to start your campaign.": [
+    "Produktbriefing für die Kampagne hinzufügen.",
+    "Ajoutez un brief pour lancer la campagne.",
+    "Añade un brief para iniciar la campaña.",
+    "Aggiungi un brief per iniziare la campagna.",
+    "Tilføj et produktbrief for at starte.",
+    "Adicione um brief para iniciar a campanha.",
+    "商品概要を追加してキャンペーンを開始。",
+    "제품 개요를 추가하여 캠페인을 시작하세요."
+  ],
+  " · Changes need localization": [
+    " · Änderungen lokalisieren",
+    " · Modifications à localiser",
+    " · Cambios por localizar",
+    " · Modifiche da localizzare",
+    " · Ændringer kræver lokalisering",
+    " · Alterações por localizar",
+    " ・変更のローカライズが必要",
+    " · 변경 사항 현지화 필요"
+  ],
+  "Brief updated — click above to refresh results.": [
+    "Briefing aktualisiert – Ergebnisse oben erneuern.",
+    "Brief modifié : actualisez les résultats ci-dessus.",
+    "Brief actualizado: actualiza los resultados arriba.",
+    "Brief aggiornato: aggiorna i risultati qui sopra.",
+    "Brief opdateret – opdatér resultater ovenfor.",
+    "Brief atualizado: atualize os resultados acima.",
+    "概要を更新しました。上から結果を再生成してください。",
+    "개요가 변경되었습니다. 위에서 결과를 갱신하세요."
+  ],
+  "Selling Point Transformation": [
+    "Verkaufsargumente neu formulieren",
+    "Transformation des arguments de vente",
+    "Transformación de argumentos de venta",
+    "Trasformazione dei punti di forza",
+    "Tilpasning af salgsargumenter",
+    "Transformação dos argumentos de venda",
+    "訴求点のリフレーミング",
+    "판매 포인트 재구성"
+  ],
+  "Selling point changes": [
+    "Verkaufsargumente im Vergleich",
+    "Évolution des arguments",
+    "Cambios en los argumentos",
+    "Modifiche ai punti di forza",
+    "Ændringer i salgsargumenter",
+    "Alterações nos argumentos",
+    "訴求点の変更",
+    "판매 포인트 변경"
+  ],
+  "Original, translation & rationale": [
+    "Original, Übersetzung und Begründung",
+    "Original, traduction et justification",
+    "Original, traducción y justificación",
+    "Originale, traduzione e motivazione",
+    "Original, oversættelse og begrundelse",
+    "Original, tradução e justificação",
+    "原文・翻訳・変更理由",
+    "원문·번역·변경 이유"
+  ],
+  "Original selling point": [
+    "Ursprüngliches Verkaufsargument",
+    "Argument d’origine",
+    "Argumento de venta original",
+    "Punto di forza originale",
+    "Oprindeligt salgsargument",
+    "Argumento de venda original",
+    "元の訴求点",
+    "원래 판매 포인트"
+  ],
+  "Literal translation": [
+    "Wörtliche Übersetzung",
+    "Traduction littérale",
+    "Traducción literal",
+    "Traduzione letterale",
+    "Ordret oversættelse",
+    "Tradução literal",
+    "直訳",
+    "직역"
+  ],
+  "Literal Translation (Risky)": [
+    "Wörtliche Übersetzung (riskant)",
+    "Traduction littérale (risquée)",
+    "Traducción literal (arriesgada)",
+    "Traduzione letterale (rischiosa)",
+    "Ordret oversættelse (risikabel)",
+    "Tradução literal (arriscada)",
+    "直訳（リスクあり）",
+    "직역(위험 가능)"
+  ],
+  "Localized copy": [
+    "Lokalisierter Text",
+    "Texte localisé",
+    "Texto localizado",
+    "Testo localizzato",
+    "Lokaliseret tekst",
+    "Texto localizado",
+    "ローカライズした文案",
+    "현지화 문안"
+  ],
+  "Localized Copy (GetRun AI)": [
+    "Lokalisierter Text (GetRun KI)",
+    "Texte localisé (IA GetRun)",
+    "Texto localizado (IA GetRun)",
+    "Testo localizzato (IA GetRun)",
+    "Lokaliseret tekst (GetRun AI)",
+    "Texto localizado (IA GetRun)",
+    "ローカライズ文案（GetRun AI）",
+    "현지화 문안(GetRun AI)"
+  ],
+  "Localized Copy (Market-ready)": [
+    "Marktgerechter Text",
+    "Texte adapté au marché",
+    "Texto adaptado al mercado",
+    "Testo adatto al mercato",
+    "Markedstilpasset tekst",
+    "Texto adaptado ao mercado",
+    "市場向けの文案",
+    "시장 맞춤 문안"
+  ],
+  "Adaptation rationale": [
+    "Begründung der Anpassung",
+    "Justification de l’adaptation",
+    "Justificación de la adaptación",
+    "Motivazione dell’adattamento",
+    "Begrundelse for tilpasningen",
+    "Justificação da adaptação",
+    "変更の理由",
+    "변경 이유"
+  ],
+  "Your selling points, side by side": [
+    "Verkaufsargumente im Direktvergleich",
+    "Vos arguments côte à côte",
+    "Tus argumentos en paralelo",
+    "I tuoi punti di forza a confronto",
+    "Dine salgsargumenter side om side",
+    "Os seus argumentos lado a lado",
+    "訴求点を比較",
+    "판매 포인트 나란히 비교"
+  ],
+  "selling points": [
+    "Verkaufsargumente",
+    "arguments de vente",
+    "argumentos de venta",
+    "punti di forza",
+    "salgsargumenter",
+    "argumentos de venda",
+    "訴求点",
+    "판매 포인트"
+  ],
+  "Copy": [
+    "Kopieren",
+    "Copier",
+    "Copiar",
+    "Copia",
+    "Kopiér",
+    "Copiar",
+    "コピー",
+    "복사"
+  ],
+  "Copy text": [
+    "Text kopieren",
+    "Copier le texte",
+    "Copiar texto",
+    "Copia testo",
+    "Kopiér tekst",
+    "Copiar texto",
+    "テキストをコピー",
+    "텍스트 복사"
+  ],
+  "Copy All": [
+    "Alles kopieren",
+    "Tout copier",
+    "Copiar todo",
+    "Copia tutto",
+    "Kopiér alt",
+    "Copiar tudo",
+    "すべてコピー",
+    "모두 복사"
+  ],
+  "Copy All Bullets": [
+    "Alle Argumente kopieren",
+    "Copier tous les arguments",
+    "Copiar todos los argumentos",
+    "Copia tutti i punti",
+    "Kopiér alle punkter",
+    "Copiar todos os argumentos",
+    "全訴求点をコピー",
+    "모든 포인트 복사"
+  ],
+  "Copy Full Channel": [
+    "Gesamten Kanal kopieren",
+    "Copier tout le canal",
+    "Copiar todo el canal",
+    "Copia tutto il canale",
+    "Kopiér hele kanalen",
+    "Copiar todo o canal",
+    "チャネル全体をコピー",
+    "채널 전체 복사"
+  ],
+  "Copy draft": [
+    "Entwurf kopieren",
+    "Copier le brouillon",
+    "Copiar borrador",
+    "Copia bozza",
+    "Kopiér udkast",
+    "Copiar rascunho",
+    "下書きをコピー",
+    "초안 복사"
+  ],
+  "Copy localized selling point": [
+    "Lokalisiertes Argument kopieren",
+    "Copier l’argument localisé",
+    "Copiar argumento localizado",
+    "Copia il punto localizzato",
+    "Kopiér lokaliseret salgsargument",
+    "Copiar argumento localizado",
+    "訴求文案をコピー",
+    "현지화 포인트 복사"
+  ],
+  "Copy pure English bullet": [
+    "Nur den Kampagnentext kopieren",
+    "Copier uniquement l’argument",
+    "Copiar solo el argumento",
+    "Copia solo il punto",
+    "Kopiér kun salgsargumentet",
+    "Copiar apenas o argumento",
+    "文案のみコピー",
+    "문안만 복사"
+  ],
+  "Copied": [
+    "Kopiert",
+    "Copié",
+    "Copiado",
+    "Copiato",
+    "Kopieret",
+    "Copiado",
+    "コピーしました",
+    "복사됨"
+  ],
+  "Copied All": [
+    "Alles kopiert",
+    "Tout copié",
+    "Todo copiado",
+    "Tutto copiato",
+    "Alt kopieret",
+    "Tudo copiado",
+    "すべてコピーしました",
+    "모두 복사됨"
+  ],
+  "Copied to clipboard.": [
+    "In die Zwischenablage kopiert.",
+    "Copié dans le presse-papiers.",
+    "Copiado al portapapeles.",
+    "Copiato negli appunti.",
+    "Kopieret til udklipsholder.",
+    "Copiado para a área de transferência.",
+    "クリップボードにコピーしました。",
+    "클립보드에 복사했습니다."
+  ],
+  "Copy failed. Select the text to copy it manually.": [
+    "Kopieren fehlgeschlagen. Text manuell kopieren.",
+    "Échec de copie. Sélectionnez le texte manuellement.",
+    "Error al copiar. Selecciona y copia el texto manualmente.",
+    "Copia non riuscita. Seleziona il testo e copialo.",
+    "Kopiering mislykkedes. Markér og kopiér teksten manuelt.",
+    "Falha ao copiar. Selecione o texto e copie manualmente.",
+    "コピーできません。テキストを選択して手動でコピーしてください。",
+    "복사 실패. 텍스트를 선택하여 직접 복사하세요."
+  ],
+  "Preview": [
+    "Vorschau",
+    "Aperçu",
+    "Vista previa",
+    "Anteprima",
+    "Forhåndsvisning",
+    "Pré-visualização",
+    "プレビュー",
+    "미리보기"
+  ],
+  "Close preview": [
+    "Vorschau schließen",
+    "Fermer l’aperçu",
+    "Cerrar vista previa",
+    "Chiudi anteprima",
+    "Luk forhåndsvisning",
+    "Fechar pré-visualização",
+    "プレビューを閉じる",
+    "미리보기 닫기"
+  ],
+  "Live layout preview": [
+    "Live-Layoutvorschau",
+    "Aperçu en direct",
+    "Vista previa en vivo",
+    "Anteprima in tempo reale",
+    "Live-layoutvisning",
+    "Pré-visualização em direto",
+    "リアルタイムレイアウト",
+    "실시간 레이아웃 미리보기"
+  ],
+  "Sponsored preview": [
+    "Werbevorschau",
+    "Aperçu sponsorisé",
+    "Vista previa patrocinada",
+    "Anteprima sponsorizzata",
+    "Annoncevisning",
+    "Pré-visualização patrocinada",
+    "広告プレビュー",
+    "광고 미리보기"
+  ],
+  "Email draft": [
+    "E-Mail-Entwurf",
+    "Brouillon d’e-mail",
+    "Borrador de correo",
+    "Bozza e-mail",
+    "E-mailudkast",
+    "Rascunho de e-mail",
+    "メール下書き",
+    "이메일 초안"
+  ],
+  "Post artwork": [
+    "Beitragsgrafik",
+    "Visuel de publication",
+    "Diseño de publicación",
+    "Grafica del post",
+    "Opslagsgrafik",
+    "Arte da publicação",
+    "投稿画像",
+    "게시물 이미지"
+  ],
+  "Artwork headline": [
+    "Grafiküberschrift",
+    "Titre du visuel",
+    "Título de la imagen",
+    "Titolo della grafica",
+    "Grafikoverskrift",
+    "Título da imagem",
+    "画像の見出し",
+    "이미지 제목"
+  ],
+  "Artwork benefits (one per line)": [
+    "Grafikvorteile (einer pro Zeile)",
+    "Avantages du visuel (un par ligne)",
+    "Ventajas de la imagen (una por línea)",
+    "Vantaggi della grafica (uno per riga)",
+    "Grafikfordele (én pr. linje)",
+    "Benefícios da imagem (um por linha)",
+    "画像のメリット（1行に1項目）",
+    "이미지 장점(한 줄에 하나)"
+  ],
+  "Artwork call to action": [
+    "Handlungsaufforderung der Grafik",
+    "Appel à l’action du visuel",
+    "Llamada a la acción de la imagen",
+    "Invito all’azione della grafica",
+    "Grafikkens handlingsopfordring",
+    "Chamada para ação da imagem",
+    "画像の行動喚起",
+    "이미지 행동 유도 문구"
+  ],
+  "Poster color theme": [
+    "Poster-Farbthema",
+    "Thème couleur de l’affiche",
+    "Tema de color del cartel",
+    "Tema colore del poster",
+    "Plakatfarvetema",
+    "Tema de cores do cartaz",
+    "ポスターの配色",
+    "포스터 색상 테마"
+  ],
+  "Image & poster options": [
+    "Bild- und Posteroptionen",
+    "Options image et affiche",
+    "Opciones de imagen y cartel",
+    "Opzioni immagine e poster",
+    "Billed- og plakatvalg",
+    "Opções de imagem e cartaz",
+    "画像・ポスター設定",
+    "이미지·포스터 설정"
+  ],
+  "Localized clean DTC studio visual": [
+    "Bereinigtes DTC-Produktbild",
+    "Visuel DTC épuré",
+    "Imagen DTC limpia",
+    "Immagine DTC pulita",
+    "Rent DTC-produktbillede",
+    "Imagem DTC limpa",
+    "ローカライズ済みDTC商品画像",
+    "현지화된 깔끔한 DTC 이미지"
+  ],
+  "Export workspace": [
+    "Arbeitsbereich exportieren",
+    "Exporter l’espace",
+    "Exportar espacio",
+    "Esporta area di lavoro",
+    "Eksportér arbejdsområde",
+    "Exportar área de trabalho",
+    "作業内容をエクスポート",
+    "작업 공간 내보내기"
+  ],
+  "Export PNG Poster": [
+    "PNG-Poster exportieren",
+    "Exporter l’affiche PNG",
+    "Exportar cartel PNG",
+    "Esporta poster PNG",
+    "Eksportér PNG-plakat",
+    "Exportar cartaz PNG",
+    "PNGポスターを書き出す",
+    "PNG 포스터 내보내기"
+  ],
+  "Export Brief (.md)": [
+    "Briefing exportieren (.md)",
+    "Exporter le brief (.md)",
+    "Exportar brief (.md)",
+    "Esporta brief (.md)",
+    "Eksportér brief (.md)",
+    "Exportar brief (.md)",
+    "概要を書き出す（.md）",
+    "개요 내보내기(.md)"
+  ],
+  "Export Asset (.md)": [
+    "Material exportieren (.md)",
+    "Exporter le support (.md)",
+    "Exportar material (.md)",
+    "Esporta materiale (.md)",
+    "Eksportér materiale (.md)",
+    "Exportar material (.md)",
+    "素材を書き出す（.md）",
+    "자료 내보내기(.md)"
+  ],
+  "Download PNG": [
+    "PNG herunterladen",
+    "Télécharger le PNG",
+    "Descargar PNG",
+    "Scarica PNG",
+    "Download PNG",
+    "Transferir PNG",
+    "PNGをダウンロード",
+    "PNG 다운로드"
+  ],
+  "Export failed": [
+    "Export fehlgeschlagen",
+    "Échec de l’export",
+    "Error de exportación",
+    "Esportazione non riuscita",
+    "Eksport mislykkedes",
+    "Falha ao exportar",
+    "書き出しに失敗",
+    "내보내기 실패"
+  ],
+  "PNG poster exported": [
+    "PNG-Poster exportiert",
+    "Affiche PNG exportée",
+    "Cartel PNG exportado",
+    "Poster PNG esportato",
+    "PNG-plakat eksporteret",
+    "Cartaz PNG exportado",
+    "PNGポスターを書き出しました",
+    "PNG 포스터를 내보냈습니다"
+  ],
+  "Markdown brief exported": [
+    "Markdown-Briefing exportiert",
+    "Brief Markdown exporté",
+    "Brief Markdown exportado",
+    "Brief Markdown esportato",
+    "Markdown-brief eksporteret",
+    "Brief Markdown exportado",
+    "Markdown概要を書き出しました",
+    "Markdown 개요를 내보냈습니다"
+  ],
+  "Content version": [
+    "Inhaltsversion",
+    "Version du contenu",
+    "Versión del contenido",
+    "Versione del contenuto",
+    "Indholdsversion",
+    "Versão do conteúdo",
+    "コンテンツのバージョン",
+    "콘텐츠 버전"
+  ],
+  "Version 2 refinements:": [
+    "Verbesserungen in Version 2:",
+    "Améliorations de la version 2 :",
+    "Mejoras de la versión 2:",
+    "Miglioramenti della versione 2:",
+    "Forbedringer i version 2:",
+    "Melhorias da versão 2:",
+    "バージョン2の改善点：",
+    "버전 2 개선 사항:"
+  ],
+  "Version 2 created": [
+    "Version 2 erstellt",
+    "Version 2 créée",
+    "Versión 2 creada",
+    "Versione 2 creata",
+    "Version 2 oprettet",
+    "Versão 2 criada",
+    "バージョン2を作成しました",
+    "버전 2 생성됨"
+  ],
+  "Version 2 refined & ready for export": [
+    "Version 2 überarbeitet und exportbereit",
+    "Version 2 affinée et prête à exporter",
+    "Versión 2 mejorada y lista para exportar",
+    "Versione 2 rifinita e pronta da esportare",
+    "Version 2 forbedret og klar til eksport",
+    "Versão 2 revista e pronta a exportar",
+    "バージョン2の改善完了・書き出し可能",
+    "버전 2 개선 완료 및 내보내기 준비됨"
+  ],
+  "Before": [
+    "Vorher",
+    "Avant",
+    "Antes",
+    "Prima",
+    "Før",
+    "Antes",
+    "変更前",
+    "변경 전"
+  ],
+  "After": [
+    "Nachher",
+    "Après",
+    "Después",
+    "Dopo",
+    "Efter",
+    "Depois",
+    "変更後",
+    "변경 후"
+  ],
+  "Discard": [
+    "Verwerfen",
+    "Ignorer",
+    "Descartar",
+    "Scarta",
+    "Kassér",
+    "Descartar",
+    "破棄",
+    "취소"
+  ],
+  "Undo": [
+    "Rückgängig",
+    "Annuler",
+    "Deshacer",
+    "Annulla",
+    "Fortryd",
+    "Desfazer",
+    "元に戻す",
+    "실행 취소"
+  ],
+  "Retry": [
+    "Erneut versuchen",
+    "Réessayer",
+    "Reintentar",
+    "Riprova",
+    "Prøv igen",
+    "Tentar novamente",
+    "再試行",
+    "다시 시도"
+  ],
+  "Use template": [
+    "Vorlage verwenden",
+    "Utiliser un modèle",
+    "Usar plantilla",
+    "Usa modello",
+    "Brug skabelon",
+    "Usar modelo",
+    "テンプレートを使用",
+    "템플릿 사용"
+  ],
+  "Use entire channel": [
+    "Gesamten Kanal verwenden",
+    "Utiliser tout le canal",
+    "Usar todo el canal",
+    "Usa tutto il canale",
+    "Brug hele kanalen",
+    "Usar todo o canal",
+    "チャネル全体を使用",
+    "채널 전체 사용"
+  ],
+  "Refine with AI": [
+    "Mit KI verfeinern",
+    "Affiner avec l’IA",
+    "Mejorar con IA",
+    "Migliora con l’IA",
+    "Forbedr med AI",
+    "Melhorar com IA",
+    "AIで改善",
+    "AI로 개선"
+  ],
+  "Refine this field with AI": [
+    "Dieses Feld mit KI verbessern",
+    "Affiner ce champ avec l’IA",
+    "Mejorar este campo con IA",
+    "Migliora questo campo con l’IA",
+    "Forbedr dette felt med AI",
+    "Melhorar este campo com IA",
+    "この項目をAIで改善",
+    "이 항목을 AI로 개선"
+  ],
+  "Ask AI about selected text": [
+    "KI zum markierten Text fragen",
+    "Interroger l’IA sur la sélection",
+    "Consultar a la IA sobre el texto seleccionado",
+    "Chiedi all’IA sul testo selezionato",
+    "Spørg AI om markeret tekst",
+    "Perguntar à IA sobre o texto selecionado",
+    "選択したテキストをAIに相談",
+    "선택한 텍스트를 AI에 질문"
+  ],
+  "Copy Copilot": [
+    "Textassistent",
+    "Assistant de rédaction",
+    "Asistente de redacción",
+    "Assistente di scrittura",
+    "Tekstassistent",
+    "Assistente de escrita",
+    "文案アシスタント",
+    "문안 도우미"
+  ],
+  "Open Copy Copilot": [
+    "Textassistent öffnen",
+    "Ouvrir l’assistant",
+    "Abrir asistente",
+    "Apri assistente",
+    "Åbn tekstassistent",
+    "Abrir assistente",
+    "文案アシスタントを開く",
+    "문안 도우미 열기"
+  ],
+  "Close Copy Copilot": [
+    "Textassistent schließen",
+    "Fermer l’assistant",
+    "Cerrar asistente",
+    "Chiudi assistente",
+    "Luk tekstassistent",
+    "Fechar assistente",
+    "文案アシスタントを閉じる",
+    "문안 도우미 닫기"
+  ],
+  "Suggest optimization directions": [
+    "Verbesserungen vorschlagen",
+    "Proposer des améliorations",
+    "Sugerir mejoras",
+    "Suggerisci miglioramenti",
+    "Foreslå forbedringer",
+    "Sugerir melhorias",
+    "改善の方向性を提案",
+    "개선 방향 제안"
+  ],
+  "Revise instruction": [
+    "Anweisung bearbeiten",
+    "Modifier la consigne",
+    "Revisar instrucción",
+    "Modifica istruzione",
+    "Redigér instruktion",
+    "Rever instrução",
+    "指示を修正",
+    "지시 수정"
+  ],
+  "Send instruction": [
+    "Anweisung senden",
+    "Envoyer la consigne",
+    "Enviar instrucción",
+    "Invia istruzione",
+    "Send instruktion",
+    "Enviar instrução",
+    "指示を送信",
+    "지시 전송"
+  ],
+  "Preview selected changes": [
+    "Ausgewählte Änderungen anzeigen",
+    "Aperçu des modifications choisies",
+    "Previsualizar cambios seleccionados",
+    "Anteprima delle modifiche selezionate",
+    "Vis valgte ændringer",
+    "Pré-visualizar alterações selecionadas",
+    "選択した変更をプレビュー",
+    "선택한 변경 사항 미리보기"
+  ],
+  "Editing field": [
+    "Feld bearbeiten",
+    "Champ en cours",
+    "Campo en edición",
+    "Campo in modifica",
+    "Felt under redigering",
+    "Campo em edição",
+    "編集中の項目",
+    "편집 중인 항목"
+  ],
+  "Source element": [
+    "Ausgangselement",
+    "Élément source",
+    "Elemento de origen",
+    "Elemento originale",
+    "Kildeelement",
+    "Elemento de origem",
+    "元の項目",
+    "원본 항목"
+  ],
+  "Column": [
+    "Spalte",
+    "Colonne",
+    "Columna",
+    "Colonna",
+    "Kolonne",
+    "Coluna",
+    "列",
+    "열"
+  ],
+  "Keep this direction, but change ": [
+    "Diese Richtung beibehalten, aber ändern: ",
+    "Gardez cette direction, mais changez ",
+    "Mantén esta dirección, pero cambia ",
+    "Mantieni questa direzione, ma cambia ",
+    "Behold retningen, men ændr ",
+    "Mantenha esta direção, mas altere ",
+    "この方向性を保ちつつ、変更：",
+    "이 방향을 유지하되 변경할 내용: "
+  ],
+  "Collaboration brief": [
+    "Kooperationsbriefing",
+    "Brief de partenariat",
+    "Brief de colaboración",
+    "Brief di collaborazione",
+    "Samarbejdsbrief",
+    "Brief de parceria",
+    "連携概要",
+    "협업 개요"
+  ],
+  "Collaboration tracker": [
+    "Kooperationsübersicht",
+    "Suivi des partenariats",
+    "Seguimiento de colaboraciones",
+    "Monitoraggio collaborazioni",
+    "Samarbejdsoversigt",
+    "Acompanhamento de parcerias",
+    "連携の進捗",
+    "협업 진행 관리"
+  ],
+  "Brand / merchant": [
+    "Marke / Händler",
+    "Marque / marchand",
+    "Marca / comerciante",
+    "Marchio / venditore",
+    "Brand / forhandler",
+    "Marca / comerciante",
+    "ブランド／販売者",
+    "브랜드 / 판매자"
+  ],
+  "Campaign objective": [
+    "Kampagnenziel",
+    "Objectif de campagne",
+    "Objetivo de campaña",
+    "Obiettivo della campagna",
+    "Kampagnemål",
+    "Objetivo da campanha",
+    "キャンペーンの目的",
+    "캠페인 목표"
+  ],
+  "Proposed deliverables": [
+    "Geplante Leistungen",
+    "Livrables proposés",
+    "Entregables propuestos",
+    "Contenuti previsti",
+    "Foreslåede leverancer",
+    "Entregáveis propostos",
+    "予定する成果物",
+    "예정된 결과물"
+  ],
+  "Indicative budget (optional, include currency)": [
+    "Richtbudget (optional, mit Währung)",
+    "Budget indicatif (facultatif, avec devise)",
+    "Presupuesto orientativo (opcional, con moneda)",
+    "Budget indicativo (facoltativo, con valuta)",
+    "Vejledende budget (valgfrit, med valuta)",
+    "Orçamento indicativo (opcional, com moeda)",
+    "参考予算（任意・通貨を明記）",
+    "예상 예산(선택 사항, 통화 포함)"
+  ],
+  "Discover": [
+    "Entdecken",
+    "Découvrir",
+    "Descubrir",
+    "Scopri",
+    "Opdag",
+    "Descobrir",
+    "見つける",
+    "발견"
+  ],
+  "Shortlist": [
+    "Vorauswahl",
+    "Présélection",
+    "Preselección",
+    "Selezione",
+    "Udvælgelse",
+    "Pré-seleção",
+    "候補リスト",
+    "후보 목록"
+  ],
+  "Creator workflow": [
+    "Creator-Arbeitsablauf",
+    "Parcours créateurs",
+    "Flujo de creadores",
+    "Flusso creator",
+    "Creatorarbejdsgang",
+    "Fluxo de criadores",
+    "クリエイターの作業フロー",
+    "크리에이터 작업 흐름"
+  ],
+  "Topic or product category": [
+    "Thema oder Produktkategorie",
+    "Thème ou catégorie de produit",
+    "Tema o categoría del producto",
+    "Tema o categoria di prodotto",
+    "Emne eller produktkategori",
+    "Tema ou categoria do produto",
+    "テーマまたは商品カテゴリー",
+    "주제 또는 제품 카테고리"
+  ],
+  "Platform": [
+    "Plattform",
+    "Plateforme",
+    "Plataforma",
+    "Piattaforma",
+    "Platform",
+    "Plataforma",
+    "プラットフォーム",
+    "플랫폼"
+  ],
+  "Search profiles": [
+    "Profile suchen",
+    "Rechercher des profils",
+    "Buscar perfiles",
+    "Cerca profili",
+    "Søg profiler",
+    "Pesquisar perfis",
+    "プロフィールを検索",
+    "프로필 검색"
+  ],
+  "Research on web": [
+    "Im Web recherchieren",
+    "Rechercher sur le web",
+    "Investigar en la web",
+    "Cerca sul web",
+    "Undersøg på nettet",
+    "Pesquisar na web",
+    "ウェブで調べる",
+    "웹에서 조사"
+  ],
+  "Add or import creators": [
+    "Creator hinzufügen oder importieren",
+    "Ajouter ou importer des créateurs",
+    "Añadir o importar creadores",
+    "Aggiungi o importa creator",
+    "Tilføj eller importér creators",
+    "Adicionar ou importar criadores",
+    "クリエイターを追加・インポート",
+    "크리에이터 추가 또는 가져오기"
+  ],
+  "Profile links & business contacts": [
+    "Profillinks und Geschäftskontakte",
+    "Profils et contacts professionnels",
+    "Perfiles y contactos comerciales",
+    "Profili e contatti professionali",
+    "Profiler og erhvervskontakter",
+    "Perfis e contactos profissionais",
+    "プロフィールとビジネス連絡先",
+    "프로필 및 비즈니스 연락처"
+  ],
+  "Creator name": [
+    "Creator-Name",
+    "Nom du créateur",
+    "Nombre del creador",
+    "Nome del creator",
+    "Creatorens navn",
+    "Nome do criador",
+    "クリエイター名",
+    "크리에이터 이름"
+  ],
+  "Profile URL": [
+    "Profil-URL",
+    "URL du profil",
+    "URL del perfil",
+    "URL del profilo",
+    "Profil-URL",
+    "URL do perfil",
+    "プロフィールURL",
+    "프로필 URL"
+  ],
+  "Business email": [
+    "Geschäftliche E-Mail",
+    "E-mail professionnel",
+    "Correo profesional",
+    "E-mail professionale",
+    "Erhvervsmail",
+    "E-mail profissional",
+    "ビジネス用メール",
+    "비즈니스 이메일"
+  ],
+  "Published business email (optional)": [
+    "Öffentliche Geschäfts-E-Mail (optional)",
+    "E-mail professionnel public (facultatif)",
+    "Correo profesional público (opcional)",
+    "E-mail professionale pubblica (facoltativa)",
+    "Offentlig erhvervsmail (valgfrit)",
+    "E-mail profissional público (opcional)",
+    "公開ビジネスメール（任意）",
+    "공개 비즈니스 이메일(선택)"
+  ],
+  "Content category": [
+    "Inhaltskategorie",
+    "Catégorie de contenu",
+    "Categoría de contenido",
+    "Categoria di contenuti",
+    "Indholdskategori",
+    "Categoria de conteúdo",
+    "コンテンツカテゴリー",
+    "콘텐츠 카테고리"
+  ],
+  "Creator location (merchant-provided, not audience geography)": [
+    "Creator-Standort (Händlerangabe, nicht Zielgruppenstandort)",
+    "Lieu du créateur (déclaré, pas celui du public)",
+    "Ubicación del creador (declarada, no de su audiencia)",
+    "Località del creator (dichiarata, non del pubblico)",
+    "Creatorens sted (oplyst, ikke målgruppens)",
+    "Local do criador (declarado, não do público)",
+    "所在地（販売者申告・視聴者の所在地ではありません）",
+    "크리에이터 위치(판매자 제공, 시청자 위치 아님)"
+  ],
+  "Evidence URL (optional)": [
+    "Beleg-URL (optional)",
+    "URL justificative (facultative)",
+    "URL de referencia (opcional)",
+    "URL della fonte (facoltativo)",
+    "Dokumentations-URL (valgfrit)",
+    "URL da fonte (opcional)",
+    "根拠のURL（任意）",
+    "근거 URL(선택)"
+  ],
+  "Relevant content evidence": [
+    "Relevante Inhaltsbelege",
+    "Éléments de contenu pertinents",
+    "Contenido relevante de referencia",
+    "Contenuti pertinenti a supporto",
+    "Relevant indholdsdokumentation",
+    "Conteúdo relevante de referência",
+    "関連コンテンツの根拠",
+    "관련 콘텐츠 근거"
+  ],
+  "Add creator": [
+    "Creator hinzufügen",
+    "Ajouter un créateur",
+    "Añadir creador",
+    "Aggiungi creator",
+    "Tilføj creator",
+    "Adicionar criador",
+    "クリエイターを追加",
+    "크리에이터 추가"
+  ],
+  "Paste CSV (name, profile_url required)": [
+    "CSV einfügen (name, profile_url erforderlich)",
+    "Coller un CSV (name, profile_url requis)",
+    "Pegar CSV (name, profile_url obligatorios)",
+    "Incolla CSV (name, profile_url obbligatori)",
+    "Indsæt CSV (name, profile_url kræves)",
+    "Colar CSV (name, profile_url obrigatórios)",
+    "CSVを貼り付け（name、profile_url必須）",
+    "CSV 붙여넣기(name, profile_url 필수)"
+  ],
+  "Import CSV": [
+    "CSV importieren",
+    "Importer le CSV",
+    "Importar CSV",
+    "Importa CSV",
+    "Importér CSV",
+    "Importar CSV",
+    "CSVをインポート",
+    "CSV 가져오기"
+  ],
+  "Fictional sample": [
+    "Fiktives Beispiel",
+    "Exemple fictif",
+    "Ejemplo ficticio",
+    "Esempio fittizio",
+    "Fiktivt eksempel",
+    "Exemplo fictício",
+    "架空のサンプル",
+    "가상 샘플"
+  ],
+  "Fictional sample · cannot contact": [
+    "Fiktives Beispiel · kein Kontakt möglich",
+    "Exemple fictif · contact impossible",
+    "Ejemplo ficticio · sin contacto",
+    "Esempio fittizio · contatto impossibile",
+    "Fiktivt eksempel · kan ikke kontaktes",
+    "Exemplo fictício · sem contacto",
+    "架空のサンプル・連絡不可",
+    "가상 샘플 · 연락 불가"
+  ],
+  "Search result": [
+    "Suchergebnis",
+    "Résultat de recherche",
+    "Resultado de búsqueda",
+    "Risultato della ricerca",
+    "Søgeresultat",
+    "Resultado da pesquisa",
+    "検索結果",
+    "검색 결과"
+  ],
+  "Merchant-provided": [
+    "Vom Händler angegeben",
+    "Déclaré par le marchand",
+    "Proporcionado por el comerciante",
+    "Fornito dal venditore",
+    "Oplyst af forhandler",
+    "Fornecido pelo comerciante",
+    "販売者が提供",
+    "판매자 제공"
+  ],
+  "Open content source": [
+    "Inhaltsquelle öffnen",
+    "Ouvrir la source",
+    "Abrir fuente del contenido",
+    "Apri fonte del contenuto",
+    "Åbn indholdskilde",
+    "Abrir fonte do conteúdo",
+    "コンテンツの出典を開く",
+    "콘텐츠 출처 열기"
+  ],
+  "View profile": [
+    "Profil ansehen",
+    "Voir le profil",
+    "Ver perfil",
+    "Vedi profilo",
+    "Se profil",
+    "Ver perfil",
+    "プロフィールを見る",
+    "프로필 보기"
+  ],
+  "Added": [
+    "Hinzugefügt",
+    "Ajouté",
+    "Añadido",
+    "Aggiunto",
+    "Tilføjet",
+    "Adicionado",
+    "追加日",
+    "추가일"
+  ],
+  "Retrieved": [
+    "Abgerufen",
+    "Consulté",
+    "Consultado",
+    "Recuperato",
+    "Hentet",
+    "Consultado",
+    "取得日",
+    "조회일"
+  ],
+  "Open collaboration": [
+    "Kooperation öffnen",
+    "Gérer le partenariat",
+    "Gestionar colaboración",
+    "Gestisci collaborazione",
+    "Administrér samarbejde",
+    "Gerir parceria",
+    "連携を管理",
+    "협업 관리"
+  ],
+  "Selected collaboration": [
+    "Ausgewählte Kooperation",
+    "Partenariat sélectionné",
+    "Colaboración seleccionada",
+    "Collaborazione selezionata",
+    "Valgt samarbejde",
+    "Parceria selecionada",
+    "選択した連携",
+    "선택된 협업"
+  ],
+  "Stage (manually recorded)": [
+    "Phase (manuell erfasst)",
+    "Étape (suivie manuellement)",
+    "Etapa (registro manual)",
+    "Fase (registrata manualmente)",
+    "Fase (manuelt registreret)",
+    "Etapa (registo manual)",
+    "段階（手動で記録）",
+    "단계(수동 기록)"
+  ],
+  "Next follow-up date (tracker only)": [
+    "Nächster Kontakttermin (nur Übersicht)",
+    "Prochaine relance (suivi uniquement)",
+    "Próximo seguimiento (solo registro)",
+    "Prossimo follow-up (solo registro)",
+    "Næste opfølgning (kun registrering)",
+    "Próximo contacto (apenas registo)",
+    "次回フォロー日（記録のみ）",
+    "다음 후속 연락일(기록 전용)"
+  ],
+  "Notes / reply / agreed terms": [
+    "Notizen / Antwort / Vereinbarungen",
+    "Notes / réponse / conditions convenues",
+    "Notas / respuesta / condiciones acordadas",
+    "Note / risposta / termini concordati",
+    "Noter / svar / aftalte vilkår",
+    "Notas / resposta / termos acordados",
+    "メモ／返信／合意条件",
+    "메모 / 답변 / 합의 조건"
+  ],
+  "Draft with AI": [
+    "Mit KI entwerfen",
+    "Rédiger avec l’IA",
+    "Redactar con IA",
+    "Scrivi con l’IA",
+    "Skriv med AI",
+    "Redigir com IA",
+    "AIで下書きを作成",
+    "AI로 초안 작성"
+  ],
+  "Prepare outreach template": [
+    "Kontaktvorlage erstellen",
+    "Préparer un modèle de contact",
+    "Preparar plantilla de contacto",
+    "Prepara modello di contatto",
+    "Forbered kontaktskabelon",
+    "Preparar modelo de contacto",
+    "連絡用テンプレートを作成",
+    "연락 템플릿 준비"
+  ],
+  "Email subject": [
+    "E-Mail-Betreff",
+    "Objet de l’e-mail",
+    "Asunto del correo",
+    "Oggetto dell’e-mail",
+    "E-mailemne",
+    "Assunto do e-mail",
+    "メール件名",
+    "이메일 제목"
+  ],
+  "Outreach message": [
+    "Kontaktanfrage",
+    "Message de prise de contact",
+    "Mensaje de contacto",
+    "Messaggio di contatto",
+    "Kontaktbesked",
+    "Mensagem de contacto",
+    "連絡メッセージ",
+    "연락 메시지"
+  ],
+  "Review in your email app": [
+    "In Ihrer E-Mail-App prüfen",
+    "Vérifier dans votre messagerie",
+    "Revisar en tu aplicación de correo",
+    "Rivedi nella tua app e-mail",
+    "Gennemse i din mailapp",
+    "Rever na sua aplicação de e-mail",
+    "メールアプリで確認",
+    "이메일 앱에서 검토"
+  ],
+  "Review before contacting": [
+    "Vor Kontaktaufnahme prüfen",
+    "Vérifier avant de contacter",
+    "Revisar antes de contactar",
+    "Verifica prima di contattare",
+    "Gennemgå før kontakt",
+    "Rever antes de contactar",
+    "連絡前に確認",
+    "연락 전 검토"
+  ],
+  "AI draft · needs review": [
+    "KI-Entwurf · bitte prüfen",
+    "Brouillon IA · à vérifier",
+    "Borrador IA · por revisar",
+    "Bozza IA · da rivedere",
+    "AI-udkast · kræver gennemgang",
+    "Rascunho IA · a rever",
+    "AIの下書き・要確認",
+    "AI 초안 · 검토 필요"
+  ],
+  "Template · not AI-generated": [
+    "Vorlage · nicht KI-generiert",
+    "Modèle · non généré par IA",
+    "Plantilla · no generada por IA",
+    "Modello · non generato dall’IA",
+    "Skabelon · ikke AI-genereret",
+    "Modelo · não gerado por IA",
+    "テンプレート・AI生成ではありません",
+    "템플릿 · AI 생성 아님"
+  ],
+  "Editable draft": [
+    "Bearbeitbarer Entwurf",
+    "Brouillon modifiable",
+    "Borrador editable",
+    "Bozza modificabile",
+    "Redigerbart udkast",
+    "Rascunho editável",
+    "編集可能な下書き",
+    "편집 가능한 초안"
+  ],
+  "Last search": [
+    "Letzte Suche",
+    "Dernière recherche",
+    "Última búsqueda",
+    "Ultima ricerca",
+    "Seneste søgning",
+    "Última pesquisa",
+    "前回の検索",
+    "최근 검색"
+  ],
+  "Set brand, objective and deliverables": [
+    "Marke, Ziel und Leistungen festlegen",
+    "Définir marque, objectif et livrables",
+    "Define marca, objetivo y entregables",
+    "Definisci marchio, obiettivo e contenuti",
+    "Angiv brand, mål og leverancer",
+    "Defina marca, objetivo e entregáveis",
+    "ブランド・目的・成果物を設定",
+    "브랜드·목표·결과물 설정"
+  ],
+  "Cross-cultural Diagnostics": [
+    "Interkulturelle Diagnose",
+    "Diagnostic interculturel",
+    "Diagnóstico intercultural",
+    "Diagnosi interculturale",
+    "Tværkulturel diagnose",
+    "Diagnóstico intercultural",
+    "異文化診断",
+    "문화 간 진단"
+  ],
+  "Cultural Intelligence": [
+    "Kulturelle Einblicke",
+    "Analyse culturelle",
+    "Análisis cultural",
+    "Analisi culturale",
+    "Kulturel indsigt",
+    "Análise cultural",
+    "文化インサイト",
+    "문화 인사이트"
+  ],
+  "Cross-cultural issue": [
+    "Interkulturelles Problem",
+    "Enjeu interculturel",
+    "Problema intercultural",
+    "Problema interculturale",
+    "Tværkulturelt problem",
+    "Questão intercultural",
+    "異文化の課題",
+    "문화 간 문제"
+  ],
+  "Market & cultural review": [
+    "Markt- und Kulturprüfung",
+    "Analyse du marché et de la culture",
+    "Revisión del mercado y la cultura",
+    "Analisi del mercato e della cultura",
+    "Markeds- og kulturgennemgang",
+    "Revisão do mercado e da cultura",
+    "市場・文化の確認",
+    "시장·문화 검토"
+  ],
+  "Market fit, Zhihu seller cases, and audience response": [
+    "Marktpassung, Zhihu-Fälle und Zielgruppenreaktionen",
+    "Adéquation au marché, cas Zhihu et réactions du public",
+    "Adecuación al mercado, casos Zhihu y respuesta del público",
+    "Adeguatezza al mercato, casi Zhihu e reazioni del pubblico",
+    "Markedstilpasning, Zhihu-cases og målgruppereaktioner",
+    "Adequação ao mercado, casos Zhihu e resposta do público",
+    "市場適合・Zhihu事例・ユーザーの反応",
+    "시장 적합성·Zhihu 사례·고객 반응"
+  ],
+  "Sources & takeaways": [
+    "Quellen und Erkenntnisse",
+    "Sources et enseignements",
+    "Fuentes y conclusiones",
+    "Fonti e conclusioni",
+    "Kilder og pointer",
+    "Fontes e conclusões",
+    "出典と要点",
+    "출처 및 핵심 내용"
+  ],
+  "Channel communication tips": [
+    "Kommunikationstipps je Kanal",
+    "Conseils par canal",
+    "Consejos por canal",
+    "Consigli per canale",
+    "Kommunikationstips pr. kanal",
+    "Dicas por canal",
+    "チャネル別の表現のヒント",
+    "채널별 커뮤니케이션 팁"
+  ],
+  "Cross-Cultural Communication Tips": [
+    "Interkulturelle Kommunikationstipps",
+    "Conseils de communication interculturelle",
+    "Consejos de comunicación intercultural",
+    "Consigli di comunicazione interculturale",
+    "Tværkulturelle kommunikationstips",
+    "Dicas de comunicação intercultural",
+    "異文化コミュニケーションのヒント",
+    "문화 간 커뮤니케이션 팁"
+  ],
+  "Recommended adaptation": [
+    "Empfohlene Anpassung",
+    "Adaptation recommandée",
+    "Adaptación recomendada",
+    "Adattamento consigliato",
+    "Anbefalet tilpasning",
+    "Adaptação recomendada",
+    "推奨する変更",
+    "권장 변경 사항"
+  ],
+  "High": [
+    "Hoch",
+    "Élevé",
+    "Alto",
+    "Alto",
+    "Høj",
+    "Alto",
+    "高",
+    "높음"
+  ],
+  "Medium": [
+    "Mittel",
+    "Moyen",
+    "Medio",
+    "Medio",
+    "Mellem",
+    "Médio",
+    "中",
+    "보통"
+  ],
+  "Low": [
+    "Niedrig",
+    "Faible",
+    "Bajo",
+    "Basso",
+    "Lav",
+    "Baixo",
+    "低",
+    "낮음"
+  ],
+  "high priority": [
+    "hohe Priorität",
+    "priorité élevée",
+    "alta prioridad",
+    "alta priorità",
+    "høj prioritet",
+    "alta prioridade",
+    "優先度高",
+    "높은 우선순위"
+  ],
+  "Verified insight": [
+    "Belegte Erkenntnis",
+    "Information étayée",
+    "Información respaldada",
+    "Informazione documentata",
+    "Understøttet indsigt",
+    "Informação fundamentada",
+    "根拠のある知見",
+    "근거가 있는 인사이트"
+  ],
+  "Unverified hypothesis": [
+    "Ungeprüfte Hypothese",
+    "Hypothèse non vérifiée",
+    "Hipótesis no verificada",
+    "Ipotesi non verificata",
+    "Ubekræftet hypotese",
+    "Hipótese não verificada",
+    "未検証の仮説",
+    "검증되지 않은 가설"
+  ],
+  "Verbatim quote": [
+    "Wörtliches Zitat",
+    "Citation exacte",
+    "Cita literal",
+    "Citazione testuale",
+    "Ordret citat",
+    "Citação literal",
+    "原文の引用",
+    "원문 인용"
+  ],
+  "No diagnostics yet": [
+    "Noch keine Diagnose",
+    "Aucun diagnostic",
+    "Sin diagnóstico todavía",
+    "Nessuna diagnosi disponibile",
+    "Ingen diagnose endnu",
+    "Ainda sem diagnóstico",
+    "診断はまだありません",
+    "아직 진단 없음"
+  ],
+  "Test this draft": [
+    "Entwurf testen",
+    "Tester ce brouillon",
+    "Probar este borrador",
+    "Prova questa bozza",
+    "Test dette udkast",
+    "Testar este rascunho",
+    "この下書きをテスト",
+    "이 초안 테스트"
+  ],
+  "Run Virtual Test": [
+    "Virtuellen Test starten",
+    "Lancer le test virtuel",
+    "Ejecutar prueba virtual",
+    "Avvia test virtuale",
+    "Start virtuel test",
+    "Executar teste virtual",
+    "仮想テストを実行",
+    "가상 테스트 실행"
+  ],
+  "Re-run Virtual Test": [
+    "Virtuellen Test wiederholen",
+    "Relancer le test virtuel",
+    "Repetir prueba virtual",
+    "Ripeti test virtuale",
+    "Gentag virtuel test",
+    "Repetir teste virtual",
+    "仮想テストを再実行",
+    "가상 테스트 다시 실행"
+  ],
+  "Refine with Feedback": [
+    "Mit Feedback verbessern",
+    "Affiner selon les retours",
+    "Mejorar con comentarios",
+    "Migliora con i feedback",
+    "Forbedr med feedback",
+    "Melhorar com comentários",
+    "フィードバックで改善",
+    "피드백으로 개선"
+  ],
+  "Refined with audience feedback": [
+    "Mit Zielgruppenfeedback verbessert",
+    "Affiné selon les retours du public",
+    "Mejorado con comentarios del público",
+    "Migliorato con i feedback del pubblico",
+    "Forbedret med målgruppefeedback",
+    "Melhorado com comentários do público",
+    "ユーザーの反応をもとに改善",
+    "고객 피드백으로 개선됨"
+  ],
+  "Clarity": [
+    "Verständlichkeit",
+    "Clarté",
+    "Claridad",
+    "Chiarezza",
+    "Klarhed",
+    "Clareza",
+    "分かりやすさ",
+    "명확성"
+  ],
+  "Relevance": [
+    "Relevanz",
+    "Pertinence",
+    "Relevancia",
+    "Pertinenza",
+    "Relevans",
+    "Relevância",
+    "関連性",
+    "관련성"
+  ],
+  "Trust": [
+    "Vertrauen",
+    "Confiance",
+    "Confianza",
+    "Fiducia",
+    "Tillid",
+    "Confiança",
+    "信頼性",
+    "신뢰도"
+  ],
+  "Trust concerns": [
+    "Vertrauensbedenken",
+    "Réserves de confiance",
+    "Dudas de confianza",
+    "Dubbi di fiducia",
+    "Tillidsbekymringer",
+    "Dúvidas de confiança",
+    "信頼に関する懸念",
+    "신뢰 관련 우려"
+  ],
+  "Message clarity": [
+    "Verständlichkeit der Botschaft",
+    "Clarté du message",
+    "Claridad del mensaje",
+    "Chiarezza del messaggio",
+    "Budskabets klarhed",
+    "Clareza da mensagem",
+    "メッセージの明確さ",
+    "메시지 명확성"
+  ],
+  "Purchase interest": [
+    "Kaufinteresse",
+    "Intérêt d’achat",
+    "Interés de compra",
+    "Interesse all’acquisto",
+    "Købsinteresse",
+    "Interesse de compra",
+    "購入意向",
+    "구매 관심도"
+  ],
+  "Simulated rubric": [
+    "Simulierte Bewertung",
+    "Évaluation simulée",
+    "Evaluación simulada",
+    "Valutazione simulata",
+    "Simuleret vurdering",
+    "Avaliação simulada",
+    "模擬評価",
+    "모의 평가"
+  ],
+  "Simulated rubric scores (1-5)": [
+    "Simulierte Bewertung (1–5)",
+    "Notes simulées (1–5)",
+    "Puntuación simulada (1–5)",
+    "Punteggi simulati (1–5)",
+    "Simulerede point (1–5)",
+    "Pontuações simuladas (1–5)",
+    "模擬評価スコア（1～5）",
+    "모의 평가 점수(1–5)"
+  ],
+  "Convenience-first": [
+    "Komfortorientiert",
+    "Priorité à la praticité",
+    "Prioriza la comodidad",
+    "Orientato alla praticità",
+    "Bekvemmelighed først",
+    "Prioriza a conveniência",
+    "利便性重視",
+    "편의성 우선"
+  ],
+  "Claim-skeptic": [
+    "Werbeversprechen-kritisch",
+    "Sceptique des promesses",
+    "Escéptico de las promesas",
+    "Scettico delle promesse",
+    "Skeptisk over for påstande",
+    "Cético quanto a promessas",
+    "宣伝文句に慎重",
+    "광고 주장에 회의적"
+  ],
+  "Category-savvy": [
+    "Kategorieerfahren",
+    "Expert de la catégorie",
+    "Experto en la categoría",
+    "Esperto della categoria",
+    "Kategorikyndig",
+    "Conhecedor da categoria",
+    "商品分野に詳しい",
+    "제품 분야에 정통"
+  ],
+  "Answer": [
+    "Antwort",
+    "Réponse",
+    "Respuesta",
+    "Risposta",
+    "Svar",
+    "Resposta",
+    "回答",
+    "답변"
+  ],
+  "Article": [
+    "Artikel",
+    "Article",
+    "Artículo",
+    "Articolo",
+    "Artikel",
+    "Artigo",
+    "記事",
+    "글"
+  ],
+  "Post": [
+    "Beitrag",
+    "Publication",
+    "Publicación",
+    "Post",
+    "Opslag",
+    "Publicação",
+    "投稿",
+    "게시물"
+  ],
+  "Post ↗": [
+    "Beitrag ↗",
+    "Publication ↗",
+    "Publicación ↗",
+    "Post ↗",
+    "Opslag ↗",
+    "Publicação ↗",
+    "投稿 ↗",
+    "게시물 ↗"
+  ],
+  "upvotes": [
+    "positive Stimmen",
+    "votes positifs",
+    "votos positivos",
+    "voti positivi",
+    "positive stemmer",
+    "votos positivos",
+    "高評価",
+    "추천"
+  ],
+  "responses": [
+    "Antworten",
+    "réponses",
+    "respuestas",
+    "risposte",
+    "svar",
+    "respostas",
+    "回答",
+    "응답"
+  ],
+  "Across borders. Beyond translation.": [
+    "Über Grenzen. Über Übersetzung hinaus.",
+    "Au-delà des frontières et de la traduction.",
+    "Más allá de las fronteras y la traducción.",
+    "Oltre i confini. Oltre la traduzione.",
+    "På tværs af grænser. Mere end oversættelse.",
+    "Além das fronteiras e da tradução.",
+    "国境を越えて。翻訳のその先へ。",
+    "국경을 넘어. 번역 그 이상으로."
+  ],
+  "Made for a world of possibility": [
+    "Für eine Welt voller Möglichkeiten",
+    "Un monde de possibilités",
+    "Un mundo de posibilidades",
+    "Un mondo di possibilità",
+    "En verden af muligheder",
+    "Um mundo de possibilidades",
+    "可能性に満ちた世界へ",
+    "가능성이 가득한 세상을 위해"
+  ],
+  "Your product. A new audience. The right words.": [
+    "Ihr Produkt. Neue Zielgruppen. Passende Worte.",
+    "Votre produit. Un nouveau public. Les mots justes.",
+    "Tu producto. Un público nuevo. Las palabras adecuadas.",
+    "Il tuo prodotto. Un nuovo pubblico. Le parole giuste.",
+    "Dit produkt. En ny målgruppe. De rette ord.",
+    "O seu produto. Um novo público. As palavras certas.",
+    "あなたの商品。新しいユーザー。心に届く言葉。",
+    "당신의 제품. 새로운 고객. 마음에 닿는 언어."
+  ],
+  "Turn local insight into marketing that connects across borders.": [
+    "Lokale Erkenntnisse für grenzüberschreitendes Marketing.",
+    "Transformez les connaissances locales en marketing sans frontières.",
+    "Convierte el conocimiento local en marketing sin fronteras.",
+    "Trasforma le conoscenze locali in marketing senza confini.",
+    "Omsæt lokal indsigt til markedsføring på tværs af grænser.",
+    "Transforme conhecimento local em marketing sem fronteiras.",
+    "現地の知見を、国境を越えて伝わるマーケティングへ。",
+    "현지 인사이트를 국경을 넘는 마케팅으로."
+  ],
+  "One product. New possibilities.": [
+    "Ein Produkt. Neue Möglichkeiten.",
+    "Un produit. De nouvelles possibilités.",
+    "Un producto. Nuevas posibilidades.",
+    "Un prodotto. Nuove possibilità.",
+    "Ét produkt. Nye muligheder.",
+    "Um produto. Novas possibilidades.",
+    "ひとつの商品。新たな可能性。",
+    "하나의 제품. 새로운 가능성."
+  ],
+  "Every channel. A local voice.": [
+    "Jeder Kanal. Eine lokale Stimme.",
+    "Chaque canal. Une voix locale.",
+    "Cada canal. Una voz local.",
+    "Ogni canale. Una voce locale.",
+    "Hver kanal. En lokal stemme.",
+    "Cada canal. Uma voz local.",
+    "どのチャネルにも、現地の言葉を。",
+    "모든 채널에 현지의 목소리를."
+  ],
+  "Start with your product image or a few selling points.": [
+    "Mit Produktbild oder Verkaufsargumenten beginnen.",
+    "Commencez par une image ou des arguments de vente.",
+    "Empieza con una imagen o ventajas del producto.",
+    "Inizia con un’immagine o alcuni punti di forza.",
+    "Start med et produktbillede eller salgsargumenter.",
+    "Comece com uma imagem ou argumentos de venda.",
+    "商品画像や訴求点から始めましょう。",
+    "제품 사진이나 판매 포인트로 시작하세요."
+  ],
+  "Shape your message around the people you want to reach.": [
+    "Botschaften auf Ihre Zielgruppe abstimmen.",
+    "Adaptez le message à votre public.",
+    "Adapta tu mensaje a tu público.",
+    "Adatta il messaggio al tuo pubblico.",
+    "Tilpas budskabet til din målgruppe.",
+    "Adapte a mensagem ao seu público.",
+    "届けたい人に合わせてメッセージを。",
+    "전하고 싶은 고객에 맞춰 메시지를 다듬으세요."
+  ],
+  "Create for TikTok, Instagram, websites and more.": [
+    "Für TikTok, Instagram, Websites und mehr erstellen.",
+    "Créez pour TikTok, Instagram, les sites web et plus.",
+    "Crea para TikTok, Instagram, sitios web y más.",
+    "Crea per TikTok, Instagram, siti web e altro.",
+    "Skab til TikTok, Instagram, hjemmesider og mere.",
+    "Crie para TikTok, Instagram, sites e outros canais.",
+    "TikTok、Instagram、ウェブサイトなどに対応。",
+    "TikTok, Instagram, 웹사이트 등을 위한 콘텐츠를 만드세요."
+  ],
+  "Explore an example campaign": [
+    "Beispielkampagne entdecken",
+    "Explorer un exemple de campagne",
+    "Explorar una campaña de ejemplo",
+    "Esplora una campagna di esempio",
+    "Udforsk en eksempelkampagne",
+    "Explorar uma campanha de exemplo",
+    "キャンペーン例を見る",
+    "예시 캠페인 살펴보기"
+  ],
+  "From product to campaign": [
+    "Vom Produkt zur Kampagne",
+    "Du produit à la campagne",
+    "Del producto a la campaña",
+    "Dal prodotto alla campagna",
+    "Fra produkt til kampagne",
+    "Do produto à campanha",
+    "商品からキャンペーンへ",
+    "제품에서 캠페인으로"
+  ],
+  "PNG, JPG or WebP · Or start with a": [
+    "PNG, JPG oder WebP · Oder mit einem",
+    "PNG, JPG ou WebP · Ou commencez par un",
+    "PNG, JPG o WebP · O empieza con un",
+    "PNG, JPG o WebP · Oppure inizia con un",
+    "PNG, JPG eller WebP · Eller start med en",
+    "PNG, JPG ou WebP · Ou comece com um",
+    "PNG・JPG・WebP対応。または",
+    "PNG, JPG 또는 WebP · 또는"
+  ],
+  "written brief": [
+    "schriftlichen Briefing",
+    "brief écrit",
+    "brief escrito",
+    "brief scritto",
+    "skriftlig brief",
+    "brief escrito",
+    "テキストの概要",
+    "텍스트 개요"
+  ],
+  "Edit a channel draft and preview the result.": [
+    "Kanalentwurf bearbeiten und Ergebnis ansehen.",
+    "Modifiez le brouillon et visualisez le résultat.",
+    "Edita el borrador y previsualiza el resultado.",
+    "Modifica la bozza e visualizza il risultato.",
+    "Redigér udkastet og se resultatet.",
+    "Edite o rascunho e veja o resultado.",
+    "チャネルの下書きを編集し、結果を確認。",
+    "채널 초안을 편집하고 결과를 확인하세요."
+  ],
+  "Find the right partners. Make your campaign go further.": [
+    "Passende Partner finden. Mehr erreichen.",
+    "Trouvez les bons partenaires et allez plus loin.",
+    "Encuentra aliados y lleva tu campaña más lejos.",
+    "Trova i partner giusti e porta lontano la campagna.",
+    "Find de rette partnere, og nå længere.",
+    "Encontre os parceiros certos e leve a campanha mais longe.",
+    "最適なパートナーと、キャンペーンをさらに遠くへ。",
+    "적합한 파트너와 캠페인을 더 멀리 확장하세요."
+  ],
+  "Audience responses are simulated, not real consumer research.": [
+    "Simulierte Reaktionen, keine echte Verbraucherforschung.",
+    "Réactions simulées, pas une étude réelle de consommateurs.",
+    "Respuestas simuladas, no investigación real de consumidores.",
+    "Risposte simulate, non ricerche reali sui consumatori.",
+    "Simulerede svar, ikke reel forbrugerundersøgelse.",
+    "Respostas simuladas, não pesquisa real de consumidores.",
+    "反応はシミュレーションで、実際の消費者調査ではありません。",
+    "반응은 시뮬레이션이며 실제 소비자 조사가 아닙니다."
+  ],
+  "Audience location and engagement unverified.": [
+    "Zielgruppenstandort und Interaktion ungeprüft.",
+    "Localisation du public et engagement non vérifiés.",
+    "Ubicación del público e interacción sin verificar.",
+    "Località del pubblico e interazioni non verificate.",
+    "Målgruppens sted og engagement er ubekræftet.",
+    "Localização do público e interação não verificadas.",
+    "視聴者の所在地と反応率は未確認。",
+    "시청자 위치와 참여도는 미검증 상태입니다."
+  ],
+  "Content fit requires review.": [
+    "Inhaltliche Eignung prüfen.",
+    "Adéquation du contenu à vérifier.",
+    "La afinidad del contenido requiere revisión.",
+    "Verificare l’adeguatezza dei contenuti.",
+    "Indholdets relevans skal vurderes.",
+    "A adequação do conteúdo requer revisão.",
+    "コンテンツの適合性を要確認。",
+    "콘텐츠 적합성 검토가 필요합니다."
+  ],
+  "No content evidence yet. Review before outreach.": [
+    "Noch keine Inhaltsbelege. Vor Kontakt prüfen.",
+    "Aucune preuve de contenu. Vérifiez avant le contact.",
+    "Sin referencias de contenido. Revisa antes de contactar.",
+    "Nessuna fonte sui contenuti. Verifica prima del contatto.",
+    "Ingen indholdsdokumentation. Gennemgå før kontakt.",
+    "Sem referências de conteúdo. Reveja antes do contacto.",
+    "コンテンツの根拠がありません。連絡前に確認してください。",
+    "콘텐츠 근거가 없습니다. 연락 전에 검토하세요."
+  ],
+  "No creators in this stage yet.": [
+    "Noch keine Creator in dieser Phase.",
+    "Aucun créateur à cette étape.",
+    "Aún no hay creadores en esta etapa.",
+    "Nessun creator in questa fase.",
+    "Ingen creators i denne fase endnu.",
+    "Ainda sem criadores nesta etapa.",
+    "この段階のクリエイターはまだいません。",
+    "아직 이 단계의 크리에이터가 없습니다."
+  ],
+  "Start with a real creator profile.": [
+    "Mit einem echten Creator-Profil beginnen.",
+    "Commencez par un vrai profil créateur.",
+    "Empieza con un perfil real de creador.",
+    "Inizia da un profilo creator reale.",
+    "Start med en rigtig creatorprofil.",
+    "Comece com um perfil real de criador.",
+    "実在するクリエイターのプロフィールから開始。",
+    "실제 크리에이터 프로필로 시작하세요."
+  ],
+  "Try fictional sample workflow": [
+    "Fiktiven Beispielablauf testen",
+    "Essayer le parcours fictif",
+    "Probar el flujo ficticio",
+    "Prova il flusso fittizio",
+    "Prøv den fiktive arbejdsgang",
+    "Experimentar o fluxo fictício",
+    "架空のサンプルを試す",
+    "가상 샘플 흐름 체험"
+  ],
+  "Sample creator — fictional": [
+    "Beispiel-Creator – fiktiv",
+    "Créateur d’exemple — fictif",
+    "Creador de ejemplo — ficticio",
+    "Creator di esempio — fittizio",
+    "Eksempelcreator — fiktiv",
+    "Criador de exemplo — fictício",
+    "サンプルクリエイター（架空）",
+    "예시 크리에이터 — 가상"
+  ],
+  "Fictional example showing where a creator’s content evidence will appear.": [
+    "Fiktives Beispiel für die Darstellung von Inhaltsbelegen.",
+    "Exemple fictif d’affichage des sources de contenu.",
+    "Ejemplo ficticio de dónde aparecen las referencias de contenido.",
+    "Esempio fittizio di visualizzazione delle fonti.",
+    "Fiktivt eksempel på visning af indholdsdokumentation.",
+    "Exemplo fictício de apresentação das referências de conteúdo.",
+    "クリエイターのコンテンツ根拠の表示例（架空）。",
+    "크리에이터 콘텐츠 근거의 표시 위치를 보여주는 가상 예시."
+  ],
+  "Complete brand, objective and deliverables first.": [
+    "Zuerst Marke, Ziel und Leistungen ergänzen.",
+    "Renseignez d’abord marque, objectif et livrables.",
+    "Completa primero marca, objetivo y entregables.",
+    "Completa prima marchio, obiettivo e contenuti.",
+    "Udfyld først brand, mål og leverancer.",
+    "Preencha primeiro marca, objetivo e entregáveis.",
+    "まずブランド・目的・成果物を入力してください。",
+    "브랜드·목표·결과물을 먼저 입력하세요."
+  ],
+  "Added to this campaign’s shortlist.": [
+    "Zur Kampagnenvorauswahl hinzugefügt.",
+    "Ajouté à la présélection de la campagne.",
+    "Añadido a la preselección de la campaña.",
+    "Aggiunto alla selezione della campagna.",
+    "Tilføjet til kampagnens udvælgelse.",
+    "Adicionado à pré-seleção da campanha.",
+    "このキャンペーンの候補に追加しました。",
+    "이 캠페인의 후보 목록에 추가했습니다."
+  ],
+  "Creator added. Contact and audience data are merchant-provided.": [
+    "Creator hinzugefügt. Kontakt- und Zielgruppendaten sind Händlerangaben.",
+    "Créateur ajouté. Contacts et public sont déclarés par le marchand.",
+    "Creador añadido. Contactos y público proporcionados por el comerciante.",
+    "Creator aggiunto. Contatti e pubblico forniti dal venditore.",
+    "Creator tilføjet. Kontakt- og målgruppedata er forhandleroplyste.",
+    "Criador adicionado. Contactos e público fornecidos pelo comerciante.",
+    "追加しました。連絡先と視聴者情報は販売者の申告です。",
+    "추가했습니다. 연락처와 고객 정보는 판매자가 제공한 자료입니다."
+  ],
+  "Draft copied. Nothing sent.": [
+    "Entwurf kopiert. Nichts gesendet.",
+    "Brouillon copié. Rien n’a été envoyé.",
+    "Borrador copiado. No se ha enviado nada.",
+    "Bozza copiata. Nessun invio effettuato.",
+    "Udkast kopieret. Intet sendt.",
+    "Rascunho copiado. Nada enviado.",
+    "下書きをコピーしました。送信はしていません。",
+    "초안이 복사되었습니다. 전송된 내용은 없습니다."
+  ],
+  "Draft failed.": [
+    "Entwurf fehlgeschlagen.",
+    "Échec du brouillon.",
+    "Error al crear el borrador.",
+    "Creazione della bozza non riuscita.",
+    "Udkast mislykkedes.",
+    "Falha ao criar rascunho.",
+    "下書きの作成に失敗しました。",
+    "초안 작성에 실패했습니다."
+  ],
+  "Template prepared; no AI call was made. Review before using.": [
+    "Vorlage erstellt, ohne KI-Aufruf. Vor Nutzung prüfen.",
+    "Modèle prêt, sans appel IA. Vérifiez avant utilisation.",
+    "Plantilla lista, sin llamada a IA. Revisa antes de usar.",
+    "Modello pronto, senza chiamata IA. Verifica prima dell’uso.",
+    "Skabelon klar uden AI-kald. Gennemgå før brug.",
+    "Modelo pronto, sem chamada IA. Reveja antes de usar.",
+    "テンプレートを作成。AI未使用です。使用前に確認してください。",
+    "템플릿 준비 완료. AI 호출 없이 생성했습니다. 사용 전 검토하세요."
+  ],
+  "Template prepared; review all placeholders and terms.": [
+    "Vorlage erstellt. Platzhalter und Bedingungen prüfen.",
+    "Modèle prêt. Vérifiez les champs et conditions.",
+    "Plantilla lista. Revisa los campos y condiciones.",
+    "Modello pronto. Verifica segnaposto e condizioni.",
+    "Skabelon klar. Gennemgå felter og vilkår.",
+    "Modelo pronto. Reveja os campos e termos.",
+    "テンプレートの仮入力欄と条件を確認してください。",
+    "템플릿의 자리 표시자와 조건을 검토하세요."
+  ],
+  "AI drafting unavailable. Your existing draft is preserved; use the template option.": [
+    "KI nicht verfügbar. Entwurf erhalten; Vorlage verwenden.",
+    "IA indisponible. Brouillon conservé ; utilisez un modèle.",
+    "IA no disponible. Borrador guardado; usa una plantilla.",
+    "IA non disponibile. Bozza conservata; usa un modello.",
+    "AI utilgængelig. Udkast bevaret; brug skabelon.",
+    "IA indisponível. Rascunho preservado; use um modelo.",
+    "AIが利用できません。既存の下書きは保持されています。テンプレートをお使いください。",
+    "AI를 사용할 수 없습니다. 기존 초안은 유지됩니다. 템플릿을 사용하세요."
+  ],
+  "Stored on this browser for this campaign. No team sharing or connected inbox. Email handoff never marks a message as sent.": [
+    "Nur in diesem Browser gespeichert. Keine Teamfreigabe oder Postfachanbindung. E-Mail-Übergabe gilt nicht als Versand.",
+    "Stocké dans ce navigateur. Sans partage d’équipe ni messagerie connectée. Ouvrir un e-mail ne marque aucun envoi.",
+    "Guardado en este navegador. Sin equipo ni bandeja conectada. Abrir un correo no lo marca como enviado.",
+    "Salvato in questo browser. Nessuna condivisione o casella collegata. Aprire l’e-mail non segna un invio.",
+    "Gemt i denne browser. Ingen teamdeling eller indbakke. Mailoverdragelse markerer ikke som sendt.",
+    "Guardado neste navegador. Sem partilha de equipa ou caixa ligada. Abrir e-mail não marca como enviado.",
+    "このブラウザのみに保存。チーム共有・受信箱接続はありません。メールを開いても送信済みにはなりません。",
+    "이 브라우저에만 저장됩니다. 팀 공유·수신함 연결은 없습니다. 이메일을 열어도 발송됨으로 표시되지 않습니다."
+  ],
+  "No automatic sending, inbox sync or follow-up scheduling. Sending happens only in your email app. Record contact and replies manually. Samples cannot be contacted.": [
+    "Kein automatischer Versand, Postfachabgleich oder Folgetermin. Nur in Ihrer E-Mail-App senden. Kontakte und Antworten manuell erfassen. Beispiele nicht kontaktierbar.",
+    "Aucun envoi, synchronisation ou relance automatique. Envoyez dans votre messagerie. Notez contacts et réponses manuellement. Exemples non contactables.",
+    "Sin envío, sincronización ni seguimiento automático. Envía desde tu correo. Registra contactos y respuestas manualmente. Los ejemplos no admiten contacto.",
+    "Nessun invio, sincronizzazione o follow-up automatico. Invia dalla tua app e registra contatti e risposte manualmente. Esempi non contattabili.",
+    "Ingen automatisk afsendelse, synkronisering eller opfølgning. Send i din mailapp, og registrér kontakter og svar manuelt. Eksempler kan ikke kontaktes.",
+    "Sem envio, sincronização ou seguimento automático. Envie na sua aplicação e registe contactos e respostas manualmente. Exemplos não contactáveis.",
+    "自動送信・受信箱同期・フォロー予約はありません。送信はメールアプリで行い、連絡と返信は手動記録します。サンプルには連絡できません。",
+    "자동 발송·수신함 동기화·후속 연락 예약 기능은 없습니다. 이메일 앱에서 발송하고 연락·답변은 수동 기록하세요. 샘플에는 연락할 수 없습니다."
+  ],
+  "Browser storage is unavailable or its saved format is invalid. Current edits are not being saved; export before leaving.": [
+    "Browserspeicher nicht verfügbar oder ungültig. Änderungen werden nicht gespeichert. Vor Verlassen exportieren.",
+    "Stockage indisponible ou invalide. Modifications non enregistrées : exportez avant de quitter.",
+    "Almacenamiento no disponible o inválido. Los cambios no se guardan: exporta antes de salir.",
+    "Memoria browser non disponibile o non valida. Modifiche non salvate: esporta prima di uscire.",
+    "Browserlager utilgængeligt eller ugyldigt. Ændringer gemmes ikke; eksportér før du forlader siden.",
+    "Armazenamento indisponível ou inválido. Alterações não guardadas: exporte antes de sair.",
+    "ブラウザ保存が無効です。変更は保存されないため、終了前に書き出してください。",
+    "브라우저 저장소를 사용할 수 없거나 형식이 잘못되었습니다. 변경 사항이 저장되지 않으니 종료 전 내보내세요."
+  ],
+  "Checking discovery connection…": [
+    "Suchverbindung wird geprüft…",
+    "Vérification de la recherche…",
+    "Comprobando conexión de búsqueda…",
+    "Verifica della connessione di ricerca…",
+    "Kontrollerer søgeforbindelse…",
+    "A verificar a ligação de pesquisa…",
+    "検索接続を確認中…",
+    "검색 연결 확인 중…"
+  ],
+  "Live discovery is not connected. Research profiles externally and import your shortlist, or try the clearly labeled sample workflow.": [
+    "Live-Suche nicht verbunden. Profile extern recherchieren und importieren oder fiktives Beispiel testen.",
+    "Recherche non connectée. Importez des profils recherchés ailleurs ou essayez l’exemple fictif.",
+    "Búsqueda no conectada. Investiga perfiles externos e impórtalos o prueba el ejemplo ficticio.",
+    "Ricerca non connessa. Importa profili ricercati altrove o prova l’esempio fittizio.",
+    "Livesøgning er ikke tilsluttet. Undersøg profiler eksternt og importér dem, eller prøv det fiktive eksempel.",
+    "Pesquisa não ligada. Importe perfis pesquisados externamente ou experimente o exemplo fictício.",
+    "検索サービス未接続です。外部で調査した候補をインポートするか、架空サンプルをお試しください。",
+    "실시간 검색이 연결되지 않았습니다. 외부 조사한 프로필을 가져오거나 가상 예시를 체험하세요."
+  ],
+  "Live web discovery connected. Results include source snippets; follower counts, fees and audience geography are not verified.": [
+    "Live-Suche verbunden. Quellen enthalten; Followerzahlen, Preise und Zielgruppenregionen ungeprüft.",
+    "Recherche connectée avec extraits sources. Abonnés, tarifs et géographie du public non vérifiés.",
+    "Búsqueda conectada con fuentes. Seguidores, tarifas y ubicación del público sin verificar.",
+    "Ricerca connessa con fonti. Follower, tariffe e località del pubblico non verificati.",
+    "Livesøgning tilsluttet med kildeuddrag. Følgere, priser og målgruppested er ubekræftet.",
+    "Pesquisa ligada com fontes. Seguidores, preços e localização do público não verificados.",
+    "検索接続済み。出典の要約を含みますが、フォロワー数・料金・視聴者の地域は未確認です。",
+    "실시간 검색 연결됨. 출처 요약을 포함하지만 팔로워 수·요금·시청자 지역은 미검증 상태입니다."
+  ],
+  "Search failed.": [
+    "Suche fehlgeschlagen.",
+    "Échec de recherche.",
+    "Error de búsqueda.",
+    "Ricerca non riuscita.",
+    "Søgning mislykkedes.",
+    "Falha na pesquisa.",
+    "検索に失敗しました。",
+    "검색 실패."
+  ],
+  "Search rate limit reached. Retry later.": [
+    "Suchlimit erreicht. Später erneut versuchen.",
+    "Limite de recherche atteinte. Réessayez plus tard.",
+    "Límite de búsqueda alcanzado. Inténtalo más tarde.",
+    "Limite di ricerca raggiunto. Riprova più tardi.",
+    "Søgegrænse nået. Prøv senere.",
+    "Limite de pesquisa atingido. Tente mais tarde.",
+    "検索回数の制限です。後でもう一度お試しください。",
+    "검색 한도에 도달했습니다. 나중에 다시 시도하세요."
+  ],
+  "Search unavailable. Use manual import or research links.": [
+    "Suche nicht verfügbar. Import oder Recherchelinks nutzen.",
+    "Recherche indisponible. Utilisez l’import ou les liens.",
+    "Búsqueda no disponible. Usa importación o enlaces.",
+    "Ricerca non disponibile. Usa importazione o link.",
+    "Søgning utilgængelig. Brug import eller links.",
+    "Pesquisa indisponível. Use importação ou ligações.",
+    "検索できません。インポートまたは調査リンクを使ってください。",
+    "검색을 사용할 수 없습니다. 가져오기 또는 조사 링크를 사용하세요."
+  ],
+  "Select the draft text and copy manually.": [
+    "Entwurf markieren und manuell kopieren.",
+    "Sélectionnez le brouillon et copiez-le.",
+    "Selecciona el borrador y cópialo manualmente.",
+    "Seleziona la bozza e copiala manualmente.",
+    "Markér udkastet, og kopiér manuelt.",
+    "Selecione o rascunho e copie manualmente.",
+    "下書きを選択して手動でコピーしてください。",
+    "초안을 선택하여 직접 복사하세요."
+  ],
+  "Import research, shortlist candidates and prepare outreach within this campaign.": [
+    "Recherche importieren, Kandidaten auswählen und Kontakt vorbereiten.",
+    "Importez les recherches, présélectionnez et préparez les contacts.",
+    "Importa investigaciones, selecciona candidatos y prepara contactos.",
+    "Importa ricerche, seleziona candidati e prepara i contatti.",
+    "Importér research, udvælg kandidater og forbered kontakt.",
+    "Importe pesquisas, selecione candidatos e prepare contactos.",
+    "調査を取り込み、候補を選び、連絡を準備しましょう。",
+    "조사 자료를 가져오고 후보를 선정하여 연락을 준비하세요."
+  ],
+  "e.g. One product demonstration; terms to be agreed": [
+    "Z. B. eine Produktvorführung; Bedingungen offen",
+    "Ex. une démonstration produit ; conditions à convenir",
+    "Ej.: una demostración del producto; condiciones por acordar",
+    "Es. una dimostrazione prodotto; termini da concordare",
+    "Fx én produktdemonstration; vilkår aftales",
+    "Ex.: uma demonstração do produto; termos a acordar",
+    "例：商品紹介動画1本、詳細条件は要相談",
+    "예: 제품 시연 영상 1개, 세부 조건은 협의"
+  ],
+  "Hear from three local perspectives": [
+    "Drei lokale Perspektiven",
+    "Trois points de vue locaux",
+    "Tres perspectivas locales",
+    "Tre prospettive locali",
+    "Tre lokale perspektiver",
+    "Três perspetivas locais",
+    "現地の3つの視点を知る",
+    "현지의 세 가지 관점"
+  ],
+  "Generate campaign copy to test how overseas buyers react before spending ad budget.": [
+    "Reaktionen vor Werbeausgaben mit Kampagnentext testen.",
+    "Testez les réactions avant d’investir en publicité.",
+    "Prueba las reacciones antes de invertir en publicidad.",
+    "Testa le reazioni prima di investire in pubblicità.",
+    "Test reaktioner, før du bruger annoncebudget.",
+    "Teste reações antes de investir em publicidade.",
+    "広告費を使う前に、文案への反応をテスト。",
+    "광고비를 쓰기 전에 문안에 대한 반응을 테스트하세요."
+  ],
+  "Generate campaign copy first…": [
+    "Zuerst Kampagnentext erstellen…",
+    "Créez d’abord le texte…",
+    "Genera primero el texto…",
+    "Genera prima il testo…",
+    "Generér først kampagnetekst…",
+    "Gere primeiro o texto…",
+    "まずキャンペーン文案を生成…",
+    "먼저 캠페인 문안을 생성하세요…"
+  ],
+  "Generate campaign copy or load a demo first": [
+    "Zuerst Text erstellen oder Demo laden",
+    "Créez le texte ou chargez une démo",
+    "Genera el texto o carga una demo",
+    "Genera il testo o carica una demo",
+    "Generér tekst eller indlæs en demo først",
+    "Gere o texto ou carregue uma demo",
+    "文案を生成するかデモを読み込んでください",
+    "문안을 생성하거나 데모를 불러오세요"
+  ],
+  "Ready when your channel copy is ready": [
+    "Bereit, sobald der Kanaltext vorliegt",
+    "Prêt dès que le texte est disponible",
+    "Listo cuando el texto esté preparado",
+    "Pronto quando il testo è disponibile",
+    "Klar når kanalteksten er klar",
+    "Pronto quando o texto estiver pronto",
+    "チャネルの文案ができたら開始できます",
+    "채널 문안이 준비되면 사용할 수 있습니다"
+  ],
+  "Audience feedback ready — click Refine for V2": [
+    "Feedback bereit – zu Version 2 verbessern",
+    "Retours prêts : affinez pour la V2",
+    "Comentarios listos: mejora para crear V2",
+    "Feedback pronto: migliora per creare V2",
+    "Feedback klar – forbedr til V2",
+    "Comentários prontos: melhore para V2",
+    "反応の準備完了。「改善」でV2を作成",
+    "고객 반응 준비 완료 — 개선하여 V2 생성"
+  ],
+  "Fix this critique with Copy Copilot": [
+    "Kritik mit Textassistent bearbeiten",
+    "Corriger avec l’assistant",
+    "Resolver con el asistente",
+    "Risolvi con l’assistente",
+    "Løs kritikken med tekstassistenten",
+    "Resolver com o assistente",
+    "文案アシスタントでこの指摘を改善",
+    "문안 도우미로 이 지적 개선"
+  ],
+  "Generating 3 local consumer perspectives…": [
+    "Drei lokale Verbraucherperspektiven werden simuliert…",
+    "Simulation de trois perspectives locales…",
+    "Simulando tres perspectivas locales…",
+    "Simulazione di tre prospettive locali…",
+    "Simulerer tre lokale forbrugerperspektiver…",
+    "A simular três perspetivas locais…",
+    "現地消費者の3つの視点を生成中…",
+    "현지 소비자 세 관점 생성 중…"
+  ],
+  "Interviewing local personas…": [
+    "Lokale Personas werden befragt…",
+    "Interrogation de profils simulés…",
+    "Entrevistando perfiles simulados…",
+    "Intervista ai profili simulati…",
+    "Interviewer lokale personaer…",
+    "A entrevistar perfis simulados…",
+    "現地ペルソナにインタビュー中…",
+    "현지 페르소나 인터뷰 중…"
+  ],
+  "Running virtual overseas focus group…": [
+    "Virtuelle Fokusgruppe läuft…",
+    "Groupe de discussion virtuel en cours…",
+    "Grupo focal virtual en curso…",
+    "Focus group virtuale in corso…",
+    "Virtuel fokusgruppe kører…",
+    "Grupo focal virtual em curso…",
+    "海外の仮想フォーカスグループを実行中…",
+    "해외 가상 포커스 그룹 실행 중…"
+  ],
+  "Virtual test failed. Run it again.": [
+    "Virtueller Test fehlgeschlagen. Erneut starten.",
+    "Test virtuel échoué. Relancez-le.",
+    "Prueba virtual fallida. Repítela.",
+    "Test virtuale non riuscito. Riprova.",
+    "Virtuel test mislykkedes. Prøv igen.",
+    "Teste virtual falhou. Repita.",
+    "仮想テストに失敗しました。再実行してください。",
+    "가상 테스트 실패. 다시 실행하세요."
+  ],
+  "Refining campaign assets…": [
+    "Kampagnenmaterial wird verbessert…",
+    "Amélioration des supports…",
+    "Mejorando materiales…",
+    "Miglioramento dei materiali…",
+    "Forbedrer kampagnematerialer…",
+    "A melhorar os materiais…",
+    "キャンペーン素材を改善中…",
+    "캠페인 자료 개선 중…"
+  ],
+  "Refining into Version 2…": [
+    "Version 2 wird erstellt…",
+    "Création de la version 2…",
+    "Creando la versión 2…",
+    "Creazione della versione 2…",
+    "Opretter version 2…",
+    "A criar a versão 2…",
+    "バージョン2に改善中…",
+    "버전 2로 개선 중…"
+  ],
+  "Refinement failed. Try again.": [
+    "Verbesserung fehlgeschlagen. Erneut versuchen.",
+    "Amélioration échouée. Réessayez.",
+    "Error al mejorar. Inténtalo de nuevo.",
+    "Miglioramento non riuscito. Riprova.",
+    "Forbedring mislykkedes. Prøv igen.",
+    "Falha ao melhorar. Tente novamente.",
+    "改善に失敗しました。再試行してください。",
+    "개선 실패. 다시 시도하세요."
+  ],
+  "Version 1 preserved — click Refine to retry.": [
+    "Version 1 erhalten – Verbesserung erneut starten.",
+    "Version 1 conservée : relancez l’amélioration.",
+    "Versión 1 conservada: vuelve a mejorar.",
+    "Versione 1 conservata: riprova il miglioramento.",
+    "Version 1 bevaret – prøv forbedring igen.",
+    "Versão 1 preservada: tente melhorar novamente.",
+    "バージョン1は保持されています。「改善」で再試行。",
+    "버전 1은 유지됩니다. 개선을 다시 시도하세요."
+  ],
+  "Start localization to compare literal translations with market-ready copy.": [
+    "Lokalisieren, um Originalübersetzung und Markttext zu vergleichen.",
+    "Lancez la localisation pour comparer les textes.",
+    "Inicia la localización para comparar las versiones.",
+    "Avvia la localizzazione per confrontare i testi.",
+    "Start lokalisering for at sammenligne tekster.",
+    "Inicie a localização para comparar os textos.",
+    "ローカライズして直訳と市場向け文案を比較。",
+    "현지화하여 직역과 시장 맞춤 문안을 비교하세요."
+  ],
+  "Channel-specific content will appear here after localization.": [
+    "Hier erscheint nach der Lokalisierung der Kanaltext.",
+    "Le contenu du canal apparaîtra après localisation.",
+    "El contenido del canal aparecerá tras la localización.",
+    "Il contenuto del canale apparirà dopo la localizzazione.",
+    "Kanalindhold vises her efter lokalisering.",
+    "O conteúdo do canal aparecerá após localização.",
+    "ローカライズ後にチャネル別コンテンツが表示されます。",
+    "현지화 후 채널별 콘텐츠가 표시됩니다."
+  ],
+  "Channel generation was paused after brief edits. Open Product Brief and click Re-localize.": [
+    "Generierung nach Änderungen pausiert. Briefing öffnen und neu lokalisieren.",
+    "Génération suspendue après modification. Ouvrez le brief et relocalisez.",
+    "Generación pausada tras cambios. Abre el brief y vuelve a localizar.",
+    "Generazione sospesa dopo modifiche. Apri il brief e rilocalizza.",
+    "Generering sat på pause efter ændringer. Åbn brief og lokalisér igen.",
+    "Geração pausada após alterações. Abra o brief e localize novamente.",
+    "概要変更により生成を中断しました。商品概要を開き再実行してください。",
+    "개요 변경으로 생성이 중단되었습니다. 제품 개요에서 다시 현지화하세요."
+  ],
+  "This channel was not selected. Open Product Brief, select it and click Re-localize.": [
+    "Kanal nicht gewählt. Im Briefing auswählen und neu lokalisieren.",
+    "Canal non sélectionné. Choisissez-le dans le brief et relocalisez.",
+    "Canal no seleccionado. Elígelo en el brief y vuelve a localizar.",
+    "Canale non selezionato. Sceglilo nel brief e rilocalizza.",
+    "Kanalen er ikke valgt. Vælg den i brief og lokalisér igen.",
+    "Canal não selecionado. Escolha-o no brief e localize novamente.",
+    "このチャネルは未選択です。商品概要で選択して再実行してください。",
+    "선택되지 않은 채널입니다. 제품 개요에서 선택하고 다시 현지화하세요."
+  ],
+  "Reference sample for an unselected channel": [
+    "Beispiel für nicht gewählten Kanal",
+    "Exemple pour un canal non sélectionné",
+    "Ejemplo de canal no seleccionado",
+    "Esempio per un canale non selezionato",
+    "Eksempel til en ikke valgt kanal",
+    "Exemplo de canal não selecionado",
+    "未選択チャネルの参考例",
+    "미선택 채널의 참고 예시"
+  ],
+  "Cover layout · No video generated": [
+    "Coverlayout · Kein Video erstellt",
+    "Couverture · Aucune vidéo générée",
+    "Portada · No se ha generado vídeo",
+    "Copertina · Nessun video generato",
+    "Coverlayout · Ingen video genereret",
+    "Capa · Nenhum vídeo gerado",
+    "カバーレイアウト・動画は未生成",
+    "표지 레이아웃 · 영상 생성 안 됨"
+  ],
+  "Representative layout, not a published post. Your product image and draft update here as you edit. Actual platform rendering may differ.": [
+    "Layoutvorschau, kein veröffentlichter Beitrag. Bild und Text werden live aktualisiert; Plattformdarstellung kann abweichen.",
+    "Aperçu non publié. Image et texte se mettent à jour ; le rendu réel peut différer.",
+    "Vista previa, no publicación real. Imagen y texto se actualizan; el resultado en la plataforma puede variar.",
+    "Anteprima, non pubblicazione reale. Immagine e testo si aggiornano; la piattaforma può mostrare diversamente.",
+    "Layoutvisning, ikke et offentliggjort opslag. Billede og tekst opdateres; platformen kan vise anderledes.",
+    "Pré-visualização, não publicação real. Imagem e texto atualizam-se; a plataforma pode mostrar de forma diferente.",
+    "未公開のレイアウト例です。編集に応じて画像と文案が更新されます。実際の表示とは異なる場合があります。",
+    "게시된 콘텐츠가 아닌 레이아웃 예시입니다. 편집에 따라 이미지·문안이 갱신되며 실제 플랫폼 표시와 다를 수 있습니다."
+  ],
+  "Script is shown as an expanded caption reference; no video or audio is generated.": [
+    "Skript als Textreferenz; kein Video oder Audio erstellt.",
+    "Script affiché comme référence ; aucune vidéo ni audio généré.",
+    "Guion como referencia textual; no se genera vídeo ni audio.",
+    "Copione come riferimento testuale; nessun video o audio generato.",
+    "Manuskript som tekstreference; ingen video eller lyd genereret.",
+    "Guião como referência textual; nenhum vídeo ou áudio gerado.",
+    "台本は参考テキストとして表示されます。動画・音声は生成していません。",
+    "대본은 참고 텍스트로 표시됩니다. 영상·음성은 생성되지 않습니다."
+  ],
+  "Your photo is shown as uploaded. Review the visual adaptation guidance before publishing.": [
+    "Ihr Originalfoto wird gezeigt. Vor Veröffentlichung visuelle Hinweise prüfen.",
+    "Photo d’origine affichée. Vérifiez les conseils visuels avant publication.",
+    "Se muestra tu foto original. Revisa la adaptación visual antes de publicar.",
+    "Foto originale mostrata. Verifica i consigli visivi prima di pubblicare.",
+    "Dit oprindelige foto vises. Gennemgå billedråd før publicering.",
+    "Foto original apresentada. Reveja as orientações visuais antes de publicar.",
+    "アップロードした写真を表示しています。公開前に視覚適応の提案を確認してください。",
+    "업로드한 원본 사진이 표시됩니다. 게시 전 시각적 현지화 안내를 검토하세요."
+  ],
+  "Showing: Clean DTC Shot (Compare Source)": [
+    "Bereinigtes DTC-Bild (Original vergleichen)",
+    "Visuel DTC épuré (comparer l’original)",
+    "Imagen DTC limpia (comparar original)",
+    "Immagine DTC pulita (confronta originale)",
+    "Rent DTC-billede (sammenlign original)",
+    "Imagem DTC limpa (comparar original)",
+    "表示：DTC商品画像（原本と比較）",
+    "표시: 깔끔한 DTC 이미지(원본 비교)"
+  ],
+  "Showing: Original CN Poster (Switch Clean)": [
+    "Originalposter (bereinigtes Bild zeigen)",
+    "Affiche originale (voir le visuel épuré)",
+    "Cartel original (ver imagen limpia)",
+    "Poster originale (mostra immagine pulita)",
+    "Originalplakat (vis rent billede)",
+    "Cartaz original (ver imagem limpa)",
+    "表示：元の中国語ポスター（商品画像に切替）",
+    "표시: 원본 중국어 포스터(정리된 이미지로 전환)"
+  ],
+  "Add or enable a product image first": [
+    "Zuerst ein Produktbild hinzufügen",
+    "Ajoutez d’abord une image produit",
+    "Añade primero una imagen del producto",
+    "Aggiungi prima un’immagine prodotto",
+    "Tilføj først et produktbillede",
+    "Adicione primeiro uma imagem do produto",
+    "まず商品画像を追加してください",
+    "먼저 제품 이미지를 추가하세요"
+  ],
+  "Upload a clean product image to export PNG": [
+    "Sauberes Produktbild für PNG-Export hochladen",
+    "Importez une image épurée pour exporter en PNG",
+    "Sube una imagen limpia para exportar PNG",
+    "Carica un’immagine pulita per esportare PNG",
+    "Upload et rent produktbillede til PNG-eksport",
+    "Carregue uma imagem limpa para exportar PNG",
+    "PNG書き出し用の商品画像を追加してください",
+    "PNG 내보내기를 위해 제품 이미지를 추가하세요"
+  ],
+  "Load a demo or run localization first, then refine tone, length, or angle with one-click diff apply.": [
+    "Zuerst Demo laden oder lokalisieren. Danach Ton, Länge und Ausrichtung verbessern.",
+    "Chargez une démo ou localisez, puis ajustez le ton, la longueur et l’angle.",
+    "Carga una demo o localiza; después ajusta tono, longitud y enfoque.",
+    "Carica una demo o localizza, poi modifica tono, lunghezza e approccio.",
+    "Indlæs demo eller lokalisér først; tilpas derefter tone, længde og vinkel.",
+    "Carregue uma demo ou localize; depois ajuste tom, extensão e abordagem.",
+    "デモまたはローカライズ後に、トーン・長さ・切り口を改善できます。",
+    "데모를 불러오거나 현지화한 뒤 어조·길이·관점을 개선하세요."
+  ],
+  "Edits stay in this session; refresh clears your work. Export to keep a copy.": [
+    "Änderungen gelten nur in dieser Sitzung. Neuladen löscht sie; zum Behalten exportieren.",
+    "Modifications limitées à cette session. Actualiser les efface ; exportez pour conserver.",
+    "Los cambios duran esta sesión. Recargar los borra; exporta para conservarlos.",
+    "Modifiche solo per questa sessione. Ricaricare le cancella; esporta per conservarle.",
+    "Ændringer gemmes kun i sessionen. Genindlæsning rydder dem; eksportér en kopi.",
+    "Alterações apenas nesta sessão. Recarregar apaga-as; exporte para guardar.",
+    "編集内容はこのセッション限りです。再読み込みで消えるため、保存するには書き出してください。",
+    "편집은 현재 세션에만 유지됩니다. 새로고침하면 사라지므로 내보내어 보관하세요."
+  ],
+  "Could not generate copy suggestion. Please retry.": [
+    "Textvorschlag fehlgeschlagen. Erneut versuchen.",
+    "Suggestion impossible. Réessayez.",
+    "No se pudo generar una sugerencia. Reintenta.",
+    "Impossibile generare un suggerimento. Riprova.",
+    "Kunne ikke generere forslag. Prøv igen.",
+    "Não foi possível gerar sugestão. Tente novamente.",
+    "文案の提案を生成できません。再試行してください。",
+    "문안 제안을 생성할 수 없습니다. 다시 시도하세요."
+  ],
+  "Proposal discarded. Your draft was unchanged.": [
+    "Vorschlag verworfen. Entwurf unverändert.",
+    "Suggestion ignorée. Brouillon inchangé.",
+    "Propuesta descartada. Borrador sin cambios.",
+    "Proposta scartata. Bozza invariata.",
+    "Forslag kasseret. Udkast uændret.",
+    "Proposta descartada. Rascunho inalterado.",
+    "提案を破棄しました。下書きは変更されていません。",
+    "제안을 취소했습니다. 초안은 변경되지 않았습니다."
+  ],
+  "Copy or channel changed — regenerate to apply": [
+    "Text oder Kanal geändert – neu generieren",
+    "Texte ou canal modifié : régénérez",
+    "Texto o canal cambiado: vuelve a generar",
+    "Testo o canale modificato: rigenera",
+    "Tekst eller kanal ændret – generér igen",
+    "Texto ou canal alterado: gere novamente",
+    "文案またはチャネルが変更されました。再生成してください",
+    "문안 또는 채널 변경됨 — 다시 생성하세요"
+  ],
+  "Copy updated — re-run to compare": [
+    "Text aktualisiert – zum Vergleich erneut testen",
+    "Texte modifié : relancez la comparaison",
+    "Texto actualizado: repite para comparar",
+    "Testo aggiornato: ripeti per confrontare",
+    "Tekst opdateret – gentag for at sammenligne",
+    "Texto atualizado: repita para comparar",
+    "文案が更新されました。比較するには再実行",
+    "문안 갱신됨 — 비교하려면 다시 실행하세요"
+  ],
+  "Duplicate request ignored. Please retry.": [
+    "Doppelte Anfrage ignoriert. Erneut versuchen.",
+    "Requête répétée ignorée. Réessayez.",
+    "Solicitud duplicada ignorada. Reintenta.",
+    "Richiesta duplicata ignorata. Riprova.",
+    "Gentaget anmodning ignoreret. Prøv igen.",
+    "Pedido repetido ignorado. Tente novamente.",
+    "重複リクエストを無視しました。再試行してください。",
+    "중복 요청을 무시했습니다. 다시 시도하세요."
+  ],
+  "Request timed out. Please retry.": [
+    "Zeitüberschreitung. Erneut versuchen.",
+    "Délai dépassé. Réessayez.",
+    "Tiempo de espera agotado. Reintenta.",
+    "Tempo scaduto. Riprova.",
+    "Tidsgrænse overskredet. Prøv igen.",
+    "Tempo esgotado. Tente novamente.",
+    "タイムアウトしました。再試行してください。",
+    "시간이 초과되었습니다. 다시 시도하세요."
+  ],
+  "Network error while contacting server. Check connection and retry.": [
+    "Netzwerkfehler. Verbindung prüfen und erneut versuchen.",
+    "Erreur réseau. Vérifiez la connexion et réessayez.",
+    "Error de red. Comprueba la conexión y reintenta.",
+    "Errore di rete. Controlla la connessione e riprova.",
+    "Netværksfejl. Kontrollér forbindelsen og prøv igen.",
+    "Erro de rede. Verifique a ligação e tente novamente.",
+    "通信エラーです。接続を確認して再試行してください。",
+    "네트워크 오류입니다. 연결을 확인하고 다시 시도하세요."
+  ],
+  "Rate limit reached. Please retry shortly.": [
+    "Anfragelimit erreicht. Kurz warten.",
+    "Limite atteinte. Réessayez bientôt.",
+    "Límite alcanzado. Espera un momento.",
+    "Limite raggiunto. Attendi un momento.",
+    "Grænse nået. Prøv om lidt.",
+    "Limite atingido. Aguarde um momento.",
+    "制限に達しました。少し待って再試行してください。",
+    "요청 한도에 도달했습니다. 잠시 후 다시 시도하세요."
+  ],
+  "Localization failed. Try starting it again.": [
+    "Lokalisierung fehlgeschlagen. Erneut starten.",
+    "Localisation échouée. Relancez-la.",
+    "Localización fallida. Reiníciala.",
+    "Localizzazione non riuscita. Riavvia.",
+    "Lokalisering mislykkedes. Start igen.",
+    "Localização falhou. Reinicie.",
+    "ローカライズに失敗しました。再実行してください。",
+    "현지화에 실패했습니다. 다시 시작하세요."
+  ],
+  "Check GetRun API key permissions.": [
+    "GetRun-API-Berechtigungen prüfen.",
+    "Vérifiez les droits de la clé API GetRun.",
+    "Comprueba los permisos de la clave API GetRun.",
+    "Verifica i permessi della chiave API GetRun.",
+    "Kontrollér GetRun API-nøglens tilladelser.",
+    "Verifique as permissões da chave API GetRun.",
+    "GetRun APIキーの権限を確認してください。",
+    "GetRun API 키 권한을 확인하세요."
+  ],
+  "Check GetRun model configuration in .env.local.": [
+    "GetRun-Modell in .env.local prüfen.",
+    "Vérifiez le modèle GetRun dans .env.local.",
+    "Comprueba el modelo GetRun en .env.local.",
+    "Verifica il modello GetRun in .env.local.",
+    "Kontrollér GetRun-modellen i .env.local.",
+    "Verifique o modelo GetRun em .env.local.",
+    ".env.localのGetRunモデル設定を確認してください。",
+    ".env.local의 GetRun 모델 설정을 확인하세요."
+  ],
+  "GetRun rate limit or quota reached.": [
+    "GetRun-Limit oder Kontingent erreicht.",
+    "Limite ou quota GetRun atteint.",
+    "Límite o cuota de GetRun alcanzado.",
+    "Limite o quota GetRun raggiunta.",
+    "GetRun-grænse eller kvote nået.",
+    "Limite ou quota GetRun atingido.",
+    "GetRunの回数・利用枠の制限です。",
+    "GetRun 요청 또는 할당량 한도에 도달했습니다."
+  ],
+  "GetRun response timed out.": [
+    "GetRun-Zeitüberschreitung.",
+    "Délai GetRun dépassé.",
+    "Tiempo de GetRun agotado.",
+    "Tempo GetRun scaduto.",
+    "GetRun-tidsgrænse overskredet.",
+    "Tempo GetRun esgotado.",
+    "GetRunがタイムアウトしました。",
+    "GetRun 응답 시간이 초과되었습니다."
+  ],
+  "GetRun returned an unexpected format.": [
+    "Unerwartetes GetRun-Format.",
+    "Format GetRun inattendu.",
+    "Formato GetRun inesperado.",
+    "Formato GetRun inatteso.",
+    "Uventet GetRun-format.",
+    "Formato GetRun inesperado.",
+    "GetRunの応答形式が不正です。",
+    "GetRun 응답 형식이 올바르지 않습니다."
+  ],
+  "GetRun live request did not complete.": [
+    "GetRun-Anfrage unvollständig.",
+    "Requête GetRun inachevée.",
+    "Solicitud GetRun incompleta.",
+    "Richiesta GetRun incompleta.",
+    "GetRun-anmodning blev ikke fuldført.",
+    "Pedido GetRun incompleto.",
+    "GetRunのリクエストが完了しませんでした。",
+    "GetRun 요청이 완료되지 않았습니다."
+  ],
+  "GetRun copy contained unsupported product or market compliance claims.": [
+    "Unbelegte Produkt- oder Konformitätsangaben blockiert.",
+    "Allégations produit ou conformité non étayées bloquées.",
+    "Afirmaciones de producto o conformidad sin respaldo bloqueadas.",
+    "Dichiarazioni prodotto o conformità non documentate bloccate.",
+    "Udokumenterede produkt- eller regelpåstande blokeret.",
+    "Alegações de produto ou conformidade sem fundamento bloqueadas.",
+    "根拠のない商品・適合性の主張を検出してブロックしました。",
+    "근거 없는 제품 또는 규정 준수 주장을 차단했습니다."
+  ],
+  "Showing fallback copy.": [
+    "Ersatztext wird angezeigt.",
+    "Texte de secours affiché.",
+    "Mostrando texto alternativo.",
+    "Testo alternativo visualizzato.",
+    "Viser reservetekst.",
+    "A mostrar texto alternativo.",
+    "代替文案を表示しています。",
+    "대체 문안을 표시합니다."
+  ],
+  "Instant preset simulation mode active.": [
+    "Sofortiger Demo-Modus aktiv.",
+    "Simulation prédéfinie active.",
+    "Simulación predefinida activa.",
+    "Simulazione predefinita attiva.",
+    "Forudindstillet simulation aktiv.",
+    "Simulação predefinida ativa.",
+    "即時デモモードです。",
+    "즉시 사전 설정 시뮬레이션 모드 활성화."
+  ],
+  "Skip wait & show instant preset": [
+    "Warten überspringen und Demo zeigen",
+    "Passer l’attente et afficher la démo",
+    "Omitir espera y mostrar demo",
+    "Salta l’attesa e mostra la demo",
+    "Spring ventetid over og vis demo",
+    "Ignorar espera e mostrar demo",
+    "待機をスキップしてデモ表示",
+    "대기 건너뛰고 데모 표시"
+  ],
+  "Click to switch between GetRun Live AI and Instant Simulation": [
+    "Zwischen Live-KI und Demo wechseln",
+    "Basculer entre IA en direct et simulation",
+    "Alternar entre IA en vivo y simulación",
+    "Passa tra IA in tempo reale e simulazione",
+    "Skift mellem live-AI og simulation",
+    "Alternar entre IA em direto e simulação",
+    "ライブAIと即時シミュレーションを切り替え",
+    "실시간 AI와 즉시 시뮬레이션 전환"
+  ],
+  "Add GETRUN_API_KEY in .env.local to enable live mode": [
+    "GETRUN_API_KEY in .env.local für Live-Modus eintragen",
+    "Ajoutez GETRUN_API_KEY à .env.local pour activer l’IA",
+    "Añade GETRUN_API_KEY a .env.local para activar IA",
+    "Aggiungi GETRUN_API_KEY in .env.local per attivare l’IA",
+    "Tilføj GETRUN_API_KEY i .env.local for live-AI",
+    "Adicione GETRUN_API_KEY a .env.local para ativar IA",
+    ".env.localにGETRUN_API_KEYを設定してライブモードを有効化",
+    ".env.local에 GETRUN_API_KEY를 설정하여 실시간 모드 활성화"
+  ],
+  "Demo workspace · Product analysis, cultural diagnostics and audience feedback are simulated. Live copy is available when configured.": [
+    "Demo: Produktanalyse, Kulturprüfung und Feedback simuliert. Live-Texte nach Einrichtung.",
+    "Démo : analyses et retours simulés. Textes IA disponibles après configuration.",
+    "Demo: análisis y comentarios simulados. IA en vivo disponible al configurar.",
+    "Demo: analisi e feedback simulati. IA in tempo reale dopo configurazione.",
+    "Demo: analyser og feedback er simulerede. Live-tekst kræver opsætning.",
+    "Demo: análises e comentários simulados. IA em direto após configuração.",
+    "デモでは商品分析・文化診断・反応をシミュレーションします。設定後にライブAI文案を利用可能。",
+    "데모의 제품 분석·문화 진단·고객 반응은 모의 데이터입니다. 설정 후 실시간 AI 문안을 사용할 수 있습니다."
+  ],
+  "AI cross-cultural editorial audit. Legal review remains separate.": [
+    "KI-Kulturprüfung. Rechtliche Prüfung separat.",
+    "Analyse culturelle IA. Examen juridique séparé.",
+    "Revisión cultural con IA. Revisión legal por separado.",
+    "Analisi culturale IA. Revisione legale separata.",
+    "AI-kulturgennemgang. Juridisk vurdering er separat.",
+    "Análise cultural IA. Revisão jurídica separada.",
+    "AIによる異文化表現の確認です。法務審査とは別です。",
+    "AI 문화 간 편집 검토입니다. 법률 검토는 별도입니다."
+  ],
+  "Run localization to review claims, cultural taboos, visual fit, and units.": [
+    "Lokalisieren für Prüfung von Aussagen, Tabus, Bildern und Einheiten.",
+    "Localisez pour examiner allégations, tabous, visuels et unités.",
+    "Localiza para revisar afirmaciones, tabúes, imágenes y unidades.",
+    "Localizza per verificare dichiarazioni, tabù, immagini e unità.",
+    "Lokalisér for at gennemgå påstande, tabuer, billeder og enheder.",
+    "Localize para rever alegações, tabus, imagens e unidades.",
+    "ローカライズして主張・文化的禁忌・画像・単位を確認。",
+    "현지화하여 주장·문화 금기·이미지·단위를 검토하세요."
+  ],
+  "Campaign assets & cultural tips ready": [
+    "Material und Kulturhinweise bereit",
+    "Supports et conseils culturels prêts",
+    "Materiales y consejos culturales listos",
+    "Materiali e consigli culturali pronti",
+    "Materialer og kulturtips klar",
+    "Materiais e dicas culturais prontos",
+    "素材と文化的なヒントの準備完了",
+    "자료 및 문화 팁 준비 완료"
+  ],
+  "Diagnosing & reframing…": [
+    "Diagnose und Neuformulierung…",
+    "Diagnostic et reformulation…",
+    "Diagnóstico y reformulación…",
+    "Diagnosi e riformulazione…",
+    "Diagnosticerer og omformulerer…",
+    "Diagnóstico e reformulação…",
+    "診断・リフレーミング中…",
+    "진단 및 재구성 중…"
+  ],
+  "Diagnosing cultural risks & reframing selling points…": [
+    "Kulturrisiken prüfen und Verkaufsargumente anpassen…",
+    "Analyse des risques et adaptation des arguments…",
+    "Analizando riesgos y adaptando argumentos…",
+    "Analisi dei rischi e adattamento dei punti di forza…",
+    "Analyserer risici og tilpasser salgsargumenter…",
+    "A analisar riscos e adaptar argumentos…",
+    "文化的リスクを診断し、訴求点を再構成中…",
+    "문화적 위험 진단 및 판매 포인트 재구성 중…"
+  ],
+  "Scanning cultural taboos & compliance claims…": [
+    "Kulturelle Tabus und Konformitätsangaben prüfen…",
+    "Analyse des tabous et de la conformité…",
+    "Analizando tabúes y conformidad…",
+    "Analisi di tabù e conformità…",
+    "Undersøger tabuer og regelpåstande…",
+    "A analisar tabus e conformidade…",
+    "文化的禁忌と適合性の主張を確認中…",
+    "문화 금기 및 규정 준수 주장 검토 중…"
+  ],
+  "Generating channel copy…": [
+    "Kanaltexte werden erstellt…",
+    "Génération des textes par canal…",
+    "Generando textos por canal…",
+    "Generazione dei testi per canale…",
+    "Genererer kanaltekst…",
+    "A gerar textos por canal…",
+    "チャネル別文案を生成中…",
+    "채널별 문안 생성 중…"
+  ],
+  "Diagnostics ready! Generating native channel copy via GetRun…": [
+    "Diagnose fertig. GetRun erstellt Kanaltexte…",
+    "Diagnostic prêt. GetRun génère les textes…",
+    "Diagnóstico listo. GetRun genera los textos…",
+    "Diagnosi pronta. GetRun genera i testi…",
+    "Diagnose klar. GetRun genererer tekst…",
+    "Diagnóstico pronto. GetRun gera os textos…",
+    "診断完了。GetRunがチャネル別文案を生成中…",
+    "진단 완료. GetRun에서 채널별 문안 생성 중…"
+  ],
+  "Preparing channel assets…": [
+    "Kanalmaterial wird vorbereitet…",
+    "Préparation des supports…",
+    "Preparando materiales…",
+    "Preparazione dei materiali…",
+    "Forbereder kanalmaterialer…",
+    "A preparar materiais…",
+    "チャネル素材を準備中…",
+    "채널 자료 준비 중…"
+  ],
+  "Step 1/2 · Diagnosing cultural landmines & reframing points…": [
+    "Schritt 1/2 · Kulturprüfung und Neuformulierung…",
+    "Étape 1/2 · Diagnostic et reformulation…",
+    "Paso 1/2 · Diagnóstico y reformulación…",
+    "Fase 1/2 · Diagnosi e riformulazione…",
+    "Trin 1/2 · Diagnose og omformulering…",
+    "Passo 1/2 · Diagnóstico e reformulação…",
+    "ステップ1/2・文化的リスクの診断と再構成…",
+    "1/2단계 · 문화적 위험 진단 및 재구성…"
+  ],
+  "Step 2/2 · Diagnostics ready, generating channel copy…": [
+    "Schritt 2/2 · Diagnose fertig, Texte werden erstellt…",
+    "Étape 2/2 · Diagnostic prêt, création des textes…",
+    "Paso 2/2 · Diagnóstico listo, generando textos…",
+    "Fase 2/2 · Diagnosi pronta, generazione testi…",
+    "Trin 2/2 · Diagnose klar, genererer tekst…",
+    "Passo 2/2 · Diagnóstico pronto, a gerar textos…",
+    "ステップ2/2・診断完了、文案生成中…",
+    "2/2단계 · 진단 완료, 문안 생성 중…"
+  ],
+  "Zhihu Seller Cases": [
+    "Zhihu-Verkäuferfälle",
+    "Cas vendeurs Zhihu",
+    "Casos de vendedores de Zhihu",
+    "Casi venditori Zhihu",
+    "Zhihu-forhandlercases",
+    "Casos de vendedores Zhihu",
+    "Zhihuの販売者事例",
+    "Zhihu 판매자 사례"
+  ],
+  "Zhihu seller references": [
+    "Zhihu-Verkäuferquellen",
+    "Références vendeurs Zhihu",
+    "Referencias de vendedores Zhihu",
+    "Fonti dei venditori Zhihu",
+    "Zhihu-forhandlerreferencer",
+    "Referências de vendedores Zhihu",
+    "Zhihuの販売者に関する出典",
+    "Zhihu 판매자 참고 자료"
+  ],
+  "Zhihu seller cases standby": [
+    "Warte auf Zhihu-Fälle",
+    "En attente de cas Zhihu",
+    "Esperando casos de Zhihu",
+    "In attesa di casi Zhihu",
+    "Afventer Zhihu-cases",
+    "A aguardar casos Zhihu",
+    "Zhihu事例を待機中",
+    "Zhihu 사례 대기 중"
+  ],
+  "Zhihu search topics": [
+    "Zhihu-Suchthemen",
+    "Thèmes de recherche Zhihu",
+    "Temas de búsqueda Zhihu",
+    "Temi di ricerca Zhihu",
+    "Zhihu-søgeemner",
+    "Temas de pesquisa Zhihu",
+    "Zhihuの検索テーマ",
+    "Zhihu 검색 주제"
+  ],
+  "Search on Zhihu ↗": [
+    "Auf Zhihu suchen ↗",
+    "Rechercher sur Zhihu ↗",
+    "Buscar en Zhihu ↗",
+    "Cerca su Zhihu ↗",
+    "Søg på Zhihu ↗",
+    "Pesquisar no Zhihu ↗",
+    "Zhihuで検索 ↗",
+    "Zhihu에서 검색 ↗"
+  ],
+  "Zhihu OpenAPI · Live": [
+    "Zhihu OpenAPI · Live",
+    "Zhihu OpenAPI · En direct",
+    "Zhihu OpenAPI · En vivo",
+    "Zhihu OpenAPI · In tempo reale",
+    "Zhihu OpenAPI · Live",
+    "Zhihu OpenAPI · Em direto",
+    "Zhihu OpenAPI・ライブ",
+    "Zhihu OpenAPI · 실시간"
+  ],
+  "Built-in guide": [
+    "Integrierter Leitfaden",
+    "Guide intégré",
+    "Guía integrada",
+    "Guida integrata",
+    "Indbygget vejledning",
+    "Guia integrado",
+    "内蔵ガイド",
+    "내장 가이드"
+  ],
+  "API offline · Built-in guide": [
+    "API offline · Integrierter Leitfaden",
+    "API hors ligne · Guide intégré",
+    "API sin conexión · Guía integrada",
+    "API offline · Guida integrata",
+    "API offline · Indbygget vejledning",
+    "API offline · Guia integrado",
+    "APIオフライン・内蔵ガイド",
+    "API 오프라인 · 내장 가이드"
+  ],
+  "Invalid key · Built-in guide": [
+    "Ungültiger Schlüssel · Integrierter Leitfaden",
+    "Clé invalide · Guide intégré",
+    "Clave inválida · Guía integrada",
+    "Chiave non valida · Guida integrata",
+    "Ugyldig nøgle · Indbygget vejledning",
+    "Chave inválida · Guia integrado",
+    "キーが無効・内蔵ガイド",
+    "유효하지 않은 키 · 내장 가이드"
+  ],
+  "Not configured · Built-in guide": [
+    "Nicht konfiguriert · Integrierter Leitfaden",
+    "Non configuré · Guide intégré",
+    "Sin configurar · Guía integrada",
+    "Non configurato · Guida integrata",
+    "Ikke konfigureret · Indbygget vejledning",
+    "Não configurado · Guia integrado",
+    "未設定・内蔵ガイド",
+    "미설정 · 내장 가이드"
+  ],
+  "No exact match · Built-in guide": [
+    "Kein Treffer · Integrierter Leitfaden",
+    "Aucun résultat exact · Guide intégré",
+    "Sin coincidencia exacta · Guía integrada",
+    "Nessuna corrispondenza · Guida integrata",
+    "Intet præcist match · Indbygget vejledning",
+    "Sem correspondência exata · Guia integrado",
+    "一致する結果なし・内蔵ガイド",
+    "정확한 결과 없음 · 내장 가이드"
+  ],
+  "Quota or rate limited · Built-in guide": [
+    "Kontingent begrenzt · Integrierter Leitfaden",
+    "Quota atteint · Guide intégré",
+    "Cuota agotada · Guía integrada",
+    "Quota raggiunta · Guida integrata",
+    "Kvote nået · Indbygget vejledning",
+    "Quota atingida · Guia integrado",
+    "利用制限・内蔵ガイド",
+    "할당량 제한 · 내장 가이드"
+  ],
+  "Diagnose a brief to pull real Zhihu cross-border seller discussions & compliance takeaways.": [
+    "Briefing prüfen für echte Zhihu-Verkäuferdiskussionen und Konformitätshinweise.",
+    "Analysez le brief pour trouver des échanges réels de vendeurs Zhihu.",
+    "Analiza el brief para encontrar debates reales de vendedores de Zhihu.",
+    "Analizza il brief per trovare discussioni reali dei venditori Zhihu.",
+    "Analysér brief for at finde ægte Zhihu-forhandlerdiskussioner.",
+    "Analise o brief para encontrar discussões reais de vendedores Zhihu.",
+    "商品概要を診断し、Zhihuの実際の越境販売者の議論を検索。",
+    "개요를 진단하여 Zhihu의 실제 해외 판매자 토론과 규정 관련 요점을 찾으세요."
+  ],
+  "Searching Zhihu Open Platform for seller posts…": [
+    "Zhihu wird nach Verkäuferbeiträgen durchsucht…",
+    "Recherche de publications de vendeurs Zhihu…",
+    "Buscando publicaciones de vendedores en Zhihu…",
+    "Ricerca di post dei venditori Zhihu…",
+    "Søger efter Zhihu-forhandleropslag…",
+    "A pesquisar publicações de vendedores Zhihu…",
+    "Zhihuで販売者の投稿を検索中…",
+    "Zhihu 판매자 게시물 검색 중…"
+  ],
+  "Summarize 3 Takeaways via Zhihu Zhida": [
+    "Drei Erkenntnisse mit Zhihu Zhida zusammenfassen",
+    "Résumer trois points avec Zhihu Zhida",
+    "Resumir tres puntos con Zhihu Zhida",
+    "Riassumi tre punti con Zhihu Zhida",
+    "Opsummér tre pointer med Zhihu Zhida",
+    "Resumir três pontos com Zhihu Zhida",
+    "Zhihu Zhidaで3つの要点にまとめる",
+    "Zhihu Zhida로 핵심 3가지 요약"
+  ],
+  "Re-synthesize via Zhihu Zhida": [
+    "Mit Zhihu Zhida neu zusammenfassen",
+    "Synthétiser à nouveau avec Zhihu Zhida",
+    "Resumir de nuevo con Zhihu Zhida",
+    "Rielabora con Zhihu Zhida",
+    "Opsummér igen med Zhihu Zhida",
+    "Resumir novamente com Zhihu Zhida",
+    "Zhihu Zhidaで再要約",
+    "Zhihu Zhida로 다시 요약"
+  ],
+  "Synthesizing via Zhihu Zhida…": [
+    "Zhihu Zhida fasst zusammen…",
+    "Synthèse avec Zhihu Zhida…",
+    "Resumiendo con Zhihu Zhida…",
+    "Sintesi con Zhihu Zhida…",
+    "Opsummerer med Zhihu Zhida…",
+    "A resumir com Zhihu Zhida…",
+    "Zhihu Zhidaで要約中…",
+    "Zhihu Zhida로 요약 중…"
+  ],
+  "Zhihu Zhida · Actionable Playbook": [
+    "Zhihu Zhida · Praxisleitfaden",
+    "Zhihu Zhida · Guide pratique",
+    "Zhihu Zhida · Guía práctica",
+    "Zhihu Zhida · Guida pratica",
+    "Zhihu Zhida · Praktisk vejledning",
+    "Zhihu Zhida · Guia prático",
+    "Zhihu Zhida・実践ガイド",
+    "Zhihu Zhida · 실무 가이드"
+  ],
+  "Refresh summary in English": [
+    "Zusammenfassung aktualisieren",
+    "Actualiser le résumé",
+    "Actualizar resumen",
+    "Aggiorna riepilogo",
+    "Opdatér resumé",
+    "Atualizar resumo",
+    "要約を更新",
+    "요약 새로고침"
+  ],
+  "Rate limit reached for Zhihu Zhida. Please retry later.": [
+    "Zhihu-Zhida-Limit erreicht. Später versuchen.",
+    "Limite Zhihu Zhida atteinte. Réessayez plus tard.",
+    "Límite Zhihu Zhida alcanzado. Reintenta más tarde.",
+    "Limite Zhihu Zhida raggiunto. Riprova più tardi.",
+    "Zhihu Zhida-grænse nået. Prøv senere.",
+    "Limite Zhihu Zhida atingido. Tente mais tarde.",
+    "Zhihu Zhidaの制限に達しました。後で再試行してください。",
+    "Zhihu Zhida 한도 도달. 나중에 다시 시도하세요."
+  ],
+  "Rate limit reached for Zhihu search. Please retry later.": [
+    "Zhihu-Suchlimit erreicht. Später versuchen.",
+    "Limite de recherche Zhihu atteinte. Réessayez plus tard.",
+    "Límite de búsqueda Zhihu alcanzado. Reintenta más tarde.",
+    "Limite di ricerca Zhihu raggiunto. Riprova più tardi.",
+    "Zhihu-søgegrænse nået. Prøv senere.",
+    "Limite de pesquisa Zhihu atingido. Tente mais tarde.",
+    "Zhihu検索の制限に達しました。後で再試行してください。",
+    "Zhihu 검색 한도 도달. 나중에 다시 시도하세요."
+  ],
+  "Zhihu search request did not complete.": [
+    "Zhihu-Suche nicht abgeschlossen.",
+    "Recherche Zhihu inachevée.",
+    "Búsqueda Zhihu incompleta.",
+    "Ricerca Zhihu incompleta.",
+    "Zhihu-søgning blev ikke fuldført.",
+    "Pesquisa Zhihu incompleta.",
+    "Zhihu検索が完了しませんでした。",
+    "Zhihu 검색이 완료되지 않았습니다."
+  ],
+  "Zhihu Zhida request did not complete.": [
+    "Zhihu-Zhida-Anfrage nicht abgeschlossen.",
+    "Requête Zhihu Zhida inachevée.",
+    "Solicitud Zhihu Zhida incompleta.",
+    "Richiesta Zhihu Zhida incompleta.",
+    "Zhihu Zhida-anmodning blev ikke fuldført.",
+    "Pedido Zhihu Zhida incompleto.",
+    "Zhihu Zhidaのリクエストが完了しませんでした。",
+    "Zhihu Zhida 요청이 완료되지 않았습니다."
+  ],
+  "GlobalVibe · Cross-Cultural Localization Engine": [
+    "GlobalVibe · Interkulturelle Lokalisierung",
+    "GlobalVibe · Localisation interculturelle",
+    "GlobalVibe · Localización intercultural",
+    "GlobalVibe · Localizzazione interculturale",
+    "GlobalVibe · Tværkulturel lokalisering",
+    "GlobalVibe · Localização intercultural",
+    "GlobalVibe・異文化ローカライズ",
+    "GlobalVibe · 문화 간 현지화"
+  ],
+  "Powered by GetRun multimodal localization engine.": [
+    "Mit multimodaler Lokalisierung von GetRun.",
+    "Propulsé par la localisation multimodale GetRun.",
+    "Con localización multimodal de GetRun.",
+    "Con localizzazione multimodale GetRun.",
+    "Drevet af GetRuns multimodale lokalisering.",
+    "Com localização multimodal GetRun.",
+    "GetRunのマルチモーダルローカライズを利用。",
+    "GetRun 멀티모달 현지화 엔진 제공."
+  ],
+  "Review issues": [
+    "Probleme prüfen",
+    "Examiner les problèmes",
+    "Revisar problemas",
+    "Esamina i problemi",
+    "Gennemgå problemer",
+    "Rever problemas",
+    "問題を確認",
+    "문제 검토"
+  ],
+  "The language of generated copy, independent of the interface.": [
+    "Sprache der generierten Texte, unabhängig von der Oberfläche.",
+    "Langue des textes générés, indépendante de l’interface.",
+    "Idioma del texto generado, independiente de la interfaz.",
+    "Lingua dei testi generati, indipendente dall’interfaccia.",
+    "Sproget for genereret tekst, uafhængigt af grænsefladen.",
+    "Idioma do texto gerado, independente da interface.",
+    "生成文案の言語です。表示言語とは独立しています。",
+    "생성 문안의 언어로, 인터페이스 언어와 별개입니다."
+  ],
+  "This campaign language requires live AI. No English fallback was substituted.": [
+    "Diese Kampagnensprache benötigt Live-KI. Kein englischer Ersatztext wurde eingesetzt.",
+    "Cette langue nécessite l’IA en direct. Aucun texte anglais n’a été substitué.",
+    "Este idioma requiere IA en vivo. No se ha sustituido por inglés.",
+    "Questa lingua richiede IA in tempo reale. Nessun testo inglese sostitutivo.",
+    "Dette sprog kræver live-AI. Ingen engelsk reservetekst blev indsat.",
+    "Este idioma requer IA em direto. Não foi substituído por inglês.",
+    "この文案言語にはライブAIが必要です。英語の代替文案には置き換えていません。",
+    "이 문안 언어는 실시간 AI가 필요합니다. 영어 문안으로 대체하지 않았습니다."
+  ],
+  "United States": [
+    "Vereinigte Staaten",
+    "États-Unis",
+    "Estados Unidos",
+    "Stati Uniti",
+    "USA",
+    "Estados Unidos",
+    "米国",
+    "미국"
+  ],
+  "United Kingdom": [
+    "Vereinigtes Königreich",
+    "Royaume-Uni",
+    "Reino Unido",
+    "Regno Unito",
+    "Storbritannien",
+    "Reino Unido",
+    "英国",
+    "영국"
+  ],
+  "European Union": [
+    "Europäische Union",
+    "Union européenne",
+    "Unión Europea",
+    "Unione europea",
+    "EU",
+    "União Europeia",
+    "欧州連合",
+    "유럽 연합"
+  ],
+  "Middle East": [
+    "Naher Osten",
+    "Moyen-Orient",
+    "Oriente Medio",
+    "Medio Oriente",
+    "Mellemøsten",
+    "Médio Oriente",
+    "中東",
+    "중동"
+  ],
+  "Gen Z": [
+    "Generation Z",
+    "Génération Z",
+    "Generación Z",
+    "Generazione Z",
+    "Generation Z",
+    "Geração Z",
+    "Z世代",
+    "Z세대"
+  ],
+  "Young Professionals": [
+    "Junge Berufstätige",
+    "Jeunes actifs",
+    "Jóvenes profesionales",
+    "Giovani professionisti",
+    "Unge erhvervsaktive",
+    "Jovens profissionais",
+    "若手社会人",
+    "젊은 직장인"
+  ],
+  "Families": [
+    "Familien",
+    "Familles",
+    "Familias",
+    "Famiglie",
+    "Familier",
+    "Famílias",
+    "ファミリー層",
+    "가족 고객"
+  ],
+  "Tech Enthusiasts": [
+    "Technikbegeisterte",
+    "Passionnés de technologie",
+    "Entusiastas de la tecnología",
+    "Appassionati di tecnologia",
+    "Teknologientusiaster",
+    "Entusiastas de tecnologia",
+    "テクノロジー愛好家",
+    "기술 애호가"
+  ],
+  "General Consumers": [
+    "Allgemeine Verbraucher",
+    "Grand public",
+    "Consumidores generales",
+    "Consumatori generici",
+    "Almindelige forbrugere",
+    "Consumidores em geral",
+    "一般消費者",
+    "일반 소비자"
+  ],
+  "Custom Audience": [
+    "Eigene Zielgruppe",
+    "Public personnalisé",
+    "Público personalizado",
+    "Pubblico personalizzato",
+    "Egen målgruppe",
+    "Público personalizado",
+    "独自の対象ユーザー",
+    "맞춤 고객"
+  ],
+  "Language & Tone": [
+    "Sprache und Ton",
+    "Langue et ton",
+    "Idioma y tono",
+    "Lingua e tono",
+    "Sprog og tone",
+    "Idioma e tom",
+    "言語とトーン",
+    "언어·어조"
+  ],
+  "Cultural Sensitivity": [
+    "Kulturelle Sensibilität",
+    "Sensibilité culturelle",
+    "Sensibilidad cultural",
+    "Sensibilità culturale",
+    "Kulturel følsomhed",
+    "Sensibilidade cultural",
+    "文化的配慮",
+    "문화적 배려"
+  ],
+  "Marketing Claims": [
+    "Werbeaussagen",
+    "Allégations marketing",
+    "Afirmaciones de marketing",
+    "Dichiarazioni di marketing",
+    "Markedsføringspåstande",
+    "Alegações de marketing",
+    "マーケティング上の主張",
+    "마케팅 주장"
+  ],
+  "Visual Adaptation": [
+    "Visuelle Anpassung",
+    "Adaptation visuelle",
+    "Adaptación visual",
+    "Adattamento visivo",
+    "Visuel tilpasning",
+    "Adaptação visual",
+    "ビジュアルの適応",
+    "시각적 현지화"
+  ],
+  "Units & Localization": [
+    "Einheiten und Lokalisierung",
+    "Unités et localisation",
+    "Unidades y localización",
+    "Unità e localizzazione",
+    "Enheder og lokalisering",
+    "Unidades e localização",
+    "単位とローカライズ",
+    "단위·현지화"
+  ],
+  "3-second Hook": [
+    "3-Sekunden-Einstieg",
+    "Accroche de 3 secondes",
+    "Gancho de 3 segundos",
+    "Apertura di 3 secondi",
+    "3-sekunders åbning",
+    "Gancho de 3 segundos",
+    "最初の3秒のつかみ",
+    "첫 3초 도입 문구"
+  ],
+  "Video Script": [
+    "Videoskript",
+    "Script vidéo",
+    "Guion de vídeo",
+    "Copione video",
+    "Videomanuskript",
+    "Guião de vídeo",
+    "動画の台本",
+    "영상 대본"
+  ],
+  "Scene Direction": [
+    "Szenenanweisung",
+    "Indications de scène",
+    "Indicaciones de escena",
+    "Indicazioni di scena",
+    "Sceneinstruktioner",
+    "Indicações de cena",
+    "シーンの指示",
+    "장면 연출"
+  ],
+  "CTA": [
+    "Handlungsaufforderung",
+    "Appel à l’action",
+    "Llamada a la acción",
+    "Invito all’azione",
+    "Handlingsopfordring",
+    "Chamada para ação",
+    "行動喚起",
+    "행동 유도 문구"
+  ],
+  "Caption": [
+    "Beitragstext",
+    "Légende",
+    "Texto de publicación",
+    "Didascalia",
+    "Opslagstekst",
+    "Legenda",
+    "キャプション",
+    "게시물 본문"
+  ],
+  "Hashtags": [
+    "Hashtags",
+    "Hashtags",
+    "Etiquetas",
+    "Hashtag",
+    "Hashtags",
+    "Hashtags",
+    "ハッシュタグ",
+    "해시태그"
+  ],
+  "Post Title": [
+    "Beitragstitel",
+    "Titre de publication",
+    "Título de publicación",
+    "Titolo del post",
+    "Opslagstitel",
+    "Título da publicação",
+    "投稿タイトル",
+    "게시물 제목"
+  ],
+  "Transparent Brand-authored Post": [
+    "Transparenter Markenbeitrag",
+    "Publication transparente de marque",
+    "Publicación transparente de marca",
+    "Post trasparente del marchio",
+    "Gennemsigtigt brandopslag",
+    "Publicação transparente da marca",
+    "ブランド発信と明記した投稿",
+    "브랜드 작성임을 밝힌 게시물"
+  ],
+  "Community Tone Guidance": [
+    "Hinweise zum Community-Ton",
+    "Conseils de ton communautaire",
+    "Guía de tono de comunidad",
+    "Guida al tono della community",
+    "Vejledning i fællesskabstone",
+    "Guia de tom da comunidade",
+    "コミュニティ向けのトーン指針",
+    "커뮤니티 어조 가이드"
+  ],
+  "Hero Headline": [
+    "Hauptüberschrift",
+    "Titre principal",
+    "Título principal",
+    "Titolo principale",
+    "Hovedoverskrift",
+    "Título principal",
+    "メイン見出し",
+    "메인 제목"
+  ],
+  "Subheadline": [
+    "Unterüberschrift",
+    "Sous-titre",
+    "Subtítulo",
+    "Sottotitolo",
+    "Underoverskrift",
+    "Subtítulo",
+    "サブ見出し",
+    "부제목"
+  ],
+  "Product Benefits": [
+    "Produktvorteile",
+    "Avantages du produit",
+    "Ventajas del producto",
+    "Vantaggi del prodotto",
+    "Produktfordele",
+    "Benefícios do produto",
+    "商品のメリット",
+    "제품 장점"
+  ],
+  "Subject Line": [
+    "Betreffzeile",
+    "Objet",
+    "Asunto",
+    "Oggetto",
+    "Emnelinje",
+    "Assunto",
+    "件名",
+    "제목"
+  ],
+  "Email Body": [
+    "E-Mail-Text",
+    "Corps de l’e-mail",
+    "Cuerpo del correo",
+    "Corpo dell’e-mail",
+    "E-mailtekst",
+    "Corpo do e-mail",
+    "メール本文",
+    "이메일 본문"
+  ],
+  "Value Proposition": [
+    "Wertversprechen",
+    "Proposition de valeur",
+    "Propuesta de valor",
+    "Proposta di valore",
+    "Værditilbud",
+    "Proposta de valor",
+    "価値提案",
+    "가치 제안"
+  ],
+  "Discovered": [
+    "Entdeckt",
+    "Repéré",
+    "Descubierto",
+    "Individuato",
+    "Fundet",
+    "Encontrado",
+    "発見済み",
+    "발견됨"
+  ],
+  "Shortlisted": [
+    "In Vorauswahl",
+    "Présélectionné",
+    "Preseleccionado",
+    "Selezionato",
+    "Udvalgt",
+    "Pré-selecionado",
+    "候補入り",
+    "후보 선정됨"
+  ],
+  "Drafted": [
+    "Entwurf erstellt",
+    "Brouillon prêt",
+    "Borrador creado",
+    "Bozza pronta",
+    "Udkast klar",
+    "Rascunho pronto",
+    "下書き作成済み",
+    "초안 작성됨"
+  ],
+  "Contacted": [
+    "Kontaktiert",
+    "Contacté",
+    "Contactado",
+    "Contattato",
+    "Kontaktet",
+    "Contactado",
+    "連絡済み",
+    "연락함"
+  ],
+  "Replied": [
+    "Geantwortet",
+    "Répondu",
+    "Respondido",
+    "Risposto",
+    "Besvaret",
+    "Respondido",
+    "返信あり",
+    "답변 받음"
+  ],
+  "Agreed": [
+    "Vereinbart",
+    "Accord trouvé",
+    "Acordado",
+    "Concordato",
+    "Aftalt",
+    "Acordado",
+    "合意済み",
+    "합의됨"
+  ],
+  "Delivered": [
+    "Geliefert",
+    "Livré",
+    "Entregado",
+    "Consegnato",
+    "Leveret",
+    "Entregue",
+    "納品済み",
+    "전달 완료"
+  ],
+  "Declined": [
+    "Abgelehnt",
+    "Refusé",
+    "Rechazado",
+    "Rifiutato",
+    "Afvist",
+    "Recusado",
+    "見送り",
+    "거절됨"
+  ],
+  "Editorial Indigo": [
+    "Editorial-Indigo",
+    "Indigo éditorial",
+    "Índigo editorial",
+    "Indaco editoriale",
+    "Redaktionel indigo",
+    "Índigo editorial",
+    "エディトリアル・インディゴ",
+    "에디토리얼 인디고"
+  ],
+  "Warm Travertine": [
+    "Warmer Travertin",
+    "Travertin chaleureux",
+    "Travertino cálido",
+    "Travertino caldo",
+    "Varm travertin",
+    "Travertino quente",
+    "ウォーム・トラバーチン",
+    "웜 트래버틴"
+  ],
+  "Obsidian Sage": [
+    "Obsidian-Salbei",
+    "Sauge obsidienne",
+    "Salvia obsidiana",
+    "Salvia ossidiana",
+    "Obsidian-salvie",
+    "Sálvia obsidiana",
+    "オブシディアン・セージ",
+    "옵시디언 세이지"
+  ],
+  "More conversational": [
+    "Gesprächiger",
+    "Plus conversationnel",
+    "Más conversacional",
+    "Più colloquiale",
+    "Mere samtalende",
+    "Mais natural",
+    "より会話的に",
+    "더 자연스러운 대화체"
+  ],
+  "More premium": [
+    "Hochwertiger",
+    "Plus haut de gamme",
+    "Más sofisticado",
+    "Più raffinato",
+    "Mere eksklusiv",
+    "Mais sofisticado",
+    "より上質に",
+    "더 고급스럽게"
+  ],
+  "Shorter and clearer": [
+    "Kürzer und klarer",
+    "Plus court et plus clair",
+    "Más corto y claro",
+    "Più breve e chiaro",
+    "Kortere og klarere",
+    "Mais curto e claro",
+    "短く、分かりやすく",
+    "더 짧고 명확하게"
+  ],
+  "More concrete": [
+    "Konkreter",
+    "Plus concret",
+    "Más concreto",
+    "Più concreto",
+    "Mere konkret",
+    "Mais concreto",
+    "より具体的に",
+    "더 구체적으로"
+  ],
+  "Reduce hype; use calm, confident language.": [
+    "Weniger Übertreibung, ruhiger und sicherer Ton.",
+    "Moins d’exagération, un ton calme et assuré.",
+    "Menos exageración, tono sereno y seguro.",
+    "Meno esagerazioni, tono pacato e sicuro.",
+    "Mindre hype, roligt og sikkert sprog.",
+    "Menos exagero, tom calmo e confiante.",
+    "誇張を抑え、落ち着いた自信のある表現に。",
+    "과장을 줄이고 차분하고 자신감 있는 표현으로."
+  ],
+  "This draft has long sections; make it easier to scan.": [
+    "Lange Abschnitte kürzen und übersichtlicher machen.",
+    "Raccourcissez les longs passages pour faciliter la lecture.",
+    "Acorta las secciones largas para facilitar la lectura.",
+    "Accorcia i passaggi lunghi per facilitare la lettura.",
+    "Forkort lange afsnit, så teksten er lettere at skimme.",
+    "Encurte trechos longos para facilitar a leitura.",
+    "長い段落を読みやすく整理します。",
+    "긴 문단을 훑어보기 쉽게 정리합니다."
+  ],
+  "Connect existing product details to an everyday use case.": [
+    "Produktdetails mit Alltagssituationen verbinden.",
+    "Reliez les détails du produit à un usage quotidien.",
+    "Conecta los detalles del producto con un uso cotidiano.",
+    "Collega i dettagli del prodotto a un uso quotidiano.",
+    "Knyt produktdetaljer til daglig brug.",
+    "Ligue detalhes do produto ao uso diário.",
+    "商品の特徴を日常の使用場面につなげます。",
+    "제품 특징을 일상적인 사용 상황과 연결합니다."
+  ],
+  "3C Tech · Airline-Safe Power Bank": [
+    "Technik · Reise-Powerbank",
+    "Tech · Batterie externe de voyage",
+    "Tecnología · Batería externa de viaje",
+    "Tecnologia · Power bank da viaggio",
+    "Teknologi · Rejsepowerbank",
+    "Tecnologia · Power bank de viagem",
+    "デジタル機器・携帯充電器",
+    "디지털 기기 · 여행용 보조 배터리"
+  ],
+  "Optimizing: {0} · Version {1}": [
+    "Optimierung: {0} · Version {1}",
+    "Optimisation : {0} · Version {1}",
+    "Mejorando: {0} · Versión {1}",
+    "Ottimizzazione: {0} · Versione {1}",
+    "Forbedrer: {0} · Version {1}",
+    "A melhorar: {0} · Versão {1}",
+    "改善中：{0}・バージョン{1}",
+    "개선 중: {0} · 버전 {1}"
+  ],
+  "Tell me how to refine your {0} copy. Suggestions stay grounded in your verified brief & compliance guardrails.": [
+    "Wie soll Ihr {0}-Text verbessert werden? Nur belegte Fakten und geltende Vorgaben.",
+    "Comment améliorer votre texte {0} ? Les faits vérifiés et les règles sont préservés.",
+    "¿Cómo mejorar tu texto de {0}? Se respetan los hechos verificados y las normas.",
+    "Come migliorare il testo {0}? Restano validi fatti verificati e regole.",
+    "Hvordan forbedres din {0}-tekst? Verificerede fakta og regler bevares.",
+    "Como melhorar o texto de {0}? Respeitam-se factos verificados e regras.",
+    "{0}の文案をどう改善しますか？確認済みの概要とルールを守って提案します。",
+    "{0} 문안을 어떻게 개선할까요? 검증된 개요와 규정 기준을 준수합니다."
+  ],
+  "Applied to {0}": [
+    "Auf {0} angewendet",
+    "Appliqué à {0}",
+    "Aplicado a {0}",
+    "Applicato a {0}",
+    "Anvendt på {0}",
+    "Aplicado a {0}",
+    "{0}に適用しました",
+    "{0}에 적용됨"
+  ],
+  "Apply selected ({0})": [
+    "Auswahl anwenden ({0})",
+    "Appliquer la sélection ({0})",
+    "Aplicar selección ({0})",
+    "Applica selezione ({0})",
+    "Anvend valgte ({0})",
+    "Aplicar seleção ({0})",
+    "選択した変更を適用（{0}）",
+    "선택 항목 적용({0})"
+  ],
+  "Refining {0} copy…": [
+    "{0}-Text wird verbessert…",
+    "Amélioration du texte {0}…",
+    "Mejorando el texto de {0}…",
+    "Miglioramento del testo {0}…",
+    "Forbedrer {0}-tekst…",
+    "A melhorar o texto de {0}…",
+    "{0}の文案を改善中…",
+    "{0} 문안 개선 중…"
+  ],
+  "Updated {0}": [
+    "{0} aktualisiert",
+    "{0} mis à jour",
+    "{0} actualizado",
+    "{0} aggiornato",
+    "{0} opdateret",
+    "{0} atualizado",
+    "{0}を更新しました",
+    "{0} 업데이트됨"
+  ],
+  "Instruction to refine {0} copy": [
+    "Anweisung zur Verbesserung des {0}-Texts",
+    "Consigne pour améliorer le texte {0}",
+    "Instrucción para mejorar el texto de {0}",
+    "Istruzione per migliorare il testo {0}",
+    "Instruktion til forbedring af {0}-tekst",
+    "Instrução para melhorar o texto de {0}",
+    "{0}文案への改善指示",
+    "{0} 문안 개선 지시"
+  ],
+  "Ask to refine {0} copy… (Enter to send)": [
+    "{0}-Text verbessern… (Enter zum Senden)",
+    "Améliorer le texte {0}… (Entrée pour envoyer)",
+    "Mejora el texto de {0}… (Intro para enviar)",
+    "Migliora il testo {0}… (Invio per inviare)",
+    "Forbedr {0}-tekst… (Enter for at sende)",
+    "Melhorar texto de {0}… (Enter para enviar)",
+    "{0}の文案への指示…（Enterで送信）",
+    "{0} 문안 개선 요청… (Enter로 전송)"
+  ],
+  "Version {0}": [
+    "Version {0}",
+    "Version {0}",
+    "Versión {0}",
+    "Versione {0}",
+    "Version {0}",
+    "Versão {0}",
+    "バージョン{0}",
+    "버전 {0}"
+  ],
+  "{0} preview": [
+    "{0}-Vorschau",
+    "Aperçu {0}",
+    "Vista previa de {0}",
+    "Anteprima {0}",
+    "{0}-visning",
+    "Pré-visualização de {0}",
+    "{0}のプレビュー",
+    "{0} 미리보기"
+  ],
+  "Selling point {0}": [
+    "Verkaufsargument {0}",
+    "Argument {0}",
+    "Argumento {0}",
+    "Punto di forza {0}",
+    "Salgsargument {0}",
+    "Argumento {0}",
+    "訴求点{0}",
+    "판매 포인트 {0}"
+  ],
+  "Topic overlap: {0}": [
+    "Thematische Überschneidung: {0}",
+    "Correspondance thématique : {0}",
+    "Coincidencia temática: {0}",
+    "Corrispondenza tematica: {0}",
+    "Emneoverlap: {0}",
+    "Correspondência temática: {0}",
+    "テーマの共通点：{0}",
+    "주제 일치: {0}"
+  ],
+  "Campaign reference · {0}": [
+    "Kampagnenreferenz · {0}",
+    "Référence de campagne · {0}",
+    "Referencia de campaña · {0}",
+    "Riferimento campagna · {0}",
+    "Kampagnereference · {0}",
+    "Referência da campanha · {0}",
+    "キャンペーン参考・{0}",
+    "캠페인 참고 · {0}"
+  ],
+  "GetRun live persona simulation · {0}": [
+    "GetRun-Personasimulation · {0}",
+    "Simulation de profils GetRun · {0}",
+    "Simulación de perfiles GetRun · {0}",
+    "Simulazione profili GetRun · {0}",
+    "GetRun-personasimulation · {0}",
+    "Simulação de perfis GetRun · {0}",
+    "GetRunのライブ模擬ペルソナ・{0}",
+    "GetRun 실시간 페르소나 시뮬레이션 · {0}"
+  ],
+  "Simulated local consumer personas · {0}": [
+    "Simulierte lokale Verbraucher · {0}",
+    "Profils locaux simulés · {0}",
+    "Perfiles locales simulados · {0}",
+    "Profili locali simulati · {0}",
+    "Simulerede lokale forbrugere · {0}",
+    "Perfis locais simulados · {0}",
+    "現地消費者の模擬ペルソナ・{0}",
+    "모의 현지 소비자 페르소나 · {0}"
+  ],
+  "Tested: {0}": [
+    "Getestet: {0}",
+    "Testé : {0}",
+    "Probado: {0}",
+    "Testato: {0}",
+    "Testet: {0}",
+    "Testado: {0}",
+    "テスト済み：{0}",
+    "테스트됨: {0}"
+  ],
+  "Source-supported simulation · {0}": [
+    "Quellengestützte Simulation · {0}",
+    "Simulation étayée par sources · {0}",
+    "Simulación con fuentes · {0}",
+    "Simulazione con fonti · {0}",
+    "Kildeunderstøttet simulation · {0}",
+    "Simulação com fontes · {0}",
+    "出典に基づくシミュレーション・{0}",
+    "출처 기반 시뮬레이션 · {0}"
+  ],
+  "{0} high-priority issues to review": [
+    "{0} dringende Probleme prüfen",
+    "{0} problèmes prioritaires à examiner",
+    "{0} problemas prioritarios por revisar",
+    "{0} problemi prioritari da esaminare",
+    "{0} højt prioriterede problemer",
+    "{0} problemas prioritários a rever",
+    "優先度の高い確認事項：{0}件",
+    "검토할 높은 우선순위 문제 {0}건"
+  ],
+  "Make the {0} opening sound like a person speaking.": [
+    "Den {0}-Einstieg natürlicher formulieren.",
+    "Rendez l’ouverture {0} plus naturelle.",
+    "Haz que el inicio de {0} suene natural.",
+    "Rendi l’apertura {0} più naturale.",
+    "Gør {0}-åbningen mere naturlig.",
+    "Torne o início de {0} mais natural.",
+    "{0}の導入を自然な話し言葉に。",
+    "{0} 도입부를 자연스러운 말투로."
+  ],
+  "{0} profile results. Search snippets are evidence to review, not verified audience data.": [
+    "{0} Profile. Suchauszüge prüfen; keine bestätigten Zielgruppendaten.",
+    "{0} profils. Extraits à vérifier, pas de données d’audience confirmées.",
+    "{0} perfiles. Revisa las fuentes; el público no está verificado.",
+    "{0} profili. Fonti da verificare, pubblico non confermato.",
+    "{0} profiler. Uddrag skal gennemgås; målgruppedata er ubekræftede.",
+    "{0} perfis. Reveja as fontes; dados do público não verificados.",
+    "{0}件のプロフィール。検索要約は確認用の根拠であり、視聴者データの保証ではありません。",
+    "프로필 {0}개. 검색 요약은 검토용 근거이며 검증된 고객 데이터가 아닙니다."
+  ],
+  "{0} new creators imported; {1} rows rejected. Duplicates skipped.": [
+    "{0} Creator importiert, {1} Zeilen abgelehnt. Duplikate übersprungen.",
+    "{0} créateurs importés, {1} lignes rejetées. Doublons ignorés.",
+    "{0} creadores importados, {1} filas rechazadas. Duplicados omitidos.",
+    "{0} creator importati, {1} righe rifiutate. Duplicati saltati.",
+    "{0} creators importeret; {1} rækker afvist. Dubletter sprunget over.",
+    "{0} criadores importados; {1} linhas rejeitadas. Duplicados ignorados.",
+    "{0}人を追加、{1}行を除外しました。重複はスキップしました。",
+    "크리에이터 {0}명 추가, {1}행 거부. 중복은 건너뛰었습니다."
+  ],
+  "Copy localized bullet": [
+    "Lokalisiertes Argument kopieren",
+    "Copier l’argument localisé",
+    "Copiar argumento localizado",
+    "Copia il punto localizzato",
+    "Kopiér lokaliseret punkt",
+    "Copiar argumento localizado",
+    "ローカライズ文案をコピー",
+    "현지화 문안 복사"
+  ],
+  "Source copy in any supported language": [
+    "Ausgangstext in einer unterstützten Sprache",
+    "Texte source dans une langue prise en charge",
+    "Texto original en cualquier idioma compatible",
+    "Testo originale in una lingua supportata",
+    "Kildetekst på et understøttet sprog",
+    "Texto original num idioma suportado",
+    "対応言語で元の文案を入力",
+    "지원되는 언어로 원문 입력"
+  ],
+  "Use verified product facts.": [
+    "Nur belegte Produktangaben verwenden.",
+    "Utilisez des faits produit vérifiés.",
+    "Usa datos verificados del producto.",
+    "Usa dati verificati del prodotto.",
+    "Brug verificerede produktfakta.",
+    "Use factos verificados do produto.",
+    "確認済みの商品情報を使いましょう。",
+    "검증된 제품 정보를 사용하세요."
+  ],
+  "Adapt the message to the channel.": [
+    "Botschaft an den Kanal anpassen.",
+    "Adaptez le message au canal.",
+    "Adapta el mensaje al canal.",
+    "Adatta il messaggio al canale.",
+    "Tilpas budskabet til kanalen.",
+    "Adapte a mensagem ao canal.",
+    "チャネルに合わせて表現を調整しましょう。",
+    "채널에 맞게 메시지를 조정하세요."
+  ],
+  "Review buyer concerns before publishing.": [
+    "Käuferbedenken vor Veröffentlichung prüfen.",
+    "Examinez les réserves des acheteurs avant publication.",
+    "Revisa las dudas del comprador antes de publicar.",
+    "Verifica i dubbi degli acquirenti prima di pubblicare.",
+    "Gennemgå køberbekymringer før publicering.",
+    "Reveja as dúvidas dos compradores antes de publicar.",
+    "公開前に購入者の懸念を確認しましょう。",
+    "게시 전에 구매자의 우려를 검토하세요."
+  ],
+  "TSA compliance & safety tone": [
+    "TSA-Vorgaben und Sicherheitston",
+    "Règles TSA et ton de sécurité",
+    "Reglas TSA y tono de seguridad",
+    "Regole TSA e tono sulla sicurezza",
+    "TSA-regler og sikkerhedstone",
+    "Regras TSA e tom de segurança",
+    "TSA基準と安全性の表現",
+    "TSA 기준 및 안전 표현"
+  ],
+  "Skincare · RF & Red-Light Facial Wand": [
+    "Hautpflege · RF- und Rotlichtgerät",
+    "Soin · Appareil RF et lumière rouge",
+    "Cuidado facial · Dispositivo RF y luz roja",
+    "Skincare · Dispositivo RF e luce rossa",
+    "Hudpleje · RF- og rødlysenhed",
+    "Pele · Dispositivo RF e luz vermelha",
+    "スキンケア・RF＆赤色光美顔器",
+    "스킨케어 · RF·적색광 미용 기기"
+  ],
+  "DEI glow framing & FTC beauty rules": [
+    "Inklusive Ausstrahlung und FTC-Regeln",
+    "Éclat inclusif et règles beauté FTC",
+    "Luminosidad inclusiva y reglas FTC",
+    "Luminosità inclusiva e regole FTC",
+    "Inklusiv glød og FTC-regler",
+    "Luminosidade inclusiva e regras FTC",
+    "多様性に配慮した表現とFTC基準",
+    "포용적인 광채 표현 및 FTC 기준"
+  ],
+  "Outdoor Lifestyle · Portable Espresso Maker": [
+    "Outdoor · Tragbare Espressomaschine",
+    "Plein air · Machine espresso portable",
+    "Aire libre · Cafetera espresso portátil",
+    "Outdoor · Macchina espresso portatile",
+    "Friluftsliv · Bærbar espressomaskine",
+    "Ar livre · Máquina espresso portátil",
+    "アウトドア・携帯エスプレッソメーカー",
+    "아웃도어 · 휴대용 에스프레소 머신"
+  ],
+  "Spec-to-lifestyle & anti-shill Reddit": [
+    "Technik im Alltag und transparente Reddit-Posts",
+    "Usage quotidien et transparence sur Reddit",
+    "Uso cotidiano y transparencia en Reddit",
+    "Uso quotidiano e trasparenza su Reddit",
+    "Daglig brug og gennemsigtighed på Reddit",
+    "Uso diário e transparência no Reddit",
+    "仕様を日常に結び付ける表現とRedditの透明性",
+    "스펙을 일상과 연결하는 표현 및 Reddit 투명성"
+  ],
+  "Shop": [
+    "Shop",
+    "Boutique",
+    "Tienda",
+    "Negozio",
+    "Butik",
+    "Loja",
+    "ショップ",
+    "쇼핑"
+  ],
+  "About": [
+    "Über uns",
+    "À propos",
+    "Acerca de",
+    "Chi siamo",
+    "Om os",
+    "Sobre",
+    "ブランド紹介",
+    "소개"
+  ],
+  "Cross-Border Localization Pack": [
+    "Materialpaket für internationale Lokalisierung",
+    "Dossier de localisation internationale",
+    "Paquete de localización internacional",
+    "Pacchetto di localizzazione internazionale",
+    "International lokaliseringspakke",
+    "Pacote de localização internacional",
+    "越境マーケティング資料",
+    "해외 마케팅 현지화 자료"
+  ],
+  "Version": [
+    "Version",
+    "Version",
+    "Versión",
+    "Versione",
+    "Version",
+    "Versão",
+    "バージョン",
+    "버전"
+  ],
+  "Primary Channel": [
+    "Hauptkanal",
+    "Canal principal",
+    "Canal principal",
+    "Canale principale",
+    "Primær kanal",
+    "Canal principal",
+    "主なチャネル",
+    "주요 채널"
+  ],
+  "Campaign Copy": [
+    "Kampagnentext",
+    "Texte de campagne",
+    "Texto de campaña",
+    "Testo della campagna",
+    "Kampagnetekst",
+    "Texto da campanha",
+    "キャンペーン文案",
+    "캠페인 문안"
+  ],
+  "Artwork benefits": [
+    "Grafikvorteile",
+    "Avantages du visuel",
+    "Ventajas de la imagen",
+    "Vantaggi della grafica",
+    "Grafikfordele",
+    "Benefícios da imagem",
+    "画像のメリット",
+    "이미지 장점"
+  ],
+  "Cross-Cultural Guidance": [
+    "Interkulturelle Hinweise",
+    "Conseils interculturels",
+    "Guía intercultural",
+    "Guida interculturale",
+    "Tværkulturel vejledning",
+    "Guia intercultural",
+    "異文化への対応",
+    "문화 간 안내"
+  ],
+  "Selling Point Reconstruction": [
+    "Neufassung der Verkaufsargumente",
+    "Reformulation des arguments",
+    "Reformulación de argumentos",
+    "Riformulazione dei punti di forza",
+    "Omformulering af salgsargumenter",
+    "Reformulação dos argumentos",
+    "訴求点の再構成",
+    "판매 포인트 재구성"
+  ],
+  "Source": [
+    "Quelle",
+    "Source",
+    "Origen",
+    "Fonte",
+    "Kilde",
+    "Origem",
+    "原文",
+    "원문"
+  ],
+  "Literal": [
+    "Wörtlich",
+    "Littéral",
+    "Literal",
+    "Letterale",
+    "Ordret",
+    "Literal",
+    "直訳",
+    "직역"
+  ],
+  "Localized": [
+    "Lokalisiert",
+    "Localisé",
+    "Localizado",
+    "Localizzato",
+    "Lokaliseret",
+    "Localizado",
+    "ローカライズ後",
+    "현지화"
+  ],
+  "Reason": [
+    "Begründung",
+    "Justification",
+    "Motivo",
+    "Motivo",
+    "Begrundelse",
+    "Motivo",
+    "理由",
+    "이유"
+  ],
+  "Virtual Focus Group Feedback": [
+    "Virtuelles Fokusgruppenfeedback",
+    "Retours du groupe virtuel",
+    "Comentarios del grupo virtual",
+    "Feedback del gruppo virtuale",
+    "Virtuel fokusgruppefeedback",
+    "Comentários do grupo virtual",
+    "仮想フォーカスグループの反応",
+    "가상 포커스 그룹 피드백"
+  ],
+  "Trust Concern": [
+    "Vertrauensbedenken",
+    "Réserve de confiance",
+    "Duda de confianza",
+    "Dubbio di fiducia",
+    "Tillidsbekymring",
+    "Dúvida de confiança",
+    "信頼に関する懸念",
+    "신뢰 관련 우려"
+  ],
+  "Zhihu sources": [
+    "Zhihu-Quellen",
+    "Sources Zhihu",
+    "Fuentes Zhihu",
+    "Fonti Zhihu",
+    "Zhihu-kilder",
+    "Fontes Zhihu",
+    "Zhihuの出典",
+    "Zhihu 출처"
+  ],
+  "V1 → V2 copy comparison": [
+    "Textvergleich V1 → V2",
+    "Comparaison des textes V1 → V2",
+    "Comparación V1 → V2",
+    "Confronto testi V1 → V2",
+    "Tekstsammenligning V1 → V2",
+    "Comparação V1 → V2",
+    "V1 → V2文案の比較",
+    "V1 → V2 문안 비교"
+  ],
+  "Feedback source IDs (not proof of application)": [
+    "Feedback-Quellen-IDs (keine Übernahmebestätigung)",
+    "Sources des retours (sans preuve d’application)",
+    "Fuentes de comentarios (no prueban su aplicación)",
+    "Fonti dei feedback (non provano l’applicazione)",
+    "Feedbackkilde-ID’er (ikke bevis for anvendelse)",
+    "Fontes dos comentários (não comprovam aplicação)",
+    "反応に関連する出典ID（採用を示すものではありません）",
+    "피드백 출처 ID(실제 적용을 의미하지 않음)"
+  ],
+  "Rationale": [
+    "Begründung",
+    "Justification",
+    "Justificación",
+    "Motivazione",
+    "Begrundelse",
+    "Justificação",
+    "理由",
+    "근거"
+  ],
+  "Cross-Cultural Diagnostics": [
+    "Interkulturelle Diagnose",
+    "Diagnostic interculturel",
+    "Diagnóstico intercultural",
+    "Diagnosi interculturale",
+    "Tværkulturel diagnose",
+    "Diagnóstico intercultural",
+    "異文化診断",
+    "문화 간 진단"
+  ],
+  "Issue": [
+    "Problem",
+    "Problème",
+    "Problema",
+    "Problema",
+    "Problem",
+    "Problema",
+    "問題",
+    "문제"
+  ],
+  "Action": [
+    "Maßnahme",
+    "Action",
+    "Acción",
+    "Azione",
+    "Handling",
+    "Ação",
+    "対応",
+    "조치"
+  ],
+  "Following": [
+    "Folge ich",
+    "Abonnements",
+    "Siguiendo",
+    "Seguiti",
+    "Følger",
+    "A seguir",
+    "フォロー中",
+    "팔로잉"
+  ],
+  "For You": [
+    "Für dich",
+    "Pour vous",
+    "Para ti",
+    "Per te",
+    "Til dig",
+    "Para si",
+    "おすすめ",
+    "추천"
+  ],
+  "BEYOND BORDERS": [
+    "ÜBER GRENZEN HINWEG",
+    "AU-DELÀ DES FRONTIÈRES",
+    "MÁS ALLÁ DE LAS FRONTERAS",
+    "OLTRE I CONFINI",
+    "PÅ TVÆRS AF GRÆNSER",
+    "ALÉM DAS FRONTEIRAS",
+    "国境を越えて",
+    "국경을 넘어"
+  ],
+  "[Your brand]": [
+    "[Ihre Marke]",
+    "[Votre marque]",
+    "[Tu marca]",
+    "[Il tuo marchio]",
+    "[Dit brand]",
+    "[A sua marca]",
+    "[ブランド名]",
+    "[브랜드명]"
+  ],
+  "[Your name]": [
+    "[Ihr Name]",
+    "[Votre nom]",
+    "[Tu nombre]",
+    "[Il tuo nome]",
+    "[Dit navn]",
+    "[O seu nome]",
+    "[氏名]",
+    "[이름]"
+  ],
+  "[Confirm campaign objective]": [
+    "[Kampagnenziel bestätigen]",
+    "[Confirmer l’objectif]",
+    "[Confirmar objetivo]",
+    "[Conferma obiettivo]",
+    "[Bekræft kampagnemål]",
+    "[Confirmar objetivo]",
+    "[目的を確認]",
+    "[캠페인 목표 확인]"
+  ],
+  "[Confirm deliverables]": [
+    "[Leistungen bestätigen]",
+    "[Confirmer les livrables]",
+    "[Confirmar entregables]",
+    "[Conferma contenuti]",
+    "[Bekræft leverancer]",
+    "[Confirmar entregáveis]",
+    "[成果物を確認]",
+    "[결과물 확인]"
+  ],
+  "We would like to explore whether our campaign could be a fit for your published content.": [
+    "Wir möchten prüfen, ob unsere Kampagne zu Ihren veröffentlichten Inhalten passt.",
+    "Nous aimerions voir si notre campagne correspond à vos contenus publiés.",
+    "Queremos explorar si nuestra campaña encaja con tu contenido publicado.",
+    "Vorremmo valutare se la nostra campagna si adatta ai tuoi contenuti pubblicati.",
+    "Vi vil undersøge, om vores kampagne passer til dit offentliggjorte indhold.",
+    "Gostaríamos de avaliar se a campanha se adequa ao seu conteúdo publicado.",
+    "今回のキャンペーンが、公開されているコンテンツに合うか相談できればと思います。",
+    "이번 캠페인이 공개하신 콘텐츠와 잘 맞는지 논의하고 싶습니다."
+  ],
+  "We are exploring potential creator partnerships for an upcoming campaign.": [
+    "Wir suchen Creator-Partner für eine kommende Kampagne.",
+    "Nous recherchons des créateurs pour une prochaine campagne.",
+    "Buscamos creadores para una próxima campaña.",
+    "Cerchiamo creator per una prossima campagna.",
+    "Vi søger creators til en kommende kampagne.",
+    "Procuramos criadores para uma próxima campanha.",
+    "今後のキャンペーンで連携できるクリエイターを探しています。",
+    "다가오는 캠페인을 위해 크리에이터 파트너를 찾고 있습니다."
+  ],
+  "Collaboration inquiry: {0}": [
+    "Kooperationsanfrage: {0}",
+    "Proposition de partenariat : {0}",
+    "Propuesta de colaboración: {0}",
+    "Proposta di collaborazione: {0}",
+    "Samarbejdsforespørgsel: {0}",
+    "Proposta de parceria: {0}",
+    "連携のご相談：{0}",
+    "협업 제안: {0}"
+  ],
+  "Hi {0},": [
+    "Hallo {0},",
+    "Bonjour {0},",
+    "Hola {0},",
+    "Ciao {0},",
+    "Hej {0},",
+    "Olá {0},",
+    "{0}様",
+    "{0}님, 안녕하세요."
+  ],
+  "I’m reaching out from {0}.": [
+    "Ich melde mich im Namen von {0}.",
+    "Je vous contacte de la part de {0}.",
+    "Te escribo de parte de {0}.",
+    "Ti contatto per conto di {0}.",
+    "Jeg kontakter dig på vegne af {0}.",
+    "Entro em contacto em nome de {0}.",
+    "{0}を代表してご連絡します。",
+    "{0}을 대표하여 연락드립니다."
+  ],
+  "We are introducing {0} to {1}.": [
+    "Wir bringen {0} auf den Markt in {1}.",
+    "Nous présentons {0} sur le marché {1}.",
+    "Presentamos {0} en el mercado de {1}.",
+    "Stiamo presentando {0} al mercato {1}.",
+    "Vi introducerer {0} på markedet {1}.",
+    "Estamos a apresentar {0} ao mercado {1}.",
+    "{1}市場に向けて{0}を紹介しています。",
+    "{1} 시장에 {0}을 소개하고 있습니다."
+  ],
+  "Indicative budget for discussion: {0}.": [
+    "Unverbindliches Budget zur Besprechung: {0}.",
+    "Budget indicatif à discuter : {0}.",
+    "Presupuesto orientativo por discutir: {0}.",
+    "Budget indicativo da discutere: {0}.",
+    "Vejledende budget til drøftelse: {0}.",
+    "Orçamento indicativo a discutir: {0}.",
+    "ご相談用の参考予算：{0}。",
+    "논의를 위한 예상 예산: {0}."
+  ],
+  "We would welcome your rate card and proposed terms.": [
+    "Wir freuen uns auf Ihre Preisliste und Konditionen.",
+    "Nous serions ravis de recevoir vos tarifs et conditions.",
+    "Nos gustaría recibir tus tarifas y condiciones.",
+    "Ci farebbe piacere ricevere tariffe e condizioni.",
+    "Vi modtager gerne dine priser og vilkår.",
+    "Gostaríamos de receber os seus preços e condições.",
+    "料金表とご希望の条件をお知らせいただければ幸いです。",
+    "요금표와 제안 조건을 알려주시면 감사하겠습니다."
+  ],
+  "Would you be interested in discussing availability, audience fit and collaboration terms?": [
+    "Möchten Sie Verfügbarkeit, Zielgruppenpassung und Kooperationsbedingungen besprechen?",
+    "Souhaitez-vous discuter des disponibilités, du public et des conditions du partenariat ?",
+    "¿Te interesa hablar de disponibilidad, público y condiciones de colaboración?",
+    "Ti interesserebbe discutere disponibilità, pubblico e condizioni di collaborazione?",
+    "Vil du drøfte tilgængelighed, målgruppe og samarbejdsvilkår?",
+    "Gostaria de discutir disponibilidade, público e condições da parceria?",
+    "ご都合や視聴者との相性、連携条件についてご相談できますでしょうか。",
+    "가능 일정, 고객 적합성 및 협업 조건을 논의하실 의향이 있으신가요?"
+  ],
+  "Best,": [
+    "Mit freundlichen Grüßen",
+    "Cordialement,",
+    "Un saludo,",
+    "Cordiali saluti,",
+    "Venlig hilsen",
+    "Cumprimentos,",
+    "どうぞよろしくお願いいたします。",
+    "감사합니다."
+  ],
+  "Bilingual Zhihu draft exported": [
+    "Zweisprachiger Zhihu-Entwurf exportiert",
+    "Brouillon bilingue Zhihu exporté",
+    "Borrador bilingüe de Zhihu exportado",
+    "Bozza bilingue Zhihu esportata",
+    "Tosproget Zhihu-udkast eksporteret",
+    "Rascunho bilíngue do Zhihu exportado",
+    "知乎バイリンガル下書きを書き出しました",
+    "즈후 이중언어 초안을 내보냈습니다"
+  ],
+  "Version 2 refinements & Zhihu lived-experience trace:": [
+    "Version-2-Änderungen & Zhihu-Erfahrungsnachweis:",
+    "Ajustements V2 et traçabilité d’expériences Zhihu :",
+    "Ajustes V2 y trazabilidad de experiencias en Zhihu:",
+    "Modifiche V2 e tracciabilità delle esperienze Zhihu:",
+    "Version 2-justeringer og Zhihu-erfaringsspor:",
+    "Ajustes V2 e rastreio de experiências no Zhihu:",
+    "V2改稿と知乎の実体験トレース：",
+    "V2 수정 내역 및 즈후 실사용 출처 추적:"
+  ],
+  "Zhihu-grounded change": [
+    "Zhihu-gestützte Änderung",
+    "Modification appuyée sur Zhihu",
+    "Cambio basado en Zhihu",
+    "Modifica basata su Zhihu",
+    "Zhihu-underbygget ændring",
+    "Alteração baseada no Zhihu",
+    "知乎原帖に基づく改稿",
+    "즈후 원글 근거 수정"
+  ],
+  "Hypothesis-driven": [
+    "Hypothesenbasiert",
+    "Basé sur une hypothèse",
+    "Basado en hipótesis",
+    "Basato su ipotesi",
+    "Hypotesebaseret",
+    "Baseado em hipótese",
+    "仮説ベース",
+    "가설 기반"
+  ],
+  "Export Zhihu Draft (.md)": [
+    "Zhihu-Entwurf exportieren (.md)",
+    "Exporter le brouillon Zhihu (.md)",
+    "Exportar borrador de Zhihu (.md)",
+    "Esporta bozza Zhihu (.md)",
+    "Eksportér Zhihu-udkast (.md)",
+    "Exportar rascunho Zhihu (.md)",
+    "知乎下書きを出力 (.md)",
+    "즈후 초안 내보내기 (.md)"
+  ],
+  "Cited": [
+    "Zitiert",
+    "Cité",
+    "Citado",
+    "Citato",
+    "Citeret",
+    "Citado",
+    "引用済み",
+    "인용됨"
+  ],
+  "Use post": [
+    "Beitrag verwenden",
+    "Utiliser ce post",
+    "Usar publicación",
+    "Usa questo post",
+    "Brug opslag",
+    "Usar publicação",
+    "投稿を引用",
+    "게시글 인용"
+  ],
+  "Selected from other query tabs:": [
+    "Aus anderen Such-Tabs ausgewählt:",
+    "Sélectionnés dans d’autres onglets de recherche :",
+    "Seleccionados de otras pestañas de búsqueda:",
+    "Selezionati da altre schede di ricerca:",
+    "Valgt fra andre søgefaner:",
+    "Selecionados de outros separadores de pesquisa:",
+    "他の検索タブから選択済み：",
+    "다른 검색 탭에서 선택됨:"
+  ],
+  "Zhihu-grounded · AI inference": [
+    "Zhihu-gestützt · KI-Ableitung",
+    "Appuyé sur Zhihu · Inférence IA",
+    "Basado en Zhihu · Inferencia IA",
+    "Basato su Zhihu · Inferenza IA",
+    "Zhihu-underbygget · AI-udledning",
+    "Baseado no Zhihu · Inferência IA",
+    "知乎原帖根拠・AI推論",
+    "즈후 원글 근거 · AI 추론"
+  ],
+  "Real author experience; product critique is AI-inferred": [
+    "Echte Autorenerfahrung; Produktkritik ist KI-abgeleitet",
+    "Expérience réelle de l’auteur ; critique produit inférée par l’IA",
+    "Experiencia real del autor; la crítica del producto es inferida por IA",
+    "Esperienza reale dell’autore; la critica al prodotto è inferita dall’IA",
+    "Ægte forfattererfaring; produktkritik er AI-udledt",
+    "Experiência real do autor; a crítica do produto é inferida por IA",
+    "投稿者の体験は実話、商品評価はAIによる推論です",
+    "작성자 경험은 실제이며 제품 평가는 AI 추론입니다"
+  ],
+  "No matching Zhihu post in current selection — simulated market hypothesis.": [
+    "Kein passender Zhihu-Beitrag in der Auswahl – simulierte Markthypothese.",
+    "Aucun post Zhihu correspondant dans la sélection : hypothèse de marché simulée.",
+    "Sin publicación de Zhihu coincidente en la selección: hipótesis de mercado simulada.",
+    "Nessun post Zhihu corrispondente nella selezione: ipotesi di mercato simulata.",
+    "Intet matchende Zhihu-opslag i valget – simuleret markedshypotese.",
+    "Nenhuma publicação do Zhihu correspondente na seleção: hipótese de mercado simulada.",
+    "選択中の知乎投稿に一致なし（シミュレーション市場仮説）。",
+    "현재 선택에 일치하는 즈후 글이 없습니다(시뮬레이션 시장 가설)."
+  ]
+}

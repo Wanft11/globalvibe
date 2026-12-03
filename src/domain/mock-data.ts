@@ -391,6 +391,8 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
     ],
     feedback: [
       {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
         persona: { id: 'p1', name: 'Hannah Brooks', initials: 'HB', profile: 'NYC Consulting Analyst · Frequent Flyer', profileZh: '纽约咨询顾问 · 高频差旅族' },
         comment: 'Putting 99.9Wh right in the copy actually makes me stop scrolling — TSA rules always stress me out. Just show me how big 1.06 lbs looks next to a coffee cup.',
         commentZh: '直接标出 99.9Wh 真的会让我停下来看，每次过 TSA 安检都很怕充电宝被扣。不过最好拿咖啡杯对比一下 1.06 磅实际有多大。',
@@ -402,6 +404,8 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
         trustConcernsZh: '希望有直观的随身包/咖啡杯体积参照，怕实物太笨重。',
       },
       {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
         persona: { id: 'p2', name: 'Devon Patel', initials: 'DP', profile: 'SF Software Engineer · r/UsbCHardware Regular', profileZh: '旧金山程序员 · Reddit 充电硬件发烧友' },
         comment: 'Glad it skips the fake "military explosion-proof" nonsense. Before buying a 140W bank, I immediately look for the multi-port watt split table when two devices are plugged in.',
         commentZh: '很庆幸文案没有吹什么“军工防爆”那种一眼假的词。买 140W 充电宝前，我第一件事就是看双口同时插时的功率分配表。',
@@ -413,6 +417,8 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
         trustConcernsZh: '需要透明公开多设备同充时的功率分配明细。',
       },
       {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
         persona: { id: 'p3', name: 'Claire Miller', initials: 'CM', profile: 'Austin Hybrid Creative Director', profileZh: '奥斯汀混合办公创意总监' },
         comment: 'The "desk power that boards with you" line clicks right away for café and airport days.',
         commentZh: '“能跟着你登机的桌面电源”这句话一下子戳中了常在咖啡馆和机场办公的人。',
@@ -755,6 +761,8 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
     ],
     feedback: [
       {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
         persona: { id: 'b1', name: 'Chloe Nguyen', initials: 'CN', profile: 'UCLA Senior · Skincare TikTok Creator', profileZh: '加州大学生 · TikTok 护肤种草博主' },
         comment: 'Thank goodness it says "radiant glow" instead of "whitening" — whitening ads get roasted instantly on my FYP. Do I need to buy a special gel or can I use my normal serum?',
         commentZh: '太好了，用的是 Radiant Glow 而不是 Whitening——在我首页刷到美白词肯定会被狂喷。不过这支笔必须配专用凝胶吗，还是用我平时的保湿精华就行？',
@@ -766,6 +774,8 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
         trustConcernsZh: '担心买完机器还要被迫复购昂贵的品牌专用导入凝胶。',
       },
       {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
         persona: { id: 'b2', name: ' Elena Rostova', initials: 'ER', profile: 'Chicago UX Designer · Clean Beauty Shopper', profileZh: '芝加哥设计师 · 极简护肤消费者' },
         comment: 'The stone countertop photo looks legit, whereas that flashy red "1+5 FREE" poster looked like a total scam. Tell me how many nights a week I actually need to use it.',
         commentZh: '换掉那张像电信诈骗一样的红金“买1送5”海报太明智了，石材桌面实拍顺眼多了！建议写清楚一周用几次合适。',
@@ -777,6 +787,8 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
         trustConcernsZh: '希望看到真实客观的每周建议使用频次。',
       },
       {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
         persona: { id: 'b3', name: 'Tasha Grant', initials: 'TG', profile: 'Atlanta Marketing Lead · Busy Mom', profileZh: '亚特兰大市场主管 · 职场宝妈' },
         comment: '4.8 oz being lighter than my phone is a great detail because heavy wands tire my hand fast.',
         commentZh: '“4.8 盎司比手机还轻”这个细节很戳我，以前买的美容仪太沉了举两分钟手就酸。',
@@ -1113,6 +1125,8 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
     ],
     feedback: [
       {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
         persona: { id: 'c1', name: 'Marcus Vance', initials: 'MV', profile: 'Denver Overlander & r/camping Moderator', profileZh: '丹佛越野自驾玩家 · 露营社区版主' },
         comment: '1.37 lbs is too heavy for ultralight backpacking, so own it as a car-camping / vanlife beast! Also, no open flame means you can use it during Western summer fire bans — huge selling point.',
         commentZh: '1.37 磅对徒步背包客偏沉，建议大方定位成自驾露营/房车神器！而且不用明火意味着美西夏季禁火期也能在营地做热咖啡，这绝对是大卖点。',
@@ -1124,6 +1138,8 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
         trustConcernsZh: '希望能诚实写明冷水自加热与直接倒热水连萃的区别。',
       },
       {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
         persona: { id: 'c2', name: 'Sofia Rossi', initials: 'SR', profile: 'Seattle Home Barista · Espresso Nerd', profileZh: '西雅图精品咖啡控 · 意式浓缩玩家' },
         comment: 'Converting 92°C to 198°F immediately tells me whoever wrote this actually knows coffee. Just tell me if it takes fine grounds or pods and how annoying cleanup is outdoors.',
         commentZh: '看到把 92°C 换算成 198°F 就知道写文案的人懂行。不过请说明是用咖啡粉还是胶囊，以及在野外好不好清洗。',
@@ -1135,6 +1151,8 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
         trustConcernsZh: '关心粉碗兼容性与野外少水环境下的清洁便利度。',
       },
       {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
         persona: { id: 'c3', name: 'Liam O’Connor', initials: 'LO', profile: 'Portland Weekend Vanlifer', profileZh: '波特兰周末房车旅行玩家' },
         comment: 'Way better vibe with the misty mountain photo than those crazy flames and lasers. Confirm it charges over standard USB-C in my van.',
         commentZh: '晨雾森林这张图比原来那个火焰激光特效顺眼一百倍！只要确认能直接插我车上的 USB-C 充电我就买。',

@@ -1,6 +1,6 @@
 export type Channel = 'TikTok' | 'Instagram' | 'Reddit' | 'Website' | 'B2B Email';
-export type Locale = 'en' | 'zh';
-export type TextSizeMode = 'compact' | 'comfortable';
+export type Locale = import('../lib/languages').Language;
+export type ColorMode = 'light' | 'dark';
 export type VisualTheme = 'indigo' | 'travertine' | 'obsidian';
 export type DemoCaseId = 'powerbank' | 'beauty' | 'coffee';
 export type AiMode = 'live' | 'mock';
@@ -41,12 +41,15 @@ export interface AudienceProfile {
 }
 
 export interface LocalizationConfig {
+  copyLanguage?: Locale;
   market: MarketProfile;
   audience: AudienceProfile;
   channels: Channel[];
 }
 
 export interface SellingPoint {
+  sourceIds?: string[];
+  groundingStatus?: 'grounded' | 'unverified_hypothesis';
   id: string;
   original: string;
   literal: string;
@@ -127,6 +130,8 @@ export interface ZhihuSourceRef {
 }
 
 export interface ConsumerFeedback {
+  sourceIds: string[];
+  groundingStatus: 'grounded' | 'unverified_hypothesis';
   persona: ConsumerPersona;
   comment: string;
   commentZh?: string;
@@ -138,7 +143,6 @@ export interface ConsumerFeedback {
   trustConcernsZh?: string;
   scores?: FeedbackScores;
   issue?: FeedbackIssue;
-  sourceIds?: string[];
   matchedSources?: ZhihuSourceRef[];
   sourceRationale?: string;
   sourceRationaleZh?: string;
@@ -232,6 +236,7 @@ export interface CopilotMessage {
   targetVersion?: 1 | 2;
   snapshotKey?: string;
   applied?: boolean;
+  discarded?: boolean;
   source?: 'live' | 'simulation';
   errorCode?: string;
   retryInstruction?: string;

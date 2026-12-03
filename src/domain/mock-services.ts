@@ -7,6 +7,8 @@ const pause = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, m
 
 const genericFeedback: ConsumerFeedback[] = [
   {
+    sourceIds: [],
+    groundingStatus: 'unverified_hypothesis',
     persona: { id: 'g1', name: 'Maya Lin', initials: 'ML', profile: 'Gen Z Social Shopper', profileZh: '北美 Z 世代社媒活跃买家' },
     comment: 'Lead with the main everyday problem it solves in the first three seconds so I don’t scroll past.',
     commentZh: '建议前 3 秒直接展示它解决的具体日常痛点，不然刷视频很快就会划走。',
@@ -18,6 +20,8 @@ const genericFeedback: ConsumerFeedback[] = [
     trustConcernsZh: '希望看到无重度滤镜的实物尺寸参照与真实使用画面。',
   },
   {
+    sourceIds: [],
+    groundingStatus: 'unverified_hypothesis',
     persona: { id: 'g2', name: 'Jordan Ellis', initials: 'JE', profile: 'Urban Commuter Professional', profileZh: '都市职场通勤族' },
     comment: 'Plain, verifiable specs build way more confidence than broad "best-seller" claims.',
     commentZh: '比起空泛的“爆款销冠”口号，清晰可查的客观参数和质保说明更能建立信任。',
@@ -29,6 +33,8 @@ const genericFeedback: ConsumerFeedback[] = [
     trustConcernsZh: '建议补充当地习惯的度量衡单位及清晰的售后说明。',
   },
   {
+    sourceIds: [],
+    groundingStatus: 'unverified_hypothesis',
     persona: { id: 'g3', name: 'Alex Rivera', initials: 'AR', profile: 'Detail-Oriented Reddit Researcher', profileZh: '注重细节的 Reddit 评测党' },
     comment: 'On Reddit, skip any promotional urgency and share transparent limitations alongside strengths.',
     commentZh: '在社区发帖一定要去掉促销感叹号，坦诚说明适用边界反而更容易被种草。',
@@ -216,6 +222,8 @@ export const mockServices: LocalizationServices = {
       idx === 0
         ? {
             ...fb,
+            sourceIds: [],
+            groundingStatus: 'unverified_hypothesis',
             persona: {
               ...fb.persona,
               profile: `${mktEn} · ${audEn}`,

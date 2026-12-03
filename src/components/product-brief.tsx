@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { audiences, channels, markets } from '@/domain/mock-data';
 import type { AiMode, Channel, Locale, ProductInput, WorkflowState } from '@/domain/types';
 import { channelIcons, PaneHeading, translate } from './common';
+import { LanguageSelector } from './language-selector';
 import { Button } from './ui/button';
 
 interface Props {
@@ -14,6 +15,8 @@ interface Props {
   custom: string;
   selected: Channel[];
   locale: Locale;
+  copyLanguage: Locale;
+  onCopyLanguage: (value: Locale) => void;
   status: WorkflowState['status'];
   dirty: boolean;
   aiMode: AiMode;
@@ -147,7 +150,7 @@ export function ProductBrief(p: Props) {
               '粘贴国内电商原始宣传文案，或描述核心产品卖点…',
             )}
           />
-          <p className="field-hint">{t('Chinese or English source copy', '支持中文卖点原稿或英文草稿')}</p>
+          <p className="field-hint">{t('Source copy in any supported language', '支持所列语言的原始文案')}</p>
         </div>
         <div className="form-divider" />
         <div className="form-field">
@@ -183,6 +186,11 @@ export function ProductBrief(p: Props) {
               placeholder={t('Describe your audience', '例如：北美周末露营爱好者')}
             />
           )}
+        </div>
+        <div className="form-field">
+          <label htmlFor="campaign-language">{t('Campaign language', '文案语言')}</label>
+          <LanguageSelector id="campaign-language" locale={p.locale} value={p.copyLanguage} onChange={p.onCopyLanguage} label="Campaign language" />
+          <p className="field-hint">{t('The language of generated copy, independent of the interface.', '生成文案的语言，与界面语言独立。')}</p>
         </div>
         <fieldset className="form-field channel-field">
           <legend>{t('Distribution Channels', '分发渠道')}</legend>

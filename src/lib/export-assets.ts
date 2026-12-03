@@ -1,3 +1,5 @@
+import { localize } from './i18n';
+import { languages } from './languages';
 import type {
   Channel,
   ConsumerFeedback,
@@ -9,6 +11,7 @@ import type {
   ProductProfile,
   VisualTheme,
   ZhihuInsightPack,
+  ZhihuReference,
   ZhihuSourceRef,
 } from '@/domain/types';
 
@@ -337,46 +340,55 @@ export function exportMarkdownBrief(opts: {
   activeChannel: Channel;
   risks: CulturalRisk[];
   feedback?: ConsumerFeedback[];
+  zhihuCitations?: ZhihuReference[];
+  versions?: ContentVersion[];
   locale: Locale;
 }) {
   const { productName, config, version, activeChannel, risks, feedback, locale } = opts;
   const isZh = locale === 'zh';
+  const t = (english: string, chinese = english) => localize(locale, english, chinese);
   const asset = version.assets.find(a => a.channel === activeChannel) ?? version.assets[0];
 
   const lines: string[] = [
-    `# GlobalVibe ${isZh ? '跨境营销本地化物料包' : 'Cross-Border Localization Pack'} — ${productName}`,
+    `# GlobalVibe ${t('Cross-Border Localization Pack', '跨境营销本地化物料包')} — ${productName}`,
     '',
-    `- **${isZh ? '目标市场' : 'Target Market'}**: ${isZh ? config.market.zh : config.market.name}`,
-    `- **${isZh ? '目标受众' : 'Target Audience'}**: ${isZh ? config.audience.zh : config.audience.name}`,
-    `- **${isZh ? '当前版本' : 'Version'}**: V${version.number} (${version.source === 'getrun' ? 'GetRun AI' : 'Preset Demo'})`,
-    `- **${isZh ? '导出渠道' : 'Primary Channel'}**: ${activeChannel}`,
+    `- **${t('Target Market', '目标市场')}**: ${isZh ? config.market.zh : config.market.name}`,
+    `- **${t('Target Audience', '目标受众')}**: ${isZh ? config.audience.zh : config.audience.name}`,
+    `- **${t('Version', '当前版本')}**: V${version.number} (${version.source === 'getrun' ? 'GetRun AI' : 'Preset Demo'})`,
+    `- **${t('Primary Channel', '导出渠道')}**: ${activeChannel}`,
+    `- **${t('Campaign language', '文案语言')}**: ${languages[config.copyLanguage ?? 'en'].native}`,
     '',
   ];
 
   if (asset) {
-    lines.push(`## 1. ${activeChannel} ${isZh ? '推广物料（英文成稿）' : 'Campaign Copy'}`);
+    lines.push(`## 1. ${activeChannel} ${t('Campaign Copy', '推广物料（目标语言成稿）')}`);
     lines.push('');
     for (const sec of asset.sections) {
       lines.push(`### ${sec.label}`);
       lines.push(sec.text);
       lines.push('');
     }
+    if (asset.visual) {
+      lines.push(`### ${t('Artwork headline', '画面标题')}`, asset.visual.headline, '');
+      lines.push(`### ${t('Artwork benefits', '画面卖点')}`, ...asset.visual.benefits.map(benefit => `- ${benefit}`), '');
+      lines.push(`### ${t('Artwork call to action', '画面行动提示')}`, asset.visual.cta, '');
+    }
     const notes = isZh ? asset.culturalNotesZh ?? asset.culturalNotes : asset.culturalNotes;
     if (notes?.length) {
-      lines.push(`### ${isZh ? '跨文化传播提示' : 'Cross-Cultural Guidance'}`);
+      lines.push(`### ${t('Cross-Cultural Guidance', '跨文化传播提示')}`);
       for (const note of notes) lines.push(`- ${note}`);
       lines.push('');
     }
   }
 
-  lines.push(`## 2. ${isZh ? '卖点重构对照' : 'Selling Point Reconstruction'}`);
+  lines.push(`## 2. ${t('Selling Point Reconstruction', '卖点重构对照')}`);
   lines.push('');
   for (const sp of version.sellingPoints) {
     const reason = isZh ? sp.reasonZh ?? sp.reason : sp.reason;
-    lines.push(`- **${isZh ? '原始卖点' : 'Source'}**: ${sp.original}`);
-    lines.push(`  - **${isZh ? '直译' : 'Literal'}**: ${sp.literal}`);
-    lines.push(`  - **${isZh ? '本地化表达' : 'Localized'}**: ${sp.localized}`);
-    lines.push(`  - **${isZh ? '调整依据' : 'Rationale'}**: ${reason}`);
+    lines.push(`- **${t('Source', '原始卖点')}**: ${sp.original}`);
+    lines.push(`  - **${t('Literal', '直译')}**: ${sp.literal}`);
+    lines.push(`  - **${t('Localized', '本地化表达')}**: ${sp.localized}`);
+    lines.push(`  - **${t('Rationale', '调整依据')}**: ${reason}`);
   }
   lines.push('');
 
@@ -389,7 +401,7 @@ export function exportMarkdownBrief(opts: {
       'Visual Adaptation': '视觉审美本地化',
       'Units & Localization': '度量衡与本土规范',
     };
-    lines.push(`## 3. ${isZh ? '跨文化风险诊断' : 'Cross-Cultural Diagnostics'}`);
+    lines.push(`## 3. ${t('Cross-Cultural Diagnostics', '跨文化风险诊断')}`);
     lines.push('');
     for (const r of risks) {
       const exp = isZh ? r.explanationZh ?? r.explanation : r.explanation;
@@ -397,24 +409,50 @@ export function exportMarkdownBrief(opts: {
       const lvl = isZh ? levelLabelZh[r.level] : r.level;
       const dim = isZh ? dimLabelZh[r.dimension] : r.dimension;
       lines.push(`- **[${lvl}] ${dim}** (${r.original})`);
-      lines.push(`  - ${isZh ? '说明' : 'Issue'}: ${exp}`);
-      lines.push(`  - ${isZh ? '建议' : 'Action'}: ${rec}`);
+      lines.push(`  - ${t('Issue', '说明')}: ${exp}`);
+      lines.push(`  - ${t('Action', '建议')}: ${rec}`);
     }
     lines.push('');
   }
 
   if (feedback?.length) {
-    lines.push(`## 4. ${isZh ? '虚拟焦点小组反馈' : 'Virtual Focus Group Feedback'}`);
+    lines.push(`## 4. ${t('Virtual Focus Group Feedback', '虚拟焦点小组反馈')}`);
     lines.push('');
     for (const fb of feedback) {
       const concern = isZh ? fb.trustConcernsZh ?? fb.trustConcerns : fb.trustConcerns;
       lines.push(`- **${fb.persona.name}** (${isZh ? fb.persona.profileZh ?? fb.persona.profile : fb.persona.profile}): "${fb.comment}"`);
+      lines.push(`  - ${fb.groundingStatus === 'grounded' ? 'Source-supported simulation' : 'Unverified hypothesis / 待验证假设'}`);
       if (isZh && fb.commentZh) lines.push(`  - 中文参考: ${fb.commentZh}`);
-      lines.push(`  - ${isZh ? '信任顾虑' : 'Trust Concern'}: ${concern}`);
+      lines.push(`  - ${t('Trust Concern', '信任顾虑')}: ${concern}`);
     }
     lines.push('');
   }
 
+  if (opts.zhihuCitations?.length) {
+    lines.push(`## ${t('Zhihu sources', '知乎一线实战引证与溯源链接')}`, '');
+    for (const item of opts.zhihuCitations) {
+      const url = new URL(item.url);
+      url.searchParams.set('utm_medium', 'openapi_platform');
+      lines.push(`- [${item.title.replace(/[\[\]\r\n]/g, ' ')}](${url.href}) — ${item.author} (ID: ${item.id})`);
+    }
+    lines.push('');
+  }
+  if (opts.versions?.some(v => v.number === 1) && opts.versions.some(v => v.number === 2)) {
+    lines.push(`## ${t('V1 → V2 copy comparison', 'V1 → V2 文案演进对照（知乎草稿复盘版）')}`, '');
+    for (const draft of opts.versions) {
+      lines.push(`### V${draft.number}`, '');
+      for (const channelAsset of draft.assets) {
+        lines.push(`#### ${channelAsset.channel}`, '');
+        for (const section of channelAsset.sections) lines.push(`**${section.label}**`, section.text, '');
+      }
+      for (const point of draft.sellingPoints) {
+        if (draft.number === 2) lines.push(`  ${point.groundingStatus === 'grounded' ? `Source IDs: ${point.sourceIds?.join(', ')}` : 'Unverified hypothesis / 待验证假设'}`);
+        lines.push(`- ${point.original} → ${point.localized}`, `  ${point.reason}`, ...(point.reasonZh ? [`  ${point.reasonZh}`] : []));
+      }
+    }
+  }
+  const appliedSourceIds = [...new Set(feedback?.flatMap(item => item.sourceIds) ?? [])];
+  if (appliedSourceIds.length) lines.push(`${t('Feedback source IDs (not proof of application)', '反馈关联来源（不代表已采纳）')}: ${appliedSourceIds.join(', ')}`, '');
   const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
   triggerDownload(blob, `${slugify(productName)}-${activeChannel.toLowerCase().replace(/\s+/g, '-')}-v${version.number}.md`);
 }
