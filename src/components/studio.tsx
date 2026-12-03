@@ -52,6 +52,7 @@ import type {
   ZhihuErrorCode,
   ZhihuInsightPack,
 } from '@/domain/types';
+import { assetFingerprint } from '@/lib/campaign-editing';
 import { compressImageToDataUrl } from '@/lib/export-assets';
 import { translate } from './common';
 import { CopyCopilot } from './copy-copilot';
@@ -165,7 +166,7 @@ export function Studio() {
   const activeAsset = activeVersion?.assets.find(item => item.channel === channel);
   const copilotSnapshotKey =
     result && activeVersion && activeAsset
-      ? `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${channel}|${activeAsset.sections.map(s => `${s.label}:${s.text}`).join('\u0001')}`
+      ? `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${channel}|${assetFingerprint(activeAsset)}`
       : '';
   const step =
     flow.status === 'empty' || flow.status === 'ready'
@@ -494,7 +495,7 @@ export function Studio() {
     if (!targetAsset) return;
 
     const resolvedChannel = targetAsset.channel;
-    const targetSnapshotKey = `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${resolvedChannel}|${targetAsset.sections.map(s => `${s.label}:${s.text}`).join('\u0001')}`;
+    const targetSnapshotKey = `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${resolvedChannel}|${assetFingerprint(targetAsset)}`;
     if (resolvedChannel !== channel) {
       handleSelectChannel(resolvedChannel);
     }
@@ -528,6 +529,17 @@ export function Studio() {
     });
   }
 
+  function editCampaignAsset(next: PlatformAsset) {
+    if (!activeVersion || flow.status === 'testing' || refining || copilotLoading) return;
+    setCopilotUndo(undefined);
+    setFlow(prev => {
+      if (!('result' in prev)) return prev;
+      return { ...prev, result: { ...prev.result, versions: prev.result.versions.map(item =>
+        item.number === activeVersion.number ? { ...item, assets: item.assets.map(asset => asset.channel === next.channel ? next : asset) } : item,
+      ) } };
+    });
+  }
+
   function applyCopilotEdits(messageId: string, edits: CopilotEdit[]) {
     if (!result || !activeVersion || !activeAsset || !edits.length) return;
     const msg = copilotMessages.find(m => m.id === messageId);
@@ -556,7 +568,7 @@ export function Studio() {
       visual: updatedVisual,
     };
 
-    const appliedSnapshotKey = `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${channel}|${updatedAsset.sections.map(s => `${s.label}:${s.text}`).join('\u0001')}`;
+    const appliedSnapshotKey = `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${channel}|${assetFingerprint(updatedAsset)}`;
 
     setCopilotUndo({
       versionNumber: activeVersion.number,
@@ -990,7 +1002,7 @@ export function Studio() {
       targetVersion.assets.find(a => a.channel === channel) ?? targetVersion.assets[0];
     const testedChannel = testedAsset?.channel ?? channel;
     const testedSnapshotKey = testedAsset
-      ? `${result.profile.name}|${result.config.market.id}|v${targetVersion.number}|${testedChannel}|${testedAsset.sections.map(s => `${s.label}:${s.text}`).join('\u0001')}`
+      ? `${result.profile.name}|${result.config.market.id}|v${targetVersion.number}|${testedChannel}|${assetFingerprint(testedAsset)}`
       : copilotSnapshotKey;
     setError(undefined);
     setCampaignError(undefined);
@@ -1194,7 +1206,7 @@ export function Studio() {
     onDemo={() => { setWelcome(false); void loadDemo(); }} />;
 
   return (
-    <div className="studio-shell">
+    <div className="studio-shell focused-studio">
       <header className="topbar">
         <div className="topbar-inner">
           <button type="button" className="brand brand-home" onClick={() => setWelcome(true)} aria-label={t('GlobalVibe welcome', 'GlobalVibe 欢迎页')}>
@@ -1307,6 +1319,13 @@ export function Studio() {
       </div>
 
       <main className="workbench">
+        <header className="campaign-context">
+          <div><p className="context-eyebrow">{t('LOCALIZATION PROJECT', '跨境营销项目')}</p><h1>{project}</h1>
+          <p>{result ? `${locale === 'zh' ? result.config.market.zh : result.config.market.name} · ${locale === 'zh' ? result.config.audience.zh : result.config.audience.name} · ${result.config.channels.join(', ')}` : t('Add a product brief to start your campaign.', '添加商品简报，开始创建营销方案。')}</p></div>
+          <span className="neutral-pill">{activeVersion?.source === 'getrun' ? t('AI-generated draft', 'AI 生成草稿') : t('Demo / simulated content', '演示 / 模拟内容')}</span>
+        </header>
+        <details key={result ? 'with-result' : 'without-result'} className="brief-disclosure" open={!result || undefined}>
+          <summary><span>{t('Product brief', '商品简报')}{dirty && <em>{t(' · Changes need localization', ' · 修改后需重新本地化')}</em>}</span><span>{t('Edit product, audience & channels', '编辑产品、受众与渠道')} <ChevronDown size={16} /></span></summary>
         <ProductBrief
           input={input}
           market={market}
@@ -1340,6 +1359,8 @@ export function Studio() {
           onSkipToSample={aiMode === 'live' ? skipWaitToSample : undefined}
           imageError={imageError ? t('Choose a PNG, JPG, or WebP image.', '请选择 PNG、JPG 或 WebP 图片。') : ''}
         />
+        </details>
+        {result && <div className="campaign-risk-notice"><span>{t(`${result.risks.filter(r => r.level === 'High').length} high-priority issues to review`, `${result.risks.filter(r => r.level === 'High').length} 项高优先级问题待审阅`)}</span><Button variant="ghost" onClick={() => { const details = document.getElementById('market-review') as HTMLDetailsElement | null; if (details) { details.open = true; details.scrollIntoView({ block: 'start' }); details.querySelector('summary')?.focus(); } }}>{t('Review issues', '审阅问题')} <ChevronDown size={14} /></Button></div>}
         <CreativeWorkspace
           locale={locale}
           status={flow.status}
@@ -1347,6 +1368,8 @@ export function Studio() {
           version={activeVersion}
           feedback={feedback}
           onVersion={handleSelectVersion}
+          onAssetChange={editCampaignAsset}
+          editingDisabled={refining || copilotLoading || flow.status === 'testing'}
           channel={channel}
           visualTheme={visualTheme}
           onVisualTheme={setVisualTheme}

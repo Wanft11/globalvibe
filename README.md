@@ -26,13 +26,13 @@ npm start
 
 - Next.js App Router、React、TypeScript、Tailwind CSS 4、shadcn/ui 风格的项目本地 Button 和 Lucide。
 - `src/app/` 提供入口、元数据和全局视觉样式。
-- `src/components/` 提供 Studio 编排、三栏组件、预览和基础控件。
+- `src/components/` 提供 Studio 编排、连续滚动编辑器、平台预览和基础控件。
 - `src/domain/types.ts` 定义数据模型，`mock-data.ts` 提供演示资料，`services.ts` 提供服务契约与应用入口，`mock-services.ts` 提供模拟实现。
 - `public/demo-power-bank.webp` 是演示商品示意图，只有加载演示时使用。
 
 ## 本机中英翻译
 
-在商品描述中粘贴自己的中文文案，按句号、分号或换行分隔卖点，然后点击 **Start Localization**。中栏 **Literal Translation** 显示每条卖点的英文机器译文。英文输入沿用原文。首次翻译会下载公开的 OPUS 中英模型到 `.model-cache/`，缓存完成后可离线推理。页面打开和预设演示可以直接使用，全程无需 API Key。文案只发往本机 Next.js 服务，推理在本机执行。
+在商品描述中粘贴自己的中文文案，按句号、分号或换行分隔卖点，然后点击 **Start Localization**。展开「卖点调整」中的 **Literal Translation** 显示每条卖点的英文机器译文。英文输入沿用原文。首次翻译会下载公开的 OPUS 中英模型到 `.model-cache/`，缓存完成后可离线推理。页面打开和预设演示可以直接使用，全程无需 API Key。文案只发往本机 Next.js 服务，推理在本机执行。
 
 ## 可选的 GetRun 营销文案
 
@@ -42,10 +42,18 @@ npm start
 
 ## 当前边界
 
-预设演示的原文与直译为预写内容。商品分析、诊断和消费者反馈使用模拟服务。图片上传和预览、表单操作、资产预览与复制都在浏览器内执行，视觉预览使用原图。页面刷新会清空工作状态，导出入口标为不可用。语言切换覆盖界面控件与状态文案，生成的营销内容仍是英文示例。详见 [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md)。
+预设演示的原文与直译为预写内容。商品分析、诊断和消费者反馈使用模拟服务。图片上传和预览、表单操作、资产预览与复制都在浏览器内执行，视觉预览使用原图。页面刷新会清空工作状态；可导出 Markdown 方案，Instagram 与 Website 可导出 PNG 海报。语言切换覆盖界面控件与状态文案，生成的营销内容仍是英文示例。详见 [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md)。
 
 ## Welcome and visual design
 
 The bilingual welcome screen introduces “Go global. Feel local.” with a static tilted wireframe globe. Upload a product image, open the existing power-bank example campaign, or enter a written brief. Click the workspace wordmark to return to the welcome screen; in-memory campaign state is retained. The workspace uses a neutral system-font visual theme; campaign poster theme choices remain available.
 
 Verification: ESLint, TypeScript and production build with `next build --webpack` pass. The default Turbopack build could not complete in the local restricted environment because its CSS worker could not bind a port. Desktop and narrow-screen welcome layouts, both UI languages, and example-campaign entry were inspected in the browser. Live external AI services were not exercised.
+
+## Focused campaign editor
+
+The workspace is a single scrolling document. Product brief, selling-point comparison, cultural diagnostics and Zhihu references open on demand; audience testing remains below the editor. All five channels and the copy assistant remain available. TikTok, Instagram and Website show representative platform layouts, not published screenshots or generated video.
+
+Direct text edits update the active version in memory, so previews, clipboard copy, exports, audience tests and the copy assistant share the same draft. Instagram artwork fields can be edited independently of its caption. Website headline, benefits and CTA stay synchronized with the PNG poster data. Both text and artwork changes invalidate prior audience/copilot snapshots. Refresh still clears the session; export to retain changes.
+
+Verification commands: `npm run lint`, `npm run typecheck`, `npm run build -- --webpack`. On Node 24+, run the draft synchronization checks with `node --test tests/campaign-editing.test.mts`. Browser checks cover live edits, channel switching, export contents, simulated audience tests, risk review, both interface languages and a 390px viewport. Live external AI calls require the deployment’s configured credentials.

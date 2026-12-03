@@ -101,8 +101,8 @@ export function CampaignVisual({
       <div className="campaign-visual-copy">
         <h3>{visual.headline}</h3>
         <ul>
-          {visual.benefits.map(benefit => (
-            <li key={benefit}>{benefit}</li>
+          {visual.benefits.map((benefit, index) => (
+            <li key={index}>{benefit}</li>
           ))}
         </ul>
         <span className="preview-cta">

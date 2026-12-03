@@ -349,6 +349,11 @@ export function exportMarkdownBrief(opts: {
       lines.push(sec.text);
       lines.push('');
     }
+    if (asset.visual) {
+      lines.push(`### ${isZh ? '画面标题' : 'Artwork headline'}`, asset.visual.headline, '');
+      lines.push(`### ${isZh ? '画面卖点' : 'Artwork benefits'}`, ...asset.visual.benefits.map(benefit => `- ${benefit}`), '');
+      lines.push(`### ${isZh ? '画面行动提示' : 'Artwork call to action'}`, asset.visual.cta, '');
+    }
     const notes = isZh ? asset.culturalNotesZh ?? asset.culturalNotes : asset.culturalNotes;
     if (notes?.length) {
       lines.push(`### ${isZh ? '跨文化传播提示' : 'Cross-Cultural Guidance'}`);

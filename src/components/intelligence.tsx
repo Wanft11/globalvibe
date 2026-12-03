@@ -128,7 +128,7 @@ export function Intelligence({
         {t('Market fit, Zhihu seller cases, and audience response', '合规避坑雷达、知乎实战引证与海外客群内测')}
       </PaneHeading>
       <div className="pane-scroll intelligence-scroll">
-        <section className="intelligence-module">
+        <details id="market-review" className="support-disclosure intelligence-module"><summary><strong>{t('Market & cultural review', '市场与文化审阅')}</strong><span>{risks.filter(r => r.level === 'High').length} {t('high priority', '项高优先级')} <ChevronDown size={16} /></span></summary><div className="support-content">
           <header className="module-title">
             <div>
               <ShieldCheck size={16} />
@@ -148,8 +148,8 @@ export function Intelligence({
                 ))}
               </div>
               <div className="risk-list">
-                {risks.map((risk, i) => (
-                  <details className="risk" key={risk.id} open={i === 0 || risk.level === 'High' || undefined}>
+                {risks.map(risk => (
+                  <details className="risk" key={risk.id}>
                     <summary>
                       <span className={`risk-level ${risk.level.toLowerCase()}`}>
                         {t(risk.level, risk.level === 'High' ? '高危' : risk.level === 'Medium' ? '注意' : '提示')}
@@ -182,9 +182,9 @@ export function Intelligence({
               )}
             </Empty>
           )}
-        </section>
+        </div></details>
 
-        <section className="intelligence-module zhihu-module">
+        <details className="support-disclosure intelligence-module zhihu-module"><summary><strong>{t('Zhihu seller references', '知乎出海实战引证')}</strong><span>{t('Sources & takeaways', '参考来源与避坑建议')} <ChevronDown size={16} /></span></summary><div className="support-content">
           <header className="module-title">
             <div>
               <BookOpenCheck size={16} />
@@ -337,15 +337,16 @@ export function Intelligence({
               )}
             </Empty>
           ) : null}
-        </section>
+        </div></details>
 
         <section className="intelligence-module focus-group">
           <header className="module-title">
             <div>
               <UsersRound size={16} />
-              <h3>{t('Virtual Focus Group', '海外虚拟焦点小组')}</h3>
+              <h3>{t('Test this draft', '测试这份草稿')}</h3>
             </div>
           </header>
+          <p className="simulation-disclosure">{t('Audience responses are simulated, not real consumer research.', '受众反馈为模拟结果，不代表真实消费者调研。')}</p>
           <p className="focus-label">
             <FlaskConical size={13} />
             {isLive
