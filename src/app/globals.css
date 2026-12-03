@@ -752,3 +752,22 @@ dialog .social-visual { margin-inline: auto; }
   .focused-studio .copilot-fab { width: 46px; height: 46px; padding: 0; justify-content: center; bottom: 18px; }
   .focused-studio .copilot-fab > span { display: none; }
 }
+
+/* Quiet shared editor styling across every channel. */
+.focused-studio .editor-fields .asset-fields { border: 0; border-radius: 0; background: transparent; }
+.focused-studio .comparison-head { display: none; }
+.focused-studio .point { padding: 24px; }
+.focused-studio .compare-row { grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 18px 0; }
+.focused-studio .comparison-label { display: block; font-size: var(--fs-xs); font-weight: 650; color: var(--muted); margin-bottom: 6px; }
+.focused-studio .point .original > span,
+.focused-studio .point .reason > span { display: block; margin: 0 0 6px; font-size: var(--fs-xs); color: var(--muted); }
+.focused-studio .point .reason { padding-top: 16px; border-top: 1px solid var(--line); }
+/* Keep standalone controls and loading/status indicators visible. */
+.focused-studio button:not([aria-label]) > svg:not(.spin),
+.focused-studio .inline-copy > svg,
+.focused-studio .module-title > div > svg,
+.focused-studio .focus-label > svg,
+.focused-studio .empty-icon { display: none; }
+@media (max-width: 700px) {
+  .focused-studio .point { padding: 18px 16px; }
+}
