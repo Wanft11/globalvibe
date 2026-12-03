@@ -13,7 +13,8 @@ import {
   Radar,
   RotateCcw,
   Sparkles,
-  Type,
+  Moon,
+  Sun,
   Zap,
 } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -46,7 +47,7 @@ import type {
   PlatformAsset,
   ProductInput,
   ProductProfile,
-  TextSizeMode,
+  ColorMode,
   VisualTheme,
   WorkflowState,
   ZhihuErrorCode,
@@ -60,6 +61,7 @@ import { CreatorWorkspace } from './creator-workspace';
 import { CreativeWorkspace } from './creative-workspace';
 import { Intelligence } from './intelligence';
 import { ProductBrief } from './product-brief';
+import { productPreviewSource } from '@/lib/product-image';
 import { Welcome } from './welcome';
 import { Button } from './ui/button';
 
@@ -71,42 +73,45 @@ const steps = [
   { label: 'Validate', zh: '验证', icon: FlaskConical },
 ];
 
-const TEXT_SIZE_KEY = 'globalvibe-text-size';
-const textSizeListeners = new Set<() => void>();
-let textSizeMemoryOverride: TextSizeMode | null = null;
+const COLOR_MODE_KEY = 'globalvibe-color-mode';
+const colorModeListeners = new Set<() => void>();
+let colorModeMemoryOverride: ColorMode | null = null;
 
-function subscribeTextSize(listener: () => void) {
+function subscribeColorMode(listener: () => void) {
   const onStorage = () => {
-    textSizeMemoryOverride = null;
+    colorModeMemoryOverride = null;
     listener();
   };
-  textSizeListeners.add(listener);
+  colorModeListeners.add(listener);
   window.addEventListener('storage', onStorage);
+  const systemMode = window.matchMedia('(prefers-color-scheme: dark)');
+  systemMode.addEventListener('change', listener);
   return () => {
-    textSizeListeners.delete(listener);
+    colorModeListeners.delete(listener);
     window.removeEventListener('storage', onStorage);
+    systemMode.removeEventListener('change', listener);
   };
 }
 
-function getTextSizeSnapshot(): TextSizeMode {
-  if (textSizeMemoryOverride) return textSizeMemoryOverride;
+function getColorModeSnapshot(): ColorMode {
+  if (colorModeMemoryOverride) return colorModeMemoryOverride;
   try {
-    const saved = window.localStorage.getItem(TEXT_SIZE_KEY);
-    if (saved === 'comfortable' || saved === 'compact') return saved;
+    const saved = window.localStorage.getItem(COLOR_MODE_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
   } catch {
     // Ignore storage restrictions
   }
-  return 'compact';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-function getTextSizeServerSnapshot(): TextSizeMode {
-  return 'compact';
+function getColorModeServerSnapshot(): ColorMode {
+  return 'light';
 }
 
 export function Studio() {
   const [welcome, setWelcome] = useState(true);
   const [locale, setLocale] = useState<Locale>('zh');
-  const textSize = useSyncExternalStore(subscribeTextSize, getTextSizeSnapshot, getTextSizeServerSnapshot);
+  const colorMode = useSyncExternalStore(subscribeColorMode, getColorModeSnapshot, getColorModeServerSnapshot);
   const [getrun, setGetrun] = useState<GetRunStatus>({ configured: false, model: null });
   const [aiMode, setAiMode] = useState<AiMode>('mock');
   const [demoMenuOpen, setDemoMenuOpen] = useState(false);
@@ -227,18 +232,19 @@ export function Studio() {
   }, [locale]);
 
   useEffect(() => {
-    document.documentElement.dataset.textSize = textSize;
-  }, [textSize]);
+    document.documentElement.dataset.colorMode = colorMode;
+    document.documentElement.style.colorScheme = colorMode;
+  }, [colorMode]);
 
-  function toggleTextSize() {
-    const next: TextSizeMode = textSize === 'comfortable' ? 'compact' : 'comfortable';
+  function toggleColorMode() {
+    const next: ColorMode = colorMode === 'dark' ? 'light' : 'dark';
     try {
-      window.localStorage.setItem(TEXT_SIZE_KEY, next);
-      textSizeMemoryOverride = null;
+      window.localStorage.setItem(COLOR_MODE_KEY, next);
+      colorModeMemoryOverride = null;
     } catch {
-      textSizeMemoryOverride = next;
+      colorModeMemoryOverride = next;
     }
-    textSizeListeners.forEach(listener => listener());
+    colorModeListeners.forEach(listener => listener());
   }
 
   useEffect(() => {
@@ -1211,7 +1217,7 @@ export function Studio() {
       }`
     : '';
 
-  if (welcome) return <Welcome locale={locale} onLanguage={() => setLocale(locale === 'en' ? 'zh' : 'en')}
+  if (welcome) return <Welcome colorMode={colorMode} onColorMode={toggleColorMode} locale={locale} onLanguage={() => setLocale(locale === 'en' ? 'zh' : 'en')}
     onEnter={() => setWelcome(false)} onUpload={file => { setWelcome(false); void updateImage(file); }}
     onDemo={() => { setWelcome(false); void loadDemo(); }} />;
 
@@ -1256,26 +1262,20 @@ export function Studio() {
                 </div>
               )}
             </div>
-            <Button variant="ghost" onClick={reset}>
+            <Button variant="ghost" onClick={reset} aria-label={t('Reset project', '重置项目')}>
               <RotateCcw size={14} />
               <span className="reset-label">{t('Reset', '重置')}</span>
             </Button>
             <Button
-              className="text-size-toggle"
+              className="color-mode-toggle"
               variant="ghost"
-              aria-pressed={textSize === 'comfortable'}
-              onClick={toggleTextSize}
-              aria-label={
-                textSize === 'comfortable'
-                  ? t('Switch to compact text size', '切换为标准字号')
-                  : t('Switch to comfortable large text', '切换为舒适大字模式')
-              }
-              title={t('Toggle compact / comfortable large text size', '一键切换「标准字号 / 舒适大字」')}
+              aria-pressed={colorMode === 'dark'}
+              onClick={toggleColorMode}
+              aria-label={colorMode === 'dark' ? t('Switch to light mode', '切换为浅色模式') : t('Switch to dark mode', '切换为深色模式')}
+              title={colorMode === 'dark' ? t('Switch to light mode', '切换为浅色模式') : t('Switch to dark mode', '切换为深色模式')}
             >
-              <Type size={15} />
-              <span className="text-size-label">
-                {textSize === 'comfortable' ? t('Large', '舒适大字') : t('Text+', '大字')}
-              </span>
+              {colorMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              <span>{colorMode === 'dark' ? t('Light', '浅色') : t('Dark', '深色')}</span>
             </Button>
             <Button
               className="language"
@@ -1459,7 +1459,7 @@ export function Studio() {
         onClearScope={() => setCopilotScope(undefined)}
         onDiscard={messageId => setCopilotMessages(prev => prev.map(message => message.id === messageId ? { ...message, discarded: true } : message))}
         visualTheme={visualTheme}
-        image={result?.image?.cleanSrc ?? (result?.risks.some(r => r.dimension === 'Visual Adaptation' && r.level === 'High') ? undefined : result?.image?.src)}
+        image={productPreviewSource(result?.image)}
         onSend={instruction => void sendCopilotInstruction(copilotScope ? `Edit only the section "${copilotScope.label}"${copilotScope.text ? `, focusing on "${copilotScope.text.slice(0, 90)}"` : ''}. ${instruction}`.slice(0, 500) : instruction)}
         onRetry={(errorMessageId, instruction, requestId, targetCritique) =>
           void sendCopilotInstruction(

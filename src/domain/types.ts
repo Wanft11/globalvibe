@@ -1,6 +1,6 @@
 export type Channel = 'TikTok' | 'Instagram' | 'Reddit' | 'Website' | 'B2B Email';
 export type Locale = 'en' | 'zh';
-export type TextSizeMode = 'compact' | 'comfortable';
+export type ColorMode = 'light' | 'dark';
 export type VisualTheme = 'indigo' | 'travertine' | 'obsidian';
 export type DemoCaseId = 'powerbank' | 'beauty' | 'coffee';
 export type AiMode = 'live' | 'mock';
