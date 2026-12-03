@@ -9,7 +9,6 @@ import {
   FileInput,
   FlaskConical,
   Globe2,
-  Languages,
   Radar,
   RotateCcw,
   Sparkles,
@@ -62,6 +61,9 @@ import { CreativeWorkspace } from './creative-workspace';
 import { Intelligence } from './intelligence';
 import { ProductBrief } from './product-brief';
 import { productPreviewSource } from '@/lib/product-image';
+import { languages } from '@/lib/languages';
+import { languagePreference } from '@/lib/language-preferences';
+import { LanguageSelector } from './language-selector';
 import { Welcome } from './welcome';
 import { Button } from './ui/button';
 
@@ -72,6 +74,9 @@ const steps = [
   { label: 'Create', zh: '创作', icon: Sparkles },
   { label: 'Validate', zh: '验证', icon: FlaskConical },
 ];
+
+const interfaceLanguage = languagePreference('globalvibe-interface-language', 'zh');
+const campaignLanguage = languagePreference('globalvibe-campaign-language', 'en');
 
 const COLOR_MODE_KEY = 'globalvibe-color-mode';
 const colorModeListeners = new Set<() => void>();
@@ -110,7 +115,9 @@ function getColorModeServerSnapshot(): ColorMode {
 
 export function Studio() {
   const [welcome, setWelcome] = useState(true);
-  const [locale, setLocale] = useState<Locale>('zh');
+  const locale = useSyncExternalStore(interfaceLanguage.subscribe, interfaceLanguage.getSnapshot, interfaceLanguage.getServerSnapshot);
+  const setLocale = interfaceLanguage.set;
+  const copyLanguage = useSyncExternalStore(campaignLanguage.subscribe, campaignLanguage.getSnapshot, campaignLanguage.getServerSnapshot);
   const colorMode = useSyncExternalStore(subscribeColorMode, getColorModeSnapshot, getColorModeServerSnapshot);
   const [getrun, setGetrun] = useState<GetRunStatus>({ configured: false, model: null });
   const [aiMode, setAiMode] = useState<AiMode>('mock');
@@ -228,7 +235,7 @@ export function Studio() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = locale === 'zh' ? 'zh-Hans' : 'en';
+    document.documentElement.lang = languages[locale].html;
   }, [locale]);
 
   useEffect(() => {
@@ -264,6 +271,7 @@ export function Studio() {
       market: markets.find(item => item.id === mktId) ?? markets[0],
       audience: audId === 'custom' ? { ...baseAudience, name: customText.trim(), zh: customText.trim() } : baseAudience,
       channels: [...chs],
+      copyLanguage,
     };
   }
 
@@ -795,7 +803,8 @@ export function Studio() {
 
   async function loadDemo(caseId: DemoCaseId = 'powerbank') {
     const preset = demoPresets[caseId];
-    const presetConfig = buildConfig(preset.market, preset.audience, '', preset.channels);
+    const presetConfig = { ...buildConfig(preset.market, preset.audience, '', preset.channels), copyLanguage: 'en' as const };
+    campaignLanguage.set('en');
     setDemoMenuOpen(false);
     operation.current++;
     campaignRequest.current?.abort();
@@ -872,6 +881,11 @@ export function Studio() {
     settings: LocalizationConfig,
     warningCode?: string,
   ) {
+    if (settings.copyLanguage && settings.copyLanguage !== 'en') {
+      setCampaignError('language');
+      setFlow(prev => 'result' in prev ? { status: 'generated', result: prev.result } : { status: 'ready' });
+      return;
+    }
     const baseProfile = await localizationServices.analyzeProduct(snapshotInput);
     if (run !== operation.current) return;
     const [risks, sellingPoints] = await Promise.all([
@@ -1186,7 +1200,7 @@ export function Studio() {
     empty: t('Waiting for a product brief', '等待输入中文商品简报或加载演示案例'),
     ready: t('Ready to localize', '已就绪，点击「开始本地化」启动重构'),
     analyzing: t('Step 1/2 · Diagnosing cultural landmines & reframing points…', '第 1/2 步 · 正在诊断跨文化风险并重构核心卖点…'),
-    creating: t('Step 2/2 · Diagnostics ready, generating channel copy…', '第 2/2 步 · 卖点诊断已就绪，正在生成多渠道英文物料…'),
+    creating: t('Step 2/2 · Diagnostics ready, generating channel copy…', '第 2/2 步 · 卖点诊断已就绪，正在生成多渠道目标语言物料…'),
     generated: t('Campaign assets & cultural tips ready', '推广物料与跨文化提示已生成'),
     testing: t('Running virtual overseas focus group…', '正在模拟海外目标消费者测试…'),
     'feedback-ready': t('Audience feedback ready — click Refine for V2', '海外受众反馈已生成，可一键精修版本 2'),
@@ -1201,6 +1215,7 @@ export function Studio() {
         : t('Refinement failed. Try again.', '版本优化失败，请重试。');
 
   const campaignMessages: Record<string, string> = {
+    language: t('This campaign language requires live AI. No English fallback was substituted.', '此文案语言需要实时 AI，未自动替换为英文兜底文案。'),
     config: t('Check GetRun model configuration in .env.local.', '请检查 .env.local 中的 GetRun 模型配置。'),
     credentials: t('Check GetRun API key permissions.', '请检查 GetRun API Key 权限或有效性。'),
     quota: t('GetRun rate limit or quota reached.', 'GetRun 触发速率或额度限制。'),
@@ -1211,13 +1226,13 @@ export function Studio() {
   };
   const campaignMessage = campaignError
     ? `${campaignMessages[campaignError] ?? campaignMessages.upstream} ${
-        flow.status === 'feedback-ready' && result?.versions[0]?.source === 'getrun'
+        campaignError === 'language' ? '' : flow.status === 'feedback-ready' && result?.versions[0]?.source === 'getrun'
           ? t('Version 1 preserved — click Refine to retry.', '已完好保留版本 1 原稿，可点击重试精修。')
           : t('Showing fallback copy.', '已自动切换为兜底方案展示。')
       }`
     : '';
 
-  if (welcome) return <Welcome colorMode={colorMode} onColorMode={toggleColorMode} locale={locale} onLanguage={() => setLocale(locale === 'en' ? 'zh' : 'en')}
+  if (welcome) return <Welcome colorMode={colorMode} onColorMode={toggleColorMode} locale={locale} onLanguage={setLocale}
     onEnter={() => setWelcome(false)} onUpload={file => { setWelcome(false); void updateImage(file); }}
     onDemo={() => { setWelcome(false); void loadDemo(); }} />;
 
@@ -1277,15 +1292,7 @@ export function Studio() {
               {colorMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
               <span>{colorMode === 'dark' ? t('Light', '浅色') : t('Dark', '深色')}</span>
             </Button>
-            <Button
-              className="language"
-              variant="ghost"
-              onClick={() => setLocale(locale === 'en' ? 'zh' : 'en')}
-              aria-label={t('Switch to Chinese', '切换为英文界面')}
-            >
-              <Languages size={16} />
-              {locale === 'en' ? '中文' : 'EN'}
-            </Button>
+            <LanguageSelector locale={locale} onChange={setLocale} />
           </div>
         </div>
       </header>
@@ -1331,8 +1338,8 @@ export function Studio() {
       <main className="workbench">
         <header className="campaign-context">
           <div><p className="context-eyebrow">{t('LOCALIZATION PROJECT', '跨境营销项目')}</p><h1>{project}</h1>
-          <p>{result ? `${locale === 'zh' ? result.config.market.zh : result.config.market.name} · ${locale === 'zh' ? result.config.audience.zh : result.config.audience.name} · ${result.config.channels.join(', ')}` : t('Add a product brief to start your campaign.', '添加商品简报，开始创建营销方案。')}</p></div>
-          <span className="neutral-pill">{activeVersion?.source === 'getrun' ? t('AI-generated draft', 'AI 生成草稿') : t('Demo / simulated content', '演示 / 模拟内容')}</span>
+          <p>{result ? `${t(result.config.market.name, result.config.market.zh)} · ${t(result.config.audience.name, result.config.audience.zh)} · ${result.config.channels.join(', ')}` : t('Add a product brief to start your campaign.', '添加商品简报，开始创建营销方案。')}</p></div>
+          <span className="neutral-pill">{activeVersion?.source === 'getrun' ? t('AI-generated draft', 'AI 生成草稿') : t('Demo / simulated content', '演示 / 模拟内容')} · {languages[result?.config.copyLanguage ?? 'en'].native}</span>
         </header>
         <nav className="project-workspaces" aria-label={t('Project workspace', '项目工作区')}>
           <Button aria-pressed={workspaceTab === 'campaign'} onClick={() => setWorkspaceTab('campaign')}>{t('Campaign', '营销方案')}</Button>
@@ -1342,6 +1349,8 @@ export function Studio() {
         <details key={result ? 'with-result' : 'without-result'} className="brief-disclosure" open={!result || undefined}>
           <summary><span>{t('Product brief', '商品简报')}{dirty && <em>{t(' · Changes need localization', ' · 修改后需重新本地化')}</em>}</span><span>{t('Edit product, audience & channels', '编辑产品、受众与渠道')} <ChevronDown size={16} /></span></summary>
         <ProductBrief
+          copyLanguage={copyLanguage}
+          onCopyLanguage={value => { campaignLanguage.set(value); markEdited(); }}
           input={input}
           market={market}
           audience={audience}
@@ -1436,6 +1445,7 @@ export function Studio() {
       </footer>
 
       {workspaceTab === 'campaign' && <CopyCopilot
+        copyLanguage={result?.config.copyLanguage}
         locale={locale}
         open={copilotOpen}
         onOpenChange={setCopilotOpen}

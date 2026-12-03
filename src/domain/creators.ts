@@ -93,10 +93,26 @@ export function fitEvidence(creator: CreatorRecord, topic: string, market: strin
 
 const sentence = (value: string) => value.trim().replace(/[.!?。！？]+$/, '');
 
-export function outreachTemplate(creator: CreatorRecord, brief: CollaborationBrief, product: string, market: string) {
-  const reference = creator.evidence.trim() ? `Your published content caught our attention. We would like to explore whether our campaign could be a fit for your work.` : 'We are exploring potential creator partnerships for an upcoming campaign.';
-  return { subject: `Collaboration inquiry: ${product}`.slice(0, 180), body: `Hi ${creator.name},\n\nI'm reaching out from ${brief.merchant || '[Your brand]'}. ${reference}\n\nWe are introducing ${product} to ${market}. Our campaign goal is ${sentence(brief.objective) || '[confirm campaign objective]' }.\n\nProposed deliverables: ${sentence(brief.deliverables) || '[confirm deliverables]' }.\n${brief.budget ? `Indicative budget for discussion: ${brief.budget}.\n` : 'We would welcome your rate card and proposed terms.\n'}\nWould you be interested in discussing availability, audience fit and collaboration terms?\n\nBest,\n[Your name]\n${brief.merchant || '[Your brand]'}` };
+export function outreachTemplate(creator: CreatorRecord, brief: CollaborationBrief, product: string, market: string, t: (english: string, chinese?: string, values?: string[]) => string = (english, chinese, values) => { void chinese; return english.replace(/\{(\d+)\}/g, (_, i) => values?.[Number(i)] ?? ''); }) {
+  const brand = brief.merchant || t('[Your brand]', '[你的品牌]');
+  const reference = creator.evidence.trim()
+    ? t('We would like to explore whether our campaign could be a fit for your published content.', '我们想了解此次合作是否适合你已发布的内容。')
+    : t('We are exploring potential creator partnerships for an upcoming campaign.', '我们正在为即将开展的营销活动寻找达人合作伙伴。');
+  return {
+    subject: t('Collaboration inquiry: {0}', '合作邀约：{0}', [product]).slice(0, 180),
+    body: [
+      t('Hi {0},', '{0}，你好：', [creator.name]),
+      t('I’m reaching out from {0}.', '我代表{0}与你联系。', [brand]) + ' ' + reference,
+      t('We are introducing {0} to {1}.', '我们正在向{1}市场介绍{0}。', [product, market]),
+      t('Campaign objective', '合作目标') + ': ' + (sentence(brief.objective) || t('[Confirm campaign objective]', '[请确认合作目标]')),
+      t('Proposed deliverables', '拟定交付内容') + ': ' + (sentence(brief.deliverables) || t('[Confirm deliverables]', '[请确认交付内容]')),
+      brief.budget ? t('Indicative budget for discussion: {0}.', '意向预算，待商议：{0}。', [brief.budget]) : t('We would welcome your rate card and proposed terms.', '欢迎提供你的报价与合作条件。'),
+      t('Would you be interested in discussing availability, audience fit and collaboration terms?', '你是否有兴趣讨论档期、受众契合度与合作条件？'),
+      t('Best,', '祝好，') + '\n' + t('[Your name]', '[你的姓名]') + '\n' + brand,
+    ].join('\n\n'),
+  };
 }
+
 export function outreachMailto(creator: CreatorRecord): string | null {
   if (!creator.email || !validBusinessEmail(creator.email) || creator.source === 'sample') return null;
   return `mailto:${encodeURIComponent(creator.email)}?subject=${encodeURIComponent(creator.subject.replace(/[\r\n]/g, ' '))}&body=${encodeURIComponent(creator.body)}`;

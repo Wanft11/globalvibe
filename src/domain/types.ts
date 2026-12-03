@@ -1,5 +1,5 @@
 export type Channel = 'TikTok' | 'Instagram' | 'Reddit' | 'Website' | 'B2B Email';
-export type Locale = 'en' | 'zh';
+export type Locale = import('../lib/languages').Language;
 export type ColorMode = 'light' | 'dark';
 export type VisualTheme = 'indigo' | 'travertine' | 'obsidian';
 export type DemoCaseId = 'powerbank' | 'beauty' | 'coffee';
@@ -41,6 +41,7 @@ export interface AudienceProfile {
 }
 
 export interface LocalizationConfig {
+  copyLanguage?: Locale;
   market: MarketProfile;
   audience: AudienceProfile;
   channels: Channel[];

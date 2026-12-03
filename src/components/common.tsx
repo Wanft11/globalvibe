@@ -1,8 +1,9 @@
+import { localize } from '@/lib/i18n';
 import { ArrowRight, Clapperboard, Globe2, Instagram, Mail, MessageCircle, type LucideIcon } from 'lucide-react';
 import type { Channel, CulturalRisk, Locale, PlatformAsset, VisualTheme } from '@/domain/types';
 
-export type Translate = (english: string, chinese: string) => string;
-export const translate = (locale: Locale): Translate => (english, chinese) => (locale === 'en' ? english : chinese);
+export type Translate = (english: string, chinese?: string, values?: string[]) => string;
+export const translate = (locale: Locale): Translate => (english, chinese, values) => localize(locale, english, chinese, values);
 
 export const channelIcons: Record<Channel, LucideIcon> = {
   TikTok: Clapperboard,
@@ -21,7 +22,7 @@ const riskDimensionZh: Record<CulturalRisk['dimension'], string> = {
 };
 
 export function formatDimension(locale: Locale, dimension: CulturalRisk['dimension']): string {
-  return locale === 'zh' ? riskDimensionZh[dimension] : dimension;
+  return localize(locale, dimension, riskDimensionZh[dimension]);
 }
 
 const sectionLabelZh: Record<string, string> = {
@@ -43,7 +44,7 @@ const sectionLabelZh: Record<string, string> = {
 };
 
 export function formatSectionLabel(locale: Locale, label: string): string {
-  return locale === 'zh' ? sectionLabelZh[label] ?? label : label;
+  return localize(locale, label, sectionLabelZh[label] ?? label);
 }
 
 export function PaneHeading({ icon: Icon, title, children, className = '' }: { icon: LucideIcon; title: string; children: React.ReactNode; className?: string }) {

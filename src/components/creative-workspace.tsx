@@ -292,7 +292,7 @@ export function CreativeWorkspace(p: Props) {
 
                 <div className="channel-editor-grid">
                 <div className="editor-preview-column">
-                <PlatformPreview asset={asset} image={activeImageSrc} imageLabel={imageLabel} locale={p.locale} theme={p.visualTheme} />
+                <PlatformPreview copyLanguage={p.result?.config.copyLanguage} asset={asset} image={activeImageSrc} imageLabel={imageLabel} locale={p.locale} theme={p.visualTheme} />
                 {(asset.visual || resultImage) && (
                   <>
                     <details className="preview-settings"><summary>{t('Image & poster options', '图片与海报设置')}</summary><div className="visual-toolbar">
@@ -353,7 +353,7 @@ export function CreativeWorkspace(p: Props) {
                             {secCopied ? t('Copied', '已复制') : t('Copy text', '单独复制')}
                           </button>
                         </dt>
-                        <dd><textarea onSelect={e => { const field = e.currentTarget; const text = field.value.slice(field.selectionStart, field.selectionEnd); setSelection(text ? { label: section.label, text } : undefined); }} id={`edit-section-${index}`} rows={section.text.length > 180 ? 5 : 2} value={section.text} disabled={p.editingDisabled} onChange={e => p.onAssetChange(editAssetSection(asset, index, e.target.value))} /><button type="button" className="ask-field-ai" disabled={p.editingDisabled} onClick={() => p.onAskCopilot(section.label, selection?.label === section.label && section.text.includes(selection.text) ? selection.text : undefined)}>{selection?.label === section.label && section.text.includes(selection.text) ? t('Ask AI about selected text', '让 AI 修改选中文字') : t('Refine this field with AI', '让 AI 优化此字段')}</button></dd>
+                        <dd><textarea onSelect={e => { const field = e.currentTarget; const text = field.value.slice(field.selectionStart, field.selectionEnd); setSelection(text ? { label: section.label, text } : undefined); }} id={`edit-section-${index}`} lang={p.result?.config.copyLanguage ?? 'en'} rows={section.text.length > 180 ? 5 : 2} value={section.text} disabled={p.editingDisabled} onChange={e => p.onAssetChange(editAssetSection(asset, index, e.target.value))} /><button type="button" className="ask-field-ai" disabled={p.editingDisabled} onClick={() => p.onAskCopilot(section.label, selection?.label === section.label && section.text.includes(selection.text) ? selection.text : undefined)}>{selection?.label === section.label && section.text.includes(selection.text) ? t('Ask AI about selected text', '让 AI 修改选中文字') : t('Refine this field with AI', '让 AI 优化此字段')}</button></dd>
                       </div>
                     );
                   })}
@@ -440,7 +440,7 @@ export function CreativeWorkspace(p: Props) {
                       )
                     : t(
                         'Channel-specific content will appear here after localization.',
-                        '完成本地化后，此处将显示适配该海外平台的英文物料与传播提示。',
+                        '完成本地化后，此处将显示适配该海外平台的目标语言物料与传播提示。',
                       )}
               </Empty>
             )}
@@ -465,7 +465,7 @@ export function CreativeWorkspace(p: Props) {
                   {copiedKey?.key === `all-points-${p.version.number}` && copiedKey.ok ? <Check size={12} /> : <Copy size={12} />}
                   {copiedKey?.key === `all-points-${p.version.number}` && copiedKey.ok
                     ? t('Copied All', '已复制全部卖点')
-                    : t('Copy All Bullets', '复制全部英文卖点')}
+                    : t('Copy All Bullets', '复制全部文案卖点')}
                 </button>
               </div>
             )}
@@ -479,7 +479,7 @@ export function CreativeWorkspace(p: Props) {
                 <span>
                   {liveCopy
                     ? t('Localized Copy (GetRun AI)', '海外本土化重构（GetRun AI）')
-                    : t('Localized Copy (Market-ready)', '海外本土化重构（地道英文）')}
+                    : t('Localized Copy (Market-ready)', '海外本土化重构（目标语言）')}
                 </span>
               </div>
               {p.version.sellingPoints.map((point, index) => {
@@ -497,7 +497,7 @@ export function CreativeWorkspace(p: Props) {
                         <div>
                           <span className="comparison-label">{t('Localized copy', '本土化文案')}</span>
                           {v2 && <del>{first?.sellingPoints.find(prior => prior.id === point.id)?.localized}</del>}
-                          <p>
+                          <p lang={p.result?.config.copyLanguage ?? 'en'}>
                             <Marked text={point.localized} highlight={point.highlight} />
                           </p>
                         </div>
@@ -505,8 +505,8 @@ export function CreativeWorkspace(p: Props) {
                           type="button"
                           className={`inline-copy ${ptCopied ? 'copied' : ''}`}
                           onClick={() => writeClipboard(ptKey, point.localized)}
-                          aria-label={t('Copy localized selling point', '复制该条英文卖点')}
-                          title={t('Copy pure English bullet', '仅复制该条英文卖点')}
+                          aria-label={t('Copy localized selling point', '复制该条本地化卖点')}
+                          title={t('Copy localized bullet', '仅复制该条本地化卖点')}
                         >
                           {ptCopied ? <Check size={12} /> : <Copy size={12} />}
                           <span>{ptCopied ? t('Copied', '已复制') : t('Copy', '复制')}</span>
@@ -572,7 +572,7 @@ export function CreativeWorkspace(p: Props) {
                 </Button>
               </div>
             </div>
-            <PlatformPreview asset={asset} image={activeImageSrc} imageLabel={imageLabel} locale={p.locale} theme={p.visualTheme} />
+            <PlatformPreview copyLanguage={p.result?.config.copyLanguage} asset={asset} image={activeImageSrc} imageLabel={imageLabel} locale={p.locale} theme={p.visualTheme} />
             <dl className="asset-fields">
               {asset.sections.map(section => {
                 const modalKey = `modal-${asset.channel}-${p.version?.number}-${section.label}`;
