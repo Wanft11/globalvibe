@@ -47,6 +47,8 @@ export interface LocalizationConfig {
 }
 
 export interface SellingPoint {
+  sourceIds?: string[];
+  groundingStatus?: 'grounded' | 'unverified_hypothesis';
   id: string;
   original: string;
   literal: string;
@@ -110,6 +112,8 @@ export interface FeedbackIssue {
 }
 
 export interface ConsumerFeedback {
+  sourceIds: string[];
+  groundingStatus: 'grounded' | 'unverified_hypothesis';
   persona: ConsumerPersona;
   comment: string;
   commentZh?: string;

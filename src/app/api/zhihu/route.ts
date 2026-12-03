@@ -187,7 +187,7 @@ function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
   const corpus = `${input.productNameZh ?? ''} ${input.description ?? ''} ${(input.risks ?? []).map(r => r.original).join(' ')}`;
   const marketId = input.marketId ?? 'us';
   const marketLabel =
-    marketId === 'me' ? '中东' : marketId === 'eu' ? '欧盟' : marketId === 'uk' ? '英国' : '欧美';
+    marketId === 'me' ? '中东' : marketId === 'eu' ? '欧盟' : marketId === 'uk' ? '英国' : '美国';
   const chs: Channel[] = input.channels ?? [];
 
   const candidates: string[] = [];
@@ -234,6 +234,11 @@ function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
     candidates.push('跨境 独立站 落地页 转化率 优化');
   }
 
+  const noun = extractChineseNoun(input.productNameZh, input.description) || '商品';
+  const experienceQueries = /充电宝|移动电源|power\s*bank/i.test(corpus)
+    ? [`${marketLabel}通勤 充电宝 使用体验`, `${marketLabel}旅行 随身充电宝 推荐`]
+    : [`${marketLabel} ${noun} 真实使用体验`];
+  candidates.unshift(...experienceQueries);
   const unique: string[] = [];
   for (const q of candidates) {
     const trimmed = q.trim();

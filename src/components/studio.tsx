@@ -1029,6 +1029,7 @@ export function Studio() {
           testedSnapshotKey,
           locale,
           controller.signal,
+          zhihuInsights?.source === 'live' ? zhihuInsights.items : [],
         );
         if (run !== operation.current) return;
         if (liveFeedback?.length) {
@@ -1117,6 +1118,7 @@ export function Studio() {
             settings,
             locale,
             controller.signal,
+            zhihuInsights?.source === 'live' ? zhihuInsights.items : [],
           );
           if (run !== operation.current) return;
           if (refinedLive) {
@@ -1375,6 +1377,7 @@ export function Studio() {
         </details>
         {result && <div className="campaign-risk-notice"><span>{t(`${result.risks.filter(r => r.level === 'High').length} high-priority issues to review`, `${result.risks.filter(r => r.level === 'High').length} 项高优先级问题待审阅`)}</span><Button variant="ghost" onClick={() => { const details = document.getElementById('market-review') as HTMLDetailsElement | null; if (details) { details.open = true; details.scrollIntoView({ block: 'start' }); details.querySelector('summary')?.focus(); } }}>{t('Review issues', '审阅问题')} <ChevronDown size={14} /></Button></div>}
         <CreativeWorkspace
+          zhihuCitations={zhihuInsights?.source === 'live' ? zhihuInsights.items : []}
           locale={locale}
           status={flow.status}
           result={result}

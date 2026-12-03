@@ -12,6 +12,7 @@ import type {
   ProductProfile,
   SellingPoint,
   ZhihuInsightPack,
+  ZhihuReference,
 } from './types';
 
 export class CampaignError extends Error {}
@@ -137,6 +138,7 @@ export async function runGetRunFocusGroup(
   snapshotKey: string,
   locale: Locale,
   signal: AbortSignal,
+  zhihuPosts: ZhihuReference[] = [],
 ): Promise<ConsumerFeedback[] | null> {
   const targetAsset =
     version.assets.find(a => a.channel === channel) ??
@@ -149,6 +151,7 @@ export async function runGetRunFocusGroup(
   const res = await postStage<{ feedback: ConsumerFeedback[] }>(
     {
       stage: 'focus-group',
+      zhihuPosts: zhihuPosts.slice(0, 5).map(({ id, author, excerpt }) => ({ id, author, excerpt: excerpt.slice(0, 1200) })),
       locale,
       market: config.market.name,
       audience: config.audience.name,
@@ -175,15 +178,17 @@ export async function runGetRunRefine(
   config: LocalizationConfig,
   locale: Locale,
   signal: AbortSignal,
+  zhihuPosts: ZhihuReference[] = [],
 ): Promise<ContentVersion | null> {
   const res = await postStage<{
-    sellingPoints: Array<{ localized: string; highlight: string; reason: string; reasonZh?: string }>;
+    sellingPoints: Array<{ localized: string; highlight: string; reason: string; reasonZh?: string; sourceIds: string[]; groundingStatus: 'grounded' | 'unverified_hypothesis' }>;
     assets: PlatformAsset[];
     changes: string[];
     changesZh?: string[];
   }>(
     {
       stage: 'refine',
+      zhihuPosts: zhihuPosts.slice(0, 5).map(({ id, author, excerpt }) => ({ id, author, excerpt: excerpt.slice(0, 1200) })),
       locale,
       market: config.market.name,
       audience: config.audience.name,
@@ -195,7 +200,7 @@ export async function runGetRunRefine(
         localized,
       })),
       feedback: feedback.map(
-        item => `${item.persona.profile}: "${item.comment}" | Trust concern: ${item.trustConcerns}`,
+        item => `${item.persona.profile}: "${item.comment}" | Trust concern: ${item.trustConcerns} | ${item.groundingStatus === 'grounded' ? `Source IDs: ${item.sourceIds.join(', ')}` : 'Unverified hypothesis / 待验证假设'}`,
       ),
     },
     signal,
@@ -210,6 +215,8 @@ export async function runGetRunRefine(
       return {
         ...point,
         localized: sp.localized,
+        sourceIds: sp.sourceIds,
+        groundingStatus: sp.groundingStatus,
         highlight: sp.highlight,
         reason: sp.reason,
         ...(sp.reasonZh ? { reasonZh: sp.reasonZh } : {}),
