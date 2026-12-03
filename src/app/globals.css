@@ -53,18 +53,7 @@
   --lh-body: 1.6;
 }
 
-html[data-text-size="comfortable"] {
-  --fs-xs: 0.875rem;     /* 14px */
-  --fs-sm: 0.9375rem;    /* 15px */
-  --fs-base: 1rem;       /* 16px */
-  --fs-md: 1.0625rem;    /* 17px */
-  --fs-lg: 1.125rem;     /* 18px */
-  --fs-xl: 1.25rem;      /* 20px */
-  --fs-brand-sm: 1.125rem;
-  --fs-poster: 1.875rem;
-  --fs-hero: 2.5rem;
-  --lh-body: 1.65;
-}
+
 
 html { font-size: 100%; overflow-x: clip; min-height: 100%; }
 body { overflow-x: clip; min-height: 100%; margin: 0; background: var(--worktop); color: var(--text); font-family: var(--font-ui); font-size: var(--fs-base); line-height: var(--lh-ui); }
@@ -92,7 +81,6 @@ svg { flex: none; }
 .button-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
 .button-ghost { border-color: transparent; background: transparent; }
 .button:disabled { color: var(--disabled-text); background: var(--disabled); border-color: var(--line); }
-.text-size-toggle[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
 .language { margin-left: 2px; }
 
 .demo-dropdown { position: relative; }
@@ -403,7 +391,7 @@ dialog .social-visual { margin-inline: auto; }
   .top-actions { gap: 4px; }
   .top-actions .button { padding-inline: 7px; }
   .top-actions .language { margin-left: 0; }
-  .reset-label, .text-size-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .reset-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .brand { font-size: var(--fs-brand-sm); gap: 4px; }
   .brand-icon { width: 27px; height: 27px; }
   .workflow-inner { display: flex; justify-content: space-between; }

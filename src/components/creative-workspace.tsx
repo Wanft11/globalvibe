@@ -28,6 +28,7 @@ import type {
 } from '@/domain/types';
 import { exportMarkdownBrief, exportVisualPosterPng } from '@/lib/export-assets';
 import { channelIcons, Empty, formatSectionLabel, PaneHeading, Skeleton, translate } from './common';
+import { productPreviewSource } from '@/lib/product-image';
 import { editAssetSection } from '@/lib/campaign-editing';
 import { PlatformPreview } from './platform-preview';
 import { Button } from './ui/button';
@@ -75,7 +76,6 @@ export function CreativeWorkspace(p: Props) {
   const [selection, setSelection] = useState<{ label: string; text: string }>();
   const [exportState, setExportState] = useState<string>();
   const [showSourceFor, setShowSourceFor] = useState<string>();
-  const [forceRiskyImgFor, setForceRiskyImgFor] = useState<string>();
   const copyTimer = useRef<ReturnType<typeof setTimeout>>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -88,22 +88,13 @@ export function CreativeWorkspace(p: Props) {
   const highVisualRisk = Boolean(
     resultImage && !hasCleanAlt && p.result?.risks.some(r => r.dimension === 'Visual Adaptation' && r.level === 'High'),
   );
-  const allowRiskyImg = forceRiskyImgFor === resultImage?.src;
   const useCleanShot = showSourceFor !== resultImage?.src;
-  const activeImageSrc = hasCleanAlt
-    ? useCleanShot
-      ? resultImage?.cleanSrc
-      : resultImage?.src
-    : highVisualRisk && !allowRiskyImg
-      ? undefined
-      : resultImage?.src;
-  const imageLabel = highVisualRisk && !allowRiskyImg
-    ? t('High-risk source image withheld (upload clean studio shot)', '已拦截不符/高危原海报（建议上传净版商品图）')
-    : resultImage
-      ? hasCleanAlt && useCleanShot
-        ? t('Localized clean DTC studio visual', '本地化极简 DTC 场景底图')
-        : t('Source product image', '原始商品图')
-      : t('Product image area', '商品图片预览区');
+  const activeImageSrc = productPreviewSource(resultImage, !useCleanShot);
+  const imageLabel = resultImage
+    ? hasCleanAlt && useCleanShot
+      ? t('Localized clean DTC studio visual', '本地化极简 DTC 场景底图')
+      : t('Source product image', '原始商品图')
+    : t('Product image area', '商品图片预览区');
 
   useEffect(() => {
     if (!asset && dialog.current?.open) dialog.current.close();
@@ -334,20 +325,8 @@ export function CreativeWorkspace(p: Props) {
                             : t('Showing: Original CN Poster (Switch Clean)', '当前：中文大字报原图（切回净版底图）')}
                         </button>
                       )}
-                      {highVisualRisk && (
-                        <button
-                          type="button"
-                          className="clean-toggle"
-                          onClick={() =>
-                            setForceRiskyImgFor(prev => (prev === resultImage?.src ? undefined : resultImage?.src))
-                          }
-                        >
-                          <ImageIcon size={13} />
-                          {allowRiskyImg
-                            ? t('Hide high-risk source image', '隐藏高危/不符原图')
-                            : t('High-risk image withheld (Show anyway)', '已拦截高危/不符原图（点击仍要显示）')}
-                        </button>
-                      )}
+                      {highVisualRisk && <p className="image-review-note">{t('Your photo is shown as uploaded. Review the visual adaptation guidance before publishing.', '已显示你上传的原图。发布前请参考视觉适配建议。')}</p>}
+
                     </div>
                     </details>
                   </>
@@ -503,11 +482,12 @@ export function CreativeWorkspace(p: Props) {
                     : t('Localized Copy (Market-ready)', '海外本土化重构（地道英文）')}
                 </span>
               </div>
-              {p.version.sellingPoints.map(point => {
+              {p.version.sellingPoints.map((point, index) => {
                 const ptKey = `pt-${p.version?.number}-${point.id}`;
                 const ptCopied = copiedKey?.key === ptKey && copiedKey.ok;
                 return (
                   <article className="point" key={point.id}>
+                    <p className="point-number">{t(`Selling point ${String(index + 1).padStart(2, '0')}`, `卖点 ${String(index + 1).padStart(2, '0')}`)}</p>
                     <p className="original">
                       <span>{t('Original selling point', '中文原卖点')}</span> {point.original}
                     </p>
