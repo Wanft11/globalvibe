@@ -150,7 +150,7 @@ export function ProductBrief(p: Props) {
               '粘贴国内电商原始宣传文案，或描述核心产品卖点…',
             )}
           />
-          <p className="field-hint">{t('Chinese or English source copy', '支持中文卖点原稿或英文草稿')}</p>
+          <p className="field-hint">{t('Source copy in any supported language', '支持所列语言的原始文案')}</p>
         </div>
         <div className="form-divider" />
         <div className="form-field">

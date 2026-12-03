@@ -33,6 +33,7 @@ const FOCUSABLE_SELECTOR =
 
 export function CopyCopilot({
   locale,
+  copyLanguage,
   open,
   onOpenChange,
   channel,
@@ -56,6 +57,7 @@ export function CopyCopilot({
   image,
 }: {
   locale: Locale;
+  copyLanguage?: Locale;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   channel: Channel;
@@ -321,7 +323,7 @@ export function CopyCopilot({
                                     </div>
                                   </div>
                                 ))}
-                                {asset && !isStale && !msg.applied && <details className="proposal-preview"><summary>{t('Preview selected changes', '预览勾选后的发布效果')}</summary><PlatformPreview asset={previewCopyEdits(asset, selectedEdits)} image={image} imageLabel={t('Campaign product image', '营销商品图')} locale={locale} theme={visualTheme} /></details>}
+                                {asset && !isStale && !msg.applied && <details className="proposal-preview"><summary>{t('Preview selected changes', '预览勾选后的发布效果')}</summary><PlatformPreview copyLanguage={copyLanguage} asset={previewCopyEdits(asset, selectedEdits)} image={image} imageLabel={t('Campaign product image', '营销商品图')} locale={locale} theme={visualTheme} /></details>}
                                 <div className="copilot-apply-row">
                                   {msg.applied ? (
                                     <span className="copilot-applied-badge">

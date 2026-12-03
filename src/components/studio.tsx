@@ -1200,7 +1200,7 @@ export function Studio() {
     empty: t('Waiting for a product brief', '等待输入中文商品简报或加载演示案例'),
     ready: t('Ready to localize', '已就绪，点击「开始本地化」启动重构'),
     analyzing: t('Step 1/2 · Diagnosing cultural landmines & reframing points…', '第 1/2 步 · 正在诊断跨文化风险并重构核心卖点…'),
-    creating: t('Step 2/2 · Diagnostics ready, generating channel copy…', '第 2/2 步 · 卖点诊断已就绪，正在生成多渠道英文物料…'),
+    creating: t('Step 2/2 · Diagnostics ready, generating channel copy…', '第 2/2 步 · 卖点诊断已就绪，正在生成多渠道目标语言物料…'),
     generated: t('Campaign assets & cultural tips ready', '推广物料与跨文化提示已生成'),
     testing: t('Running virtual overseas focus group…', '正在模拟海外目标消费者测试…'),
     'feedback-ready': t('Audience feedback ready — click Refine for V2', '海外受众反馈已生成，可一键精修版本 2'),
@@ -1338,8 +1338,8 @@ export function Studio() {
       <main className="workbench">
         <header className="campaign-context">
           <div><p className="context-eyebrow">{t('LOCALIZATION PROJECT', '跨境营销项目')}</p><h1>{project}</h1>
-          <p>{result ? `${locale === 'zh' ? result.config.market.zh : result.config.market.name} · ${locale === 'zh' ? result.config.audience.zh : result.config.audience.name} · ${result.config.channels.join(', ')}` : t('Add a product brief to start your campaign.', '添加商品简报，开始创建营销方案。')}</p></div>
-          <span className="neutral-pill">{activeVersion?.source === 'getrun' ? t('AI-generated draft', 'AI 生成草稿') : t('Demo / simulated content', '演示 / 模拟内容')}</span>
+          <p>{result ? `${t(result.config.market.name, result.config.market.zh)} · ${t(result.config.audience.name, result.config.audience.zh)} · ${result.config.channels.join(', ')}` : t('Add a product brief to start your campaign.', '添加商品简报，开始创建营销方案。')}</p></div>
+          <span className="neutral-pill">{activeVersion?.source === 'getrun' ? t('AI-generated draft', 'AI 生成草稿') : t('Demo / simulated content', '演示 / 模拟内容')} · {languages[result?.config.copyLanguage ?? 'en'].native}</span>
         </header>
         <nav className="project-workspaces" aria-label={t('Project workspace', '项目工作区')}>
           <Button aria-pressed={workspaceTab === 'campaign'} onClick={() => setWorkspaceTab('campaign')}>{t('Campaign', '营销方案')}</Button>
@@ -1445,6 +1445,7 @@ export function Studio() {
       </footer>
 
       {workspaceTab === 'campaign' && <CopyCopilot
+        copyLanguage={result?.config.copyLanguage}
         locale={locale}
         open={copilotOpen}
         onOpenChange={setCopilotOpen}

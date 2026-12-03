@@ -1313,6 +1313,7 @@ Output ONLY valid JSON with both English and Simplified Chinese fields:
       .update(
         JSON.stringify({
           locale: payload.locale,
+          copyLanguage: payload.copyLanguage,
           market: payload.market,
           audience: payload.audience,
           channel: payload.channel,
@@ -1385,7 +1386,7 @@ Output ONLY valid JSON:
         merchantInstruction: payload.instruction,
       });
 
-      const res = await callGetRun(endpoint, key, model, sys, userPayload, request.signal, 35_000);
+      const res = await callGetRun(endpoint, key, model, sys, userPayload, request.signal, 35_000, payload);
       if (!res.ok) return Response.json({ error: res.error }, { status: res.status });
 
       try {

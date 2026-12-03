@@ -1,3 +1,4 @@
+import { localize } from '@/lib/i18n';
 import { createHash } from 'node:crypto';
 import { languageCodes, languages } from '@/lib/languages';
 import { z } from 'zod';
@@ -568,7 +569,7 @@ export async function POST(request: Request) {
   const fallbackSummary =
     payload.locale === 'zh'
       ? '1. 剥离绝对化排行与虚构认证，改用可核验规格与目标市场本地单位。\n2. 按渠道调性分层沟通：社媒讲真实场景痛点，社区帖主动亮明品牌身份。\n3. 先用小预算或客群模拟验证信任顾虑，再放大独立站与广告投放。'
-      : '1. Replace unverified superlatives with verifiable specs and target-market units.\n2. Adapt tone per channel: creator-style hooks on social, transparent brand disclosure on Reddit.\n3. Address buyer skepticism upfront with concrete everyday use scenarios.';
+      : [localize(payload.locale, 'Use verified product facts.'), localize(payload.locale, 'Adapt the message to the channel.'), localize(payload.locale, 'Review buyer concerns before publishing.')].map((line, index) => `${index + 1}. ${line}`).join('\n');
 
   if (!secret) {
     return Response.json({
@@ -582,10 +583,10 @@ export async function POST(request: Request) {
     });
   }
 
-  const prompt =
+  const prompt = (
     payload.locale === 'zh'
       ? `你是跨境出海营销顾问。针对【产品：${payload.productName}｜目标市场：${payload.marketName}｜渠道：${payload.channels.join(' / ')}｜待规避风险：${payload.risksSummary}】，请结合知乎跨境从业者实战经验，给出 3 条精炼、可直接执行的出海避坑建议（每条不超过 42 字，直接以 1. 2. 3. 分行输出，不写寒暄或免责声明）。`
-      : `You are a cross-border DTC advisor. For [Product: ${payload.productName} | Market: ${payload.marketName} | Channels: ${payload.channels.join(', ')} | Detected Risks: ${payload.risksSummary}], synthesize 3 concise, actionable localization takeaways grounded in real cross-border seller experience (numbered 1. 2. 3. on separate lines, <= 22 words each, no intro/outro).`;
+      : `You are a cross-border DTC advisor. For [Product: ${payload.productName} | Market: ${payload.marketName} | Channels: ${payload.channels.join(', ')} | Detected Risks: ${payload.risksSummary}], synthesize 3 concise, actionable localization takeaways grounded in real cross-border seller experience (numbered 1. 2. 3. on separate lines, <= 22 words each, no intro/outro).`) + ` Respond in ${languages[payload.locale].name}.`;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 18_000);

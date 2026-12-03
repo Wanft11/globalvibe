@@ -47,7 +47,7 @@ export function Welcome(p: Props) {
     </header>
     <main id="welcome-main">
       <section className="welcome-hero" aria-labelledby="welcome-title">
-        <div className="globe-stage"><WireGlobe /><span className="globe-coordinate">跨越边界 / BEYOND BORDERS</span></div>
+        <div className="globe-stage"><WireGlobe /><span className="globe-coordinate">{t('BEYOND BORDERS', '跨越边界')}</span></div>
         <p className="welcome-eyebrow">{t('WELCOME TO GLOBALVIBE', '欢迎来到 GLOBALVIBE')}</p>
         <h1 id="welcome-title">Go global.<br /><span>Feel local.</span></h1>
         <p className="welcome-description">{t('Your product. A new audience. The right words.', '你的产品。全新受众。恰如其分的表达。')}<br />{t('Turn local insight into marketing that connects across borders.', '以本地洞察，连接跨越边界的营销灵感。')}</p>
