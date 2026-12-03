@@ -5,9 +5,11 @@ import {
   ArrowDownToLine,
   ArrowLeftRight,
   ArrowRight,
+  BookOpenCheck,
   Check,
   Compass,
   Copy,
+  ExternalLink,
   Eye,
   FileDown,
   Image as ImageIcon,
@@ -27,8 +29,15 @@ import type {
   LocalizationResult,
   VisualTheme,
   WorkflowState,
+  ZhihuInsightPack,
+  ZhihuSourceRef,
 } from '@/domain/types';
-import { exportMarkdownBrief, exportVisualPosterPng } from '@/lib/export-assets';
+import {
+  exportMarkdownBrief,
+  exportVisualPosterPng,
+  exportZhihuCaseDraftMarkdown,
+  getCurrentRevisionTraces,
+} from '@/lib/export-assets';
 import { CampaignVisual, channelIcons, Empty, formatSectionLabel, PaneHeading, Skeleton, translate } from './common';
 import { Button } from './ui/button';
 
@@ -50,6 +59,7 @@ interface Props {
   result?: LocalizationResult;
   version?: ContentVersion;
   feedback?: ConsumerFeedback[];
+  zhihuInsights?: ZhihuInsightPack;
   onVersion: (version: 1 | 2) => void;
   channel: Channel;
   visualTheme: VisualTheme;
@@ -183,6 +193,49 @@ export function CreativeWorkspace(p: Props) {
       setExportState(t('Export failed', '导出失败'));
     }
     setTimeout(() => setExportState(undefined), 2600);
+  }
+
+  function handleExportZhihuDraft() {
+    if (!p.result) return;
+    try {
+      exportZhihuCaseDraftMarkdown({
+        profile: p.result.profile,
+        sourceDescription: p.result.sourceDescription,
+        config: p.result.config,
+        versions: p.result.versions,
+        activeChannel: p.channel,
+        risks: p.result.risks,
+        feedback: p.feedback,
+        zhihuInsights: p.zhihuInsights,
+        locale: p.locale,
+      });
+      setExportState(t('Bilingual Zhihu draft exported', '已导出知乎双语复盘草稿 (.md)'));
+    } catch {
+      setExportState(t('Export failed', '导出失败'));
+    }
+    setTimeout(() => setExportState(undefined), 2600);
+  }
+
+  const revisionTraces = getCurrentRevisionTraces(p.result?.versions[0], p.version);
+  const traceSourceLookup = new Map<string, ZhihuSourceRef>();
+  if (p.zhihuInsights?.source === 'live') {
+    for (const it of p.zhihuInsights.items) {
+      traceSourceLookup.set(it.id, {
+        id: it.id,
+        title: it.title,
+        url: it.url,
+        author: it.author,
+        authorBadge: it.authorBadge,
+        excerpt: it.excerpt,
+        livedContext: it.livedContext,
+      });
+    }
+  }
+  for (const fb of p.feedback ?? []) {
+    for (const s of fb.matchedSources ?? []) traceSourceLookup.set(s.id, s);
+  }
+  for (const s of p.version?.referencedSources ?? []) {
+    traceSourceLookup.set(s.id, s);
   }
 
   const culturalNotes = asset
@@ -431,14 +484,81 @@ export function CreativeWorkspace(p: Props) {
                 {!resultChannels.includes(p.channel) && (
                   <p className="asset-note">{t('Reference sample for an unselected channel', '该渠道未在生成时勾选，当前展示预置参考样例')}</p>
                 )}
-                {v2 && !!v2Changes.length && (
+                {v2 && (revisionTraces.length > 0 || !!v2Changes.length) && (
                   <div className="v2-banner">
-                    <strong>{t('Version 2 refinements:', '版本 2 优化要点：')}</strong>
-                    <ul>
-                      {v2Changes.map(change => (
-                        <li key={change}>{change}</li>
-                      ))}
-                    </ul>
+                    <strong>
+                      {t(
+                        'Version 2 refinements & Zhihu lived-experience trace:',
+                        '版本 2 逐句改稿与知乎在地经验溯源：',
+                      )}
+                    </strong>
+                    {revisionTraces.length > 0 && (
+                      <div className="v2-trace-list">
+                        {revisionTraces.map(trace => {
+                          const traceRefs = trace.sourceIds
+                            .map(id => traceSourceLookup.get(id))
+                            .filter((s): s is ZhihuSourceRef => Boolean(s));
+                          return (
+                            <div key={`${trace.channel}-${trace.sectionLabel}`} className="v2-trace-card">
+                              <div className="v2-trace-head">
+                                <button
+                                  type="button"
+                                  className="v2-trace-target"
+                                  onClick={() => p.onChannel(trace.channel)}
+                                >
+                                  {trace.channel} · {formatSectionLabel(p.locale, trace.sectionLabel)}
+                                </button>
+                                {traceRefs.length > 0 ? (
+                                  <span className="source-pill grounded">
+                                    <BookOpenCheck size={11} aria-hidden="true" />
+                                    {t('Zhihu-grounded change', '知乎原帖驱动改句')}
+                                  </span>
+                                ) : (
+                                  <span className="source-pill hypothesis">
+                                    {t('Hypothesis-driven', '待验证假设驱动')}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="v2-trace-before" lang="en">
+                                <del>{trace.beforeText}</del>
+                              </p>
+                              <p className="v2-trace-after" lang="en">
+                                {trace.afterText}
+                              </p>
+                              <p className="v2-trace-reason">
+                                {p.locale === 'zh' ? trace.reasonZh ?? trace.reason : trace.reason}
+                              </p>
+                              {traceRefs.length > 0 && (
+                                <div className="v2-trace-sources">
+                                  {traceRefs.map(src => (
+                                    <a
+                                      key={src.id}
+                                      href={src.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="feedback-source-link"
+                                    >
+                                      <span>
+                                        @{src.author}
+                                        {src.authorBadge ? ` · ${src.authorBadge}` : ''}《{src.title}》
+                                      </span>
+                                      <ExternalLink size={11} aria-hidden="true" />
+                                    </a>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                    {!!v2Changes.length && (
+                      <ul>
+                        {v2Changes.map(change => (
+                          <li key={change}>{change}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 )}
 
@@ -497,10 +617,41 @@ export function CreativeWorkspace(p: Props) {
                   {asset.sections.map(section => {
                     const secKey = `sec-${asset.channel}-${p.version?.number}-${section.label}`;
                     const secCopied = copiedKey?.key === secKey && copiedKey.ok;
+                    const priorText = v2
+                      ? first?.assets
+                          .find(a => a.channel === asset.channel)
+                          ?.sections.find(s => s.label === section.label)?.text
+                      : undefined;
+                    const matchedTrace = v2
+                      ? revisionTraces.find(
+                          tr => tr.channel === asset.channel && tr.sectionLabel === section.label,
+                        )
+                      : undefined;
+                    const matchedTraceRefs = (matchedTrace?.sourceIds ?? [])
+                      .map(id => traceSourceLookup.get(id))
+                      .filter((s): s is ZhihuSourceRef => Boolean(s));
                     return (
                       <div key={section.label}>
                         <dt className="field-dt">
-                          <span>{formatSectionLabel(p.locale, section.label)}</span>
+                          <span className="field-dt-title">
+                            <span>{formatSectionLabel(p.locale, section.label)}</span>
+                            {matchedTraceRefs.map(src => (
+                              <a
+                                key={src.id}
+                                href={src.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="section-trace-chip"
+                                title={src.title}
+                              >
+                                <BookOpenCheck size={11} aria-hidden="true" />
+                                <span>
+                                  {t(`Cited: @${src.author}`, `引用：@${src.author}`)}
+                                </span>
+                                <ExternalLink size={10} aria-hidden="true" />
+                              </a>
+                            ))}
+                          </span>
                           <button
                             type="button"
                             className={`inline-copy ${secCopied ? 'copied' : ''}`}
@@ -510,6 +661,11 @@ export function CreativeWorkspace(p: Props) {
                             {secCopied ? t('Copied', '已复制') : t('Copy text', '单独复制')}
                           </button>
                         </dt>
+                        {v2 && priorText && priorText !== section.text && (
+                          <del className="section-v1-del" lang="en">
+                            {priorText}
+                          </del>
+                        )}
                         <dd>{section.text}</dd>
                       </div>
                     );
@@ -567,6 +723,10 @@ export function CreativeWorkspace(p: Props) {
                       {t('Export Asset (.md)', '导出物料 (.md)')}
                     </Button>
                   )}
+                  <Button onClick={handleExportZhihuDraft}>
+                    <BookOpenCheck size={14} />
+                    {t('Export Zhihu Draft (.md)', '导出知乎双语草稿 (.md)')}
+                  </Button>
                   {exportState && <span className="export-toast">{exportState}</span>}
                 </div>
                 <span role="status" className="copy-status">

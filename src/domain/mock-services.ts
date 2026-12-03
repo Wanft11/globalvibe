@@ -1,7 +1,7 @@
 import { flagMiddleEastMaterial } from './market-risks';
 import { buildGenericAssets, demoPresets, findDemoPreset } from './mock-data';
 import type { LocalizationServices } from './services';
-import type { ConsumerFeedback, CulturalRisk } from './types';
+import type { ConsumerFeedback, CulturalRisk, VersionRevisionTrace } from './types';
 
 const pause = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
@@ -230,8 +230,14 @@ export const mockServices: LocalizationServices = {
     }
   },
 
-  async refineContent(profile, version) {
+  async refineContent(profile, version, feedback, _config, baselineVersion) {
     await pause(420);
+    const baseline = baselineVersion ?? version;
+    const refMap = new Map<string, NonNullable<typeof feedback[number]['matchedSources']>[number]>();
+    for (const fb of feedback ?? []) {
+      for (const s of fb.matchedSources ?? []) refMap.set(s.id, s);
+    }
+
     const preset = profile.demoId ? demoPresets[profile.demoId] : undefined;
     if (preset) {
       const sellingPoints = version.sellingPoints.map((point, i) => {
@@ -244,6 +250,34 @@ export const mockServices: LocalizationServices = {
           reasonZh: refined.reasonZh,
         };
       });
+      const traces: VersionRevisionTrace[] = [];
+      for (const tpl of preset.revisionTracesV2 ?? []) {
+        const beforeText = baseline.assets
+          .find(a => a.channel === tpl.channel)
+          ?.sections.find(s => s.label === tpl.sectionLabel)?.text;
+        const afterText = preset.assetsV2
+          .find(a => a.channel === tpl.channel)
+          ?.sections.find(s => s.label === tpl.sectionLabel)?.text;
+        if (beforeText && afterText && beforeText.trim() !== afterText.trim()) {
+          const matchedFbIds = Array.from(
+            new Set(
+              (feedback ?? [])
+                .filter(fb => fb.testedChannel === tpl.channel && (!fb.issue?.sectionLabel || fb.issue.sectionLabel === tpl.sectionLabel))
+                .flatMap(fb => fb.sourceIds ?? [])
+                .filter(id => refMap.has(id)),
+            ),
+          ).slice(0, 2);
+          traces.push({
+            ...tpl,
+            beforeText,
+            afterText,
+            sourceIds: matchedFbIds,
+          });
+        }
+      }
+      const referencedSources = Array.from(new Set(traces.flatMap(t => t.sourceIds)))
+        .map(id => refMap.get(id)!)
+        .filter(Boolean);
       return {
         number: 2,
         source: 'mock',
@@ -251,6 +285,8 @@ export const mockServices: LocalizationServices = {
         assets: preset.assetsV2,
         changes: preset.changesV2,
         changesZh: preset.changesV2Zh,
+        ...(traces.length ? { revisionTraces: traces } : {}),
+        ...(referencedSources.length ? { referencedSources } : {}),
       };
     }
 
@@ -265,11 +301,26 @@ export const mockServices: LocalizationServices = {
       reason: 'Tightens specificity and transparency based on focus group feedback.',
       reasonZh: '结合模拟客群反馈，补充实物尺寸参照与透明参数指引，降低决策顾虑。',
     }));
+    const v2Assets = buildGenericAssets(profile, sellingPoints, true);
+    const genericTraces: VersionRevisionTrace[] = [];
+    const beforeSub = baseline.assets.find(a => a.channel === 'Website')?.sections.find(s => s.label === 'Subheadline')?.text;
+    const afterSub = v2Assets.find(a => a.channel === 'Website')?.sections.find(s => s.label === 'Subheadline')?.text;
+    if (beforeSub && afterSub && beforeSub !== afterSub) {
+      genericTraces.push({
+        channel: 'Website',
+        sectionLabel: 'Subheadline',
+        beforeText: beforeSub,
+        afterText: afterSub,
+        reason: 'Foregrounded everyday sizing and transparent specification cues.',
+        reasonZh: '前置日常场景尺寸与透明规格提示。',
+        sourceIds: [],
+      });
+    }
     return {
       number: 2,
       source: 'mock',
       sellingPoints,
-      assets: buildGenericAssets(profile, sellingPoints, true),
+      assets: v2Assets,
       changes: [
         'Sharpened opening hook around everyday context.',
         'Added transparent spec and sizing cues to address buyer hesitation.',
@@ -278,6 +329,7 @@ export const mockServices: LocalizationServices = {
         '强化开场具体日常使用场景，提升前 3 秒停留率',
         '补充透明规格与尺寸预期引导，消解海外买家信任顾虑',
       ],
+      ...(genericTraces.length ? { revisionTraces: genericTraces } : {}),
     };
   },
 };

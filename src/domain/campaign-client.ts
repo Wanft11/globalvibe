@@ -11,7 +11,9 @@ import type {
   ProductInput,
   ProductProfile,
   SellingPoint,
+  VersionRevisionTrace,
   ZhihuInsightPack,
+  ZhihuSourceRef,
 } from './types';
 
 export class CampaignError extends Error {}
@@ -137,6 +139,7 @@ export async function runGetRunFocusGroup(
   snapshotKey: string,
   locale: Locale,
   signal: AbortSignal,
+  zhihuSources?: ZhihuSourceRef[],
 ): Promise<ConsumerFeedback[] | null> {
   const targetAsset =
     version.assets.find(a => a.channel === channel) ??
@@ -145,6 +148,7 @@ export async function runGetRunFocusGroup(
   const resolvedChannel = targetAsset?.channel ?? channel;
   const sections = targetAsset?.sections ?? [{ label: 'Selling Points', text: version.sellingPoints.map(p => p.localized).join('\n') }];
   const sampleCopy = `${resolvedChannel}: ${sections.map(s => `${s.label}: ${s.text}`).join(' | ')}`;
+  const safeSources = zhihuSources?.slice(0, 3);
 
   const res = await postStage<{ feedback: ConsumerFeedback[] }>(
     {
@@ -157,6 +161,7 @@ export async function runGetRunFocusGroup(
       sellingPoints: version.sellingPoints.map(p => p.localized),
       sections,
       sampleCopy: sampleCopy.slice(0, 2000),
+      ...(safeSources?.length ? { zhihuSources: safeSources } : {}),
     },
     signal,
   );
@@ -175,12 +180,52 @@ export async function runGetRunRefine(
   config: LocalizationConfig,
   locale: Locale,
   signal: AbortSignal,
+  options?: {
+    description?: string;
+    baselineVersion?: ContentVersion;
+  },
 ): Promise<ContentVersion | null> {
+  const baseline = options?.baselineVersion ?? previous;
+  const previousAssets = baseline.assets
+    .filter(a => config.channels.includes(a.channel))
+    .map(a => ({
+      channel: a.channel,
+      sections: a.sections.map(s => ({ label: s.label, text: s.text })),
+    }));
+  const currentDraftAssets =
+    previous.number !== baseline.number
+      ? previous.assets
+          .filter(a => config.channels.includes(a.channel))
+          .map(a => ({
+            channel: a.channel,
+            sections: a.sections.map(s => ({ label: s.label, text: s.text })),
+          }))
+      : undefined;
+  const feedbackItems = feedback.slice(0, 3).map(item => ({
+    personaName: item.persona.name,
+    profile: item.persona.profile,
+    comment: item.comment,
+    trustConcerns: item.trustConcerns,
+    ...(item.testedChannel ? { testedChannel: item.testedChannel } : {}),
+    ...(item.issue?.sectionLabel ? { sectionLabel: item.issue.sectionLabel } : {}),
+    ...(item.issue?.quoteVerified && item.issue.quote ? { quote: item.issue.quote } : {}),
+    ...(item.issue?.suggestedDirection ? { suggestedDirection: item.issue.suggestedDirection } : {}),
+    ...(item.sourceIds?.length ? { sourceIds: item.sourceIds.slice(0, 2) } : {}),
+  }));
+
+  // Use the connection captured when feedback was generated.
+  const sourceById = new Map<string, ZhihuSourceRef>();
+  for (const fb of feedback) {
+    for (const s of fb.matchedSources ?? []) sourceById.set(s.id, s);
+  }
+  const mergedSources = [...sourceById.values()].slice(0, 3);
+
   const res = await postStage<{
     sellingPoints: Array<{ localized: string; highlight: string; reason: string; reasonZh?: string }>;
     assets: PlatformAsset[];
     changes: string[];
     changesZh?: string[];
+    revisionTraces?: VersionRevisionTrace[];
   }>(
     {
       stage: 'refine',
@@ -189,14 +234,19 @@ export async function runGetRunRefine(
       audience: config.audience.name,
       channels: config.channels,
       productName: profile.name,
+      ...(options?.description?.trim() ? { description: options.description.trim() } : {}),
       points: previous.sellingPoints.map(({ original, literal, localized }) => ({
         original,
         literal,
         localized,
       })),
+      ...(previousAssets.length ? { previousAssets } : {}),
+      ...(currentDraftAssets?.length ? { currentDraftAssets } : {}),
       feedback: feedback.map(
         item => `${item.persona.profile}: "${item.comment}" | Trust concern: ${item.trustConcerns}`,
       ),
+      ...(feedbackItems.length ? { feedbackItems } : {}),
+      ...(mergedSources.length ? { zhihuSources: mergedSources } : {}),
     },
     signal,
   );
@@ -218,6 +268,8 @@ export async function runGetRunRefine(
     assets: res.assets,
     changes: res.changes,
     ...(res.changesZh ? { changesZh: res.changesZh } : {}),
+    ...(res.revisionTraces?.length ? { revisionTraces: res.revisionTraces } : {}),
+    ...(mergedSources.length ? { referencedSources: mergedSources } : {}),
   };
 }
 

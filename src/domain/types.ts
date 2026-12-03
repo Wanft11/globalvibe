@@ -109,6 +109,23 @@ export interface FeedbackIssue {
   suggestedDirectionZh?: string;
 }
 
+export interface ZhihuLivedContext {
+  label: string;
+  labelEn: string;
+  snippet: string;
+}
+
+export interface ZhihuSourceRef {
+  id: string;
+  title: string;
+  url: string;
+  author: string;
+  authorBadge?: string;
+  excerpt: string;
+  livedContext?: ZhihuLivedContext;
+  proofToken?: string;
+}
+
 export interface ConsumerFeedback {
   persona: ConsumerPersona;
   comment: string;
@@ -121,6 +138,10 @@ export interface ConsumerFeedback {
   trustConcernsZh?: string;
   scores?: FeedbackScores;
   issue?: FeedbackIssue;
+  sourceIds?: string[];
+  matchedSources?: ZhihuSourceRef[];
+  sourceRationale?: string;
+  sourceRationaleZh?: string;
   testedChannel?: Channel;
   testedSnapshotKey?: string;
 }
@@ -131,6 +152,17 @@ export interface CopilotTargetCritique {
   quote?: string;
   concern: string;
   suggestedDirection: string;
+  sourceIds?: string[];
+}
+
+export interface VersionRevisionTrace {
+  channel: Channel;
+  sectionLabel: string;
+  beforeText: string;
+  afterText: string;
+  reason: string;
+  reasonZh?: string;
+  sourceIds: string[];
 }
 
 export interface ContentVersion {
@@ -140,6 +172,8 @@ export interface ContentVersion {
   assets: PlatformAsset[];
   changes: string[];
   changesZh?: string[];
+  revisionTraces?: VersionRevisionTrace[];
+  referencedSources?: ZhihuSourceRef[];
 }
 
 export interface ZhihuReference {
@@ -149,6 +183,8 @@ export interface ZhihuReference {
   url: string;
   author: string;
   authorBadge?: string;
+  livedContext?: ZhihuLivedContext;
+  proofToken?: string;
   contentType: 'Answer' | 'Article' | 'Post';
   voteUpCount: number;
   commentCount: number;
@@ -172,6 +208,7 @@ export interface ZhihuInsightPack {
 
 export interface LocalizationResult {
   profile: ProductProfile;
+  sourceDescription?: string;
   config: LocalizationConfig;
   image?: ProductImage;
   risks: CulturalRisk[];

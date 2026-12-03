@@ -51,6 +51,8 @@ import type {
   WorkflowState,
   ZhihuErrorCode,
   ZhihuInsightPack,
+  ZhihuReference,
+  ZhihuSourceRef,
 } from '@/domain/types';
 import { compressImageToDataUrl } from '@/lib/export-assets';
 import { translate } from './common';
@@ -125,6 +127,8 @@ export function Studio() {
   const [imageError, setImageError] = useState(false);
   const [campaignError, setCampaignError] = useState<string>();
   const [zhihuInsights, setZhihuInsights] = useState<ZhihuInsightPack>();
+  const [selectedZhihuIds, setSelectedZhihuIds] = useState<string[]>([]);
+  const [knownZhihuSources, setKnownZhihuSources] = useState<Record<string, ZhihuSourceRef>>({});
   const [zhihuLoading, setZhihuLoading] = useState(false);
   const [zhidaLoading, setZhidaLoading] = useState(false);
   const [zhihuError, setZhihuError] = useState<ZhihuErrorCode>();
@@ -414,7 +418,7 @@ export function Studio() {
           locale,
           requestId,
           profile: result.profile,
-          description: input.description,
+          description: result.sourceDescription ?? input.description,
           config: result.config,
           channel: targetChannel,
           asset: targetAsset,
@@ -517,6 +521,7 @@ export function Studio() {
       ...(item.issue?.quoteVerified && item.issue.quote ? { quote: item.issue.quote } : {}),
       concern: item.trustConcerns,
       suggestedDirection: item.issue?.suggestedDirection ?? item.trustConcerns,
+      ...(item.sourceIds?.length ? { sourceIds: item.sourceIds } : {}),
     };
 
     void sendCopilotInstruction(prompt, undefined, {
@@ -611,10 +616,39 @@ export function Studio() {
     zhihuContext.current = null;
     zhihuLastQuery.current = undefined;
     setZhihuInsights(undefined);
+    setSelectedZhihuIds([]);
+    setKnownZhihuSources({});
     setZhihuLoading(false);
     setZhidaLoading(false);
     setZhihuError(undefined);
     setZhidaError(undefined);
+  }
+
+  function toSourceRef(item: ZhihuReference): ZhihuSourceRef {
+    return {
+      id: item.id,
+      title: item.title,
+      url: item.url,
+      author: item.author || '知乎出海答主',
+      ...(item.authorBadge ? { authorBadge: item.authorBadge } : {}),
+      excerpt: item.excerpt,
+      ...(item.livedContext ? { livedContext: item.livedContext } : {}),
+      ...(item.proofToken ? { proofToken: item.proofToken } : {}),
+    };
+  }
+
+  function toggleZhihuSource(item: ZhihuReference) {
+    if (!zhihuInsights || zhihuInsights.source !== 'live') return;
+    setKnownZhihuSources(prev => ({ ...prev, [item.id]: toSourceRef(item) }));
+    setSelectedZhihuIds(prev => {
+      if (prev.includes(item.id)) return prev.filter(id => id !== item.id);
+      const next = [...prev, item.id];
+      return next.length > 3 ? next.slice(next.length - 3) : next;
+    });
+  }
+
+  function removeZhihuSourceById(id: string) {
+    setSelectedZhihuIds(prev => prev.filter(existing => existing !== id));
   }
 
   async function triggerZhihuSearch(
@@ -631,6 +665,8 @@ export function Studio() {
       setZhidaLoading(false);
       setZhidaError(undefined);
       setZhihuInsights(undefined);
+      setSelectedZhihuIds([]);
+      setKnownZhihuSources({});
     }
     const searchOp = ++zhihuSearchOp.current;
     zhihuRequest.current?.abort();
@@ -646,6 +682,15 @@ export function Studio() {
         controller.signal,
       );
       if (searchOp !== zhihuSearchOp.current) return;
+      if (pack.source === 'live' && pack.items.length > 0) {
+        const mapped = Object.fromEntries(pack.items.map(it => [it.id, toSourceRef(it)]));
+        setKnownZhihuSources(prev => (keepExisting ? { ...prev, ...mapped } : mapped));
+        setSelectedZhihuIds(prev =>
+          keepExisting && prev.length > 0 ? prev.slice(0, 3) : pack.items.map(it => it.id).slice(0, 3),
+        );
+      } else if (!keepExisting) {
+        setSelectedZhihuIds([]);
+      }
       setZhihuInsights(prev =>
         keepExisting && prev?.zhidaBrief
           ? {
@@ -795,6 +840,7 @@ export function Studio() {
       status: 'generated',
       result: {
         profile: preset.profile,
+        sourceDescription: preset.input.description,
         config: presetConfig,
         image: preset.input.image,
         risks: preset.risks,
@@ -861,6 +907,7 @@ export function Studio() {
       status: 'generated',
       result: {
         profile: baseProfile,
+        sourceDescription: snapshotInput.description,
         config: settings,
         image: snapshotInput.image,
         risks,
@@ -936,6 +983,7 @@ export function Studio() {
           status: 'creating',
           result: {
             profile: diagnosed.profile,
+            sourceDescription: readyInput.description,
             config: settings,
             image: readyInput.image,
             risks: diagnosed.risks,
@@ -962,6 +1010,7 @@ export function Studio() {
           status: 'generated',
           result: {
             profile: diagnosed.profile,
+            sourceDescription: readyInput.description,
             config: settings,
             image: readyInput.image,
             risks: diagnosed.risks,
@@ -992,6 +1041,10 @@ export function Studio() {
     const testedSnapshotKey = testedAsset
       ? `${result.profile.name}|${result.config.market.id}|v${targetVersion.number}|${testedChannel}|${testedAsset.sections.map(s => `${s.label}:${s.text}`).join('\u0001')}`
       : copilotSnapshotKey;
+    const selectedZhihuSources = selectedZhihuIds
+      .map(id => knownZhihuSources[id])
+      .filter((s): s is ZhihuSourceRef => Boolean(s))
+      .slice(0, 3);
     setError(undefined);
     setCampaignError(undefined);
     setFlow({ status: 'testing', result, feedback: [] });
@@ -1009,6 +1062,7 @@ export function Studio() {
           testedSnapshotKey,
           locale,
           controller.signal,
+          selectedZhihuSources,
         );
         if (run !== operation.current) return;
         if (liveFeedback?.length) {
@@ -1032,8 +1086,17 @@ export function Studio() {
       let idx = 0;
       for await (const response of localizationServices.simulateConsumers(result.profile, targetVersion, settings)) {
         if (run !== operation.current) return;
-        const sec = testedAsset?.sections[idx % Math.max(1, testedAsset?.sections.length ?? 1)];
-        const rawSnippet = sec?.text.split(/[.!?\n]/).find(s => s.trim().length >= 8)?.trim() ?? sec?.text.slice(0, 88).trim() ?? '';
+        const preferredSec =
+          idx === 0 && testedChannel === 'Website'
+            ? testedAsset?.sections.find(s => s.label === 'Subheadline') ?? testedAsset?.sections[0]
+            : testedAsset?.sections[idx % Math.max(1, testedAsset?.sections.length ?? 1)];
+        const rawSnippet =
+          preferredSec?.text
+            .split(/[.!?\n]/)
+            .map(s => s.trim().replace(/^[“"']+|[”"']+$/g, ''))
+            .find(s => s.length >= 8) ??
+          preferredSec?.text.slice(0, 88).trim().replace(/^[“"']+|[”"']+$/g, '') ??
+          '';
         const quote = rawSnippet.slice(0, 110);
         const enriched: ConsumerFeedback = {
           ...response,
@@ -1042,16 +1105,23 @@ export function Studio() {
             archetype: response.persona.archetype ?? fallbackArchetypes[idx % 3],
           },
           scores: response.scores ?? fallbackScores[idx % 3],
+          sourceIds: [],
           issue:
             response.issue ??
-            (sec
+            (preferredSec
               ? {
-                  sectionLabel: sec.label,
+                  sectionLabel: preferredSec.label,
                   quote,
-                  quoteVerified: Boolean(quote && sec.text.includes(quote)),
+                  quoteVerified: Boolean(quote && preferredSec.text.includes(quote)),
                   severity: idx === 1 ? 'High' : 'Medium',
-                  suggestedDirection: response.trustConcerns,
-                  suggestedDirectionZh: response.trustConcernsZh ?? response.trustConcerns,
+                  suggestedDirection:
+                    idx === 0 && result.profile.demoId === 'powerbank' && testedChannel === 'Website'
+                      ? 'Promote the verified 1.06 lb (480 g) weight into the Website Subheadline alongside 6.0 in for commuter clarity.'
+                      : response.trustConcerns,
+                  suggestedDirectionZh:
+                    idx === 0 && result.profile.demoId === 'powerbank' && testedChannel === 'Website'
+                      ? '将已核验的 1.06 lb（480 g）重量直接前置到独立站副标题，方便通勤差旅买家一眼判断随身负重。'
+                      : response.trustConcernsZh ?? response.trustConcerns,
                 }
               : undefined),
           testedChannel,
@@ -1097,6 +1167,10 @@ export function Studio() {
             settings,
             locale,
             controller.signal,
+            {
+              description: currentResult.sourceDescription ?? input.description,
+              baselineVersion: v1,
+            },
           );
           if (run !== operation.current) return;
           if (refinedLive) {
@@ -1134,7 +1208,13 @@ export function Studio() {
         return;
       }
 
-      const refinedMock = await localizationServices.refineContent(currentResult.profile, baseVersion, currentFeedback, settings);
+      const refinedMock = await localizationServices.refineContent(
+        currentResult.profile,
+        baseVersion,
+        currentFeedback,
+        settings,
+        v1,
+      );
       if (run !== operation.current) return;
       setCopilotUndo(undefined);
       setFlow(prev =>
@@ -1346,6 +1426,7 @@ export function Studio() {
           result={result}
           version={activeVersion}
           feedback={feedback}
+          zhihuInsights={zhihuInsights}
           onVersion={handleSelectVersion}
           channel={channel}
           visualTheme={visualTheme}
@@ -1363,11 +1444,18 @@ export function Studio() {
           refining={refining}
           copilotLoading={copilotLoading}
           zhihuInsights={zhihuInsights}
+          selectedZhihuIds={selectedZhihuIds}
+          selectedZhihuSources={selectedZhihuIds
+            .map(id => knownZhihuSources[id])
+            .filter((s): s is ZhihuSourceRef => Boolean(s))
+            .slice(0, 3)}
           zhihuLoading={zhihuLoading}
           zhidaLoading={zhidaLoading}
           zhihuError={zhihuError}
           zhidaError={zhidaError}
           onSelectZhihuQuery={selectZhihuQuery}
+          onToggleZhihuSource={toggleZhihuSource}
+          onRemoveZhihuSource={removeZhihuSourceById}
           onRetryZhihuSearch={retryZhihuSearch}
           onAskZhida={askZhida}
           onFixWithCopilot={fixFeedbackWithCopilot}

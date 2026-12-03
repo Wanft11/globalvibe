@@ -44,6 +44,8 @@ export async function fetchZhihuInsights(
         query: params.query,
         marketId: params.config.market.id,
         marketZh: params.config.market.zh,
+        audienceId: params.config.audience.id,
+        audienceZh: params.config.audience.zh,
         productNameZh: params.profile.nameZh ?? params.profile.name,
         description: params.description,
         channels: params.config.channels,

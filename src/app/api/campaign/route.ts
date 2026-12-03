@@ -1,7 +1,13 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { flagMiddleEastMaterial, isMiddleEastMarket } from '@/domain/market-risks';
-import { riskDimensions, type Channel } from '@/domain/types';
+import { verifyZhihuSource } from '@/domain/zhihu-source-token';
+import {
+  riskDimensions,
+  type Channel,
+  type VersionRevisionTrace,
+  type ZhihuSourceRef,
+} from '@/domain/types';
 
 export const maxDuration = 60;
 
@@ -40,6 +46,40 @@ const channelsInputSchema = z.object({
   points: z.array(z.object({ original: text, localized: text })).min(1).max(5),
 });
 
+const zhihuSourceSchema = z.object({
+  id: z.string().trim().min(1).max(80),
+  title: z.string().trim().min(1).max(240),
+  url: z
+    .string()
+    .trim()
+    .url()
+    .max(500)
+    .refine(u => {
+      try {
+        const parsed = new URL(u);
+        return (
+          parsed.protocol === 'https:' &&
+          (parsed.hostname === 'www.zhihu.com' ||
+            parsed.hostname === 'zhuanlan.zhihu.com' ||
+            parsed.hostname.endsWith('.zhihu.com'))
+        );
+      } catch {
+        return false;
+      }
+    }, 'Expected an https://*.zhihu.com URL'),
+  author: z.string().trim().min(1).max(80),
+  authorBadge: z.string().trim().max(120).optional(),
+  excerpt: z.string().trim().min(1).max(400),
+  livedContext: z
+    .object({
+      label: z.string().trim().min(1).max(80),
+      labelEn: z.string().trim().min(1).max(80),
+      snippet: z.string().trim().min(1).max(240),
+    })
+    .optional(),
+  proofToken: z.string().trim().max(128).optional(),
+});
+
 const focusGroupInputSchema = z.object({
   stage: z.literal('focus-group'),
   locale: localeEnum,
@@ -57,6 +97,7 @@ const focusGroupInputSchema = z.object({
       'Duplicate section labels are not allowed',
     ),
   sampleCopy: text,
+  zhihuSources: z.array(zhihuSourceSchema).max(3).optional(),
 });
 
 const refineInputSchema = z.object({
@@ -66,8 +107,44 @@ const refineInputSchema = z.object({
   audience: text,
   channels: z.array(channelEnum).min(1).max(5),
   productName: text,
+  description: shortText.optional(),
   points: z.array(z.object({ original: text, literal: text, localized: text })).min(1).max(5),
+  previousAssets: z
+    .array(
+      z.object({
+        channel: channelEnum,
+        sections: z.array(z.object({ label: text, text: text })).min(1).max(6),
+      }),
+    )
+    .max(5)
+    .optional(),
+  currentDraftAssets: z
+    .array(
+      z.object({
+        channel: channelEnum,
+        sections: z.array(z.object({ label: text, text: text })).min(1).max(6),
+      }),
+    )
+    .max(5)
+    .optional(),
   feedback: z.array(text).min(1).max(3),
+  feedbackItems: z
+    .array(
+      z.object({
+        personaName: text,
+        profile: text,
+        comment: text,
+        trustConcerns: text,
+        testedChannel: channelEnum.optional(),
+        sectionLabel: text.optional(),
+        quote: z.string().trim().max(300).optional(),
+        suggestedDirection: text.optional(),
+        sourceIds: z.array(z.string().trim().max(80)).max(2).optional(),
+      }),
+    )
+    .max(3)
+    .optional(),
+  zhihuSources: z.array(zhihuSourceSchema).max(3).optional(),
 });
 
 const copilotInputSchema = z.object({
@@ -216,6 +293,9 @@ const focusGroupOutputSchema = z.object({
             suggestedDirectionZh: zhText,
           })
           .nullish(),
+        sourceIds: z.array(z.string().trim().max(80)).max(3).nullish(),
+        sourceRationale: shortText.nullish(),
+        sourceRationaleZh: shortText.nullish(),
       }),
     )
     .length(3)
@@ -265,16 +345,31 @@ const refineOutputSchema = z.object({
     reason: enText,
     reasonZh: zhText,
   })).min(1).max(5),
-  assets: z.record(z.string(), z.array(enText)),
+  assets: z.record(z.string(), z.union([
+    z.array(enText),
+    z.array(z.object({ label: text, text: enText })),
+  ])),
   instagramVisual: z.object({
     headline: enText,
     benefits: z.array(enText).min(1).max(5),
     cta: enText,
   }).nullish(),
-  culturalNotes: z.record(z.string(), z.array(enText).length(2)),
-  culturalNotesZh: z.record(z.string(), z.array(zhText).length(2)),
+  culturalNotes: z.record(z.string(), z.array(enText).min(1).max(3)),
+  culturalNotesZh: z.record(z.string(), z.array(zhText).min(1).max(3)),
   changes: z.array(enText).min(1).max(4),
   changesZh: z.array(zhText).min(1).max(4),
+  revisionTraces: z
+    .array(
+      z.object({
+        channel: channelEnum,
+        sectionLabel: text,
+        reason: enText,
+        reasonZh: zhText,
+        sourceIds: z.array(z.string().trim().max(80)).max(2).nullish(),
+      }),
+    )
+    .max(4)
+    .nullish(),
 });
 
 const copilotOutputSchema = z.object({
@@ -946,9 +1041,9 @@ function buildAssetsFromMap(
       }
       values[0] = cleanedCaption;
     }
-    const notesEn = culturalNotes?.[channel]?.filter(Boolean);
-    const notesZh = culturalNotesZh?.[channel]?.filter(Boolean);
-    if (notesEn?.length !== 2 || notesZh?.length !== 2) {
+    const notesEn = culturalNotes?.[channel]?.filter(Boolean).slice(0, 2);
+    const notesZh = culturalNotesZh?.[channel]?.filter(Boolean).slice(0, 2);
+    if (!notesEn?.length || !notesZh?.length) {
       throw new Error(`Channel ${channel} cultural notes mismatch`);
     }
     return {
@@ -1124,13 +1219,29 @@ ${needIgVisual ? '- "instagramVisual": { "headline": (<=7 words English), "benef
 
   if (payload.stage === 'focus-group') {
     const sectionLabels = payload.sections.map(s => s.label);
+    const rawSources = payload.zhihuSources ?? [];
+    if (rawSources.some(src => !verifyZhihuSource(src))) {
+      return Response.json({ error: 'input' }, { status: 400 });
+    }
+    const providedSources: ZhihuSourceRef[] = rawSources;
+    const allowedSourceIds = providedSources.map(s => s.id);
+    const sourceGuidance = providedSources.length
+      ? `
+Zhihu Lived-Experience Grounding Rules:
+- You are given "zhihuSources" (${JSON.stringify(allowedSourceIds)}): real posts from Zhihu authors sharing overseas lived experiences or category pitfalls. The authors' experiences are real; your persona critiques of THIS product remain AI-inferred.
+- When a persona's hesitation genuinely aligns with an observation in "zhihuSources" (e.g., frequent travelers care about carry weight), cite that post's exact "id" in "sourceIds" and explain the connection in "sourceRationale" (English) and "sourceRationaleZh" (Simplified Chinese). A category observation may transfer to another market as an AI inference. Only attribute a location or local regulation to a post when the supplied text directly supports it.
+- Link AT LEAST 1 persona to a relevant "sourceId" when "zhihuSources" is relevant to this market/product; for any persona whose critique is NOT directly backed by "zhihuSources", return "sourceIds": [] (the UI will label it as an unverified hypothesis / 待验证假设).
+- NEVER invent IDs outside ${JSON.stringify(allowedSourceIds)}, and NEVER treat "zhihuSources" as proof of unstated product specs.`
+      : `
+- No "zhihuSources" were selected for this run: return "sourceIds": [] for every persona.`;
+
     const sys = `You are an Overseas Consumer Focus Group Simulator for ${payload.market} reviewing ${payload.channel} copy.
 Roleplay EXACTLY 3 distinct behavioral archetypes tailored to ${payload.audience}:
 1. "convenience": Convenience-first buyer (tests whether the value & everyday use-case are instantly clear in 3 seconds).
 2. "skeptic": Skeptical, claim-sensitive buyer (challenges hype, vague adjectives, missing proof, or cultural/platform friction).
 3. "specialist": Category-savvy buyer (compares against existing alternatives and checks concrete specs/details).
 
-No polite flattery: give candid, concrete reactions grounded strictly in the provided sections.
+No polite flattery: give candid, concrete reactions grounded strictly in the provided sections.${sourceGuidance}
 Scoring Rubric (integers 1 to 5, simulated editorial rubric):
 - clarity: 1 = confusing/jargon-heavy, 3 = understandable but wordy, 5 = instantly clear on first scan.
 - relevance: 1 = off-target for audience/channel, 3 = generic fit, 5 = speaks directly to real daily friction.
@@ -1160,7 +1271,10 @@ Output ONLY valid JSON with both English and Simplified Chinese fields:
         "severity": "High" | "Medium" | "Low",
         "suggestedDirection": "1 concrete rewrite direction in English without fabricating facts",
         "suggestedDirectionZh": "1 concrete rewrite direction in Simplified Chinese"
-      }
+      },
+      "sourceIds": ["Exact id from zhihuSources, or empty [] if unverified hypothesis"],
+      "sourceRationale": "1 concise English sentence on how the cited Zhihu lived experience backs this critique (omit if sourceIds is [])",
+      "sourceRationaleZh": "1 concise Simplified Chinese sentence explaining the Zhihu lived-experience link (omit if sourceIds is [])"
     }
   ]
 } (Must contain EXACTLY 3 personas in order: convenience, skeptic, specialist.)`;
@@ -1177,6 +1291,18 @@ Output ONLY valid JSON with both English and Simplified Chinese fields:
         productName: payload.productName,
         sellingPoints: payload.sellingPoints,
         sections: payload.sections,
+        ...(providedSources.length
+          ? {
+              zhihuSources: providedSources.map(s => ({
+                id: s.id,
+                title: s.title,
+                author: s.author,
+                authorBadge: s.authorBadge,
+                livedContext: s.livedContext,
+                excerpt: s.excerpt,
+              })),
+            }
+          : {}),
       }),
       request.signal,
       50_000,
@@ -1186,6 +1312,7 @@ Output ONLY valid JSON with both English and Simplified Chinese fields:
     try {
       const data = focusGroupOutputSchema.parse(JSON.parse(res.rawJson));
       const sectionMap = new Map(payload.sections.map(s => [s.label, s.text]));
+      const sourceMap = new Map(providedSources.map(s => [s.id, s]));
 
       return Response.json({
         result: {
@@ -1224,6 +1351,13 @@ Output ONLY valid JSON with both English and Simplified Chinese fields:
               };
             }
 
+            const rationale = enText.safeParse(p.sourceRationale).data;
+            const rationaleZh = zhText.safeParse(p.sourceRationaleZh).data;
+            const verifiedSourceIds = rationale || rationaleZh ? Array.from(
+              new Set((p.sourceIds ?? []).map(id => id.trim()).filter(id => sourceMap.has(id))),
+            ).slice(0, 2) : [];
+            const matchedSources = verifiedSourceIds.map(id => sourceMap.get(id)!).filter(Boolean);
+
             return {
               persona: {
                 id: `live-persona-${idx}`,
@@ -1242,6 +1376,14 @@ Output ONLY valid JSON with both English and Simplified Chinese fields:
               trustConcerns: p.trustConcerns,
               trustConcernsZh: p.trustConcernsZh,
               scores: p.scores,
+              sourceIds: verifiedSourceIds,
+              ...(matchedSources.length
+                ? {
+                    matchedSources,
+                    ...(rationale ? { sourceRationale: rationale } : {}),
+                    ...(rationaleZh ? { sourceRationaleZh: rationaleZh } : {}),
+                  }
+                : {}),
               ...(verifiedIssue ? { issue: verifiedIssue } : {}),
             };
           }),
@@ -1377,26 +1519,63 @@ Output ONLY valid JSON:
   // payload.stage === 'refine'
   const selectedFieldMap = Object.fromEntries(payload.channels.map(ch => [ch, fields[ch]]));
   const needIgVisual = payload.channels.includes('Instagram');
-  const sys = `You are GlobalVibe Senior Copy Polisher. Revise Version 1 English selling points and selected channel assets based on the 3 consumer focus group critiques.
-Resolve their trust concerns and clarity friction while staying strictly faithful to verified facts in the original brief.
+  const rawRefineSources = payload.zhihuSources ?? [];
+  if (rawRefineSources.some(src => !verifyZhihuSource(src))) {
+    return Response.json({ error: 'input' }, { status: 400 });
+  }
+  const refineSources: ZhihuSourceRef[] = rawRefineSources;
+  const allowedRefineSourceIds = new Set(refineSources.map(s => s.id));
+  const channelRulesBlock = payload.channels.map(ch => CHANNEL_WRITING_RULES[ch]).join('\n\n');
+  const sys = `You are GlobalVibe Senior Copy Polisher. Revise Version 1 English selling points and selected channel assets ("previousAssets", plus "currentDraftAssets" if re-refining) into Version 2 based on the consumer focus group critiques ("feedbackItems") and any cited Zhihu lived-experience posts ("zhihuSources").
+Resolve their trust concerns and clarity friction while staying strictly faithful to verified facts in "description" and "points".
 ${SHARED_INTEGRITY_RULES}
+
+${channelRulesBlock}
+
+SOURCE-GROUNDED V2 REVISION RULE:
+- Whenever "feedbackItems" includes a critique backed by "sourceIds" (from "zhihuSources"), you MUST revise that feedback item's exact ("testedChannel", "sectionLabel") in Version 2 "assets" so it differs from "previousAssets" and directly implements that improvement using ONLY verified specs from "description" / "points" (for example, surfacing verified weight like "1.06 lb (480 g)" into Website "Subheadline" or foregrounding commuter/usage context), and record that exact changed section in "revisionTraces" with its exact "sourceIds".
+- Only include sections in "revisionTraces" whose Version 2 copy actually changed compared with "previousAssets". For a sourced trace, cite only the IDs on feedback for that exact channel and section. Never invent IDs outside ${JSON.stringify([...allowedRefineSourceIds])}.
 
 Output ONLY compact, valid JSON with bilingual editorial rationales (English fields MUST NOT contain Chinese characters, and *Zh fields MUST be Simplified Chinese):
 - "sellingPoints": exactly ${payload.points.length} items in order: { "localized": (refined English copy), "highlight": (exact 2-4 word substring in localized, or ""), "reason": (concise English rationale), "reasonZh": (concise Simplified Chinese rationale) }.
-- "assets": object with keys ONLY for ${JSON.stringify(payload.channels)}, values matching exact field counts: ${JSON.stringify(selectedFieldMap)}. (Website must have exactly 4 strings.)
+- "assets": object with keys ONLY for ${JSON.stringify(payload.channels)}. Each value is an array of English copy strings in this exact field order: ${JSON.stringify(selectedFieldMap)}. Do not copy the input section objects into the output.
 ${needIgVisual ? '- "instagramVisual": { "headline": (English), "benefits": (2-3 English strings), "cta": (English) }.' : ''}
 - "culturalNotes": object with keys for ${JSON.stringify(payload.channels)}, each an array of EXACTLY 2 short tips in English.
 - "culturalNotesZh": object with keys for ${JSON.stringify(payload.channels)}, each an array of EXACTLY 2 short tips in Simplified Chinese.
 - "changes": 3 concise English summary bullets of what improved in Version 2.
-- "changesZh": 3 concise Simplified Chinese summary bullets matching the exact count of "changes".`;
+- "changesZh": 3 concise Simplified Chinese summary bullets matching the exact count of "changes".
+- "revisionTraces": 1-3 items describing concrete V1->V2 section rewrites: [{ "channel", "sectionLabel", "reason" (English), "reasonZh" (Simplified Chinese), "sourceIds" (exact cited Zhihu source IDs from ${JSON.stringify([...allowedRefineSourceIds])}, or []) }].`;
 
-  const res = await callGetRun(endpoint, key, model, sys, JSON.stringify({
-    market: payload.market,
-    audience: payload.audience,
-    productName: payload.productName,
-    points: payload.points,
-    feedback: payload.feedback,
-  }), request.signal, 55_000);
+  const res = await callGetRun(
+    endpoint,
+    key,
+    model,
+    sys,
+    JSON.stringify({
+      market: payload.market,
+      audience: payload.audience,
+      productName: payload.productName,
+      ...(payload.description ? { description: payload.description } : {}),
+      points: payload.points,
+      ...(payload.previousAssets?.length ? { previousAssets: payload.previousAssets } : {}),
+      ...(payload.currentDraftAssets?.length ? { currentDraftAssets: payload.currentDraftAssets } : {}),
+      feedback: payload.feedback,
+      ...(payload.feedbackItems?.length ? { feedbackItems: payload.feedbackItems } : {}),
+      ...(refineSources.length
+        ? {
+            zhihuSources: refineSources.map(s => ({
+              id: s.id,
+              title: s.title,
+              author: s.author,
+              livedContext: s.livedContext,
+              excerpt: s.excerpt,
+            })),
+          }
+        : {}),
+    }),
+    request.signal,
+    55_000,
+  );
   if (!res.ok) return Response.json({ error: res.error }, { status: res.status });
 
   try {
@@ -1404,21 +1583,166 @@ ${needIgVisual ? '- "instagramVisual": { "headline": (English), "benefits": (2-3
     if (data.sellingPoints.length !== payload.points.length || data.changes.length !== data.changesZh.length) {
       throw new Error('Refine invariant mismatch');
     }
+    const copyByChannel: Record<string, string[]> = {};
+    for (const channel of payload.channels) {
+      const copy = data.assets[channel] ?? [];
+      if (typeof copy[0] === 'string' || !copy.length) {
+        copyByChannel[channel] = copy as string[];
+        continue;
+      }
+      const sections = copy as Array<{ label: string; text: string }>;
+      const byLabel = new Map(sections.map(section => [section.label, section.text]));
+      if (sections.length !== fields[channel].length || !fields[channel].every(label => byLabel.has(label))) {
+        throw new Error(`Invalid labeled refinement fields for ${channel}`);
+      }
+      copyByChannel[channel] = fields[channel].map(label => byLabel.get(label)!);
+    }
     const visual = data.instagramVisual;
-    if (violatesCampaignFacts(payload.market, payload.points.map(point => point.original).join('\n'), [
+    const integrityBrief = payload.description?.trim() || payload.points.map(point => point.original).join('\n');
+    if (violatesCampaignFacts(payload.market, integrityBrief, [
       ...data.sellingPoints.map(point => point.localized),
-      ...payload.channels.flatMap(channel => data.assets[channel] ?? []),
+      ...payload.channels.flatMap(channel => copyByChannel[channel]),
       ...(visual ? [visual.headline, ...visual.benefits, visual.cta] : []),
     ])) {
       return Response.json({ error: 'integrity' }, { status: 502 });
     }
     const assets = buildAssetsFromMap(
       payload.channels,
-      data.assets,
+      copyByChannel,
       data.instagramVisual ?? undefined,
       data.culturalNotes ?? undefined,
       data.culturalNotesZh ?? undefined,
     );
+
+    const prevSectionMap = new Map<string, string>();
+    for (const prevAsset of payload.previousAssets ?? []) {
+      for (const sec of prevAsset.sections) {
+        prevSectionMap.set(`${prevAsset.channel}::${sec.label}`, sec.text);
+      }
+    }
+    const nextSectionMap = new Map<string, string>();
+    for (const nextAsset of assets) {
+      for (const sec of nextAsset.sections) {
+        nextSectionMap.set(`${nextAsset.channel}::${sec.label}`, sec.text);
+      }
+    }
+
+    const verifiedTraces: VersionRevisionTrace[] = [];
+    const seenTraceKeys = new Set<string>();
+    const sourceSpecs = extractVerifiedSpecPairs(normalizeForGuard(
+      payload.description?.trim() || payload.points.map(point => point.original).join('\n'),
+    ));
+    const checkTraceSpecIntegrity = (beforeText: string, afterText: string): boolean => {
+      const previousSpecs = extractVerifiedSpecPairs(normalizeForGuard(beforeText));
+      for (const match of normalizeForGuard(afterText).matchAll(SPEC_NUMBER_RE)) {
+        const unit = canonicalUnit(match[2]);
+        const key = `${Number(match[1].replace(/,/g, ''))}:${unit}`;
+        if (!previousSpecs.has(key) && !sourceSpecs.has(key) && !isVerifiedLocalizedSpec(match[1], unit, sourceSpecs)) {
+          return false;
+        }
+      }
+      return true;
+    };
+
+    const sourcesBySection = new Map<string, Set<string>>();
+    const sourcesByChannelWide = new Map<Channel, Set<string>>();
+    for (const item of payload.feedbackItems ?? []) {
+      if (!item.testedChannel) continue;
+      const validItemIds = (item.sourceIds ?? []).filter(id => allowedRefineSourceIds.has(id));
+      if (!validItemIds.length) continue;
+      if (item.sectionLabel) {
+        const key = `${item.testedChannel}::${item.sectionLabel}`;
+        const secIds = sourcesBySection.get(key) ?? new Set<string>();
+        for (const id of validItemIds) secIds.add(id);
+        sourcesBySection.set(key, secIds);
+      } else {
+        const chIds = sourcesByChannelWide.get(item.testedChannel) ?? new Set<string>();
+        for (const id of validItemIds) chIds.add(id);
+        sourcesByChannelWide.set(item.testedChannel, chIds);
+      }
+    }
+
+    for (const rawTrace of data.revisionTraces ?? []) {
+      const keyStr = `${rawTrace.channel}::${rawTrace.sectionLabel}`;
+      if (!payload.channels.includes(rawTrace.channel) || seenTraceKeys.has(keyStr)) continue;
+      const beforeText = prevSectionMap.get(keyStr);
+      const afterText = nextSectionMap.get(keyStr);
+      if (!beforeText || !afterText || beforeText.trim() === afterText.trim()) continue;
+      const sectionAllowed = new Set<string>([
+        ...(sourcesBySection.get(keyStr) ?? []),
+        ...(sourcesByChannelWide.get(rawTrace.channel) ?? []),
+      ]);
+      const sourceIds = Array.from(
+        new Set((rawTrace.sourceIds ?? []).map(id => id.trim()).filter(id => sectionAllowed.has(id))),
+      ).slice(0, 2);
+      if (sourceIds.length && !checkTraceSpecIntegrity(beforeText, afterText)) {
+        return Response.json({ error: 'integrity' }, { status: 502 });
+      }
+      seenTraceKeys.add(keyStr);
+      verifiedTraces.push({
+        channel: rawTrace.channel,
+        sectionLabel: rawTrace.sectionLabel,
+        beforeText,
+        afterText,
+        reason: rawTrace.reason,
+        reasonZh: rawTrace.reasonZh,
+        sourceIds,
+      });
+    }
+
+    // Fallback synthesis if LLM changed a grounded target section/channel in V2 but omitted/misformatted revisionTraces
+    if (!verifiedTraces.some(tr => tr.sourceIds.length > 0) && payload.feedbackItems?.length) {
+      for (const fb of payload.feedbackItems) {
+        const fbIds = Array.from(
+          new Set((fb.sourceIds ?? []).map(id => id.trim()).filter(id => allowedRefineSourceIds.has(id))),
+        ).slice(0, 2);
+        if (!fbIds.length || !fb.testedChannel || !payload.channels.includes(fb.testedChannel)) continue;
+        const candidateLabels = fb.sectionLabel ? [fb.sectionLabel] : [...fields[fb.testedChannel]];
+        let synthesized = false;
+        for (const label of candidateLabels) {
+          const keyStr = `${fb.testedChannel}::${label}`;
+          const beforeText = prevSectionMap.get(keyStr);
+          const afterText = nextSectionMap.get(keyStr);
+          if (!beforeText || !afterText || beforeText.trim() === afterText.trim()) continue;
+          if (!checkTraceSpecIntegrity(beforeText, afterText)) {
+            return Response.json({ error: 'integrity' }, { status: 502 });
+          }
+          const existingIdx = verifiedTraces.findIndex(tr => `${tr.channel}::${tr.sectionLabel}` === keyStr);
+          if (existingIdx >= 0) {
+            verifiedTraces[existingIdx] = { ...verifiedTraces[existingIdx], sourceIds: fbIds };
+          } else {
+            seenTraceKeys.add(keyStr);
+            verifiedTraces.unshift({
+              channel: fb.testedChannel,
+              sectionLabel: label,
+              beforeText,
+              afterText,
+              reason: `Revised ${fb.testedChannel} "${label}" to address ${fb.personaName}'s Zhihu-grounded feedback (${fb.trustConcerns}).`,
+              reasonZh: `结合知乎原帖佐证的客群反馈（${fb.personaName}），针对性改写了 ${fb.testedChannel}「${label}」。`,
+              sourceIds: fbIds,
+            });
+          }
+          synthesized = true;
+          break;
+        }
+        if (synthesized) break;
+      }
+    }
+
+    const finalTraces = [...verifiedTraces]
+      .sort((a, b) => (b.sourceIds.length > 0 ? 1 : 0) - (a.sourceIds.length > 0 ? 1 : 0))
+      .slice(0, 3);
+
+    const hasGroundedFeedbackTarget = (payload.feedbackItems ?? []).some(
+      fb =>
+        fb.testedChannel &&
+        payload.channels.includes(fb.testedChannel) &&
+        (fb.sourceIds ?? []).some(id => allowedRefineSourceIds.has(id)),
+    );
+    if (hasGroundedFeedbackTarget && !finalTraces.some(tr => tr.sourceIds.length > 0)) {
+      throw new Error('Refine did not produce any verified source-grounded section change');
+    }
+
     return Response.json({
       result: {
         sellingPoints: data.sellingPoints.map(sp => ({
@@ -1430,6 +1754,7 @@ ${needIgVisual ? '- "instagramVisual": { "headline": (English), "benefits": (2-3
         assets,
         changes: data.changes.slice(0, 4),
         changesZh: data.changesZh.slice(0, 4),
+        ...(finalTraces.length ? { revisionTraces: finalTraces } : {}),
       },
     });
   } catch (err) {

@@ -16,7 +16,13 @@ export interface LocalizationServices {
   localizeSellingPoints(input: ProductInput, profile: ProductProfile, config: LocalizationConfig): Promise<SellingPoint[]>;
   generatePlatformAssets(profile: ProductProfile, points: SellingPoint[], config: LocalizationConfig): Promise<PlatformAsset[]>;
   simulateConsumers(profile: ProductProfile, version: ContentVersion, config: LocalizationConfig): AsyncIterable<ConsumerFeedback>;
-  refineContent(profile: ProductProfile, version: ContentVersion, feedback: ConsumerFeedback[], config: LocalizationConfig): Promise<ContentVersion>;
+  refineContent(
+    profile: ProductProfile,
+    version: ContentVersion,
+    feedback: ConsumerFeedback[],
+    config: LocalizationConfig,
+    baselineVersion?: ContentVersion,
+  ): Promise<ContentVersion>;
 }
 
 export const hasChinese = (text: string) => /\p{Script=Han}/u.test(text);

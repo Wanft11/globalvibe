@@ -9,6 +9,7 @@ import type {
   ProductInput,
   ProductProfile,
   SellingPoint,
+  VersionRevisionTrace,
 } from './types';
 
 export const channels: Channel[] = ['TikTok', 'Instagram', 'Reddit', 'Website', 'B2B Email'];
@@ -72,6 +73,7 @@ export interface DemoPreset {
   feedback: ConsumerFeedback[];
   changesV2: string[];
   changesV2Zh: string[];
+  revisionTracesV2?: Array<Omit<VersionRevisionTrace, 'beforeText' | 'afterText' | 'sourceIds'>>;
 }
 
 const sectionPairs = (pairs: [string, string][]) => pairs.map(([label, text]) => ({ label, text }));
@@ -368,7 +370,7 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
         },
         sections: sectionPairs([
           ['Hero Headline', 'Layover-proof 140W power.'],
-          ['Subheadline', '99.9Wh (27,000 mAh) portable power in a 6.0 in, 1.06 lb frame — sized for carry-on bags and busy workdays.'],
+          ['Subheadline', '99.9Wh (27,000 mAh) portable power in a 6.0 in, 1.06 lb (480 g) frame — sized for carry-on bags and daily commutes.'],
           ['Product Benefits', '99.9Wh rating engineered under standard 100Wh carry-on limits\n140W high-output charging for laptops, tablets, and phones\n6.0 in (15.2 cm), 1.06 lb (480 g) profile — slim enough for tech pouches'],
           ['CTA', 'See Port & Spec Breakdown'],
         ]),
@@ -429,8 +431,22 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
     ],
     changesV2Zh: [
       '将 99.9Wh 符合登机上限前置到核心卖点首位，打消差旅安检顾虑',
-      '加入“随行保温杯大小”日常参照，具象化 6.0 英寸 / 1.06 磅体积感',
+      '将 1.06 lb（480 g）/ 6.0 in 重量尺寸从参数区前置至独立站副标题并补随行杯参照',
       '优化 CTA 引导查看多口功率分配表，满足硬核数码用户信任需求',
+    ],
+    revisionTracesV2: [
+      {
+        channel: 'Website',
+        sectionLabel: 'Subheadline',
+        reason: 'Promoted verified 1.06 lb (480 g) & 6.0 in carry dimensions from the spec list into the Website Subheadline so daily commuters can gauge bag weight immediately.',
+        reasonZh: '结合海外通勤与差旅场景对随身设备重量的敏感度，将已核验的 1.06 lb（480 g）与 6.0 in 从参数区前置到独立站副标题。',
+      },
+      {
+        channel: 'TikTok',
+        sectionLabel: 'Video Script',
+        reason: 'Added slim travel-mug scale cue alongside 99.9Wh carry-on compliance.',
+        reasonZh: '在口播脚本补充随行杯尺寸对比与略超 1 磅配重说明，消除体积预期落差。',
+      },
     ],
   },
 
@@ -782,6 +798,14 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
       '加入“每周 3-4 晚、每次 5 分钟”的客观使用频次指引',
       '强化 4.8 oz 久握不酸手腕的人体工学卖点与暖石极简视觉呈现',
     ],
+    revisionTracesV2: [
+      {
+        channel: 'Website',
+        sectionLabel: 'Subheadline',
+        reason: 'Clarified compatibility with everyday hydrating serums, 4.8 oz light weight, and a realistic 3–4 evenings/week routine.',
+        reasonZh: '结合日常护肤习惯，在独立站副标题明确兼容常规保湿精华、4.8 oz 轻量握感与每周 3–4 晚使用频次。',
+      },
+    ],
   },
 
   coffee: {
@@ -1131,6 +1155,14 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
       '精准锚定“自驾房车与美西国家公园禁火季（无需明火气炉）”高价值场景，不硬蹭徒步超轻',
       '透明区分“198°F 冷水自加热”与“加热水多人连萃”双模式，赢得专业咖啡客信任',
       '补充车载 USB-C 充电与咖啡粉易冲洗细节',
+    ],
+    revisionTracesV2: [
+      {
+        channel: 'Reddit',
+        sectionLabel: 'Transparent Brand-authored Post',
+        reason: 'Explicitly positioned 1.37 lbs (620 g) for car camping, vanlife, and fire-ban national parks rather than ultralight backpacking.',
+        reasonZh: '结合北美营地实况，坦诚将 1.37 lbs（620 g）定位于自驾露营与夏季禁火季无明火萃取场景。',
+      },
     ],
   },
 };

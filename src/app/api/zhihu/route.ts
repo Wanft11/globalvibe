@@ -1,6 +1,13 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
-import type { Channel, ZhihuDegradedReason, ZhihuInsightPack, ZhihuReference } from '@/domain/types';
+import { signZhihuSource } from '@/domain/zhihu-source-token';
+import type {
+  Channel,
+  ZhihuDegradedReason,
+  ZhihuInsightPack,
+  ZhihuLivedContext,
+  ZhihuReference,
+} from '@/domain/types';
 
 export const maxDuration = 30;
 
@@ -15,6 +22,8 @@ const searchInputSchema = z.object({
   query: z.string().trim().max(120).optional(),
   marketId: z.string().trim().max(32).optional(),
   marketZh: z.string().trim().max(40).optional(),
+  audienceId: z.string().trim().max(32).optional(),
+  audienceZh: z.string().trim().max(60).optional(),
   productNameZh: z.string().trim().max(160).optional(),
   description: z.string().trim().max(2500).optional(),
   channels: z.array(channelEnum).max(5).optional(),
@@ -153,7 +162,7 @@ function cleanTitle(raw: string): string {
   return stripHtml(raw).replace(/\s*-\s*知乎\s*$/, '').trim();
 }
 
-function sanitizeZhihuUrl(raw: string): string {
+function sanitizeZhihuUrl(raw: string): string | undefined {
   try {
     const parsed = new URL(raw);
     if (
@@ -165,9 +174,9 @@ function sanitizeZhihuUrl(raw: string): string {
       return parsed.toString();
     }
   } catch {
-    // ignore invalid URL
+    return undefined;
   }
-  return 'https://www.zhihu.com';
+  return undefined;
 }
 
 function extractChineseNoun(productNameZh = '', description = ''): string {
@@ -179,46 +188,63 @@ function extractChineseNoun(productNameZh = '', description = ''): string {
     const last = tokens[tokens.length - 1];
     return last.length > 6 ? last.slice(-4) : last;
   }
-  const match = description.match(/([\u4e00-\u9fa5]{2,5}(?:充电宝|移动电源|美容仪|精华|面霜|咖啡机|香薰|耳机|音箱|露营灯|吹风机|吸尘器|支架|背包|手表))/);
+  const match = description.match(/([\u4e00-\u9fa5]{2,5}(?:充电宝|移动电源|充电器|快充站|美容仪|精华|面霜|咖啡机|香氛|香薰|礼盒|耳机|音箱|露营灯|吹风机|吸尘器|支架|背包|手表))/);
   return match ? match[1].slice(-4) : '';
 }
 
 function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
   const corpus = `${input.productNameZh ?? ''} ${input.description ?? ''} ${(input.risks ?? []).map(r => r.original).join(' ')}`;
   const marketId = input.marketId ?? 'us';
+  const livedMarket =
+    marketId === 'me'
+      ? '迪拜'
+      : marketId === 'eu'
+        ? '欧洲'
+        : marketId === 'uk'
+          ? '英国'
+          : marketId === 'us'
+            ? '美国'
+            : input.marketZh?.trim() || '海外';
   const marketLabel =
     marketId === 'me' ? '中东' : marketId === 'eu' ? '欧盟' : marketId === 'uk' ? '英国' : '欧美';
+  const audId = input.audienceId ?? 'general';
   const chs: Channel[] = input.channels ?? [];
+  const noun = extractChineseNoun(input.productNameZh, input.description);
 
   const candidates: string[] = [];
 
-  // 1. Product + Market compliance/localization query
-  if (/充电宝|移动电源|毫安|快充|电芯|power\s*bank|\d\s*(?:mAh|Wh)\b/i.test(corpus)) {
+  // 1. Default #1: Target Market + Product + Lived Usage Scene; #2: Preserved Seller Compliance Entry
+  if (/充电宝|移动电源|毫安时|毫安|power\s*bank|\d\s*(?:mAh|Wh)\b/i.test(corpus)) {
+    const scene = audId === 'outdoor' ? '露营' : audId === 'student' ? '留学' : '通勤';
+    candidates.push(`${livedMarket}${scene} 充电宝 使用体验`);
     candidates.push('充电宝 跨境 出海 合规');
-    candidates.push('跨境电商 锂电池 空运 MSDS 合规');
+  } else if (/氮化镓|充电器|快充站|桌面充|拓展坞|耳机|音箱|键盘|鼠标|GaN|charger/i.test(corpus)) {
+    const scene = audId === 'student' ? '留学' : '办公差旅';
+    candidates.push(`${livedMarket}${scene} ${noun || '充电器'} 使用体验`);
+    candidates.push(`3C数码 出海 ${marketLabel} 认证 合规`);
   } else if (/美白|淡斑|美容仪|护肤|精华|面霜|胶原|红光|skincare|beauty device/i.test(corpus)) {
+    const prod = /美容仪|射频|红光|beauty device/i.test(corpus) ? '美容仪' : '护肤精华';
+    candidates.push(`${livedMarket}日常 ${prod} 使用体验`);
     candidates.push(`护肤品 出海 ${marketLabel} 宣传 合规`);
-    candidates.push('美妆 出海 功效宣称 合规 红线');
   } else if (/咖啡|意式|萃取|研磨|奶泡|小家电|厨房/i.test(corpus)) {
-    candidates.push('小家电 出海 独立站 营销');
-    candidates.push('中国品牌 出海 本地化 文案 踩坑');
+    const scene = audId === 'outdoor' || /户外|露营/.test(corpus) ? '露营' : '通勤';
+    candidates.push(`${livedMarket}${scene} 便携咖啡机 使用体验`);
+    candidates.push(`小家电 出海 ${marketLabel} 合规 营销`);
   } else if (marketId === 'me') {
+    const topic = /香氛|香薰|无火/.test(corpus) ? '香氛送礼' : noun || '送礼';
+    candidates.push(`迪拜生活 ${topic} 体验`);
     candidates.push('中东 跨境电商 选品 禁忌');
-    candidates.push('出海 中东 宗教 文化 营销');
   } else {
-    const noun = extractChineseNoun(input.productNameZh, input.description);
-    if (noun) {
-      candidates.push(`${noun} 出海 ${marketLabel} 营销`);
-    }
-    candidates.push(`跨境电商 ${marketLabel} 本土化 避坑`);
-    candidates.push('中国品牌 出海 跨文化 营销 案例');
+    const scene = audId === 'outdoor' ? '露营' : audId === 'student' ? '留学' : '日常';
+    candidates.push(`${livedMarket}${scene} ${noun || '随身好物'} 使用体验`);
+    candidates.push(`跨境电商 ${marketLabel} 本土化 合规`);
   }
 
-  if (marketId === 'me' && !candidates.slice(0, 2).some(q => q.includes('中东'))) {
-    candidates.unshift('中东 跨境电商 选品 禁忌');
+  if (marketId === 'me' && !candidates.slice(0, 2).some(q => /中东|迪拜/.test(q))) {
+    candidates.splice(1, 1, '中东 跨境电商 选品 禁忌');
   }
 
-  // 2. Channel-specific community playbook query
+  // 2. Channel-specific community playbook query (#3)
   if (chs.length) candidates.splice(2);
   if (marketId === 'me' && chs.includes('B2B Email')) {
     candidates.push('外贸 B2B 开发信 海外 采购商');
@@ -354,28 +380,126 @@ interface RawZhihuItem {
   AuthorityLevel?: string;
 }
 
+const PLACE_EN_MAP: Record<string, string> = {
+  美国: 'the US', 北美: 'North America', 纽约: 'New York', 加州: 'California',
+  洛杉矶: 'Los Angeles', 旧金山: 'San Francisco', 湾区: 'the Bay Area', 西雅图: 'Seattle',
+  波士顿: 'Boston', 芝加哥: 'Chicago', 德州: 'Texas', 奥斯汀: 'Austin',
+  英国: 'the UK', 伦敦: 'London', 曼彻斯特: 'Manchester', 爱丁堡: 'Edinburgh',
+  欧洲: 'Europe', 欧盟: 'the EU', 德国: 'Germany', 柏林: 'Berlin',
+  慕尼黑: 'Munich', 法兰克福: 'Frankfurt', 法国: 'France', 巴黎: 'Paris',
+  荷兰: 'the Netherlands', 阿姆斯特丹: 'Amsterdam', 中东: 'the Middle East',
+  迪拜: 'Dubai', 阿联酋: 'the UAE', 阿布扎比: 'Abu Dhabi', 沙特: 'Saudi Arabia',
+  利雅得: 'Riyadh', 卡塔尔: 'Qatar', 多哈: 'Doha',
+};
+
+const HYPOTHETICAL_OR_FUTURE_RE =
+  /如果|假如|假设|要是|万一|倘若|设想|倘使|以为|误以为|假装|扮演|模拟|打算去|准备去|计划去|想去|将来去|以后去|没去过|从未去过|还没去过|不在|没在|未在|并非在|没有|从未|从没|从来没|并未|并非|并不是|不是真的|假的|不实|虚构|[？?]$/;
+const SENTENCE_RETRACTION_RE =
+  /(?:并?不是真的|并非真实|并非事实|纯属虚构|都是假的|其实是假的|是假的|其实没去过|其实不在|其实并没有|其实没在|压根没去过|压根不在|根本没去过|根本没在|从来没去过|从未去过|开玩笑的|编造的|瞎编的|骗人的|只是举例|只是假设|仅作假设|举个例子)/;
+const HEARSAY_OR_QUOTED_RE =
+  /(?:朋友|同事|同学|亲戚|家人|客户|买家|用户|网友|别人|有人|读者|粉丝|群友|老板|室友|闺蜜|表姐|表哥|老外|当地人|答主|博主|评论区|听说|据说|看到有人|看别人|引用|转述)[^。！？\n]{0,18}(?:说|讲|提到|反映|反馈|表示|吐槽|告诉我|分享|写到|留言|推荐|安利|[:：]|["“「『])|["“「『][^"”」』]*(?:我在|本人在|坐标|常驻|定居)/;
+const THIRD_PERSON_PREFIX_RE =
+  /(?:如果|假如|假设|要是|万一|听说|据说|以为|不是|并非|他|她|朋友|同事|客户|买家|网友|别人|有人|[:：“"「『])\s*$/;
+const THIRD_PERSON_RELATIVE_AFTER_PLACE_RE =
+  /^[^，,；;。！？\n]{0,12}的(?:朋友|同事|同学|客户|买家|用户|亲戚|家人|表姐|表哥|闺蜜|室友|老板|老外|当地人|网友|粉丝|读者|博主|答主|人|华人|留学生)/;
+
+const LIVED_SELF_RE = new RegExp(
+  '(?:(?:^|[，,；;\\s])(?:我|本人)(?:曾经|之前|目前|现在|已经|一直)?(?:在|住在|常驻|定居在?)|^\\s*(?:坐标[:：]?|常驻|定居在?|住在|生活在|人在))\\s*'
+  + '(' + Object.keys(PLACE_EN_MAP).join('|') + ')',
+);
+
+function extractLivedContext(fullText: string): ZhihuLivedContext | undefined {
+  const sentences = fullText
+    .split(/[。！？!?\n]+/)
+    .map(s => s.trim())
+    .filter(s => s.length >= 8);
+
+  for (const sentence of sentences) {
+    if (/[？?]$/.test(sentence) || SENTENCE_RETRACTION_RE.test(sentence)) continue;
+    const selfMatch = sentence.match(LIVED_SELF_RE);
+    if (!selfMatch) continue;
+    const matchIndex = selfMatch.index ?? 0;
+    const afterMatchIdx = matchIndex + selfMatch[0].length;
+    const restAfterMatch = sentence.slice(afterMatchIdx);
+    const clauseRelEnd = restAfterMatch.search(/[，,；;]/);
+    const clauseEnd = clauseRelEnd >= 0 ? afterMatchIdx + clauseRelEnd : sentence.length;
+    const prefixThroughClause = sentence.slice(0, clauseEnd);
+
+    if (HYPOTHETICAL_OR_FUTURE_RE.test(prefixThroughClause) || HEARSAY_OR_QUOTED_RE.test(prefixThroughClause)) {
+      continue;
+    }
+    const beforeMatch = sentence.slice(0, matchIndex);
+    if (THIRD_PERSON_PREFIX_RE.test(beforeMatch)) continue;
+    if (THIRD_PERSON_RELATIVE_AFTER_PLACE_RE.test(restAfterMatch)) continue;
+
+    const place = selfMatch[1];
+    const placeEn = PLACE_EN_MAP[place] ?? place;
+    const context = sentence.slice(matchIndex).split(/[，,；;]/)[0];
+    let actionZh = '';
+    let actionEn = 'experiences';
+    if (/留学|读研|读博|读书/.test(context)) {
+      actionZh = '留学';
+      actionEn = 'studying';
+    } else if (/出差|通勤|转机|赶飞机|过安检|坐地铁/.test(context)) {
+      actionZh = '通勤/差旅';
+      actionEn = 'commuting/traveling';
+    } else if (/工作|上班|外派/.test(context)) {
+      actionZh = '工作';
+      actionEn = 'working';
+    }
+
+    const start = Math.max(0, matchIndex - 12);
+    const rawSlice = sentence.slice(start, start + 76).trim();
+    const snippet = `${start > 0 ? '…' : ''}${rawSlice}${start + 76 < sentence.length ? '…' : ''}`.slice(0, 220);
+
+    return {
+      label: `作者自述在${place}${actionZh}`.slice(0, 80),
+      labelEn: `Author notes ${actionEn} in ${placeEn}`.slice(0, 80),
+      snippet,
+    };
+  }
+  return undefined;
+}
+
 function normalizeItems(rawItems: RawZhihuItem[]): ZhihuReference[] {
   const cleaned: ZhihuReference[] = [];
   const seenTitles = new Set<string>();
 
   for (const item of rawItems) {
-    const title = cleanTitle(String(item.Title ?? ''));
-    const fullText = stripHtml(String(item.ContentText ?? ''));
-    if (!title || fullText.length < 20 || seenTitles.has(title)) continue;
+    const title = cleanTitle(String(item.Title ?? '')).trim().slice(0, 220);
+    const fullText = stripHtml(String(item.ContentText ?? '')).trim();
+    const url = (sanitizeZhihuUrl(String(item.Url ?? '')) ?? '').trim();
+    if (!url || url.length > 500 || !title || fullText.length < 20 || seenTitles.has(title)) continue;
     seenTitles.add(title);
 
-    const excerpt = fullText.length > 128 ? `${fullText.slice(0, 126).trim()}…` : fullText;
+    const livedContext = extractLivedContext(fullText);
+    const excerpt = (fullText.length > 128 ? `${fullText.slice(0, 126).trim()}…` : fullText).trim();
     const rawType = String(item.ContentType ?? '');
     const contentType: ZhihuReference['contentType'] =
       rawType === 'Answer' ? 'Answer' : rawType === 'Article' ? 'Article' : 'Post';
+    const id = String(item.ContentID || `zh-${cleaned.length}`).trim().slice(0, 80);
+    const author = (stripHtml(String(item.AuthorName ?? '')).trim() || '知乎出海答主').slice(0, 80);
+    const rawBadge = stripHtml(String(item.AuthorBadgeText ?? '')).trim().slice(0, 120);
+    const authorBadge = rawBadge || undefined;
+    const proofToken = signZhihuSource({
+      id,
+      title,
+      url,
+      author,
+      authorBadge,
+      excerpt,
+      livedContext,
+    });
 
     cleaned.push({
-      id: String(item.ContentID || `zh-${cleaned.length}`),
+      id,
       title,
       excerpt,
-      url: sanitizeZhihuUrl(String(item.Url ?? '')),
-      author: stripHtml(String(item.AuthorName ?? '')) || '知乎出海答主',
-      authorBadge: stripHtml(String(item.AuthorBadgeText ?? '')) || undefined,
+      url,
+      author,
+      authorBadge,
+      ...(livedContext ? { livedContext } : {}),
+      ...(proofToken ? { proofToken } : {}),
       contentType,
       voteUpCount: Math.max(0, Number(item.VoteUpCount ?? 0) || 0),
       commentCount: Math.max(0, Number(item.CommentCount ?? 0) || 0),
@@ -383,7 +507,10 @@ function normalizeItems(rawItems: RawZhihuItem[]): ZhihuReference[] {
     });
   }
 
-  return cleaned.slice(0, 3);
+  // Prefer posts with explicit first-person overseas lived context while preserving Zhihu relevance order within each group
+  const withLived = cleaned.filter(item => Boolean(item.livedContext));
+  const withoutLived = cleaned.filter(item => !item.livedContext);
+  return [...withLived, ...withoutLived].slice(0, 3);
 }
 
 async function queryZhihuSearch(
@@ -409,7 +536,7 @@ async function queryZhihuSearch(
   try {
     const url = new URL(ZHIHU_SEARCH_URL);
     url.searchParams.set('Query', query);
-    url.searchParams.set('Count', '6');
+    url.searchParams.set('Count', '8');
 
     const res = await fetch(url, {
       method: 'GET',
@@ -506,7 +633,16 @@ export async function POST(request: Request) {
 
     // Per Zhihu Skill spec: if empty result (not auth/quota failure), shorten/rewrite once
     if (searchRes.ok && searchRes.items.length === 0) {
-      const backupQuery = '跨境电商 品牌出海 本土化 避坑';
+      const shortenedLived = activeQuery
+        .replace(/使用体验$/, '体验')
+        .replace(/(通勤|露营|留学|日常|办公差旅)\s*/g, '')
+        .trim();
+      const backupQuery =
+        shortenedLived && shortenedLived !== activeQuery
+          ? shortenedLived
+          : suggestedQueries[1] && suggestedQueries[1] !== activeQuery
+            ? suggestedQueries[1]
+            : '跨境电商 品牌出海 本土化 避坑';
       if (backupQuery !== activeQuery) {
         const retry = await queryZhihuSearch(secret, backupQuery, request.signal);
         if (!retry.ok) {

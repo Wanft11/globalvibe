@@ -6,6 +6,7 @@ import {
   ExternalLink,
   FlaskConical,
   LoaderCircle,
+  MapPin,
   MessageSquareText,
   Radar,
   RotateCcw,
@@ -13,6 +14,7 @@ import {
   ShieldCheck,
   Sparkles,
   UsersRound,
+  X,
 } from 'lucide-react';
 import type {
   AiMode,
@@ -24,8 +26,10 @@ import type {
   ZhihuDegradedReason,
   ZhihuErrorCode,
   ZhihuInsightPack,
+  ZhihuReference,
+  ZhihuSourceRef,
 } from '@/domain/types';
-import { Empty, formatDimension, PaneHeading, Skeleton, translate } from './common';
+import { Empty, formatDimension, formatSectionLabel, PaneHeading, Skeleton, translate } from './common';
 import { Button } from './ui/button';
 
 export function Intelligence({
@@ -38,11 +42,15 @@ export function Intelligence({
   refining,
   copilotLoading,
   zhihuInsights,
+  selectedZhihuIds,
+  selectedZhihuSources,
   zhihuLoading,
   zhidaLoading,
   zhihuError,
   zhidaError,
   onSelectZhihuQuery,
+  onToggleZhihuSource,
+  onRemoveZhihuSource,
   onRetryZhihuSearch,
   onAskZhida,
   onFixWithCopilot,
@@ -58,11 +66,15 @@ export function Intelligence({
   refining: boolean;
   copilotLoading: boolean;
   zhihuInsights?: ZhihuInsightPack;
+  selectedZhihuIds: string[];
+  selectedZhihuSources: ZhihuSourceRef[];
   zhihuLoading: boolean;
   zhidaLoading: boolean;
   zhihuError?: ZhihuErrorCode;
   zhidaError?: ZhihuErrorCode;
   onSelectZhihuQuery: (query: string) => void;
+  onToggleZhihuSource: (item: ZhihuReference) => void;
+  onRemoveZhihuSource: (id: string) => void;
   onRetryZhihuSearch: () => void;
   onAskZhida: () => void;
   onFixWithCopilot: (item: ConsumerFeedback) => void;
@@ -236,12 +248,39 @@ export function Intelligence({
               <div className="zhihu-list">
                 {zhihuInsights.items.map(item => {
                   const isFallback = zhihuInsights.source === 'fallback';
+                  const isSelected = !isFallback && selectedZhihuIds.includes(item.id);
                   return (
-                    <article key={item.id} className="zhihu-card">
-                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="zhihu-card-title">
-                        <span>{item.title}</span>
-                        <ExternalLink size={12} aria-hidden="true" />
-                      </a>
+                    <article key={item.id} className={`zhihu-card ${isSelected ? 'is-selected' : ''}`}>
+                      <div className="zhihu-card-top">
+                        <a href={item.url} target="_blank" rel="noopener noreferrer" className="zhihu-card-title">
+                          <span>{item.title}</span>
+                          <ExternalLink size={12} aria-hidden="true" />
+                        </a>
+                        {!isFallback && (
+                          <button
+                            type="button"
+                            className={`zhihu-select-btn ${isSelected ? 'selected' : ''}`}
+                            aria-pressed={isSelected}
+                            onClick={() => onToggleZhihuSource(item)}
+                          >
+                            {isSelected && <Check size={11} />}
+                            <span>
+                              {isSelected
+                                ? t('Cited', '已选入依据')
+                                : t('Use post', '选作依据')}
+                            </span>
+                          </button>
+                        )}
+                      </div>
+                      {!isFallback && item.livedContext && (
+                        <div className="zhihu-lived-box">
+                          <span className="zhihu-lived-tag">
+                            <MapPin size={11} aria-hidden="true" />
+                            {locale === 'zh' ? item.livedContext.label : item.livedContext.labelEn}
+                          </span>
+                          <span className="zhihu-lived-snippet">「{item.livedContext.snippet}」</span>
+                        </div>
+                      )}
                       <p className="zhihu-card-excerpt">{item.excerpt}</p>
                       <footer className="zhihu-card-meta">
                         <span className="zhihu-type">
@@ -273,6 +312,36 @@ export function Intelligence({
                   );
                 })}
               </div>
+
+              {(() => {
+                const carriedSources = selectedZhihuSources.filter(
+                  s => !zhihuInsights.items.some(it => it.id === s.id),
+                );
+                if (!carriedSources.length) return null;
+                return (
+                  <div className="zhihu-carried-box">
+                    <small className="zhihu-carried-label">
+                      {t('Selected from other query tabs:', '跨主题已选原帖（点击 × 可取消）：')}
+                    </small>
+                    <div className="zhihu-carried-list">
+                      {carriedSources.map(src => (
+                        <span key={src.id} className="zhihu-carried-chip">
+                          <a href={src.url} target="_blank" rel="noopener noreferrer">
+                            @{src.author}《{src.title}》
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => onRemoveZhihuSource(src.id)}
+                            aria-label={t(`Remove ${src.title}`, `取消选择 ${src.title}`)}
+                          >
+                            <X size={11} />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {zhidaError && (
                 <div className="zhihu-error-banner" role="alert">
@@ -353,14 +422,22 @@ export function Intelligence({
               : t(`Simulated local consumer personas · ${activeChannel}`, `目标市场典型消费者画像反馈 · 当前渠道：${activeChannel}`)}
           </p>
 
-          {feedback.length > 0 && (
+          {(feedback.length > 0 || selectedZhihuIds.length > 0) && (
             <div className="focus-context-row">
-              {testedChannel && (
+              {selectedZhihuIds.length > 0 && (
+                <span className="neutral-pill">
+                  {t(
+                    `${selectedZhihuIds.length} Zhihu post(s) selected for next live test`,
+                    `已选 ${selectedZhihuIds.length} 篇知乎原帖供下次实时测试`,
+                  )}
+                </span>
+              )}
+              {feedback.length > 0 && testedChannel && (
                 <span className="neutral-pill">
                   {t(`Tested: ${testedChannel}`, `已测渠道：${testedChannel}`)}
                 </span>
               )}
-              {feedbackStale && (
+              {feedback.length > 0 && feedbackStale && (
                 <span className="focus-stale-pill">
                   {t('Copy updated — re-run to compare', '文案已更新，建议重新运行复测')}
                 </span>
@@ -408,6 +485,30 @@ export function Intelligence({
           <div className="feedback-list" aria-live="polite">
             {feedback.map(item => {
               const archetypeLabel = formatArchetype(item.persona.archetype);
+              const liveSourceLookup = new Map<string, ZhihuSourceRef>(
+                zhihuInsights?.source === 'live'
+                  ? zhihuInsights.items.map(it => [
+                      it.id,
+                      {
+                        id: it.id,
+                        title: it.title,
+                        url: it.url,
+                        author: it.author,
+                        authorBadge: it.authorBadge,
+                        excerpt: it.excerpt,
+                        livedContext: it.livedContext,
+                      },
+                    ])
+                  : [],
+              );
+              const citedSources: ZhihuSourceRef[] =
+                item.matchedSources && item.matchedSources.length > 0
+                  ? item.matchedSources
+                  : (item.sourceIds ?? []).map(id => liveSourceLookup.get(id)).filter((s): s is ZhihuSourceRef => Boolean(s));
+              const rationaleText =
+                locale === 'zh'
+                  ? item.sourceRationaleZh ?? item.sourceRationale
+                  : item.sourceRationale;
               return (
                 <article key={item.persona.id} className="feedback">
                   <header>
@@ -438,14 +539,61 @@ export function Intelligence({
                     </div>
                   )}
 
-                  <blockquote>“{item.comment}”</blockquote>
+                  {citedSources.length > 0 ? (
+                    <div className="feedback-source-box grounded">
+                      <div className="feedback-source-head">
+                        <span className="source-pill grounded">
+                          <BookOpenCheck size={11} aria-hidden="true" />
+                          {t('Zhihu-grounded · AI inference', '知乎原帖依据 · AI 推演')}
+                        </span>
+                        <small>
+                          {t(
+                            'Real author experience; product critique is AI-inferred',
+                            '答主经历真实，针对本品点评系 AI 推演',
+                          )}
+                        </small>
+                      </div>
+                      <div className="feedback-source-links">
+                        {citedSources.map(src => (
+                          <a
+                            key={src.id}
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="feedback-source-link"
+                          >
+                            <span>
+                              @{src.author}
+                              {src.authorBadge ? ` · ${src.authorBadge}` : ''}《{src.title}》
+                            </span>
+                            <ExternalLink size={11} aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
+                      {rationaleText && <p className="feedback-source-note">{rationaleText}</p>}
+                    </div>
+                  ) : (
+                    <div className="feedback-source-box hypothesis">
+                      <span className="source-pill hypothesis">
+                        {t('Unverified hypothesis', '待验证假设')}
+                      </span>
+                      <small>
+                        {t(
+                          'No matching Zhihu post in current selection — simulated market hypothesis.',
+                          '本轮未匹配到直接对应的知乎亲历原帖，属 AI 市场语境推演。',
+                        )}
+                      </small>
+                    </div>
+                  )}
+
+                  <blockquote lang="en">“{item.comment}”</blockquote>
                   {locale === 'zh' && item.commentZh && <p className="feedback-zh">参考译文：{item.commentZh}</p>}
 
                   {item.issue && (
                     <div className="feedback-issue">
                       <div className="feedback-issue-head">
                         <span className={`risk-level ${item.issue.severity.toLowerCase()}`}>
-                          {item.issue.sectionLabel}
+                          {formatSectionLabel(locale, item.issue.sectionLabel)}
                         </span>
                         {item.issue.quoteVerified && item.issue.quote && (
                           <span className="feedback-quote-verified">{t('Verbatim quote', '原句举证')}</span>
@@ -453,7 +601,7 @@ export function Intelligence({
                       </div>
                       {item.issue.quoteVerified && item.issue.quote && (
                         <p className="feedback-issue-quote" lang="en">
-                          “{item.issue.quote}”
+                          “{item.issue.quote.replace(/^[“"']+|[”"']+$/g, '')}”
                         </p>
                       )}
                       <p className="feedback-issue-dir">
