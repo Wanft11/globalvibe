@@ -491,7 +491,7 @@ export function CreativeWorkspace(p: Props) {
             <Skeleton label={t('Diagnosing cultural risks & reframing selling points…', '正在扫描跨文化雷区并重构卖点表达…')} />
           ) : p.version ? (
             <div className="comparison">
-              <div className="comparison-head">
+              <div className="comparison-head" aria-hidden="true">
                 <span>{t('Literal Translation (Risky)', '字面直译（易踩雷）')}</span>
                 <span>
                   {liveCopy
@@ -508,9 +508,10 @@ export function CreativeWorkspace(p: Props) {
                       <span>{t('Original selling point', '中文原卖点')}</span> {point.original}
                     </p>
                     <div className="compare-row">
-                      <p className="literal-col">{point.literal}</p>
+                      <p className="literal-col"><span className="comparison-label">{t('Literal translation', '字面直译')}</span>{point.literal}</p>
                       <div className="localized-col">
                         <div>
+                          <span className="comparison-label">{t('Localized copy', '本土化文案')}</span>
                           {v2 && <del>{first?.sellingPoints.find(prior => prior.id === point.id)?.localized}</del>}
                           <p>
                             <Marked text={point.localized} highlight={point.highlight} />
