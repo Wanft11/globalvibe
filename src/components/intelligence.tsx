@@ -424,6 +424,9 @@ export function Intelligence({
                     </div>
                   </header>
 
+                  <p className="simulation-disclosure">{item.groundingStatus === 'grounded'
+                    ? t(`Source-supported simulation · ${item.sourceIds.join(', ')}`, `有来源支持的模拟 · ${item.sourceIds.join('、')}`)
+                    : t('Unverified hypothesis', '待验证假设')}</p>
                   {item.scores && (
                     <div className="feedback-scores" aria-label={t('Simulated rubric scores (1-5)', '模拟评审参考分（1-5分）')}>
                       <span>

@@ -24,6 +24,7 @@ import type {
   LocalizationResult,
   VisualTheme,
   WorkflowState,
+  ZhihuReference,
 } from '@/domain/types';
 import { exportMarkdownBrief, exportVisualPosterPng } from '@/lib/export-assets';
 import { channelIcons, Empty, formatSectionLabel, PaneHeading, Skeleton, translate } from './common';
@@ -49,6 +50,7 @@ interface Props {
   result?: LocalizationResult;
   version?: ContentVersion;
   feedback?: ConsumerFeedback[];
+  zhihuCitations?: ZhihuReference[];
   onVersion: (version: 1 | 2) => void;
   onAssetChange: (asset: PlatformAsset) => void;
   editingDisabled: boolean;
@@ -177,6 +179,8 @@ export function CreativeWorkspace(p: Props) {
         activeChannel: p.channel,
         risks: p.result.risks,
         feedback: p.feedback,
+        zhihuCitations: p.zhihuCitations,
+        versions: p.result.versions,
         locale: p.locale,
       });
       setExportState(t('Markdown brief exported', '已导出 .md 物料包'));

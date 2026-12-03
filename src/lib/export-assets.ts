@@ -7,6 +7,7 @@ import type {
   LocalizationConfig,
   PlatformAsset,
   VisualTheme,
+  ZhihuReference,
 } from '@/domain/types';
 
 export async function compressImageToDataUrl(srcOrFile: File | string, maxEdge = 960): Promise<string | undefined> {
@@ -325,6 +326,8 @@ export function exportMarkdownBrief(opts: {
   activeChannel: Channel;
   risks: CulturalRisk[];
   feedback?: ConsumerFeedback[];
+  zhihuCitations?: ZhihuReference[];
+  versions?: ContentVersion[];
   locale: Locale;
 }) {
   const { productName, config, version, activeChannel, risks, feedback, locale } = opts;
@@ -402,12 +405,38 @@ export function exportMarkdownBrief(opts: {
     for (const fb of feedback) {
       const concern = isZh ? fb.trustConcernsZh ?? fb.trustConcerns : fb.trustConcerns;
       lines.push(`- **${fb.persona.name}** (${isZh ? fb.persona.profileZh ?? fb.persona.profile : fb.persona.profile}): "${fb.comment}"`);
+      lines.push(`  - ${fb.groundingStatus === 'grounded' ? 'Source-supported simulation' : 'Unverified hypothesis / 待验证假设'}`);
       if (isZh && fb.commentZh) lines.push(`  - 中文参考: ${fb.commentZh}`);
       lines.push(`  - ${isZh ? '信任顾虑' : 'Trust Concern'}: ${concern}`);
     }
     lines.push('');
   }
 
+  if (opts.zhihuCitations?.length) {
+    lines.push(`## ${isZh ? '知乎一线实战引证与溯源链接' : 'Zhihu sources'}`, '');
+    for (const item of opts.zhihuCitations) {
+      const url = new URL(item.url);
+      url.searchParams.set('utm_medium', 'openapi_platform');
+      lines.push(`- [${item.title.replace(/[\[\]\r\n]/g, ' ')}](${url.href}) — ${item.author} (ID: ${item.id})`);
+    }
+    lines.push('');
+  }
+  if (opts.versions?.some(v => v.number === 1) && opts.versions.some(v => v.number === 2)) {
+    lines.push(`## ${isZh ? 'V1 → V2 文案演进对照（知乎草稿复盘版）' : 'V1 → V2 copy comparison'}`, '');
+    for (const draft of opts.versions) {
+      lines.push(`### V${draft.number}`, '');
+      for (const channelAsset of draft.assets) {
+        lines.push(`#### ${channelAsset.channel}`, '');
+        for (const section of channelAsset.sections) lines.push(`**${section.label}**`, section.text, '');
+      }
+      for (const point of draft.sellingPoints) {
+        if (draft.number === 2) lines.push(`  ${point.groundingStatus === 'grounded' ? `Source IDs: ${point.sourceIds?.join(', ')}` : 'Unverified hypothesis / 待验证假设'}`);
+        lines.push(`- ${point.original} → ${point.localized}`, `  ${point.reason}`, ...(point.reasonZh ? [`  ${point.reasonZh}`] : []));
+      }
+    }
+  }
+  const appliedSourceIds = [...new Set(feedback?.flatMap(item => item.sourceIds) ?? [])];
+  if (appliedSourceIds.length) lines.push(`${isZh ? '反馈关联来源（不代表已采纳）' : 'Feedback source IDs (not proof of application)'}: ${appliedSourceIds.join(', ')}`, '');
   const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
   triggerDownload(blob, `${slugify(productName)}-${activeChannel.toLowerCase().replace(/\s+/g, '-')}-v${version.number}.md`);
 }
