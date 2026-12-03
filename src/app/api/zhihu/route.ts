@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { languageCodes, languages } from '@/lib/languages';
 import { z } from 'zod';
 import type { Channel, ZhihuDegradedReason, ZhihuInsightPack, ZhihuReference } from '@/domain/types';
 
@@ -8,7 +9,7 @@ const ZHIHU_SEARCH_URL = 'https://developer.zhihu.com/api/v1/content/zhihu_searc
 const ZHIHU_ZHIDA_URL = 'https://developer.zhihu.com/v1/chat/completions';
 
 const channelEnum = z.enum(['TikTok', 'Instagram', 'Reddit', 'Website', 'B2B Email']);
-const localeEnum = z.enum(['en', 'zh']);
+const localeEnum = z.enum(languageCodes);
 
 const searchInputSchema = z.object({
   stage: z.literal('search'),

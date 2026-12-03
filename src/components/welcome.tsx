@@ -4,13 +4,14 @@ import { ArrowRight, ArrowUpRight, Globe2, Moon, Sun, Upload } from 'lucide-reac
 import { useRef } from 'react';
 import Link from 'next/link';
 import type { ColorMode, Locale } from '@/domain/types';
+import { LanguageSelector } from './language-selector';
 import { translate } from './common';
 
 interface Props {
   locale: Locale;
   colorMode: ColorMode;
   onColorMode: () => void;
-  onLanguage: () => void;
+  onLanguage: (value: Locale) => void;
   onEnter: () => void;
   onUpload: (file: File) => void;
   onDemo: () => void;
@@ -40,7 +41,7 @@ export function Welcome(p: Props) {
       <Link className="welcome-wordmark" href="/" aria-label="GlobalVibe"><Globe2 size={21} />GlobalVibe</Link>
       <div><span className="welcome-nav-note">{t('Made for a world of possibility', '让好产品，走向更远的世界')}</span>
         <button type="button" onClick={p.onColorMode} aria-pressed={p.colorMode === 'dark'} aria-label={p.colorMode === 'dark' ? t('Switch to light mode', '切换为浅色模式') : t('Switch to dark mode', '切换为深色模式')}>{p.colorMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
-        <button type="button" onClick={p.onLanguage} aria-label={t('Switch to Chinese', '切换为英文界面')}>{p.locale === 'en' ? '中文' : 'EN'}</button>
+        <LanguageSelector locale={p.locale} onChange={p.onLanguage} />
         <button type="button" onClick={p.onEnter}>{t('Open studio', '进入工作台')} <ArrowUpRight size={14} /></button>
       </div>
     </header>

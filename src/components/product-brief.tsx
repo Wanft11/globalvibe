@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { audiences, channels, markets } from '@/domain/mock-data';
 import type { AiMode, Channel, Locale, ProductInput, WorkflowState } from '@/domain/types';
 import { channelIcons, PaneHeading, translate } from './common';
+import { LanguageSelector } from './language-selector';
 import { Button } from './ui/button';
 
 interface Props {
@@ -14,6 +15,8 @@ interface Props {
   custom: string;
   selected: Channel[];
   locale: Locale;
+  copyLanguage: Locale;
+  onCopyLanguage: (value: Locale) => void;
   status: WorkflowState['status'];
   dirty: boolean;
   aiMode: AiMode;
@@ -183,6 +186,11 @@ export function ProductBrief(p: Props) {
               placeholder={t('Describe your audience', '例如：北美周末露营爱好者')}
             />
           )}
+        </div>
+        <div className="form-field">
+          <label htmlFor="campaign-language">{t('Campaign language', '文案语言')}</label>
+          <LanguageSelector id="campaign-language" locale={p.locale} value={p.copyLanguage} onChange={p.onCopyLanguage} label="Campaign language" />
+          <p className="field-hint">{t('The language of generated copy, independent of the interface.', '生成文案的语言，与界面语言独立。')}</p>
         </div>
         <fieldset className="form-field channel-field">
           <legend>{t('Distribution Channels', '分发渠道')}</legend>

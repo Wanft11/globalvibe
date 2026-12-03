@@ -72,6 +72,7 @@ export async function runGetRunDiagnose(
     {
       stage: 'diagnose',
       locale,
+      copyLanguage: config.copyLanguage ?? 'en',
       market: config.market.name,
       audience: config.audience.name,
       channels: config.channels,
@@ -118,6 +119,7 @@ export async function runGetRunChannels(
     {
       stage: 'channels',
       locale,
+      copyLanguage: config.copyLanguage ?? 'en',
       market: config.market.name,
       audience: config.audience.name,
       channels: config.channels,
@@ -153,6 +155,7 @@ export async function runGetRunFocusGroup(
       stage: 'focus-group',
       zhihuPosts: zhihuPosts.slice(0, 5).map(({ id, author, excerpt }) => ({ id, author, excerpt: excerpt.slice(0, 1200) })),
       locale,
+      copyLanguage: config.copyLanguage ?? 'en',
       market: config.market.name,
       audience: config.audience.name,
       channel: resolvedChannel,
@@ -190,6 +193,7 @@ export async function runGetRunRefine(
       stage: 'refine',
       zhihuPosts: zhihuPosts.slice(0, 5).map(({ id, author, excerpt }) => ({ id, author, excerpt: excerpt.slice(0, 1200) })),
       locale,
+      copyLanguage: config.copyLanguage ?? 'en',
       market: config.market.name,
       audience: config.audience.name,
       channels: config.channels,
@@ -271,6 +275,7 @@ export async function runGetRunCopilot(
     {
       stage: 'copilot',
       locale: params.locale,
+      copyLanguage: params.config.copyLanguage ?? 'en',
       requestId: params.requestId,
       market: params.config.market.name,
       audience: params.config.audience.name,
