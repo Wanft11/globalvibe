@@ -206,7 +206,7 @@ export function CreativeWorkspace(p: Props) {
 
   return (
     <section className="pane creative" aria-label={t('Campaign editor', '营销物料编辑器')}>
-      <PaneHeading icon={Layers3} title={t('Campaign editor', '营销物料编辑器')}>
+      <PaneHeading className="workspace-section-heading" icon={Layers3} title={t('Campaign editor', '营销物料编辑器')}>
         {t('Edit a channel draft and preview the result.', '编辑当前渠道文案，实时预览发布排版。')}
       </PaneHeading>
       <div className="pane-scroll creative-scroll">

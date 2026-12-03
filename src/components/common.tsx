@@ -46,9 +46,9 @@ export function formatSectionLabel(locale: Locale, label: string): string {
   return locale === 'zh' ? sectionLabelZh[label] ?? label : label;
 }
 
-export function PaneHeading({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
+export function PaneHeading({ icon: Icon, title, children, className = '' }: { icon: LucideIcon; title: string; children: React.ReactNode; className?: string }) {
   return (
-    <header className="pane-heading">
+    <header className={`pane-heading ${className}`}>
       <span className="pane-icon">
         <Icon size={18} />
       </span>
