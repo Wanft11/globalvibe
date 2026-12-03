@@ -52,6 +52,7 @@ interface Props {
   onVersion: (version: 1 | 2) => void;
   onAssetChange: (asset: PlatformAsset) => void;
   editingDisabled: boolean;
+  onAskCopilot: (label?: string, text?: string) => void;
   channel: Channel;
   visualTheme: VisualTheme;
   onVisualTheme: (theme: VisualTheme) => void;
@@ -69,6 +70,7 @@ export function CreativeWorkspace(p: Props) {
   const t = translate(p.locale);
   const asset = p.version?.assets.find(item => item.channel === p.channel);
   const [copiedKey, setCopiedKey] = useState<{ key: string; ok: boolean }>();
+  const [selection, setSelection] = useState<{ label: string; text: string }>();
   const [exportState, setExportState] = useState<string>();
   const [showSourceFor, setShowSourceFor] = useState<string>();
   const [forceRiskyImgFor, setForceRiskyImgFor] = useState<string>();
@@ -228,7 +230,7 @@ export function CreativeWorkspace(p: Props) {
               <Layers3 size={16} />
               <h3>{t('Campaign Assets', '多平台推广物料')}</h3>
             </div>
-            {liveCopy && <span>{t('GetRun native tone', 'GetRun 原生语态')}</span>}
+            <Button disabled={!asset || p.editingDisabled} onClick={() => p.onAskCopilot()}>{t('Refine with AI', '与 AI 一起优化')}</Button>
           </header>
           <div
             className="platform-tabs"
@@ -368,7 +370,7 @@ export function CreativeWorkspace(p: Props) {
                             {secCopied ? t('Copied', '已复制') : t('Copy text', '单独复制')}
                           </button>
                         </dt>
-                        <dd><textarea id={`edit-section-${index}`} rows={section.text.length > 180 ? 5 : 2} value={section.text} disabled={p.editingDisabled} onChange={e => p.onAssetChange(editAssetSection(asset, index, e.target.value))} /></dd>
+                        <dd><textarea onSelect={e => { const field = e.currentTarget; const text = field.value.slice(field.selectionStart, field.selectionEnd); setSelection(text ? { label: section.label, text } : undefined); }} id={`edit-section-${index}`} rows={section.text.length > 180 ? 5 : 2} value={section.text} disabled={p.editingDisabled} onChange={e => p.onAssetChange(editAssetSection(asset, index, e.target.value))} /><button type="button" className="ask-field-ai" disabled={p.editingDisabled} onClick={() => p.onAskCopilot(section.label, selection?.label === section.label && section.text.includes(selection.text) ? selection.text : undefined)}>{selection?.label === section.label && section.text.includes(selection.text) ? t('Ask AI about selected text', '让 AI 修改选中文字') : t('Refine this field with AI', '让 AI 优化此字段')}</button></dd>
                       </div>
                     );
                   })}

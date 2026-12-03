@@ -195,6 +195,7 @@ export interface CopilotMessage {
   targetVersion?: 1 | 2;
   snapshotKey?: string;
   applied?: boolean;
+  discarded?: boolean;
   source?: 'live' | 'simulation';
   errorCode?: string;
   retryInstruction?: string;

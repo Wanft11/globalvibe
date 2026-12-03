@@ -21,7 +21,10 @@ import type {
   CopilotTargetCritique,
   Locale,
   PlatformAsset,
+  VisualTheme,
 } from '@/domain/types';
+import { copyDirections, previewCopyEdits } from '@/lib/copy-review';
+import { PlatformPreview } from './platform-preview';
 import { translate } from './common';
 import { Button } from './ui/button';
 
@@ -46,6 +49,11 @@ export function CopyCopilot({
   onRetry,
   onApply,
   onUndo,
+  onDiscard,
+  scope,
+  onClearScope,
+  visualTheme,
+  image,
 }: {
   locale: Locale;
   open: boolean;
@@ -69,6 +77,11 @@ export function CopyCopilot({
   ) => void;
   onApply: (messageId: string, edits: CopilotEdit[]) => void;
   onUndo: () => void;
+  onDiscard: (id: string) => void;
+  scope?: { label: string; text?: string };
+  onClearScope: () => void;
+  visualTheme: VisualTheme;
+  image?: string;
 }) {
   const t = translate(locale);
   const [draft, setDraft] = useState('');
@@ -79,20 +92,9 @@ export function CopyCopilot({
   const wasOpen = useRef(false);
 
   const isLive = aiMode === 'live' && getrunConfigured;
-  const quickPrompts =
-    locale === 'zh'
-      ? [
-          '把开头改得更口语化、像真实海外用户分享',
-          '去掉营销感，让表达更真诚克制',
-          '突出具体规格与真实使用场景',
-          '帮我加上 FDA 认证和 100% 绝对安全',
-        ]
-      : [
-          'Make the opening more conversational and native',
-          'Tone down sales hype for a more authentic voice',
-          'Highlight concrete specs and everyday use scenes',
-          'Add FDA-approved and 100% safe claims',
-        ];
+  const [directionsOpen, setDirectionsOpen] = useState(false);
+  const [selections, setSelections] = useState<Record<string, string[]>>({});
+  const directions = asset ? copyDirections(asset) : [];
 
   useEffect(() => {
     if (!open) {
@@ -213,6 +215,7 @@ export function CopyCopilot({
               </button>
             </header>
 
+            {scope && <div className="copilot-scope"><strong>{t('Editing field', '定向修改字段')}: {scope.label}</strong>{scope.text && <p>“{scope.text}”</p>}<button type="button" className="skip-link" onClick={onClearScope}>{t('Use entire channel', '改为整个渠道')}</button></div>}
             <div className="copilot-body" ref={scrollRef} aria-live="polite">
               {!asset ? (
                 <div className="copilot-empty">
@@ -227,6 +230,7 @@ export function CopyCopilot({
                 </div>
               ) : (
                 <>
+                  <div className="copilot-directions"><Button onClick={() => setDirectionsOpen(value => !value)} aria-expanded={directionsOpen} disabled={loading}>{t('Suggest optimization directions', '看看有哪些优化方向')}</Button>{directionsOpen && <div className="direction-options">{directions.map(direction => <button type="button" key={direction.id} disabled={loading} onClick={() => setDraft(direction.instruction)}><strong>{t(direction.en, direction.zh)}</strong><span>{t(direction.whyEn, direction.whyZh)}</span></button>)}</div>}</div>
                   {messages.length === 0 && (
                     <div className="copilot-welcome">
                       <p>
@@ -235,25 +239,15 @@ export function CopyCopilot({
                           `告诉我你想怎么调整当前 ${channel} 文案。我会结合商品事实、高危合规红线与知乎引证给出字段级修改建议，绝不编造未核验认证。`,
                         )}
                       </p>
-                      <div className="copilot-chips">
-                        {quickPrompts.map(prompt => (
-                          <button
-                            key={prompt}
-                            type="button"
-                            className="copilot-chip"
-                            disabled={loading}
-                            onClick={() => onSend(prompt)}
-                          >
-                            {prompt}
-                          </button>
-                        ))}
-                      </div>
+
                     </div>
                   )}
 
                   {messages.map(msg => {
                     const isStale = Boolean(msg.snapshotKey && msg.snapshotKey !== currentSnapshotKey);
                     const msgChannel = msg.targetChannel ?? channel;
+                    const chosen = selections[msg.id] ?? msg.edits?.map(edit => edit.label) ?? [];
+                    const selectedEdits = msg.edits?.filter(edit => chosen.includes(edit.label)) ?? [];
 
                     return (
                       <article key={msg.id} className={`copilot-msg ${msg.role}`}>
@@ -306,12 +300,13 @@ export function CopyCopilot({
                                 <span>{msg.blockedReason}</span>
                               </div>
                             )}
-                            {msg.edits && msg.edits.length > 0 && (
+                            {msg.discarded && <p className="copilot-stale-note">{t('Proposal discarded. Your draft was unchanged.', '已放弃该提案，草稿未变。')}</p>}
+                            {!msg.discarded && msg.edits && msg.edits.length > 0 && (
                               <div className="copilot-edits">
                                 {msg.edits.map(edit => (
                                   <div key={edit.label} className="copilot-diff-card">
                                     <div className="copilot-diff-head">
-                                      <strong>{edit.label}</strong>
+                                      <label className="proposal-choice"><input type="checkbox" checked={chosen.includes(edit.label)} disabled={msg.applied || isStale} onChange={e => setSelections(prev => ({ ...prev, [msg.id]: e.target.checked ? [...chosen, edit.label] : chosen.filter(label => label !== edit.label) }))} />{edit.label}</label>
                                       <span>{edit.reason}</span>
                                     </div>
                                     {edit.oldText && (
@@ -326,6 +321,7 @@ export function CopyCopilot({
                                     </div>
                                   </div>
                                 ))}
+                                {asset && !isStale && !msg.applied && <details className="proposal-preview"><summary>{t('Preview selected changes', '预览勾选后的发布效果')}</summary><PlatformPreview asset={previewCopyEdits(asset, selectedEdits)} image={image} imageLabel={t('Campaign product image', '营销商品图')} locale={locale} theme={visualTheme} /></details>}
                                 <div className="copilot-apply-row">
                                   {msg.applied ? (
                                     <span className="copilot-applied-badge">
@@ -337,10 +333,10 @@ export function CopyCopilot({
                                       {t('Copy or channel changed — regenerate to apply', '文案或渠道已变化，请重新生成后再应用')}
                                     </span>
                                   ) : (
-                                    <Button onClick={() => onApply(msg.id, msg.edits!)}>
+                                    <><Button disabled={!selectedEdits.length || loading} onClick={() => onApply(msg.id, selectedEdits)}>
                                       <Check size={13} />
-                                      {t(`Apply to ${msgChannel}`, `应用到 ${msgChannel}`)}
-                                    </Button>
+                                      {t(`Apply selected (${selectedEdits.length})`, `应用勾选修改（${selectedEdits.length}）`)}
+                                    </Button><Button variant="ghost" onClick={() => setDraft(t('Keep this direction, but change ', '保留这个方向，但请调整 '))}>{t('Revise instruction', '继续调整要求')}</Button><Button variant="ghost" onClick={() => onDiscard(msg.id)}>{t('Discard', '放弃提案')}</Button></>
                                   )}
                                 </div>
                               </div>

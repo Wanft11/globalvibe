@@ -56,6 +56,7 @@ import { assetFingerprint } from '@/lib/campaign-editing';
 import { compressImageToDataUrl } from '@/lib/export-assets';
 import { translate } from './common';
 import { CopyCopilot } from './copy-copilot';
+import { CreatorWorkspace } from './creator-workspace';
 import { CreativeWorkspace } from './creative-workspace';
 import { Intelligence } from './intelligence';
 import { ProductBrief } from './product-brief';
@@ -130,6 +131,8 @@ export function Studio() {
   const [zhidaLoading, setZhidaLoading] = useState(false);
   const [zhihuError, setZhihuError] = useState<ZhihuErrorCode>();
   const [zhidaError, setZhidaError] = useState<ZhihuErrorCode>();
+  const [workspaceTab, setWorkspaceTab] = useState<'campaign' | 'creators'>('campaign');
+  const [copilotScope, setCopilotScope] = useState<{ label: string; text?: string }>();
   const [copilotOpen, setCopilotOpen] = useState(false);
   const [copilotMessages, setCopilotMessages] = useState<CopilotMessage[]>([]);
   const [copilotLoading, setCopilotLoading] = useState(false);
@@ -259,6 +262,8 @@ export function Studio() {
   }
 
   function resetCopilotState() {
+    setCopilotScope(undefined);
+    setWorkspaceTab('campaign');
     copilotOp.current++;
     copilotRequest.current?.abort();
     setCopilotMessages([]);
@@ -267,6 +272,7 @@ export function Studio() {
   }
 
   function handleSelectChannel(next: Channel) {
+    setCopilotScope(undefined);
     copilotOp.current++;
     copilotRequest.current?.abort();
     setCopilotLoading(false);
@@ -274,6 +280,7 @@ export function Studio() {
   }
 
   function handleSelectVersion(next: 1 | 2) {
+    setCopilotScope(undefined);
     copilotOp.current++;
     copilotRequest.current?.abort();
     setCopilotLoading(false);
@@ -296,7 +303,8 @@ export function Studio() {
       /\b(?:FDA|UL|CE|FCC|TSA|halal|whitening|bleaching|wines?|champagnes?|cocktails?)\b|(?:^|[^\d.])100\s*%|(?:^|\s)#\s*1\b|绝对|销冠|第一|美白|红酒|酒精/i.test(
         instruction,
       );
-    const first = targetAsset.sections[0];
+    const scopedLabel = instruction.match(/^Edit only the section "([^"]+)"/)?.[1];
+    const first = targetAsset.sections.find(section => section.label === scopedLabel) ?? targetAsset.sections[0];
     if (blockedMatch) {
       return {
         reply:
@@ -317,7 +325,7 @@ export function Studio() {
       };
     }
     const tweaked = /口语|conversational|自然|casual/i.test(instruction)
-      ? `Honestly, ${first.text.charAt(0).toLowerCase()}${first.text.slice(1)}`
+      ? `Picture this: ${first.text.replace(/^POV:\s*/i, '')}`
       : /真诚|去营销|克制|authentic|salesy/i.test(instruction)
         ? first.text.replace(/!+/g, '.').replace(/\b(ultimate|revolutionary|best)\b/gi, 'practical')
         : first.text.replace(/!+/g, '.').replace(/\s+/g, ' ').trim();
@@ -543,7 +551,7 @@ export function Studio() {
   function applyCopilotEdits(messageId: string, edits: CopilotEdit[]) {
     if (!result || !activeVersion || !activeAsset || !edits.length) return;
     const msg = copilotMessages.find(m => m.id === messageId);
-    if (!msg || msg.applied || msg.snapshotKey !== copilotSnapshotKey) return;
+    if (!msg || msg.applied || msg.discarded || msg.snapshotKey !== copilotSnapshotKey) return;
 
     const editMap = new Map(edits.map(e => [e.label, e.newText]));
     const updatedSections = activeAsset.sections.map(sec =>
@@ -1324,6 +1332,11 @@ export function Studio() {
           <p>{result ? `${locale === 'zh' ? result.config.market.zh : result.config.market.name} · ${locale === 'zh' ? result.config.audience.zh : result.config.audience.name} · ${result.config.channels.join(', ')}` : t('Add a product brief to start your campaign.', '添加商品简报，开始创建营销方案。')}</p></div>
           <span className="neutral-pill">{activeVersion?.source === 'getrun' ? t('AI-generated draft', 'AI 生成草稿') : t('Demo / simulated content', '演示 / 模拟内容')}</span>
         </header>
+        <nav className="project-workspaces" aria-label={t('Project workspace', '项目工作区')}>
+          <Button aria-pressed={workspaceTab === 'campaign'} onClick={() => setWorkspaceTab('campaign')}>{t('Campaign', '营销方案')}</Button>
+          <Button aria-pressed={workspaceTab === 'creators'} disabled={!result} onClick={() => { setWorkspaceTab('creators'); setCopilotOpen(false); }}>{t('Creator collaborations', '达人合作')}</Button>
+        </nav>
+        <div hidden={workspaceTab !== 'campaign'}>
         <details key={result ? 'with-result' : 'without-result'} className="brief-disclosure" open={!result || undefined}>
           <summary><span>{t('Product brief', '商品简报')}{dirty && <em>{t(' · Changes need localization', ' · 修改后需重新本地化')}</em>}</span><span>{t('Edit product, audience & channels', '编辑产品、受众与渠道')} <ChevronDown size={16} /></span></summary>
         <ProductBrief
@@ -1369,6 +1382,7 @@ export function Studio() {
           feedback={feedback}
           onVersion={handleSelectVersion}
           onAssetChange={editCampaignAsset}
+          onAskCopilot={(label, text) => { setCopilotScope(label ? { label, text } : undefined); setCopilotOpen(true); }}
           editingDisabled={refining || copilotLoading || flow.status === 'testing'}
           channel={channel}
           visualTheme={visualTheme}
@@ -1397,6 +1411,8 @@ export function Studio() {
           onTest={testConsumers}
           onRefine={refine}
         />
+        </div>
+        {result && <div hidden={workspaceTab !== 'creators'}><CreatorWorkspace key={`${result.profile.name}|${result.config.market.id}|${result.config.audience.id}|${result.config.audience.name}`} locale={locale} result={result} asset={activeAsset} liveAi={aiMode === 'live' && getrun.configured} /></div>}
       </main>
 
       <footer className="statusbar">
@@ -1416,7 +1432,7 @@ export function Studio() {
         </span>
       </footer>
 
-      <CopyCopilot
+      {workspaceTab === 'campaign' && <CopyCopilot
         locale={locale}
         open={copilotOpen}
         onOpenChange={setCopilotOpen}
@@ -1436,7 +1452,12 @@ export function Studio() {
             copilotSnapshotKey === copilotUndo.appliedSnapshotKey,
         )}
         undoLabel={copilotUndo ? `${copilotUndo.channel} · V${copilotUndo.versionNumber}` : undefined}
-        onSend={instruction => void sendCopilotInstruction(instruction)}
+        scope={copilotScope}
+        onClearScope={() => setCopilotScope(undefined)}
+        onDiscard={messageId => setCopilotMessages(prev => prev.map(message => message.id === messageId ? { ...message, discarded: true } : message))}
+        visualTheme={visualTheme}
+        image={result?.image?.cleanSrc ?? (result?.risks.some(r => r.dimension === 'Visual Adaptation' && r.level === 'High') ? undefined : result?.image?.src)}
+        onSend={instruction => void sendCopilotInstruction(copilotScope ? `Edit only the section "${copilotScope.label}"${copilotScope.text ? `, focusing on "${copilotScope.text.slice(0, 90)}"` : ''}. ${instruction}`.slice(0, 500) : instruction)}
         onRetry={(errorMessageId, instruction, requestId, targetCritique) =>
           void sendCopilotInstruction(
             instruction,
@@ -1446,7 +1467,7 @@ export function Studio() {
         }
         onApply={applyCopilotEdits}
         onUndo={undoCopilotApply}
-      />
+      />}
     </div>
   );
 }
