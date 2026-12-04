@@ -85,7 +85,7 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
     tagEn: 'TSA compliance & safety tone',
     market: 'us',
     audience: 'professional',
-    channels: ['TikTok', 'Instagram', 'Reddit', 'Website'],
+    channels: ['TikTok', 'Instagram', 'Reddit', 'Website', 'B2B Email'],
     input: {
       description:
         '【3C销冠王】黑科技140W超级闪充移动电源！27000毫安（99.9Wh）超大容量，秒杀苹果原装充电器！采用军工级防爆锂电芯，100%绝不发热自燃，支持直接带上全球所有飞机，机身长15.2厘米仅重480克，源头工厂清仓买一送一！',
@@ -448,7 +448,7 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
     tagEn: 'DEI glow framing & FTC beauty rules',
     market: 'us',
     audience: 'gen-z',
-    channels: ['Instagram', 'TikTok', 'Website'],
+    channels: ['Instagram', 'TikTok', 'Reddit', 'Website', 'B2B Email'],
     input: {
       description:
         '【双11全网销量TOP1】院线级RF射频黑科技美白嫩肤仪！7天急速美白淡斑、去黄气、逆转肌龄10岁！高能红光直达肌底，100%击退黑色素，告别暗沉黄脸婆！今日厂家亏本冲量疯抢，买一送五，机身长16.5厘米，仅重135克。',
@@ -804,7 +804,7 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
     tagEn: 'Spec-to-lifestyle & anti-shill Reddit',
     market: 'us',
     audience: 'tech',
-    channels: ['Reddit', 'Instagram', 'TikTok', 'Website'],
+    channels: ['Reddit', 'Instagram', 'TikTok', 'Website', 'B2B Email'],
     input: {
       description:
         '【行业NO.1户外神器】军工级航空铝合金机身，搭载黑科技20Bar超强恒温增压泵，3秒极速出油脂！内置30000mAh超大容量防爆锂电池，92℃精准控温，水箱容量80毫升，整机重量仅620克！源头工厂直供性价比无敌，户外露营必备！',
