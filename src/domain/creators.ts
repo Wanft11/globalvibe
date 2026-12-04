@@ -13,6 +13,7 @@ export interface CreatorRecord {
   evidence: string;
   evidenceUrl: string;
   source: 'imported' | 'search' | 'sample';
+  discoveryMethod?: 'curated';
   addedAt: string;
   stage: CollaborationStage;
   notes: string;

@@ -5048,5 +5048,35 @@
     "Requer atualização",
     "更新が必要",
     "새로 고침 필요"
+  ],
+  "Researched prospect": [
+    "Recherchierter Kandidat",
+    "Profil présélectionné par recherche",
+    "Candidato investigado",
+    "Candidato individuato tramite ricerca",
+    "Researchet kandidat",
+    "Candidato pesquisado",
+    "調査済み候補",
+    "조사된 후보"
+  ],
+  "Researched": [
+    "Recherchiert am",
+    "Recherché le",
+    "Investigado el",
+    "Ricercato il",
+    "Undersøgt",
+    "Pesquisado em",
+    "調査日",
+    "조사일"
+  ],
+  "Real creator prospects researched from public sources on 4 Dec 2026. Open each source, shortlist candidates and review the prepared outreach. These are curated examples, not live discovery results or confirmed partnerships. Budgets are illustrative. ": [
+    "Echte Creator-Kandidaten, recherchiert anhand öffentlicher Quellen am 4. Dez. 2026. Quellen öffnen, Kandidaten auswählen und vorbereitete Anschreiben prüfen. Kuratierte Beispiele, keine Live-Suchergebnisse oder bestätigten Partnerschaften. Budgets dienen der Veranschaulichung. ",
+    "Créateurs réels identifiés à partir de sources publiques le 4 décembre 2026. Consultez les sources, sélectionnez les profils et relisez les messages préparés. Exemples sélectionnés, pas de résultats en direct ni de partenariats confirmés. Budgets indicatifs. ",
+    "Creadores reales investigados en fuentes públicas el 4 de diciembre de 2026. Consulta las fuentes, selecciona candidatos y revisa los mensajes preparados. Son ejemplos seleccionados, no resultados en directo ni colaboraciones confirmadas. Presupuestos ilustrativos. ",
+    "Creator reali individuati tramite fonti pubbliche il 4 dicembre 2026. Consulta le fonti, seleziona i candidati e rivedi i messaggi preparati. Esempi selezionati, non risultati in tempo reale o collaborazioni confermate. Budget illustrativi. ",
+    "Reelle creatorkandidater undersøgt via offentlige kilder den 4. december 2026. Åbn kilderne, udvælg kandidater og gennemgå beskedudkastene. Udvalgte eksempler, ikke livesøgeresultater eller bekræftede samarbejder. Budgetter er illustrative. ",
+    "Criadores reais pesquisados em fontes públicas em 4 de dezembro de 2026. Consulte as fontes, selecione candidatos e reveja as mensagens preparadas. Exemplos selecionados, não resultados em tempo real nem parcerias confirmadas. Orçamentos ilustrativos. ",
+    "2026年12月4日に公開情報から調査した実在のクリエイター候補です。出典を確認し、候補を選び、用意された連絡文案を確認できます。選定済みの例であり、リアルタイム検索結果や確定した提携ではありません。予算は参考例です。 ",
+    "2026년 12월 4일 공개 자료로 조사한 실제 크리에이터 후보입니다. 출처를 열고 후보를 선정한 뒤 준비된 연락 초안을 검토하세요. 선정된 사례이며 실시간 검색 결과나 확정된 파트너십이 아닙니다. 예산은 예시입니다. "
   ]
 }
