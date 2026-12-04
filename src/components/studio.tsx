@@ -872,7 +872,22 @@ export function Studio() {
     setInput(preset.input);
 
     setFlow({
-      status: 'generated',
+      status: 'feedback-ready',
+      feedback: preset.feedback.map((response, index) => {
+        const asset = preset.assetsV1.find(item => item.channel === preset.channels[0])!;
+        const section = asset.sections[index % asset.sections.length];
+        const quote = section.text.slice(0, 110);
+        return {
+          ...response,
+          sourceIds: [],
+          groundingStatus: 'unverified_hypothesis' as const,
+          persona: { ...response.persona, archetype: (['convenience', 'skeptic', 'specialist'] as const)[index % 3] },
+          scores: [{ clarity: 4, relevance: 4, trust: 3 }, { clarity: 3, relevance: 4, trust: 2 }, { clarity: 4, relevance: 3, trust: 3 }][index % 3],
+          issue: { sectionLabel: section.label, quote, quoteVerified: true, severity: 'Medium' as const, suggestedDirection: response.trustConcerns, suggestedDirectionZh: response.trustConcernsZh },
+          testedChannel: asset.channel,
+          testedSnapshotKey: `${preset.profile.name}|${preset.market}|v1|${asset.channel}|${assetFingerprint(asset)}`,
+        };
+      }),
       result: {
         profile: preset.profile,
         sourceDescription: preset.input.description,

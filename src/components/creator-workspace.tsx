@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, Download, FilePlus2, LoaderCircle, Mail, Search, U
 import type { Locale, LocalizationResult, PlatformAsset } from '@/domain/types';
 import { collaborationStages, stageAfterDraft, creatorPlatforms, fitEvidence, mergeCreators, newCreator, outreachMailto, outreachTemplate, parseCreatorCsv, parseStoredCreators, type CollaborationBrief, type CollaborationStage, type CreatorPlatform, type CreatorRecord } from '@/domain/creators';
 import { translate } from './common';
+import { demoCollaboration } from '@/domain/demo-collaborations';
 import { Button } from './ui/button';
 
 const stageZh: Record<CollaborationStage, string> = { Discovered: '待评估', Shortlisted: '已入围', Drafted: '已起草', Contacted: '已联系（手动记录）', Replied: '已回复', Agreed: '已达成意向', Delivered: '已交付', Declined: '不合作' };
@@ -42,15 +43,23 @@ export function CreatorWorkspace({ locale, result, asset, liveAi }: { locale: Lo
       const raw = localStorage.getItem(campaignKey);
       if (raw) {
         const saved = parseStoredCreators(raw);
-        if (saved) { setBrief(saved.brief); setRecords(saved.records); setBriefOpen(!saved.brief.merchant); }
+        if (saved) {
+          const sample = result.profile.demoId ? demoCollaboration(result.profile.demoId, result.profile.name, market) : undefined;
+          setBrief(saved.brief.merchant || !sample ? saved.brief : sample.brief);
+          setRecords(sample ? mergeCreators(saved.records, sample.records) : saved.records);
+          setBriefOpen(!saved.brief.merchant);
+        }
         else setStorageProblem(true);
+      } else if (result.profile.demoId) {
+        const sample = demoCollaboration(result.profile.demoId, result.profile.name, market);
+        setBrief(sample.brief); setRecords(sample.records);
       }
     } catch { setStorageProblem(true); }
     setHydrated(true);
     const controller = new AbortController();
     fetch('/api/creators', { signal: controller.signal, cache: 'no-store' }).then(response => response.json()).then(data => setConfigured(Boolean(data.discoveryConfigured))).catch(() => setConfigured(false));
     return () => { controller.abort(); request.current?.abort(); };
-  }, [campaignKey]);
+  }, [campaignKey, result.profile.demoId, result.profile.name, market]);
 
   useEffect(() => {
     if (!hydrated || storageProblem) return;
@@ -113,7 +122,7 @@ export function CreatorWorkspace({ locale, result, asset, liveAi }: { locale: Lo
 
   return <section className="creator-workspace" aria-label={t('Creator collaborations', '达人合作')}>
     <header className="creator-heading workspace-section-heading"><div><p className="context-eyebrow">{t('CREATOR COLLABORATIONS', '达人合作')}</p><h2>{t('Creator collaborations', '达人合作')}</h2><p>{t('Find the right partners. Make your campaign go further.', '找到合适的合作伙伴，让营销方案走得更远。')}</p></div><Button onClick={exportWorkspace} disabled={!hydrated}><Download size={15} />{t('Export workspace', '导出合作记录')}</Button></header>
-    <p className="creator-storage-note">{t('Stored on this browser for this campaign. No team sharing or connected inbox. Email handoff never marks a message as sent.', '记录仅保存在本浏览器、此营销项目中，未连接团队共享或收件箱。打开邮件不会自动标记为已发送。')}</p>
+    <p className="creator-storage-note">{result.profile.demoId && t('Demo includes fictional discovery, outreach and reply examples. Explore all three tabs; edit and export the records. Budgets are illustrative. ', '演示包含虚构的发现、邀约和回复案例。可浏览三个标签页，编辑并导出记录。预算仅供演示。')}{t('Stored on this browser for this campaign. No team sharing or connected inbox. Email handoff never marks a message as sent.', '记录仅保存在本浏览器、此营销项目中，未连接团队共享或收件箱。打开邮件不会自动标记为已发送。')}</p>
     {storageProblem && <p role="alert" className="input-error">{t('Browser storage is unavailable or its saved format is invalid. Current edits are not being saved; export before leaving.', '本地存储不可用或已保存格式无效。当前更改未自动保存，离开前请导出。')}</p>}
     <details className="support-disclosure collaboration-brief" open={briefOpen} onToggle={e => setBriefOpen(e.currentTarget.open)}><summary><strong>{t('Collaboration brief', '合作简报')}</strong><span>{brief.merchant || t('Set brand, objective and deliverables', '填写品牌、目标与交付要求')}</span></summary><div className="creator-form-grid">
       <label>{t('Brand / merchant', '品牌 / 商家')}<input maxLength={200} disabled={Boolean(busy)} value={brief.merchant} onChange={e => setBrief({ ...brief, merchant: e.target.value })} /></label>
