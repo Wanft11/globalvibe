@@ -1,5 +1,6 @@
 import { localize } from '@/lib/i18n';
 import { createHash } from 'node:crypto';
+import { buildDimensionQueries, extractProductNoun } from '@/lib/zhihu-query-matrix';
 import { languageCodes, languages } from '@/lib/languages';
 import { z } from 'zod';
 import { signZhihuSource } from '@/domain/zhihu-source-token';
@@ -181,17 +182,11 @@ function sanitizeZhihuUrl(raw: string): string | undefined {
   return undefined;
 }
 
+// Delegates to the shared matrix helper, which matches a known product-noun
+// suffix instead of blindly slicing long tokens (that produced broken nouns
+// such as `降办公桌` from `实木升降办公桌`).
 function extractChineseNoun(productNameZh = '', description = ''): string {
-  const cleanedName = productNameZh
-    .replace(/[0-9A-Za-z.%+\-_/()（）【】[\]·,，。！!？?：:\s]+/g, ' ')
-    .trim();
-  const tokens = cleanedName.split(/\s+/).filter(tok => tok.length >= 2);
-  if (tokens.length) {
-    const last = tokens[tokens.length - 1];
-    return last.length > 6 ? last.slice(-4) : last;
-  }
-  const match = description.match(/([\u4e00-\u9fa5]{2,5}(?:充电宝|移动电源|充电器|快充站|美容仪|精华|面霜|咖啡机|香氛|香薰|礼盒|耳机|音箱|露营灯|吹风机|吸尘器|支架|背包|手表))/);
-  return match ? match[1].slice(-4) : '';
+  return extractProductNoun(productNameZh, description);
 }
 
 function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
@@ -215,36 +210,43 @@ function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
 
   const candidates: string[] = [];
 
-  // 1. Default #1: Target Market + Product + Lived Usage Scene; #2: Preserved Seller Compliance Entry
+  // Slot #1: Target Market + Product + Lived Usage Scene.
   if (/充电宝|移动电源|毫安时|毫安|power\s*bank|\d\s*(?:mAh|Wh)\b/i.test(corpus)) {
     const scene = audId === 'outdoor' ? '露营' : audId === 'student' ? '留学' : '通勤';
     candidates.push(`${livedMarket}${scene} 充电宝 使用体验`);
-    candidates.push('充电宝 跨境 出海 合规');
   } else if (/氮化镓|充电器|快充站|桌面充|拓展坞|耳机|音箱|键盘|鼠标|GaN|charger/i.test(corpus)) {
     const scene = audId === 'student' ? '留学' : '办公差旅';
     candidates.push(`${livedMarket}${scene} ${noun || '充电器'} 使用体验`);
-    candidates.push(`3C数码 出海 ${marketLabel} 认证 合规`);
   } else if (/美白|淡斑|美容仪|护肤|精华|面霜|胶原|红光|skincare|beauty device/i.test(corpus)) {
     const prod = /美容仪|射频|红光|beauty device/i.test(corpus) ? '美容仪' : '护肤精华';
     candidates.push(`${livedMarket}日常 ${prod} 使用体验`);
-    candidates.push(`护肤品 出海 ${marketLabel} 宣传 合规`);
   } else if (/咖啡|意式|萃取|研磨|奶泡|小家电|厨房/i.test(corpus)) {
     const scene = audId === 'outdoor' || /户外|露营/.test(corpus) ? '露营' : '通勤';
     candidates.push(`${livedMarket}${scene} 便携咖啡机 使用体验`);
-    candidates.push(`小家电 出海 ${marketLabel} 合规 营销`);
   } else if (marketId === 'me') {
     const topic = /香氛|香薰|无火/.test(corpus) ? '香氛送礼' : noun || '送礼';
     candidates.push(`迪拜生活 ${topic} 体验`);
-    candidates.push('中东 跨境电商 选品 禁忌');
   } else {
     const scene = audId === 'outdoor' ? '露营' : audId === 'student' ? '留学' : '日常';
     candidates.push(`${livedMarket}${scene} ${noun || '随身好物'} 使用体验`);
-    candidates.push(`跨境电商 ${marketLabel} 本土化 合规`);
   }
 
-  if (marketId === 'me' && !candidates.slice(0, 2).some(q => /中东|迪拜/.test(q))) {
-    candidates.splice(1, 1, '中东 跨境电商 选品 禁忌');
-  }
+  // Slot #2: compliance/operational query from the category x dimension matrix.
+  // Previously this slot was one hard-coded string per hard-coded category, so
+  // every other category collapsed to `跨境电商 {市场} 本土化 合规`.
+  // The Middle East keeps its cultural-taboo entry first: no compliance
+  // dimension expresses religious/visual taboos.
+  if (marketId === 'me') candidates.push('中东 跨境电商 选品 禁忌');
+  candidates.push(
+    ...buildDimensionQueries({
+      corpus,
+      marketLabel,
+      productNameZh: input.productNameZh,
+      description: input.description,
+      riskText: (input.risks ?? []).map(r => r.original).join(' '),
+      limit: 2,
+    }),
+  );
 
   // 2. Channel-specific community playbook query (#3)
   if (chs.length) candidates.splice(2);
@@ -558,7 +560,9 @@ async function queryZhihuSearch(
     if (!res.ok || !json || json.Code !== 0) {
       const code = json?.Code;
       if (res.status === 401 || res.status === 403 || code === 20001) return { ok: false, reason: 'credentials' };
-      if (res.status === 429 || code === 30001) return { ok: false, reason: 'quota' };
+      // 30001 and 30002 both mean the account quota ran out; 30002 is what the
+      // live endpoint returns ("quota exceeded"), 30001 was the older code.
+      if (res.status === 429 || code === 30001 || code === 30002) return { ok: false, reason: 'quota' };
       return { ok: false, reason: 'upstream' };
     }
 
