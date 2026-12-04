@@ -372,6 +372,10 @@ function buildFallbackReferences(activeQuery: string, marketId = 'us'): ZhihuRef
 }
 
 interface RawZhihuItem {
+  CreateTime?: string | number;
+  EditTime?: string | number;
+  RankingScore?: string | number;
+  Headline?: string;
   Title?: string;
   ContentType?: string;
   ContentID?: string;
@@ -465,23 +469,37 @@ function extractLivedContext(fullText: string): ZhihuLivedContext | undefined {
   return undefined;
 }
 
-function normalizeItems(rawItems: RawZhihuItem[]): ZhihuReference[] {
-  const cleaned: ZhihuReference[] = [];
+function zhihuDate(value: string | number | undefined): string | undefined {
+  if (value === undefined || String(value).trim() === '') return;
+  const raw = String(value).trim();
+  const numeric = /^(?:\d{10}|\d{13})$/.test(raw) ? Number(raw) : undefined;
+  const time = numeric === undefined ? Date.parse(raw) : raw.length === 10 ? numeric * 1000 : numeric;
+  if (!Number.isFinite(time) || time < Date.UTC(2000, 0, 1) || time > Date.now() + 86400_000) return;
+  return new Date(time).toISOString();
+}
+
+function normalizeItems(rawItems: RawZhihuItem[], query: string): ZhihuReference[] {
+  const cleaned: Array<{ reference: ZhihuReference; priority: number; index: number }> = [];
+  const timeSensitive = /认证|检测报告|VAT|税务|报税|平台规则|政策|清关|合规/i.test(query);
+  const staleBefore = new Date();
+  staleBefore.setUTCMonth(staleBefore.getUTCMonth() - 18);
   const seenTitles = new Set<string>();
+  const seenIds = new Set<string>();
 
   for (const item of rawItems) {
     const title = cleanTitle(String(item.Title ?? '')).trim().slice(0, 220);
     const fullText = stripHtml(String(item.ContentText ?? '')).trim();
     const url = (sanitizeZhihuUrl(String(item.Url ?? '')) ?? '').trim();
     if (!url || url.length > 500 || !title || fullText.length < 20 || seenTitles.has(title)) continue;
-    seenTitles.add(title);
-
     const livedContext = extractLivedContext(fullText);
     const excerpt = (fullText.length > 128 ? `${fullText.slice(0, 126).trim()}…` : fullText).trim();
     const rawType = String(item.ContentType ?? '');
     const contentType: ZhihuReference['contentType'] =
       rawType === 'Answer' ? 'Answer' : rawType === 'Article' ? 'Article' : 'Post';
     const id = String(item.ContentID || `zh-${cleaned.length}`).trim().slice(0, 80);
+    if (!id || seenIds.has(id)) continue;
+    seenIds.add(id);
+    seenTitles.add(title);
     const author = (stripHtml(String(item.AuthorName ?? '')).trim() || '知乎出海答主').slice(0, 80);
     const rawBadge = stripHtml(String(item.AuthorBadgeText ?? '')).trim().slice(0, 120);
     const authorBadge = rawBadge || undefined;
@@ -495,7 +513,22 @@ function normalizeItems(rawItems: RawZhihuItem[]): ZhihuReference[] {
       livedContext,
     });
 
-    cleaned.push({
+    const createdAt = zhihuDate(item.CreateTime);
+    const editDate = zhihuDate(item.EditTime);
+    const editedAt = editDate && (!createdAt || editDate > createdAt) ? editDate : undefined;
+    const currentAt = editedAt ?? createdAt;
+    const ranking = item.RankingScore == null || String(item.RankingScore).trim() === '' ? NaN : Number(item.RankingScore);
+    const promo = Number(/排行榜|亲测整理|榜单|实力推荐/.test(title)) * 3
+      + Number(/(?:联系|微信|电话|咨询)[^。！\n]{0,12}(?:\+?86[- ]?)?1[3-9]\d{9}\b/.test(fullText)) * 4
+      + Number(/服务(?:提供)?商|招商|代运营/.test(`${author} ${item.Headline ?? ''} ${rawBadge}`)) * 2;
+    const marketHints = /美国/.test(query) ? /美国|纽约|加州|洛杉矶|旧金山|西雅图|波士顿|芝加哥|德州|奥斯汀/ :
+      /英国/.test(query) ? /英国|伦敦|曼彻斯特|爱丁堡/ :
+        /欧洲|欧盟/.test(query) ? /欧洲|欧盟|德国|柏林|法国|巴黎|荷兰/ :
+          /中东|迪拜/.test(query) ? /中东|迪拜|阿联酋|沙特|卡塔尔/ : undefined;
+    const livedMatch = livedContext && (!marketHints || marketHints.test(livedContext.label));
+    const priority = (livedMatch ? 2 : 0) + (marketHints?.test(`${title} ${excerpt}`) ? 1 : 0)
+      + (Number(item.AuthorityLevel) >= 3 ? 0.5 : 0) - promo;
+    cleaned.push({ priority, index: cleaned.length, reference: {
       id,
       title,
       excerpt,
@@ -508,13 +541,16 @@ function normalizeItems(rawItems: RawZhihuItem[]): ZhihuReference[] {
       voteUpCount: Math.max(0, Number(item.VoteUpCount ?? 0) || 0),
       commentCount: Math.max(0, Number(item.CommentCount ?? 0) || 0),
       authorityLevel: item.AuthorityLevel ? String(item.AuthorityLevel) : undefined,
-    });
+      ...(createdAt ? { createdAt } : {}),
+      ...(editedAt ? { editedAt } : {}),
+      ...(Number.isFinite(ranking) ? { rankingScore: ranking } : {}),
+      ...(timeSensitive && currentAt && Date.parse(currentAt) < staleBefore.getTime() ? { mayBeOutdated: true } : {}),
+    } });
   }
 
-  // Prefer posts with explicit first-person overseas lived context while preserving Zhihu relevance order within each group
-  const withLived = cleaned.filter(item => Boolean(item.livedContext));
-  const withoutLived = cleaned.filter(item => !item.livedContext);
-  return [...withLived, ...withoutLived].slice(0, 3);
+  return cleaned.sort((a, b) => b.priority - a.priority
+    || (timeSensitive ? (b.reference.editedAt ?? b.reference.createdAt ?? '').localeCompare(a.reference.editedAt ?? a.reference.createdAt ?? '') : 0)
+    || a.index - b.index).slice(0, 3).map(item => item.reference);
 }
 
 async function queryZhihuSearch(
@@ -566,7 +602,7 @@ async function queryZhihuSearch(
       return { ok: false, reason: 'upstream' };
     }
 
-    const items = normalizeItems(Array.isArray(json.Data?.Items) ? json.Data.Items : []);
+    const items = normalizeItems(Array.isArray(json.Data?.Items) ? json.Data.Items : [], query);
     if (items.length) {
       if (searchCache.size > 120) {
         const firstKey = searchCache.keys().next().value;

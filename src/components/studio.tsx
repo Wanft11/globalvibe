@@ -26,6 +26,8 @@ import {
   runGetRunRefine,
   type GetRunStatus,
 } from '@/domain/campaign-client';
+import { generateComplianceChecklist } from '@/domain/compliance-checklist';
+import { runDeterministicComplianceRules } from '@/domain/compliance-rules';
 import { fanoutLocales, localeStatus, type LocaleAssetMap, type LocaleViolationMap } from '@/domain/locale-fanout';
 import { defaultGlossary, type BrandGlossary } from '@/lib/brand-glossary';
 import { LocalePanel } from './locale-panel';
@@ -117,6 +119,10 @@ function getColorModeServerSnapshot(): ColorMode {
   return 'light';
 }
 
+function makeCopilotRequestId(op: number): string {
+  return `cp-${Date.now()}-${op}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
 export function Studio() {
   const [welcome, setWelcome] = useState(true);
   const locale = useSyncExternalStore(interfaceLanguage.subscribe, interfaceLanguage.getSnapshot, interfaceLanguage.getServerSnapshot);
@@ -190,6 +196,30 @@ export function Studio() {
   const feedback = 'feedback' in flow ? flow.feedback : undefined;
   const activeVersion = result?.versions.find(item => item.number === version);
   const activeAsset = activeVersion?.assets.find(item => item.channel === channel);
+  const activeMarketProfile = result?.config.market ?? (markets.find(item => item.id === market) ?? markets[0]);
+  const deterministicRuleHits = runDeterministicComplianceRules({
+    marketId: activeMarketProfile.id,
+    copyLanguage: result?.config.copyLanguage ?? copyLanguage,
+    briefText: result?.sourceDescription ?? input.description,
+    assets: activeVersion?.assets ?? [],
+  });
+  const complianceSnippetsMap = new Map<string, { title: string; url: string; content: string }>();
+  if (zhihuInsights?.source === 'live') {
+    for (const item of zhihuInsights.items) {
+      complianceSnippetsMap.set(item.url, { title: item.title, url: item.url, content: item.excerpt });
+    }
+  }
+  for (const src of Object.values(knownZhihuSources)) {
+    if (!complianceSnippetsMap.has(src.url)) {
+      complianceSnippetsMap.set(src.url, { title: src.title, url: src.url, content: src.excerpt });
+    }
+  }
+  const productCategoryText = result?.profile.name ?? input.description;
+  const complianceChecklist = generateComplianceChecklist(
+    productCategoryText,
+    activeMarketProfile.name,
+    [...complianceSnippetsMap.values()],
+  );
   const copilotSnapshotKey =
     result && activeVersion && activeAsset
       ? `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${channel}|${assetFingerprint(activeAsset)}`
@@ -391,7 +421,7 @@ export function Studio() {
     const op = ++copilotOp.current;
     const targetVersionNumber = activeVersion.number;
     const requestId =
-      retryMeta?.requestId ?? `cp-${Date.now()}-${op}-${Math.random().toString(36).slice(2, 8)}`;
+      retryMeta?.requestId ?? makeCopilotRequestId(op);
     const historyForModel = copilotMessages
       .filter((m, idx, arr) => {
         if (m.errorCode) return false;
@@ -872,6 +902,7 @@ export function Studio() {
     setAudience(preset.audience);
     setCustom('');
     setSelected(preset.channels);
+    setGlossary(preset.defaultGlossary ?? defaultGlossary);
     setChannel(preset.channels[0]);
     setVisualTheme(caseId === 'beauty' ? 'travertine' : caseId === 'coffee' ? 'obsidian' : 'indigo');
 
@@ -1528,7 +1559,7 @@ export function Studio() {
           />
         </div>
         </details>
-        {result && <div className="campaign-risk-notice"><span>{t(`${result.risks.filter(r => r.level === 'High').length} high-priority issues to review`, `${result.risks.filter(r => r.level === 'High').length} 项高优先级问题待审阅`)}</span><Button variant="ghost" onClick={() => { const details = document.getElementById('market-review') as HTMLDetailsElement | null; if (details) { details.open = true; details.scrollIntoView({ block: 'start' }); details.querySelector('summary')?.focus(); } }}>{t('Review issues', '审阅问题')} <ChevronDown size={14} /></Button></div>}
+        {result && <div className="campaign-risk-notice"><span>{t(`${result.risks.filter(r => r.level === 'High').length + deterministicRuleHits.filter(h => h.severity === 'High').length} high-priority issues to review`, `${result.risks.filter(r => r.level === 'High').length + deterministicRuleHits.filter(h => h.severity === 'High').length} 项高优先级问题待审阅`)}</span><Button variant="ghost" onClick={() => { const details = document.getElementById('market-review') as HTMLDetailsElement | null; if (details) { details.open = true; details.scrollIntoView({ block: 'start' }); details.querySelector('summary')?.focus(); } }}>{t('Review issues', '审阅问题')} <ChevronDown size={14} /></Button></div>}
         <CreativeWorkspace
           zhihuCitations={zhihuInsights?.source === 'live' ? zhihuInsights.items : []}
           locale={locale}
@@ -1569,6 +1600,11 @@ export function Studio() {
           onSelectZhihuQuery={selectZhihuQuery}
           onToggleZhihuSource={toggleZhihuSource}
           onRemoveZhihuSource={removeZhihuSourceById}
+          ruleHits={deterministicRuleHits}
+          complianceChecklist={complianceChecklist}
+          productCategoryLabel={productCategoryText || 'Product'}
+          marketLabel={activeMarketProfile.name}
+          onRunComplianceQuery={zhihuInsights?.suggestedQueries[1] ? () => selectZhihuQuery(zhihuInsights.suggestedQueries[1]) : undefined}
           onRetryZhihuSearch={retryZhihuSearch}
           onAskZhida={askZhida}
           onFixWithCopilot={fixFeedbackWithCopilot}

@@ -2,6 +2,12 @@ import type { DemoCaseId } from './types';
 import { canonicalCreatorProfile, outreachTemplate, type CollaborationBrief, type CreatorRecord } from './creators';
 
 const plans: Record<DemoCaseId, { brief: CollaborationBrief; category: string; concepts: string[]; names: string[] }> = {
+  mammotion: {
+    brief: { merchant: 'Mammotion (demo)', objective: 'Demonstrate mower suitability for European gardens.', deliverables: 'Film a garden walkthrough and verify the model specifications before recording.', budget: '' },
+    category: 'Robotic lawn mowers',
+    concepts: [],
+    names: [],
+  },
   powerbank: {
     brief: { merchant: 'CarryLab (demo brand)', objective: 'Introduce 99.9Wh / 140W portable power to US business travelers; drive qualified visits to the port specifications page.', deliverables: 'One 20–30s vertical charging demonstration, three story frames and one technical review. Show the Wh label and weight; verify port power sharing before filming. Paid partnership disclosure required. Usage rights and approval schedule to be agreed.', budget: 'USD 1,800 total illustrative budget; fees and rights subject to negotiation' },
     category: 'Travel tech laptop power bank everyday carry',
@@ -32,6 +38,7 @@ interface ResearchedCreator {
 
 // Public creator-owned sources reviewed 4 December 2026. Research, not live API results.
 const candidates: Record<DemoCaseId, ResearchedCreator[]> = {
+  mammotion: [],
   powerbank: [
     { name: 'AllThingsOnePlace', profileUrl: 'https://www.youtube.com/@AllThingsOnePlace', evidenceUrl: 'https://www.youtube.com/watch?v=55ce84SE150', evidence: 'Published a USB power-bank buying guide covering energy, device compatibility and product comparisons. Potential fit: technical evaluation of a high-output laptop power bank; audience geography and willingness to collaborate are unconfirmed.', proposal: 'An independent technical walkthrough of usable energy, sustained output and port sharing, supported by a sample and complete test specifications. Confirm editorial and sponsorship policy first.' },
     { name: 'MobileReviewsEh', profileUrl: 'https://www.youtube.com/@MobileReviewsEh', evidenceUrl: 'https://www.mobilereviews-eh.ca/iniu-140w-power-bank-review-big-power-but-is-it-worth-it/', evidence: 'Published an INIU 140W power-bank review with discharge, recharge and thermal testing. Potential fit: practical high-wattage charging comparisons; existing competitor coverage is relevant experience, not an endorsement of this demo product.', proposal: 'A laptop-charging demonstration and measured power-bank comparison, covering weight, usable capacity and shared-port output. Ask whether independent testing or a separately disclosed sponsored format is appropriate.' },

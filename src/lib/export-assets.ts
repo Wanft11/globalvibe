@@ -208,6 +208,92 @@ function triggerDownload(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
+export function exportTikTokProductionBrief(opts: {
+  productName: string;
+  config: LocalizationConfig;
+  versionNumber: ContentVersion['number'];
+  asset: PlatformAsset;
+}) {
+  const { productName, config, versionNumber, asset } = opts;
+  if (asset.channel !== 'TikTok') throw new Error('Expected a TikTok asset');
+  const fields = new Map(asset.sections.map(section => [section.label, section.text.trim()]));
+  const hook = fields.get('3-second Hook');
+  const script = fields.get('Video Script');
+  const direction = fields.get('Scene Direction');
+  const cta = fields.get('CTA');
+  if (!hook || !script || !direction || !cta) throw new Error('TikTok production brief requires four complete fields');
+
+  const content = [
+    `# ${productName} — TikTok production brief (V${versionNumber})`,
+    '',
+    `- Market: ${config.market.name}`,
+    `- Audience: ${config.audience.name}`,
+    `- Copy language: ${languages[config.copyLanguage ?? 'en'].native}`,
+    '- Suggested framing: 9:16 vertical. Follow the shot notes and confirm the final runtime against recorded narration.',
+    '',
+    '## Shot notes',
+    direction,
+    '',
+    '## Opening hook',
+    hook,
+    '',
+    '## Voice-over and subtitle copy',
+    script,
+    '',
+    '## End card',
+    cta,
+    '',
+    '## Instructions for the video tool',
+    '- Attach the actual product reference image and use it consistently for every shot.',
+    '- Generate clean visuals. Add the voice-over, exact text, and caption timings in editing.',
+    '- Use the supplied copy and product specifications. Verify any factual claim against the brief before production.',
+    '- Keep text legible and clear of the right and bottom interface overlays.',
+    '',
+    'Draft. Confirm product appearance, claims, and subtitle timing before publishing.',
+  ].join('\n');
+  triggerDownload(new Blob([content], { type: 'text/markdown;charset=utf-8' }),
+    `${slugify(productName)}-tiktok-production-v${versionNumber}.md`);
+}
+
+export function exportProductPageDraft(opts: {
+  productName: string;
+  config: LocalizationConfig;
+  versionNumber: ContentVersion['number'];
+  asset: PlatformAsset;
+}) {
+  const { productName, config, versionNumber, asset } = opts;
+  if (asset.channel !== 'Website') throw new Error('Expected a Website asset');
+  const fields = new Map(asset.sections.map(section => [section.label, section.text.trim()]));
+  const headline = fields.get('Hero Headline') ?? '';
+  const description = fields.get('Subheadline') ?? '';
+  const bullets = (fields.get('Product Benefits') ?? '').split('\n')
+    .map(line => line.trim().replace(/^[-*•]\s*/, '')).filter(Boolean);
+  const cta = fields.get('CTA') ?? '';
+  const missingFields = [
+    ...(!headline && !productName.trim() ? ['title'] : []),
+    ...(!description ? ['description'] : []),
+    ...(!bullets.length ? ['bullets'] : []),
+  ];
+  const title = headline || productName.trim();
+  const reviewWarnings = [
+    ...([...title].length > 60 ? ['seoTitleOver60Characters'] : []),
+    ...([...description].length > 155 ? ['seoDescriptionOver155Characters'] : []),
+  ];
+  const draft = {
+    status: 'draft',
+    productName,
+    market: config.market.name,
+    language: languages[config.copyLanguage ?? 'en'].html,
+    version: versionNumber,
+    content: { title, description, bullets, cta },
+    seoCandidates: { title, description },
+    missingFields,
+    reviewWarnings,
+  };
+  triggerDownload(new Blob([JSON.stringify(draft, null, 2)], { type: 'application/json;charset=utf-8' }),
+    `${slugify(productName)}-product-page-v${versionNumber}.json`);
+}
+
 function drawRoundedRect(
   ctx: CanvasRenderingContext2D,
   x: number,

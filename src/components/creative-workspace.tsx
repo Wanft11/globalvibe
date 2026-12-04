@@ -32,6 +32,8 @@ import type {
 } from '@/domain/types';
 import {
   exportMarkdownBrief,
+  exportProductPageDraft,
+  exportTikTokProductionBrief,
   exportVisualPosterPng,
   exportZhihuCaseDraftMarkdown,
   getCurrentRevisionTraces,
@@ -187,6 +189,38 @@ export function CreativeWorkspace(p: Props) {
         locale: p.locale,
       });
       setExportState(t('Markdown brief exported', '已导出 .md 物料包'));
+    } catch {
+      setExportState(t('Export failed', '导出失败'));
+    }
+    setTimeout(() => setExportState(undefined), 2600);
+  }
+
+  function handleExportTikTokProduction() {
+    if (!p.result || !p.version || !asset) return;
+    try {
+      exportTikTokProductionBrief({
+        productName: p.result.profile.name,
+        config: p.result.config,
+        versionNumber: p.version.number,
+        asset,
+      });
+      setExportState(t('Video production brief exported', '已导出视频制作包'));
+    } catch {
+      setExportState(t('Complete the TikTok fields before exporting', '请补齐 TikTok 文案字段后再导出'));
+    }
+    setTimeout(() => setExportState(undefined), 2600);
+  }
+
+  function handleExportProductPage() {
+    if (!p.result || !p.version || !asset) return;
+    try {
+      exportProductPageDraft({
+        productName: p.result.profile.name,
+        config: p.result.config,
+        versionNumber: p.version.number,
+        asset,
+      });
+      setExportState(t('Product page draft exported', '已导出商品详情页草稿'));
     } catch {
       setExportState(t('Export failed', '导出失败'));
     }
@@ -566,6 +600,18 @@ export function CreativeWorkspace(p: Props) {
                     <Button variant="default" onClick={handleExportMarkdown}>
                       <ArrowDownToLine size={14} />
                       {t('Export Asset (.md)', '导出物料 (.md)')}
+                    </Button>
+                  )}
+                  {asset.channel === 'TikTok' && (
+                    <Button onClick={handleExportTikTokProduction}>
+                      <FileDown size={14} />
+                      {t('Export Video Production Brief (.md)', '导出视频制作包 (.md)')}
+                    </Button>
+                  )}
+                  {asset.channel === 'Website' && (
+                    <Button onClick={handleExportProductPage}>
+                      <FileDown size={14} />
+                      {t('Export Product Page Draft (.json)', '导出商品详情页草稿 (.json)')}
                     </Button>
                   )}
                   <Button onClick={handleExportZhihuDraft}>

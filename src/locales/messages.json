@@ -5198,5 +5198,195 @@
     "Criadores reais pesquisados em fontes públicas em 4 de dezembro de 2026. Consulte as fontes, selecione candidatos e reveja as mensagens preparadas. Exemplos selecionados, não resultados em tempo real nem parcerias confirmadas. Orçamentos ilustrativos. ",
     "2026年12月4日に公開情報から調査した実在のクリエイター候補です。出典を確認し、候補を選び、用意された連絡文案を確認できます。選定済みの例であり、リアルタイム検索結果や確定した提携ではありません。予算は参考例です。 ",
     "2026년 12월 4일 공개 자료로 조사한 실제 크리에이터 후보입니다. 출처를 열고 후보를 선정한 뒤 준비된 연락 초안을 검토하세요. 선정된 사례이며 실시간 검색 결과나 확정된 파트너십이 아닙니다. 예산은 예시입니다. "
+  ],
+  "Deterministic Pre-flight Rules": [
+    "Deterministische Vorab-Regeln",
+    "Règles déterministes de pré-vérification",
+    "Reglas deterministas previas al lanzamiento",
+    "Regole deterministiche preliminari",
+    "Deterministiske før-tjek-regler",
+    "Regras determinísticas de pré-verificação",
+    "確定論的プレチェックルール",
+    "결정론적 사전 점검 규칙"
+  ],
+  "Matched span:": [
+    "Gefundene Stelle:",
+    "Extrait détecté :",
+    "Fragmento detectado:",
+    "Tratto rilevato:",
+    "Matchet tekst:",
+    "Trecho encontrado:",
+    "一致箇所：",
+    "일치 구간:"
+  ],
+  "No deterministic claim, region-disclaimer, currency, or pricing anomalies detected in the current brief or assets.": [
+    "Keine deterministischen Abweichungen bei Aussagen, Länder-Hinweisen, Währung oder Preisen erkannt.",
+    "Aucune anomalie déterministe détectée sur les allégations, mentions régionales, devises ou prix.",
+    "No se detectaron anomalías deterministas de afirmaciones, avisos regionales, moneda o precios.",
+    "Nessuna anomalia deterministica rilevata su affermazioni, avvisi regionali, valuta o prezzi.",
+    "Ingen deterministiske afvigelser fundet i påstande, regionsforbehold, valuta eller priser.",
+    "Nenhuma anomalia determinística detetada em afirmações, avisos regionais, moeda ou preços.",
+    "現在の概要や生成文案に確定論的な表現・地域注記・通貨・価格の異常は検出されませんでした。",
+    "현재 개요 및 생성 문안에서 문구·지역 고지·통화·가격 이상이 감지되지 않았습니다."
+  ],
+  "Compliance & certification checklist": [
+    "Compliance- & Zertifizierungs-Checkliste",
+    "Liste de contrôle conformité & certifications",
+    "Lista de verificación de cumplimiento",
+    "Checklist conformità e certificazioni",
+    "Tjekliste for compliance og certificering",
+    "Lista de verificação de conformidade",
+    "コンプライアンス・認証チェックリスト",
+    "규정 준수 및 인증 체크리스트"
+  ],
+  "{0} requirements extracted": [
+    "{0} Anforderungen erkannt",
+    "{0} exigences extraites",
+    "{0} requisitos extraídos",
+    "{0} requisiti estratti",
+    "{0} krav udtrukket",
+    "{0} requisitos extraídos",
+    "{0} 件の要件を抽出",
+    "{0}개 요건 추출됨"
+  ],
+  "Market Entry Compliance Checklist": [
+    "Marktzugangs-Compliance-Checkliste",
+    "Liste de conformité d’accès au marché",
+    "Lista de cumplimiento para entrada al mercado",
+    "Checklist di conformità per l’accesso al mercato",
+    "Compliance-tjekliste for markedsadgang",
+    "Lista de conformidade de entrada no mercado",
+    "対象市場参入コンプライアンス一覧",
+    "목표 시장 진입 규정 준수 체크리스트"
+  ],
+  "Checklist (.md)": [
+    "Checkliste (.md)",
+    "Liste (.md)",
+    "Lista (.md)",
+    "Checklist (.md)",
+    "Tjekliste (.md)",
+    "Lista (.md)",
+    "チェックリスト (.md)",
+    "체크리스트 (.md)"
+  ],
+  "Checklist (.csv)": [
+    "Checkliste (.csv)",
+    "Liste (.csv)",
+    "Lista (.csv)",
+    "Checklist (.csv)",
+    "Tjekliste (.csv)",
+    "Lista (.csv)",
+    "チェックリスト (.csv)",
+    "체크리스트 (.csv)"
+  ],
+  "Community-sourced checklist for operational planning. Verify requirements with an accredited lab or regulator.": [
+    "Aus Community-Hinweisen abgeleitete Planungsliste. Vor Versand mit akkreditiertem Labor oder Behörde prüfen.",
+    "Liste issue de discussions communautaires. À vérifier auprès d’un laboratoire accrédité ou d’une autorité.",
+    "Lista basada en discusiones comunitarias para planificación. Verifique cada requisito con un laboratorio u organismo oficial.",
+    "Lista basata su discussioni comunitarie per pianificazione. Verifica i requisiti con un laboratorio accreditato.",
+    "Fællesskabsbaseret tjekliste til planlægning. Bekræft krav med akkrediteret laboratorium eller myndighed.",
+    "Lista baseada na comunidade para planeamento. Confirme os requisitos com laboratório acreditado ou regulador.",
+    "コミュニティ知見に基づく計画用リストです。出荷前に認定試験機関または規制当局へご確認ください。",
+    "커뮤니티 논의 기반의 운영 참고용 목록입니다. 출하 전 공인 시험기관 또는 규제 당국에 확인하세요."
+  ],
+  "No Zhihu-backed compliance hits yet": [
+    "Noch keine Zhihu-gestützten Compliance-Treffer",
+    "Aucune exigence extraite de Zhihu pour l’instant",
+    "Aún no hay requisitos extraídos de Zhihu",
+    "Nessun requisito estratto da Zhihu finora",
+    "Ingen Zhihu-baserede compliance-fund endnu",
+    "Ainda sem requisitos extraídos do Zhihu",
+    "知乎投稿から抽出された規制要件はまだありません",
+    "즈후 게시글에서 추출된 규정 요건이 아직 없습니다"
+  ],
+  "Requirements are extracted strictly from live Zhihu compliance discussions (no fabricated rules).": [
+    "Anforderungen werden ausschließlich aus echten Zhihu-Compliance-Diskussionen extrahiert.",
+    "Les exigences sont extraites uniquement de discussions Zhihu réelles (aucune règle inventée).",
+    "Los requisitos se extraen estrictamente de debates reales en Zhihu (sin reglas inventadas).",
+    "I requisiti sono estratti solo da discussioni Zhihu reali (nessuna regola inventata).",
+    "Krav udtrækkes udelukkende fra ægte Zhihu-compliance-tråde (ingen opdigtede regler).",
+    "Os requisitos são extraídos estritamente de discussões reais no Zhihu (sem regras inventadas).",
+    "要件は実際の知乎コンプライアンス投稿のみから抽出されます（架空生成なし）。",
+    "요건은 실제 즈후 규정 준수 논의에서만 추출됩니다(허위 규칙 생성 없음)."
+  ],
+  "Search Zhihu compliance threads": [
+    "Zhihu-Compliance-Beiträge suchen",
+    "Rechercher des discussions conformité Zhihu",
+    "Buscar hilos de cumplimiento en Zhihu",
+    "Cerca discussioni di conformità su Zhihu",
+    "Søg Zhihu-tråde om compliance",
+    "Pesquisar tópicos de conformidade no Zhihu",
+    "知乎のコンプライアンス投稿を検索",
+    "즈후 규정 준수 글 검색"
+  ],
+  "Video production brief exported": [
+    "Video-Produktionsbriefing exportiert",
+    "Brief de production vidéo exporté",
+    "Guía de producción de vídeo exportada",
+    "Brief di produzione video esportato",
+    "Videobrief eksporteret",
+    "Brief de produção de vídeo exportado",
+    "動画制作ブリーフをエクスポートしました",
+    "영상 제작 브리프를 내보냈습니다"
+  ],
+  "Complete the TikTok fields before exporting": [
+    "Vor dem Export alle TikTok-Felder ausfüllen",
+    "Complétez les champs TikTok avant l’export",
+    "Completa los campos de TikTok antes de exportar",
+    "Completa i campi TikTok prima di esportare",
+    "Udfyld TikTok-felterne før eksport",
+    "Preencha os campos do TikTok antes de exportar",
+    "エクスポート前にTikTokの項目を入力してください",
+    "내보내기 전에 TikTok 필드를 완성하세요"
+  ],
+  "Export Video Production Brief (.md)": [
+    "Video-Produktionsbriefing exportieren (.md)",
+    "Exporter le brief de production vidéo (.md)",
+    "Exportar guía de producción de vídeo (.md)",
+    "Esporta brief di produzione video (.md)",
+    "Eksportér videobrief (.md)",
+    "Exportar brief de produção de vídeo (.md)",
+    "動画制作ブリーフをエクスポート (.md)",
+    "영상 제작 브리프 내보내기 (.md)"
+  ],
+  "May be outdated": [
+    "Möglicherweise veraltet",
+    "Peut être obsolète",
+    "Puede estar desactualizado",
+    "Potrebbe essere obsoleto",
+    "Kan være forældet",
+    "Pode estar desatualizado",
+    "情報が古い可能性があります",
+    "오래된 정보일 수 있습니다"
+  ],
+  "Updated": [
+    "Aktualisiert",
+    "Mis à jour",
+    "Actualizado",
+    "Aggiornato",
+    "Opdateret",
+    "Atualizado",
+    "更新",
+    "업데이트"
+  ],
+  "Product page draft exported": [
+    "Produktseitenentwurf exportiert",
+    "Brouillon de fiche produit exporté",
+    "Borrador de ficha de producto exportado",
+    "Bozza della pagina prodotto esportata",
+    "Kladde til produktside eksporteret",
+    "Rascunho da página do produto exportado",
+    "商品ページの下書きをエクスポートしました",
+    "상품 페이지 초안을 내보냈습니다"
+  ],
+  "Export Product Page Draft (.json)": [
+    "Produktseitenentwurf exportieren (.json)",
+    "Exporter le brouillon de fiche produit (.json)",
+    "Exportar borrador de ficha de producto (.json)",
+    "Esporta bozza della pagina prodotto (.json)",
+    "Eksportér kladde til produktside (.json)",
+    "Exportar rascunho da página do produto (.json)",
+    "商品ページの下書きをエクスポート (.json)",
+    "상품 페이지 초안 내보내기 (.json)"
   ]
 }

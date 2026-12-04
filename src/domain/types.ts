@@ -2,8 +2,21 @@ export type Channel = 'TikTok' | 'Instagram' | 'Reddit' | 'Website' | 'B2B Email
 export type Locale = import('../lib/languages').Language;
 export type ColorMode = 'light' | 'dark';
 export type VisualTheme = 'indigo' | 'travertine' | 'obsidian';
-export type DemoCaseId = 'powerbank' | 'beauty' | 'coffee';
+export type DemoCaseId = 'powerbank' | 'beauty' | 'coffee' | 'mammotion';
 export type AiMode = 'live' | 'mock';
+
+export interface ComplianceRuleHit {
+  rule_id: string;
+  rulesetVersion: string;
+  severity: 'High' | 'Medium' | 'Low';
+  category: 'absolute-claim' | 'disclaimer-mismatch' | 'currency-format' | 'missing-eu-requirements' | 'price-consistency';
+  evidence_span: string;
+  location: string;
+  explanation: string;
+  explanationZh: string;
+  suggestion: string;
+  suggestionZh: string;
+}
 
 export interface ProductImage {
   src: string;
@@ -193,6 +206,10 @@ export interface ZhihuReference {
   voteUpCount: number;
   commentCount: number;
   authorityLevel?: string;
+  createdAt?: string;
+  editedAt?: string;
+  rankingScore?: number;
+  mayBeOutdated?: boolean;
 }
 
 export type ZhihuDegradedReason = 'unconfigured' | 'credentials' | 'quota' | 'empty' | 'upstream';

@@ -3,6 +3,8 @@ import {
   BookOpenCheck,
   Check,
   ChevronDown,
+  ClipboardCheck,
+  Download,
   ExternalLink,
   FlaskConical,
   LoaderCircle,
@@ -11,14 +13,30 @@ import {
   Radar,
   RotateCcw,
   Search,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
   UsersRound,
   X,
 } from 'lucide-react';
+import {
+  summarizeChecklistRisk,
+  type ComplianceChecklistItem,
+  type ComplianceRiskLevel,
+} from '@/domain/compliance-checklist';
+import {
+  COMPLIANCE_RULESET_DISCLAIMER_EN,
+  COMPLIANCE_RULESET_DISCLAIMER_ZH,
+  COMPLIANCE_RULESET_VERSION,
+} from '@/domain/compliance-rules';
+import {
+  downloadChecklistCsv,
+  downloadChecklistMarkdown,
+} from '@/lib/export-compliance-checklist';
 import type {
   AiMode,
   Channel,
+  ComplianceRuleHit,
   ConsumerFeedback,
   Locale,
   PersonaArchetype,
@@ -48,10 +66,15 @@ export function Intelligence({
   zhidaLoading,
   zhihuError,
   zhidaError,
+  ruleHits,
+  complianceChecklist,
+  productCategoryLabel,
+  marketLabel,
   onSelectZhihuQuery,
   onToggleZhihuSource,
   onRemoveZhihuSource,
   onRetryZhihuSearch,
+  onRunComplianceQuery,
   onAskZhida,
   onFixWithCopilot,
   onTest,
@@ -72,10 +95,15 @@ export function Intelligence({
   zhidaLoading: boolean;
   zhihuError?: ZhihuErrorCode;
   zhidaError?: ZhihuErrorCode;
+  ruleHits: ComplianceRuleHit[];
+  complianceChecklist: ComplianceChecklistItem[];
+  productCategoryLabel: string;
+  marketLabel: string;
   onSelectZhihuQuery: (query: string) => void;
   onToggleZhihuSource: (item: ZhihuReference) => void;
   onRemoveZhihuSource: (id: string) => void;
   onRetryZhihuSearch: () => void;
+  onRunComplianceQuery?: () => void;
   onAskZhida: () => void;
   onFixWithCopilot: (item: ConsumerFeedback) => void;
   onTest: () => void;
@@ -91,6 +119,12 @@ export function Intelligence({
   const isLive = aiMode === 'live' && getrunConfigured;
   const testedChannel = feedback[0]?.testedChannel;
   const testedSnapshotKey = feedback[0]?.testedSnapshotKey;
+  const checklistSummary = summarizeChecklistRisk(complianceChecklist);
+  const checklistLevels: ComplianceRiskLevel[] = [
+    'High (Banned/Customs Seizure)',
+    'Medium (Listing Removal)',
+    'Low (Warning)',
+  ];
   const feedbackStale = Boolean(
     feedback.length &&
       testedSnapshotKey &&
@@ -140,7 +174,49 @@ export function Intelligence({
         {t('Market fit, Zhihu seller cases, and audience response', '合规避坑雷达、知乎实战引证与海外客群内测')}
       </PaneHeading>
       <div className="pane-scroll intelligence-scroll">
-        <details id="market-review" className="support-disclosure intelligence-module"><summary><strong>{t('Market & cultural review', '市场与文化审阅')}</strong><span>{risks.filter(r => r.level === 'High').length} {t('high priority', '项高优先级')} <ChevronDown size={16} /></span></summary><div className="support-content">
+        <details id="market-review" className="support-disclosure intelligence-module"><summary><strong>{t('Market & cultural review', '市场与文化审阅')}</strong><span>{risks.filter(r => r.level === 'High').length + ruleHits.filter(h => h.severity === 'High').length} {t('high priority', '项高优先级')} <ChevronDown size={16} /></span></summary><div className="support-content">
+          <div className="rule-audit-panel">
+            <header className="module-title">
+              <div>
+                <ShieldAlert size={16} />
+                <h3>{t('Deterministic Pre-flight Rules', '确定性规则预检')}</h3>
+              </div>
+              <span className="rule-version-pill">{COMPLIANCE_RULESET_VERSION}</span>
+            </header>
+            {ruleHits.length ? (
+              <div className="rule-hit-list">
+                {ruleHits.map((hit, idx) => (
+                  <article key={`${hit.rule_id}-${hit.location}-${idx}`} className="rule-hit-card">
+                    <div className="rule-hit-head">
+                      <span className={`risk-level ${hit.severity.toLowerCase()}`}>
+                        {t(hit.severity, hit.severity === 'High' ? '高危' : hit.severity === 'Medium' ? '注意' : '提示')}
+                      </span>
+                      <code className="rule-id-badge">{hit.rule_id}</code>
+                      <small>{hit.location}</small>
+                    </div>
+                    <p className="rule-evidence">
+                      <span>{t('Matched span:', '命中片段：')}</span>
+                      <code>{hit.evidence_span}</code>
+                    </p>
+                    <p className="rule-desc">{locale === 'zh' ? hit.explanationZh : hit.explanation}</p>
+                    <p className="rule-action">{locale === 'zh' ? hit.suggestionZh : hit.suggestion}</p>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="module-note">
+                {t(
+                  'No deterministic claim, region-disclaimer, currency, or pricing anomalies detected in the current brief or assets.',
+                  '当前简报及已生成物料未触发确定性声明、免责串台、币种或价格偏差规则。',
+                )}
+              </p>
+            )}
+            <p className="module-note">
+              {locale === 'zh' ? COMPLIANCE_RULESET_DISCLAIMER_ZH : COMPLIANCE_RULESET_DISCLAIMER_EN}
+            </p>
+          </div>
+
+
           <header className="module-title">
             <div>
               <ShieldCheck size={16} />
@@ -195,6 +271,104 @@ export function Intelligence({
             </Empty>
           )}
         </div></details>
+
+        <details className="support-disclosure intelligence-module checklist-module">
+          <summary>
+            <strong>{t('Compliance & certification checklist', '出海合规准入清单')}</strong>
+            <span>{t('{0} requirements extracted', '已提取 {0} 项准入核对', [String(complianceChecklist.length)])} <ChevronDown size={16} /></span>
+          </summary>
+          <div className="support-content">
+            <header className="module-title">
+              <div>
+                <ClipboardCheck size={16} />
+                <h3>{t('Market Entry Compliance Checklist', '目标市场合规准入清单')}</h3>
+              </div>
+              {complianceChecklist.length > 0 && (
+                <div className="checklist-export-actions">
+                  <Button
+                    onClick={() =>
+                      downloadChecklistMarkdown(complianceChecklist, {
+                        title: `${productCategoryLabel} · ${marketLabel}`,
+                        productCategory: productCategoryLabel,
+                        targetMarket: marketLabel,
+                      })
+                    }
+                  >
+                    <Download size={13} />
+                    {t('Checklist (.md)', '导出清单 (.md)')}
+                  </Button>
+                  <Button
+                    onClick={() =>
+                      downloadChecklistCsv(complianceChecklist, {
+                        productCategory: productCategoryLabel,
+                        targetMarket: marketLabel,
+                      })
+                    }
+                  >
+                    <Download size={13} />
+                    {t('Checklist (.csv)', '导出表格 (.csv)')}
+                  </Button>
+                </div>
+              )}
+            </header>
+
+            {complianceChecklist.length > 0 ? (
+              <>
+                <div className="risk-overview">
+                  {checklistLevels.map((lvl, idx) => (
+                    <div key={lvl}>
+                      <span className={`risk-level ${['high', 'medium', 'low'][idx]}`}>
+                        {t(['High risk', 'Medium risk', 'Low warning'][idx], ['高危禁入/扣货', '注意下架风险', '提示核查'][idx])}
+                      </span>
+                      <b>{checklistSummary[lvl]}</b>
+                    </div>
+                  ))}
+                </div>
+                <div className="checklist-list">
+                  {complianceChecklist.map(item => {
+                    const cls = item.riskLevel.startsWith('High')
+                      ? 'high'
+                      : item.riskLevel.startsWith('Medium')
+                        ? 'medium'
+                        : 'low';
+                    return (
+                      <article key={item.id} className="checklist-item">
+                        <div className="checklist-item-head">
+                          <span className={`risk-level ${cls}`}>{item.category}</span>
+                          <strong>{item.requirementName}</strong>
+                        </div>
+                        <p>{item.actionItem}</p>
+                        <a href={item.zhihuSourceUrl} target="_blank" rel="noopener noreferrer" className="zhihu-open-link">
+                          <span>{item.zhihuSourceTitle}</span>
+                          <ExternalLink size={11} aria-hidden="true" />
+                        </a>
+                      </article>
+                    );
+                  })}
+                </div>
+                <p className="module-note">
+                  {t(
+                    'Community-sourced checklist for operational planning. Verify requirements with an accredited lab or regulator.',
+                    '以上清单严格从已命中知乎实战原帖中提取，仅供运营排期参考；发货前请向认证实验室或监管机构核实。',
+                  )}
+                </p>
+              </>
+            ) : (
+              <Empty icon={ClipboardCheck} title={t('No Zhihu-backed compliance hits yet', '暂无知乎原帖命中的准入条款')}>
+                {t(
+                  'Requirements are extracted strictly from live Zhihu compliance discussions (no fabricated rules).',
+                  '准入清单严格依赖真实知乎合规讨论帖触发（绝不凭空编造认证）。可点击下方按钮检索合规经验帖。',
+                )}
+                {onRunComplianceQuery && (
+                  <Button onClick={onRunComplianceQuery} disabled={zhihuLoading}>
+                    <Search size={13} />
+                    {t('Search Zhihu compliance threads', '检索知乎跨境合规帖')}
+                  </Button>
+                )}
+              </Empty>
+            )}
+          </div>
+        </details>
 
         <details className="support-disclosure intelligence-module zhihu-module"><summary><strong>{t('Zhihu seller references', '知乎出海实战引证')}</strong><span>{t('Sources & takeaways', '参考来源与避坑建议')} <ChevronDown size={16} /></span></summary><div className="support-content">
           <header className="module-title">
@@ -294,6 +468,14 @@ export function Intelligence({
                           <span className="zhihu-author" title={item.authorBadge || item.author}>
                             {item.author}
                             {item.authorBadge ? ` · ${item.authorBadge}` : ''}
+                          </span>
+                        )}
+                        {!isFallback && item.createdAt && (
+                          <span className="zhihu-author">
+                            <time dateTime={item.createdAt}>{item.createdAt.slice(0, 10)}</time>
+                            {item.mayBeOutdated ? ` · ${t('May be outdated', '可能已过期')}` : ''}
+                            {item.editedAt && item.editedAt.slice(0, 10) > item.createdAt.slice(0, 10)
+                              ? ` · ${t('Updated', '更新')} ${item.editedAt.slice(0, 10)}` : ''}
                           </span>
                         )}
                         {!isFallback &&

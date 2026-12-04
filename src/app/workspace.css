@@ -441,3 +441,76 @@ html[data-color-mode=dark] .welcome .welcome-hero h1 > span { color: var(--muted
 .glossary-alert li { display: flex; gap: 4px; align-items: flex-start; }
 .brief-locale-block { padding: 0 20px 18px; }
 @media (max-width: 720px) { .brief-locale-block { padding-inline: 14px; } }
+
+.rule-audit-panel {
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.rule-version-pill {
+  font-size: .75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.rule-hit-list,
+.checklist-list {
+  display: grid;
+  gap: 14px;
+  margin: 14px 0;
+}
+.rule-hit-card,
+.checklist-item {
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 8px;
+}
+.rule-hit-head,
+.checklist-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.rule-id-badge {
+  font-size: .75rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.rule-hit-head small {
+  color: var(--muted);
+  margin-left: auto;
+}
+.rule-evidence {
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+.rule-evidence code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.rule-desc,
+.checklist-item p {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--text);
+}
+.rule-action {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.checklist-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

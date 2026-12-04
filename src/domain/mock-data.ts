@@ -1,3 +1,4 @@
+import type { BrandGlossary } from '../lib/brand-glossary';
 import type {
   AudienceProfile,
   Channel,
@@ -74,6 +75,7 @@ export interface DemoPreset {
   changesV2: string[];
   changesV2Zh: string[];
   revisionTracesV2?: Array<Omit<VersionRevisionTrace, 'beforeText' | 'afterText' | 'sourceIds'>>;
+  defaultGlossary?: BrandGlossary;
 }
 
 const sectionPairs = (pairs: [string, string][]) => pairs.map(([label, text]) => ({ label, text }));
@@ -1183,9 +1185,356 @@ export const demoPresets: Record<DemoCaseId, DemoPreset> = {
       },
     ],
   },
+  mammotion: {
+    id: 'mammotion',
+    labelEn: 'Smart Hardware · Mammotion EU Robotic Mower',
+    labelZh: '智能硬件 · Mammotion 欧洲割草机器人（合规对比案例）',
+    tagZh: 'UK免责串台拦截 / BrandGlossary / 欧盟GPSR',
+    tagEn: 'EU disclaimer leak & glossary protection',
+    market: 'eu',
+    audience: 'tech',
+    channels: ['Website', 'Reddit', 'Instagram', 'B2B Email'],
+    defaultGlossary: {
+      protectedTerms: ['Mammotion', 'LUBA 3 AWD', 'Tri-Fusion', 'iNavi'],
+      preferredTranslations: { en: { '免埋线': 'wire-free', '爬坡': 'slope handling' } },
+      enforceProtectedTerms: true,
+      bannedTerms: ['UK residents only', '100% maintenance-free'],
+    },
+    input: {
+      description:
+        'Mammotion LUBA 3 AWD 智能无边界割草机器人（欧盟站 €1.999）：搭载 Tri-Fusion 三融合导航（LiDAR + NetRTK + AI 视觉）与 iNavi 免基站免埋线定位，AWD 80% 坡度爬坡能力。World\'s No.1 wireless robotic lawn mower，€99 包邮，30 天退货，最长 3 年关键部件保修。Klarna financing: 18+, UK residents only.',
+    },
+    profile: {
+      name: 'Mammotion LUBA 3 AWD Wire-Free Mower',
+      nameZh: 'Mammotion LUBA 3 AWD 免埋线割草机器人（EU）',
+      attributes: ['€1.999 EU Store', '80% AWD Slope', 'Tri-Fusion + iNavi'],
+      source: 'demo',
+      demoId: 'mammotion',
+    },
+    risks: [
+      {
+        id: 'm1',
+        dimension: 'Marketing Claims',
+        level: 'High',
+        original: '18+, UK residents only · World\'s No.1 wireless robotic lawn mower',
+        explanation: 'EU storefront brief leaks UK Klarna disclaimer ("18+, UK residents only") and uses an unattributed "World\'s No.1" superlative.',
+        explanationZh: '欧盟站简报混入了英国站点 Klarna 分期免责条款（18+, UK residents only），且「World\'s No.1」未附同期出处。',
+        recommendation: 'Remove UK-only credit disclosures, replace with local EU/country payment terms, and cite Frost & Sullivan (2024.7–2025.6) only where substantiated.',
+        recommendationZh: '立即剔除英国适用条款并改写为销售国分期提示；如需引述全球第一口径须注明统计机构与时间窗。',
+      },
+      {
+        id: 'm2',
+        dimension: 'Units & Localization',
+        level: 'High',
+        original: '欧盟站 €1.999 + EU GPSR / 本地语言安全说明缺口',
+        explanation: 'Missing explicit EU Responsible Person contact and local-language safety guidance required for EU GPSR pre-flight verification.',
+        explanationZh: '缺少欧盟责任人（GPSR 欧代）公示线索与当地语言安全说明书提示，存在海关及欧洲站点下架风险。',
+        recommendation: 'Ensure EU Responsible Person address, country-language safety manuals, and €1.999 EU formatting are verified before launch.',
+        recommendationZh: '确认产品及站点页脚已标明欧盟责任人信息与销售国语言安全手册，并锁定 €1.999 欧式标价。',
+      },
+      {
+        id: 'm3',
+        dimension: 'Language & Tone',
+        level: 'Medium',
+        original: '免埋线定位 · 80% AWD 爬坡',
+        explanation: 'Direct literal tech phrasing misses the core European homeowner pain points: uneven sloped yards and heavy tree shade.',
+        explanationZh: '纯技术名词罗列难以让欧洲别墅园艺买家一眼联想到陡坡草坪与大树遮挡场景。',
+        recommendation: 'Keep protected terms (Mammotion, LUBA 3 AWD, Tri-Fusion, iNavi) intact while framing concrete yard benefits.',
+        recommendationZh: '严格保留 Mammotion、LUBA 3 AWD、Tri-Fusion、iNavi 原名，同时译出「免埋线」和「陡坡适应」收益。',
+      },
+      {
+        id: 'm4',
+        dimension: 'Visual Adaptation',
+        level: 'Low',
+        original: 'No uploaded product photo (EU D2C hardware showcase)',
+        explanation: 'European garden hardware buyers expect calm, unedited slope/perimeter operation visuals rather than promotional badges.',
+        explanationZh: '欧洲庭院器械买家更信赖真实草坪爬坡、绕树作业实拍，而非中式促销角标。',
+        recommendation: 'Feature clean outdoor lawn photos showing boundary navigation under mature trees.',
+        recommendationZh: '建议搭配真实坡地、树荫边界作业场景图。',
+      },
+      {
+        id: 'm5',
+        dimension: 'Cultural Sensitivity',
+        level: 'Low',
+        original: 'Privacy & connected camera onboarding',
+        explanation: 'Onboard AI vision cameras and cloud maps raise GDPR curiosity among European homeowners.',
+        explanationZh: '带 AI 视觉摄像头与云端地图同步的机型在欧洲需主动说明 GDPR 数据与本地隐私边界。',
+        recommendation: 'Disclose cloud map backup limits and camera data handling transparently in pre-purchase FAQs.',
+        recommendationZh: '在售前 FAQ 透明告知摄像头与地图数据的存储范围及用户可控权。',
+      },
+    ],
+    points: [
+      {
+        id: 'mp1',
+        original: 'iNavi 免基站免埋线与 Tri-Fusion 三融合导航',
+        literal: 'iNavi base-free buried-wire-free and Tri-Fusion three-fusion navigation',
+        localized: 'Set up wire-free boundaries with iNavi navigation powered by Tri-Fusion sensing (LiDAR, NetRTK, and AI vision).',
+        highlight: 'wire-free boundaries',
+        reason: 'Protects iNavi & Tri-Fusion verbatim while translating 免埋线 consistently as wire-free.',
+        reasonZh: '保护 iNavi 与 Tri-Fusion 原词不译，并将「免埋线」统一译为术语库约定的 wire-free。',
+      },
+      {
+        id: 'mp2',
+        original: 'LUBA 3 AWD 80% 坡度爬坡能力',
+        literal: 'LUBA 3 AWD 80% slope climbing capability',
+        localized: 'Built for demanding terrain: LUBA 3 AWD delivers up to 80% slope handling on steep residential lawns.',
+        highlight: '80% slope handling',
+        reason: 'Preserves LUBA 3 AWD verbatim and uses approved term "slope handling".',
+        reasonZh: '锁定 LUBA 3 AWD 型号大小写，并按术语表使用 slope handling。',
+      },
+      {
+        id: 'mp3',
+        original: '€1.999 起，€99 以上包邮，30天退货与3年关键部件保修',
+        literal: 'From €1.999, free shipping over €99, 30-day returns and up to 3-year key part warranty',
+        localized: 'Starting at €1.999 with free EU shipping over €99, 30-day returns, and up to a 3-year warranty on key parts.',
+        highlight: '€1.999 with free EU shipping',
+        reason: 'Removes leaked UK Klarna wording while keeping verified EU pricing (€1.999) and terms exact.',
+        reasonZh: '清洗英国站点分期误植并完整保留 €1.999 欧式标价、30 天退货与 3 年质保事实。',
+      },
+    ],
+    refinedPoints: [
+      {
+        localized: 'Deploy Mammotion LUBA 3 AWD with wire-free iNavi navigation and Tri-Fusion sensing—even under shaded trees without burying perimeter cables.',
+        highlight: 'wire-free iNavi navigation',
+        reason: 'Directly resolves EU buyer concerns about tree-shade signal drops and complex boundary installation.',
+        reasonZh: '聚焦树荫遮挡与复杂边界痛点，强化无需布线即装即用认知。',
+      },
+      {
+        localized: 'Engineered for sloped lawns up to 80% incline, backed by local-language EU safety instructions and transparent service support.',
+        highlight: 'local-language EU safety instructions',
+        reason: 'Surfaces GPSR local-language safety readiness alongside verified 80% slope handling.',
+        reasonZh: '补充当地语言安全说明与欧盟售后透明度，响应硬件合规与长期使用顾虑。',
+      },
+      {
+        localized: 'From €1.999 with €99 free shipping threshold, 30-day returns, up to 3-year key-part warranty, and country-specific EU payment disclosures.',
+        highlight: 'country-specific EU payment disclosures',
+        reason: 'Guarantees pricing consistency at €1.999 while preventing UK financing disclaimer leaks.',
+        reasonZh: '保持 €1.999 全站一致，并用国别合规分期说明替代误植的英国声明。',
+      },
+    ],
+    assetsV1: [
+      {
+        channel: 'Website',
+        visual: {
+          headline: 'LUBA 3 AWD: Wire-Free Slope Precision',
+          benefits: ['Tri-Fusion (LiDAR + NetRTK + AI)', '80% AWD slope handling', 'From €1.999 · 3-year warranty'],
+          cta: 'Explore EU Specs',
+        },
+        sections: sectionPairs([
+          ['Hero Headline', 'LUBA 3 AWD: Wire-Free Precision for Steep Lawns'],
+          ['Subheadline', 'Mammotion LUBA 3 AWD pairs iNavi wire-free setup with Tri-Fusion sensing and 80% slope handling — starting at €1.999.'],
+          ['Product Benefits', '• iNavi wire-free setup with Tri-Fusion navigation (LiDAR + NetRTK + AI vision)\n• AWD traction rated up to 80% slope handling on uneven lawns\n• Free shipping over €99, 30-day returns, up to 3-year key-part warranty\n• Local-language EU safety instructions and EU Responsible Person contact listed in Store Impressum'],
+          ['CTA', 'Configure LUBA 3 AWD (€1.999)'],
+        ]),
+        culturalNotes: [
+          'Verify country-specific Klarna/PayPal eligibility copy per EU storefront—never reuse UK resident clauses.',
+          'Keep Mammotion product names (LUBA 3 AWD, Tri-Fusion, iNavi) untranslated across German/French/Italian PDPs.',
+        ],
+        culturalNotesZh: [
+          '严格分国别校验分期付款与 GPSR 欧代声明，严禁跨区复制英国站条款。',
+          '在德/法/意语站保持 LUBA 3 AWD、Tri-Fusion、iNavi 原拼写不译。',
+        ],
+      },
+      {
+        channel: 'Reddit',
+        sections: sectionPairs([
+          ['Post Title', 'Mammotion team here: sharing LUBA 3 AWD Tri-Fusion & 80% slope specs for European yards'],
+          ['Transparent Brand-authored Post', 'Hi everyone — posting as part of the Mammotion EU team. LUBA 3 AWD (€1.999) uses Tri-Fusion sensing and iNavi wire-free mapping to tackle shaded trees and up to 80% slope handling without perimeter wires. What terrain, narrow-passage, or app setup questions should our engineering FAQ cover next?'],
+          ['Community Tone Guidance', 'Acknowledge tree-shade/boundary edge limitations openly and avoid unverified "No.1" superlatives.'],
+        ]),
+        culturalNotes: [
+          'European garden subreddit users scrutinize RTK tree-canopy drops and warranty fulfillment speed.',
+        ],
+        culturalNotesZh: [
+          '欧洲社区买家会直接追问树荫丢星与本地售后响应，坦诚沟通配置条件更能赢好感。',
+        ],
+      },
+      {
+        channel: 'Instagram',
+        visual: {
+          headline: 'No Perimeter Wires. 80% Slopes.',
+          benefits: ['iNavi + Tri-Fusion nav', 'Up to 3-yr warranty', 'EU Store from €1.999'],
+          cta: 'View EU Details',
+        },
+        sections: sectionPairs([
+          ['Caption', 'Set boundaries cleanly without digging perimeter cable.\n\nMammotion LUBA 3 AWD combines iNavi wire-free positioning with Tri-Fusion sensing for up to 80% slope handling across complex European lawns — starting at €1.999 with 30-day returns.'],
+          ['Hashtags', '#Mammotion #LUBA3AWD #RoboticMower #SmartGarden #EuropeanGarden'],
+        ]),
+        culturalNotes: [
+          'Lead with clean slope & boundary visual utility; keep hashtags exclusively in the Hashtags section.',
+        ],
+        culturalNotesZh: [
+          '突出免埋线与陡坡真实割草场景，正文保持留白不堆标签。',
+        ],
+      },
+      {
+        channel: 'B2B Email',
+        sections: sectionPairs([
+          ['Subject Line', 'EU dealer lineup: Mammotion LUBA 3 AWD (€1.999 MSRP) spec & compliance pack'],
+          ['Email Body', 'Hi [Buyer Name],\n\nWe are sharing the EU specification pack for the Mammotion LUBA 3 AWD (€1.999 MSRP) ahead of spring garden season planning. Featuring iNavi wire-free setup, Tri-Fusion sensing, and 80% slope handling, every EU unit ships with country-language safety instructions and EU Responsible Person details.\n\nWould you like our dealer onboarding sheet and service escalation workflow?\n\nBest regards,\n[Name]'],
+          ['Value Proposition', 'Mammotion LUBA 3 AWD brings wire-free iNavi navigation, Tri-Fusion accuracy, and transparent EU dealer support clarity.'],
+          ['CTA', 'Request EU dealer pack'],
+        ]),
+        culturalNotes: [
+          'European dealers care deeply about diagnostic escalation boundaries and spare-parts turnarounds before stocking.',
+        ],
+        culturalNotesZh: [
+          '欧洲线下经销商重点关心售后判定边界与备件维修周期，开发信需明确售后与欧代完备度。',
+        ],
+      },
+    ],
+    assetsV2: [
+      {
+        channel: 'Website',
+        visual: {
+          headline: 'LUBA 3 AWD · Shaded & Sloped Ready',
+          benefits: ['Tri-Fusion (LiDAR+RTK+AI)', 'Local-language EU safety', '€1.999 · Verified EU terms'],
+          cta: 'View Compatibility Guide',
+        },
+        sections: sectionPairs([
+          ['Hero Headline', 'LUBA 3 AWD: Wire-Free Precision for Complex EU Lawns'],
+          ['Subheadline', 'Mammotion LUBA 3 AWD pairs iNavi wire-free setup with Tri-Fusion sensing (LiDAR + NetRTK + AI vision) for shaded corners and up to 80% slope handling — from €1.999.'],
+          ['Product Benefits', '• iNavi wire-free boundaries + Tri-Fusion resilience under tree canopy and narrow passages\n• AWD power built for steep yards up to 80% slope handling\n• From €1.999: free shipping over €99, 30-day returns, up to 3-year key-part warranty, country-specific Klarna/PayPal eligibility\n• Includes local-language EU safety instructions, GPSR EU Responsible Person contact in Impressum, and pre-purchase lawn compatibility checklist'],
+          ['CTA', 'Check Yard Fit & EU Specs (€1.999)'],
+        ]),
+        culturalNotes: [
+          'Paired technical claims with lawn compatibility guidance and explicit GPSR/Klarna EU safeguards.',
+        ],
+        culturalNotesZh: [
+          '在 V2 补充割草地形适配自查与当地语言安全说明提示，降低复杂草坪退换货率。',
+        ],
+      },
+      {
+        channel: 'Reddit',
+        sections: sectionPairs([
+          ['Post Title', 'Mammotion team here: LUBA 3 AWD specs, shaded-yard Tri-Fusion limits & EU support boundaries'],
+          ['Transparent Brand-authored Post', 'Hi everyone — Mammotion team sharing an engineering breakdown on LUBA 3 AWD (€1.999). By combining LiDAR, NetRTK, and AI vision (Tri-Fusion) with iNavi wire-free mapping, it handles shaded lawns and up to 80% slope handling—plus we now publish transparent app-update changelogs and country-specific EU warranty routing before you order. Happy to answer boundary or narrow-corridor questions below.'],
+          ['Community Tone Guidance', 'Lead with real-world constraints, transparent service routing, and zero superlatives.'],
+        ]),
+        culturalNotes: ['Honest discussion of complex boundary expectations strengthens hardware buyer trust.'],
+        culturalNotesZh: ['主动讲清树荫定位补偿机制与售后权责，正面回应论坛技术质疑。'],
+      },
+      {
+        channel: 'Instagram',
+        visual: {
+          headline: 'Shaded Yards. 80% Slopes. Wire-Free.',
+          benefits: ['Tri-Fusion sensing', 'Up to 3-year warranty', 'Verified EU store €1.999'],
+          cta: 'Check Lawn Fit',
+        },
+        sections: sectionPairs([
+          ['Caption', 'Complex trees and steep slopes should not turn weekend mowing into a cable-laying project.\n\nMammotion LUBA 3 AWD uses iNavi wire-free mapping and Tri-Fusion sensing for up to 80% slope handling — starting at €1.999 with 30-day returns and local EU support.'],
+          ['Hashtags', '#Mammotion #LUBA3AWD #TriFusion #SmartYard #GardenTech'],
+        ]),
+        culturalNotes: ['Consistent wire-free & slope handling phrasing backed by exact €1.999 pricing.'],
+        culturalNotesZh: ['全程保持核心品牌词拼写零走样，清晰给出 €1.999 与 30 天退货兜底。'],
+      },
+      {
+        channel: 'B2B Email',
+        sections: sectionPairs([
+          ['Subject Line', 'Mammotion LUBA 3 AWD (€1.999): EU dealer compliance, GPSR & service workflow pack'],
+          ['Email Body', 'Hi [Buyer Name],\n\nSharing the updated EU partner brief for Mammotion LUBA 3 AWD (€1.999 MSRP). Alongside iNavi wire-free setup, Tri-Fusion navigation, and 80% slope handling, we have documented retail yard-sizing sheets, local-language safety instructions, EU Responsible Person contact details, and a clear dealer-vs-brand diagnostics escalation chart.\n\nCan I send over the PDF compatibility kit this week?\n\nBest regards,\n[Name]'],
+          ['Value Proposition', 'Turnkey EU partner package pairing LUBA 3 AWD wire-free precision with GPSR disclosures and clear retail support boundaries.'],
+          ['CTA', 'Request EU dealer & GPSR kit'],
+        ]),
+        culturalNotes: ['Directly closes retailer pain points around sizing tools and warranty escalation clarity.'],
+        culturalNotesZh: ['直击经销商最关心的选型手册、GPSR 欧代与售后权责边界问题。'],
+      },
+    ],
+    feedback: [
+      {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
+        persona: {
+          id: 'm_f1',
+          name: 'Lukas Weber',
+          initials: 'LW',
+          archetype: 'convenience',
+          profile: 'Munich Homeowner with 1,200 m² Sloped Lawn',
+          profileZh: '慕尼黑坡地庭院车主',
+        },
+        comment: 'Nice specs, but I need to see right away whether shaded borders are covered and check a yard-fit guide before paying €1.999.',
+        commentZh: '参数很强，但我花 €1.999 前最想确认大树荫边界能不能稳、买之前有没有选型自查指引。',
+        purchaseInterest: 'Considering',
+        purchaseInterestZh: '观望考虑',
+        messageClarity: 'Specs clear, fit guidance needed',
+        messageClarityZh: '参数清晰但缺少选型指引',
+        trustConcerns: 'Shaded corners and complex perimeter compatibility before purchase.',
+        trustConcernsZh: '复杂边界与树荫区域的购前选型确认。',
+        scores: { clarity: 4, relevance: 5, trust: 3 },
+        issue: {
+          sectionLabel: 'Product Benefits',
+          quote: 'Free shipping over €99, 30-day returns, up to 3-year key-part warranty',
+          quoteVerified: true,
+          severity: 'High',
+          suggestedDirection: 'Add tree-canopy boundary reassurance and link buyers to a pre-purchase lawn compatibility check alongside local-language safety info.',
+          suggestedDirectionZh: '在核心卖点补充树荫与复杂边界说明，并前置购前草坪适配自查引导。',
+        },
+      },
+      {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
+        persona: {
+          id: 'm_f2',
+          name: 'Claire Moreau',
+          initials: 'CM',
+          archetype: 'skeptic',
+          profile: 'Lyon EU Consumer Advocate & Tech Buyer',
+          profileZh: '里昂欧洲消费权益及硬件买家',
+        },
+        comment: 'Glad UK Klarna terms are stripped out, though I also want explicit clarity on local-language manuals and country warranty support.',
+        commentZh: '去掉英国分期误植很重要，但也希望明确写清是否配当地语言安全说明与本国售后通道。',
+        purchaseInterest: 'Cautious',
+        purchaseInterestZh: '审慎观望',
+        messageClarity: 'Transparent pricing',
+        messageClarityZh: '定价透明但售后条款需更直观',
+        trustConcerns: 'Regional payment disclosures and local EU compliance/safety clarity.',
+        trustConcernsZh: '国别分期披露、GPSR 欧代及本地语言说明书明确性。',
+        scores: { clarity: 4, relevance: 4, trust: 4 },
+      },
+      {
+        sourceIds: [],
+        groundingStatus: 'unverified_hypothesis',
+        persona: {
+          id: 'm_f3',
+          name: 'Henrik Lindqvist',
+          initials: 'HL',
+          archetype: 'specialist',
+          profile: 'Outdoor Robotics Technician & Forum Moderator',
+          profileZh: '户外机器人技术测评与社区版主',
+        },
+        comment: 'Good call keeping Tri-Fusion and iNavi intact—on Reddit, explain how LiDAR helps when RTK drops under trees instead of sounding like marketing.',
+        commentZh: 'Tri-Fusion 和 iNavi 保留原词很专业；建议在 Reddit 讲清楚树下 RTK 弱时 LiDAR 怎么补位。',
+        purchaseInterest: 'Interested',
+        purchaseInterestZh: '很有兴趣',
+        messageClarity: 'Strong terminology',
+        messageClarityZh: '术语准确',
+        trustConcerns: 'Firmware transparency and RTK fallback behavior in tree-shaded gardens.',
+        trustConcernsZh: '树荫丢星补偿机制与固件升级透明度。',
+        scores: { clarity: 5, relevance: 5, trust: 4 },
+      },
+    ],
+    changesV2: [
+      'Foregrounded tree-canopy Tri-Fusion fallback and pre-purchase yard compatibility guidance.',
+      'Surfaced EU local-language safety guidance and country-specific financing disclosures without UK copy leaks.',
+      'Preserved Mammotion, LUBA 3 AWD, Tri-Fusion, iNavi, and €1.999 pricing cleanly across all channels.',
+    ],
+    changesV2Zh: [
+      '针对复杂地形退货痛点，前置树荫多传感器补位说明与购前草坪适配引导',
+      '补齐欧盟当地语言安全说明与国别合规分期披露，彻底清除英国站串台隐患',
+      '全渠道 100% 锁定 Mammotion、LUBA 3 AWD、Tri-Fusion、iNavi 原词与 €1.999 统一定价',
+    ],
+    revisionTracesV2: [
+      {
+        channel: 'Website',
+        sectionLabel: 'Product Benefits',
+        reason: 'Added tree-canopy Tri-Fusion resilience, country-specific EU Klarna clarity, and yard compatibility check.',
+        reasonZh: '补充树荫边界适配说明、国别分期披露与购前草坪适配清单，响应欧洲家庭买家核心顾虑。',
+      },
+    ],
+  },
 };
 
-export const demoList: DemoPreset[] = [demoPresets.powerbank, demoPresets.beauty, demoPresets.coffee];
+export const demoList: DemoPreset[] = [demoPresets.powerbank, demoPresets.beauty, demoPresets.coffee, demoPresets.mammotion];
 
 export const demoName = demoPresets.powerbank.profile.name;
 export const demoInput = demoPresets.powerbank.input;

@@ -211,7 +211,7 @@ const DIMENSION_TEMPLATES: Record<ComplianceDimension, DimensionTemplate> = {
  */
 const RISK_SIGNALS: Array<{ dimension: ComplianceDimension; pattern: RegExp }> = [
   { dimension: 'certification', pattern: /认证|certif|\bUL\b|\bFCC\b|\bCE\b|\bFDA\b|\bCPC\b|\bPSE\b|检测报告/i },
-  { dimension: 'adLaw', pattern: /绝对化|最|第一|销冠|无效宣称|功效|疗效|whitening|claim/i },
+  { dimension: 'adLaw', pattern: /绝对化|最|第一|销冠|无效宣称|营销宣称|功效|疗效|whitening|claim/i },
   { dimension: 'labeling', pattern: /标签|成分|材质|面料|标识|label/i },
   { dimension: 'logistics', pattern: /空运|海运|清关|物流|仓|运费|电池运输|MSDS/i },
   { dimension: 'tax', pattern: /税|VAT|结汇|报关|发票/i },

@@ -1,0 +1,43 @@
+{
+  "version": "v2026-12",
+  "updatedAt": "2026-12-04",
+  "disclaimer": "Deterministic pre-flight review hints for human and legal verification. Not formal legal advice or compliance certification.",
+  "disclaimerZh": "确定性预检规则提示，仅供运营与法务人工复核，不构成法律意见或正式合规认证。",
+  "rules": [
+    {
+      "rule_id": "CLAIM_UNSUBSTANTIATED_ABSOLUTE",
+      "category": "absolute-claim",
+      "defaultSeverity": "High",
+      "title": "Unsubstantiated Superlative or Guarantee",
+      "titleZh": "无出处绝对化声明或承诺"
+    },
+    {
+      "rule_id": "DISCLAIMER_REGION_MISMATCH",
+      "category": "disclaimer-mismatch",
+      "defaultSeverity": "High",
+      "title": "Financial / Legal Disclaimer Region Mismatch",
+      "titleZh": "金融/法务免责声明地域串台"
+    },
+    {
+      "rule_id": "CURRENCY_LOCALE_FORMAT",
+      "category": "currency-format",
+      "defaultSeverity": "Medium",
+      "title": "Target-Market Currency or Number Format Mismatch",
+      "titleZh": "目标市场货币符号或千分位格式异常"
+    },
+    {
+      "rule_id": "EU_GPSR_MISSING_DISCLOSURES",
+      "category": "missing-eu-requirements",
+      "defaultSeverity": "Medium",
+      "title": "Missing EU GPSR Responsible Person or Local Safety Cues",
+      "titleZh": "缺失欧盟 GPSR 责任人或当地语言安全说明提示"
+    },
+    {
+      "rule_id": "PRICE_CONSISTENCY_MISMATCH",
+      "category": "price-consistency",
+      "defaultSeverity": "High",
+      "title": "Generated Copy Price Differs from Product Brief",
+      "titleZh": "物料价格与商品简报定价不一致"
+    }
+  ]
+}
