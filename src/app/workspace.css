@@ -350,3 +350,79 @@ html[data-color-mode=dark] .welcome .welcome-hero h1 > span { color: var(--muted
   .welcome-nav { flex-wrap: wrap; }
   .welcome-nav > div { flex-wrap: wrap; row-gap: 12px; }
 }
+
+/* ── Multi-locale output panel ───────────────────────────────────────────── */
+.locale-panel { gap: 8px; }
+.locale-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.locale-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8125rem;
+  cursor: pointer;
+}
+.locale-chip:hover:not(:disabled) { border-color: var(--control-border); }
+.locale-chip[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.locale-chip:disabled { opacity: .45; cursor: not-allowed; }
+.locale-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: .625rem;
+  font-weight: 700;
+}
+.locale-status { font-size: .6875rem; font-style: normal; opacity: .75; }
+.locale-status.is-failed { color: #b3261e; opacity: 1; }
+.locale-status.is-stale { color: #8a5a00; opacity: 1; }
+
+.glossary-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: var(--fs-sm); font-weight: 700; }
+.glossary-toggle, .glossary-preset, .glossary-add button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .75rem;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.glossary-toggle { border: 0; color: var(--accent); padding-inline: 0; }
+.glossary-toggle:hover, .glossary-preset:hover:not(:disabled), .glossary-add button:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.glossary-toggle:hover { border-color: transparent; }
+.glossary-preset:disabled, .glossary-add button:disabled { opacity: .45; cursor: not-allowed; }
+.glossary-terms { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
+.glossary-terms li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--subtle);
+  font-size: .75rem;
+}
+.glossary-terms button { display: inline-flex; border: 0; background: none; color: var(--muted); padding: 2px; cursor: pointer; }
+.glossary-terms button:hover { color: #b3261e; }
+.glossary-editor { display: grid; gap: 8px; padding: 10px; border: 1px dashed var(--line-strong); border-radius: 10px; }
+.glossary-add { display: flex; gap: 6px; }
+.glossary-add input { flex: 1 1 auto; min-width: 0; }
+.glossary-check { display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--text); }
+.glossary-alert { display: flex; gap: 6px; padding: 8px 10px; border: 1px solid #f0d9a8; border-radius: 8px; background: #fffaf0; color: #6b4a00; font-size: .75rem; }
+.glossary-alert ul { display: grid; gap: 3px; list-style: none; margin: 4px 0 0; padding: 0; }
+.glossary-alert li { display: flex; gap: 4px; align-items: flex-start; }
