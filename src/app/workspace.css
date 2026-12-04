@@ -422,7 +422,22 @@ html[data-color-mode=dark] .welcome .welcome-hero h1 > span { color: var(--muted
 .glossary-editor { display: grid; gap: 8px; padding: 10px; border: 1px dashed var(--line-strong); border-radius: 10px; }
 .glossary-add { display: flex; gap: 6px; }
 .glossary-add input { flex: 1 1 auto; min-width: 0; }
-.glossary-check { display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--text); }
+.glossary-check { display: flex; align-items: center; justify-content: flex-start; gap: 6px; font-size: .75rem; color: var(--text); }
+/* The panel is a .form-field, so the global `input { width: 100% }` rule would
+   stretch the checkbox into a large square and push its label away. */
+.locale-panel input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: 14px;
+  min-width: 14px;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+/* Buttons inside the grid editor must hug their text, not fill the column. */
+.glossary-preset { justify-self: start; }
 .glossary-alert { display: flex; gap: 6px; padding: 8px 10px; border: 1px solid #f0d9a8; border-radius: 8px; background: #fffaf0; color: #6b4a00; font-size: .75rem; }
 .glossary-alert ul { display: grid; gap: 3px; list-style: none; margin: 4px 0 0; padding: 0; }
 .glossary-alert li { display: flex; gap: 4px; align-items: flex-start; }
+.brief-locale-block { padding: 0 20px 18px; }
+@media (max-width: 720px) { .brief-locale-block { padding-inline: 14px; } }

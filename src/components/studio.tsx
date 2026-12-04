@@ -20,13 +20,15 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
   CampaignError,
   checkGetRunStatus,
-  runGetRunChannels,
   runGetRunCopilot,
   runGetRunDiagnose,
   runGetRunFocusGroup,
   runGetRunRefine,
   type GetRunStatus,
 } from '@/domain/campaign-client';
+import { fanoutLocales, localeStatus, type LocaleAssetMap, type LocaleViolationMap } from '@/domain/locale-fanout';
+import { defaultGlossary, type BrandGlossary } from '@/lib/brand-glossary';
+import { LocalePanel } from './locale-panel';
 import { audiences, channels, demoList, demoPresets, findDemoPreset, markets } from '@/domain/mock-data';
 import { mockServices } from '@/domain/mock-services';
 import { localizationServices } from '@/domain/services';
@@ -121,6 +123,11 @@ export function Studio() {
   const setLocale = interfaceLanguage.set;
   const copyLanguage = useSyncExternalStore(campaignLanguage.subscribe, campaignLanguage.getSnapshot, campaignLanguage.getServerSnapshot);
   const colorMode = useSyncExternalStore(subscribeColorMode, getColorModeSnapshot, getColorModeServerSnapshot);
+  const [targetLocales, setTargetLocales] = useState<Locale[]>([copyLanguage]);
+  const [glossary, setGlossary] = useState<BrandGlossary>(defaultGlossary);
+  const [localeAssets, setLocaleAssets] = useState<LocaleAssetMap>({});
+  const [localeViolations, setLocaleViolations] = useState<LocaleViolationMap>({});
+  const [localeFailed, setLocaleFailed] = useState<Locale[]>([]);
   const [getrun, setGetrun] = useState<GetRunStatus>({ configured: false, model: null });
   const [aiMode, setAiMode] = useState<AiMode>('mock');
   const [demoMenuOpen, setDemoMenuOpen] = useState(false);
@@ -1047,19 +1054,36 @@ export function Studio() {
         });
         void triggerZhihuSearch(diagnosed.profile, readyInput.description, settings, diagnosed.risks);
 
-        const liveAssets = await runGetRunChannels(
-          diagnosed.profile,
-          readyInput.description,
-          diagnosed.sellingPoints,
-          settings,
-          locale,
-          controller.signal,
-        );
+        // One request per target language, two in flight. Each locale paints as
+        // soon as it lands so a slow language cannot hold the others back.
+        setLocaleAssets({});
+        setLocaleViolations({});
+        setLocaleFailed([]);
+        const fanout = await fanoutLocales({
+          profile: diagnosed.profile,
+          description: readyInput.description,
+          sellingPoints: diagnosed.sellingPoints,
+          config: settings,
+          targetLocales,
+          glossary,
+          signal: controller.signal,
+          onLocale: (code, assets) => {
+            if (run !== operation.current || !assets) return;
+            setLocaleAssets(prev => ({ ...prev, [code]: assets }));
+          },
+        });
         if (run !== operation.current) return;
-        if (!liveAssets?.length) {
+
+        setLocaleAssets(fanout.assets);
+        setLocaleViolations(fanout.violations);
+        setLocaleFailed(fanout.failed);
+
+        const primaryAssets = fanout.assets[fanout.locales[0]];
+        if (!primaryAssets?.length) {
           await fallbackToPresetOrMock(run, readyInput, settings, 'output');
           return;
         }
+        if (fanout.failed.length) setCampaignError('language');
 
         setFlow({
           status: 'generated',
@@ -1069,7 +1093,7 @@ export function Studio() {
             config: settings,
             image: readyInput.image,
             risks: diagnosed.risks,
-            versions: [{ ...partialVersion, assets: liveAssets }],
+            versions: [{ ...partialVersion, assets: primaryAssets }],
           },
         });
       } catch (failure) {
@@ -1445,7 +1469,12 @@ export function Studio() {
           <summary><span>{t('Product brief', '商品简报')}{dirty && <em>{t(' · Changes need localization', ' · 修改后需重新本地化')}</em>}</span><span>{t('Edit product, audience & channels', '编辑产品、受众与渠道')} <ChevronDown size={16} /></span></summary>
         <ProductBrief
           copyLanguage={copyLanguage}
-          onCopyLanguage={value => { campaignLanguage.set(value); markEdited(); }}
+          onCopyLanguage={value => {
+            campaignLanguage.set(value);
+            // The campaign-language selector sets the primary output language.
+            setTargetLocales(prev => [value, ...prev.filter(item => item !== value)]);
+            markEdited();
+          }}
           input={input}
           market={market}
           audience={audience}
@@ -1478,6 +1507,26 @@ export function Studio() {
           onSkipToSample={aiMode === 'live' ? skipWaitToSample : undefined}
           imageError={imageError ? t('Choose a PNG, JPG, or WebP image.', '请选择 PNG、JPG 或 WebP 图片。') : ''}
         />
+        <div className="brief-locale-block">
+          <LocalePanel
+            locale={locale}
+            targetLocales={targetLocales}
+            glossary={glossary}
+            statuses={localeStatus(targetLocales, localeAssets, { failed: localeFailed, stale: dirty ? (Object.keys(localeAssets) as Locale[]) : [] })}
+            violations={localeViolations}
+            disabled={flow.status === 'analyzing' || flow.status === 'creating' || flow.status === 'testing' || refining}
+            onTargetLocales={next => {
+              setTargetLocales(next);
+              // The primary language drives the single-locale contract downstream.
+              if (next[0] && next[0] !== copyLanguage) campaignLanguage.set(next[0]);
+              markEdited();
+            }}
+            onGlossary={next => {
+              setGlossary(next);
+              markEdited();
+            }}
+          />
+        </div>
         </details>
         {result && <div className="campaign-risk-notice"><span>{t(`${result.risks.filter(r => r.level === 'High').length} high-priority issues to review`, `${result.risks.filter(r => r.level === 'High').length} 项高优先级问题待审阅`)}</span><Button variant="ghost" onClick={() => { const details = document.getElementById('market-review') as HTMLDetailsElement | null; if (details) { details.open = true; details.scrollIntoView({ block: 'start' }); details.querySelector('summary')?.focus(); } }}>{t('Review issues', '审阅问题')} <ChevronDown size={14} /></Button></div>}
         <CreativeWorkspace
