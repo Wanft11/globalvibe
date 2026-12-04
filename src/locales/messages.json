@@ -4948,5 +4948,215 @@
     "Nenhuma publicação do Zhihu correspondente na seleção: hipótese de mercado simulada.",
     "選択中の知乎投稿に一致なし（シミュレーション市場仮説）。",
     "현재 선택에 일치하는 즈후 글이 없습니다(시뮬레이션 시장 가설)."
+  ],
+  "Output languages": [
+    "Ausgabesprachen",
+    "Langues de sortie",
+    "Idiomas de salida",
+    "Lingue di output",
+    "Outputsprog",
+    "Idiomas de saída",
+    "出力言語",
+    "출력 언어"
+  ],
+  "Each language is generated as its own request. The first is the primary language.": [
+    "Jede Sprache wird als eigene Anfrage erzeugt. Die erste ist die Hauptsprache.",
+    "Chaque langue est générée par une requête distincte. La première est la langue principale.",
+    "Cada idioma se genera en una solicitud propia. El primero es el idioma principal.",
+    "Ogni lingua viene generata con una richiesta separata. La prima è la lingua principale.",
+    "Hvert sprog genereres som en egen forespørgsel. Det første er hovedsproget.",
+    "Cada idioma é gerado num pedido próprio. O primeiro é o idioma principal.",
+    "各言語は個別のリクエストで生成されます。最初の言語が主言語です。",
+    "각 언어는 별도 요청으로 생성됩니다. 첫 번째가 주 언어입니다."
+  ],
+  "Target languages": [
+    "Zielsprachen",
+    "Langues cibles",
+    "Idiomas de destino",
+    "Lingue di destinazione",
+    "Målsprog",
+    "Idiomas de destino",
+    "対象言語",
+    "대상 언어"
+  ],
+  "Primary language": [
+    "Hauptsprache",
+    "Langue principale",
+    "Idioma principal",
+    "Lingua principale",
+    "Hovedsprog",
+    "Idioma principal",
+    "主言語",
+    "주 언어"
+  ],
+  "Double-click to make primary": [
+    "Doppelklick für Hauptsprache",
+    "Double-cliquez pour définir la langue principale",
+    "Doble clic para usar como principal",
+    "Doppio clic per impostare come principale",
+    "Dobbeltklik for at gøre til hovedsprog",
+    "Clique duas vezes para tornar principal",
+    "ダブルクリックで主言語に設定",
+    "더블클릭하여 주 언어로 설정"
+  ],
+  "Selected languages": [
+    "Ausgewählte Sprachen",
+    "Langues sélectionnées",
+    "Idiomas seleccionados",
+    "Lingue selezionate",
+    "Valgte sprog",
+    "Idiomas selecionados",
+    "選択した言語",
+    "선택한 언어"
+  ],
+  "Brand glossary": [
+    "Markenglossar",
+    "Glossaire de marque",
+    "Glosario de marca",
+    "Glossario del marchio",
+    "Brandordliste",
+    "Glossário da marca",
+    "ブランド用語集",
+    "브랜드 용어집"
+  ],
+  "Hide": [
+    "Ausblenden",
+    "Masquer",
+    "Ocultar",
+    "Nascondi",
+    "Skjul",
+    "Ocultar",
+    "非表示",
+    "숨기기"
+  ],
+  "Edit": [
+    "Bearbeiten",
+    "Modifier",
+    "Editar",
+    "Modifica",
+    "Rediger",
+    "Editar",
+    "編集",
+    "편집"
+  ],
+  "Remove": [
+    "Entfernen",
+    "Supprimer",
+    "Quitar",
+    "Rimuovi",
+    "Fjern",
+    "Remover",
+    "削除",
+    "삭제"
+  ],
+  "No protected terms yet.": [
+    "Noch keine geschützten Begriffe.",
+    "Aucun terme protégé pour le moment.",
+    "Aún no hay términos protegidos.",
+    "Nessun termine protetto.",
+    "Ingen beskyttede termer endnu.",
+    "Ainda sem termos protegidos.",
+    "保護用語はまだありません。",
+    "보호 용어가 없습니다."
+  ],
+  "Protected term": [
+    "Geschützter Begriff",
+    "Terme protégé",
+    "Término protegido",
+    "Termine protetto",
+    "Beskyttet term",
+    "Termo protegido",
+    "保護用語",
+    "보호 용어"
+  ],
+  "Product or technology name": [
+    "Produkt- oder Technikname",
+    "Nom de produit ou de technologie",
+    "Nombre de producto o tecnología",
+    "Nome di prodotto o tecnologia",
+    "Produkt- eller teknologinavn",
+    "Nome do produto ou tecnologia",
+    "製品名または技術名",
+    "제품 또는 기술 이름"
+  ],
+  "Add": [
+    "Hinzufügen",
+    "Ajouter",
+    "Añadir",
+    "Aggiungi",
+    "Tilføj",
+    "Adicionar",
+    "追加",
+    "추가"
+  ],
+  "Warn when a protected term is dropped": [
+    "Warnen, wenn ein geschützter Begriff verloren geht",
+    "Avertir lorsqu’un terme protégé disparaît",
+    "Avisar si se pierde un término protegido",
+    "Avvisa se un termine protetto viene perso",
+    "Advar, når et beskyttet term forsvinder",
+    "Avisar quando um termo protegido é perdido",
+    "保護用語が失われたときに警告",
+    "보호 용어가 누락되면 경고"
+  ],
+  "Load sample glossary": [
+    "Beispielglossar laden",
+    "Charger un glossaire d’exemple",
+    "Cargar glosario de ejemplo",
+    "Carica glossario di esempio",
+    "Indlæs eksempelordliste",
+    "Carregar glossário de exemplo",
+    "サンプル用語集を読み込む",
+    "예시 용어집 불러오기"
+  ],
+  "Term issues to review": [
+    "Zu prüfende Begriffsprobleme",
+    "Problèmes de terminologie à vérifier",
+    "Problemas de terminología por revisar",
+    "Problemi di terminologia da rivedere",
+    "Termproblemer at gennemgå",
+    "Problemas de terminologia a rever",
+    "確認が必要な用語の問題",
+    "검토할 용어 문제"
+  ],
+  "Ready": [
+    "Bereit",
+    "Prêt",
+    "Listo",
+    "Pronto",
+    "Klar",
+    "Pronto",
+    "準備完了",
+    "준비됨"
+  ],
+  "Pending": [
+    "Ausstehend",
+    "En attente",
+    "Pendiente",
+    "In attesa",
+    "Afventer",
+    "Pendente",
+    "保留中",
+    "대기 중"
+  ],
+  "Needs retry": [
+    "Erneut versuchen",
+    "À relancer",
+    "Requiere reintento",
+    "Da riprovare",
+    "Skal forsøges igen",
+    "Requer nova tentativa",
+    "再試行が必要",
+    "재시도 필요"
+  ],
+  "Needs refresh": [
+    "Aktualisierung nötig",
+    "À actualiser",
+    "Requiere actualización",
+    "Da aggiornare",
+    "Skal opdateres",
+    "Requer atualização",
+    "更新が必要",
+    "새로 고침 필요"
   ]
 }
