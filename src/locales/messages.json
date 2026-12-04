@@ -4958,5 +4958,245 @@
     "A demonstração inclui exemplos fictícios de pesquisa, contacto e respostas. Explore os três separadores; edite e exporte os registos. Os orçamentos são ilustrativos. ",
     "デモには架空の検索・連絡・返信の例が含まれます。3つのタブを確認し、記録を編集・エクスポートできます。予算は参考例です。 ",
     "데모에는 가상의 검색, 연락 및 답변 예시가 포함됩니다. 세 탭을 모두 살펴보고 기록을 편집하고 내보내세요. 예산은 참고용입니다. "
+  ],
+  "Output languages": [
+    "Ausgabesprachen",
+    "Langues de sortie",
+    "Idiomas de salida",
+    "Lingue di output",
+    "Outputsprog",
+    "Idiomas de saída",
+    "出力言語",
+    "출력 언어"
+  ],
+  "Each language is generated as its own request. The first is the primary language.": [
+    "Jede Sprache wird als eigene Anfrage erzeugt. Die erste ist die Hauptsprache.",
+    "Chaque langue est générée par une requête distincte. La première est la langue principale.",
+    "Cada idioma se genera en una solicitud propia. El primero es el idioma principal.",
+    "Ogni lingua viene generata con una richiesta separata. La prima è la lingua principale.",
+    "Hvert sprog genereres som en egen forespørgsel. Det første er hovedsproget.",
+    "Cada idioma é gerado num pedido próprio. O primeiro é o idioma principal.",
+    "各言語は個別のリクエストで生成されます。最初の言語が主言語です。",
+    "각 언어는 별도 요청으로 생성됩니다. 첫 번째가 주 언어입니다."
+  ],
+  "Target languages": [
+    "Zielsprachen",
+    "Langues cibles",
+    "Idiomas de destino",
+    "Lingue di destinazione",
+    "Målsprog",
+    "Idiomas de destino",
+    "対象言語",
+    "대상 언어"
+  ],
+  "Primary language": [
+    "Hauptsprache",
+    "Langue principale",
+    "Idioma principal",
+    "Lingua principale",
+    "Hovedsprog",
+    "Idioma principal",
+    "主言語",
+    "주 언어"
+  ],
+  "Double-click to make primary": [
+    "Doppelklick für Hauptsprache",
+    "Double-cliquez pour définir la langue principale",
+    "Doble clic para usar como principal",
+    "Doppio clic per impostare come principale",
+    "Dobbeltklik for at gøre til hovedsprog",
+    "Clique duas vezes para tornar principal",
+    "ダブルクリックで主言語に設定",
+    "더블클릭하여 주 언어로 설정"
+  ],
+  "Selected languages": [
+    "Ausgewählte Sprachen",
+    "Langues sélectionnées",
+    "Idiomas seleccionados",
+    "Lingue selezionate",
+    "Valgte sprog",
+    "Idiomas selecionados",
+    "選択した言語",
+    "선택한 언어"
+  ],
+  "Brand glossary": [
+    "Markenglossar",
+    "Glossaire de marque",
+    "Glosario de marca",
+    "Glossario del marchio",
+    "Brandordliste",
+    "Glossário da marca",
+    "ブランド用語集",
+    "브랜드 용어집"
+  ],
+  "Hide": [
+    "Ausblenden",
+    "Masquer",
+    "Ocultar",
+    "Nascondi",
+    "Skjul",
+    "Ocultar",
+    "非表示",
+    "숨기기"
+  ],
+  "Edit": [
+    "Bearbeiten",
+    "Modifier",
+    "Editar",
+    "Modifica",
+    "Rediger",
+    "Editar",
+    "編集",
+    "편집"
+  ],
+  "Remove": [
+    "Entfernen",
+    "Supprimer",
+    "Quitar",
+    "Rimuovi",
+    "Fjern",
+    "Remover",
+    "削除",
+    "삭제"
+  ],
+  "No protected terms yet.": [
+    "Noch keine geschützten Begriffe.",
+    "Aucun terme protégé pour le moment.",
+    "Aún no hay términos protegidos.",
+    "Nessun termine protetto.",
+    "Ingen beskyttede termer endnu.",
+    "Ainda sem termos protegidos.",
+    "保護用語はまだありません。",
+    "보호 용어가 없습니다."
+  ],
+  "Protected term": [
+    "Geschützter Begriff",
+    "Terme protégé",
+    "Término protegido",
+    "Termine protetto",
+    "Beskyttet term",
+    "Termo protegido",
+    "保護用語",
+    "보호 용어"
+  ],
+  "Product or technology name": [
+    "Produkt- oder Technikname",
+    "Nom de produit ou de technologie",
+    "Nombre de producto o tecnología",
+    "Nome di prodotto o tecnologia",
+    "Produkt- eller teknologinavn",
+    "Nome do produto ou tecnologia",
+    "製品名または技術名",
+    "제품 또는 기술 이름"
+  ],
+  "Add": [
+    "Hinzufügen",
+    "Ajouter",
+    "Añadir",
+    "Aggiungi",
+    "Tilføj",
+    "Adicionar",
+    "追加",
+    "추가"
+  ],
+  "Warn when a protected term is dropped": [
+    "Warnen, wenn ein geschützter Begriff verloren geht",
+    "Avertir lorsqu’un terme protégé disparaît",
+    "Avisar si se pierde un término protegido",
+    "Avvisa se un termine protetto viene perso",
+    "Advar, når et beskyttet term forsvinder",
+    "Avisar quando um termo protegido é perdido",
+    "保護用語が失われたときに警告",
+    "보호 용어가 누락되면 경고"
+  ],
+  "Load sample glossary": [
+    "Beispielglossar laden",
+    "Charger un glossaire d’exemple",
+    "Cargar glosario de ejemplo",
+    "Carica glossario di esempio",
+    "Indlæs eksempelordliste",
+    "Carregar glossário de exemplo",
+    "サンプル用語集を読み込む",
+    "예시 용어집 불러오기"
+  ],
+  "Term issues to review": [
+    "Zu prüfende Begriffsprobleme",
+    "Problèmes de terminologie à vérifier",
+    "Problemas de terminología por revisar",
+    "Problemi di terminologia da rivedere",
+    "Termproblemer at gennemgå",
+    "Problemas de terminologia a rever",
+    "確認が必要な用語の問題",
+    "검토할 용어 문제"
+  ],
+  "Ready": [
+    "Bereit",
+    "Prêt",
+    "Listo",
+    "Pronto",
+    "Klar",
+    "Pronto",
+    "準備完了",
+    "준비됨"
+  ],
+  "Pending": [
+    "Ausstehend",
+    "En attente",
+    "Pendiente",
+    "In attesa",
+    "Afventer",
+    "Pendente",
+    "保留中",
+    "대기 중"
+  ],
+  "Needs retry": [
+    "Erneut versuchen",
+    "À relancer",
+    "Requiere reintento",
+    "Da riprovare",
+    "Skal forsøges igen",
+    "Requer nova tentativa",
+    "再試行が必要",
+    "재시도 필요"
+  ],
+  "Needs refresh": [
+    "Aktualisierung nötig",
+    "À actualiser",
+    "Requiere actualización",
+    "Da aggiornare",
+    "Skal opdateres",
+    "Requer atualização",
+    "更新が必要",
+    "새로 고침 필요"
+  ],
+  "Researched prospect": [
+    "Recherchierter Kandidat",
+    "Profil présélectionné par recherche",
+    "Candidato investigado",
+    "Candidato individuato tramite ricerca",
+    "Researchet kandidat",
+    "Candidato pesquisado",
+    "調査済み候補",
+    "조사된 후보"
+  ],
+  "Researched": [
+    "Recherchiert am",
+    "Recherché le",
+    "Investigado el",
+    "Ricercato il",
+    "Undersøgt",
+    "Pesquisado em",
+    "調査日",
+    "조사일"
+  ],
+  "Real creator prospects researched from public sources on 4 Dec 2026. Open each source, shortlist candidates and review the prepared outreach. These are curated examples, not live discovery results or confirmed partnerships. Budgets are illustrative. ": [
+    "Echte Creator-Kandidaten, recherchiert anhand öffentlicher Quellen am 4. Dez. 2026. Quellen öffnen, Kandidaten auswählen und vorbereitete Anschreiben prüfen. Kuratierte Beispiele, keine Live-Suchergebnisse oder bestätigten Partnerschaften. Budgets dienen der Veranschaulichung. ",
+    "Créateurs réels identifiés à partir de sources publiques le 4 décembre 2026. Consultez les sources, sélectionnez les profils et relisez les messages préparés. Exemples sélectionnés, pas de résultats en direct ni de partenariats confirmés. Budgets indicatifs. ",
+    "Creadores reales investigados en fuentes públicas el 4 de diciembre de 2026. Consulta las fuentes, selecciona candidatos y revisa los mensajes preparados. Son ejemplos seleccionados, no resultados en directo ni colaboraciones confirmadas. Presupuestos ilustrativos. ",
+    "Creator reali individuati tramite fonti pubbliche il 4 dicembre 2026. Consulta le fonti, seleziona i candidati e rivedi i messaggi preparati. Esempi selezionati, non risultati in tempo reale o collaborazioni confermate. Budget illustrativi. ",
+    "Reelle creatorkandidater undersøgt via offentlige kilder den 4. december 2026. Åbn kilderne, udvælg kandidater og gennemgå beskedudkastene. Udvalgte eksempler, ikke livesøgeresultater eller bekræftede samarbejder. Budgetter er illustrative. ",
+    "Criadores reais pesquisados em fontes públicas em 4 de dezembro de 2026. Consulte as fontes, selecione candidatos e reveja as mensagens preparadas. Exemplos selecionados, não resultados em tempo real nem parcerias confirmadas. Orçamentos ilustrativos. ",
+    "2026年12月4日に公開情報から調査した実在のクリエイター候補です。出典を確認し、候補を選び、用意された連絡文案を確認できます。選定済みの例であり、リアルタイム検索結果や確定した提携ではありません。予算は参考例です。 ",
+    "2026년 12월 4일 공개 자료로 조사한 실제 크리에이터 후보입니다. 출처를 열고 후보를 선정한 뒤 준비된 연락 초안을 검토하세요. 선정된 사례이며 실시간 검색 결과나 확정된 파트너십이 아닙니다. 예산은 예시입니다. "
   ]
 }

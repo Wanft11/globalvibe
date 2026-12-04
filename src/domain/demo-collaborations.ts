@@ -1,5 +1,5 @@
 import type { DemoCaseId } from './types';
-import { outreachTemplate, type CollaborationBrief, type CreatorRecord } from './creators';
+import { canonicalCreatorProfile, outreachTemplate, type CollaborationBrief, type CreatorRecord } from './creators';
 
 const plans: Record<DemoCaseId, { brief: CollaborationBrief; category: string; concepts: string[]; names: string[] }> = {
   powerbank: {
@@ -22,20 +22,45 @@ const plans: Record<DemoCaseId, { brief: CollaborationBrief; category: string; c
   },
 };
 
-/** Fictional campaign fixtures: no real profiles, contacts or claimed search evidence. */
+interface ResearchedCreator {
+  name: string;
+  profileUrl: string;
+  evidenceUrl: string;
+  evidence: string;
+  proposal: string;
+}
+
+// Public creator-owned sources reviewed 4 December 2026. Research, not live API results.
+const candidates: Record<DemoCaseId, ResearchedCreator[]> = {
+  powerbank: [
+    { name: 'AllThingsOnePlace', profileUrl: 'https://www.youtube.com/@AllThingsOnePlace', evidenceUrl: 'https://www.youtube.com/watch?v=55ce84SE150', evidence: 'Published a USB power-bank buying guide covering energy, device compatibility and product comparisons. Potential fit: technical evaluation of a high-output laptop power bank; audience geography and willingness to collaborate are unconfirmed.', proposal: 'An independent technical walkthrough of usable energy, sustained output and port sharing, supported by a sample and complete test specifications. Confirm editorial and sponsorship policy first.' },
+    { name: 'MobileReviewsEh', profileUrl: 'https://www.youtube.com/@MobileReviewsEh', evidenceUrl: 'https://www.mobilereviews-eh.ca/iniu-140w-power-bank-review-big-power-but-is-it-worth-it/', evidence: 'Published an INIU 140W power-bank review with discharge, recharge and thermal testing. Potential fit: practical high-wattage charging comparisons; existing competitor coverage is relevant experience, not an endorsement of this demo product.', proposal: 'A laptop-charging demonstration and measured power-bank comparison, covering weight, usable capacity and shared-port output. Ask whether independent testing or a separately disclosed sponsored format is appropriate.' },
+  ],
+  beauty: [
+    { name: 'Cassandra Bankson', profileUrl: 'https://www.youtube.com/@CassandraBankson', evidenceUrl: 'https://www.cassandrabankson.com/blogs/latest/how-to-use-the-amiro-r3-skin-tightening-device-to-depuff-your-under-eyes-and-face', evidence: 'Her own website covers use of the AMIRO R3, including RF, LED and routine integration. Potential fit: an educational device walkthrough. Claims about another device do not establish efficacy or safety of this facial wand.', proposal: 'A first-use skincare-routine walkthrough based on the manufacturer instructions, with transparent limitations and sponsorship disclosure. Supply device-specific safety documentation; avoid borrowing competitor results.' },
+    { name: 'Trina Albus · Beauty Beyond 40', profileUrl: 'https://www.instagram.com/trinaalbus/', evidenceUrl: 'https://www.beautybeyond.com/shop', evidence: 'Her own device guide includes RF devices, LED products and disclosed affiliate links. Potential fit: device-focused routine education. Her mature-skincare positioning differs from the demo’s Gen Z audience; test this segment separately before committing budget.', proposal: 'A practical device routine for a separate mature-skincare audience test, including preparation, controls and cleaning. Confirm audience demographics, category conflicts and claim-review requirements first.' },
+  ],
+  coffee: [
+    { name: 'Asser Christensen · The Coffee Chronicler', profileUrl: 'https://www.youtube.com/@coffeechronicler', evidenceUrl: 'https://coffeechronicler.com/gear/espresso-machines/best-portable/', evidence: 'His portable espresso guide compares travel brewers including Outin Nano, Picopresso and Leverpresso, and discloses affiliate links. Potential fit: detailed brew-workflow evaluation; US audience share and commercial terms are unconfirmed.', proposal: 'An independent portable-brewing walkthrough: water preparation, shot yield, cleanup and packability. Provide verified heating and compatibility specifications and confirm editorial policy before proposing paid placement.' },
+    { name: 'Alessandro Ippati', profileUrl: 'https://www.youtube.com/@AlessandroIppati', evidenceUrl: 'https://www.alessandroippati.com/videos/tech-and-gadgets/im-italian-and-this-portable-espresso-maker-shocked-me-outin-nano-revi.html', evidence: 'Published an OUTIN Nano travel review describing outdoor use and disclosing a free review unit without agreed editorial conclusions. Potential fit: a travel-use demonstration; prior gifting does not confirm availability or interest in this campaign.', proposal: 'A travel coffee demonstration showing the complete water-to-cup process, packing and cleanup, with any gifted sample or payment clearly disclosed. Confirm audience geography and current brand commitments.' },
+  ],
+};
+
+/** Real researched prospects, never simulated contacts, replies or agreements. */
 export function demoCollaboration(id: DemoCaseId, product: string, market: string) {
   const plan = plans[id];
-  const records: CreatorRecord[] = plan.names.map((name, index) => {
+  const records: CreatorRecord[] = candidates[id].map(candidate => {
+    const profile = canonicalCreatorProfile(candidate.profileUrl)!;
     const record: CreatorRecord = {
-      id: `demo-${id}-${index}`, name, platform: (['Instagram', 'TikTok', 'YouTube'] as const)[index],
-      profileUrl: '', email: '', category: plan.category, market,
-      evidence: `Fictional content concept — ${plan.concepts[index]}`, evidenceUrl: '', source: 'sample',
-      addedAt: '2026-12-04T00:00:00.000Z', stage: (['Discovered', 'Drafted', 'Replied'] as const)[index],
-      notes: ['Demo candidate: review content fit and request audience geography and engagement data before shortlisting.', 'Demo shortlist: draft ready for review. Confirm rates, timeline, disclosure and usage rights before contacting.', 'Simulated reply: interested; requests a sample and full specifications. Next action: agree scope, rate, review deadline and licensing. No actual contact has occurred.'][index],
-      nextFollowUp: index === 2 ? new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10) : '', subject: '', body: '', draftSource: 'template',
+      id: profile.url, name: candidate.name, platform: profile.platform,
+      profileUrl: profile.url, email: '', category: plan.category, market: '',
+      evidence: candidate.evidence, evidenceUrl: candidate.evidenceUrl, source: 'search', discoveryMethod: 'curated',
+      addedAt: '2026-12-04T00:00:00.000Z', stage: 'Discovered',
+      notes: `Researched prospect; not contacted. Proposed direction: ${candidate.proposal} Confirm current business contact, audience geography, engagement, fees, availability, usage rights and category exclusivity. Budget is an illustrative campaign envelope, not this creator’s quote.`,
+      nextFollowUp: '', subject: '', body: '', draftSource: 'template',
     };
     const draft = outreachTemplate(record, plan.brief, product, market);
-    return { ...record, ...draft, body: `${draft.body}\n\nProposed creative direction: ${plan.concepts[index]}\n\nPlease share your media kit, audience geography, engagement data, availability and rate card. Any paid usage, exclusivity or additional revisions will be agreed separately.` };
+    return { ...record, ...draft, body: `${draft.body}\n\nWe found your relevant published work here: ${candidate.evidenceUrl}\n\nProposed direction for discussion: ${candidate.proposal}\n\nPlease share your media kit, audience geography, availability and commercial or editorial policy. This is an unsent draft proposal.` };
   });
   return { brief: { ...plan.brief }, records };
 }
