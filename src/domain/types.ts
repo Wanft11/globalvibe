@@ -212,6 +212,19 @@ export interface ZhihuReference {
   editedAt?: string;
   rankingScore?: number;
   mayBeOutdated?: boolean;
+  marketMatch?: 'target' | 'product-only';
+  relevanceText?: string;
+}
+
+export interface ZhihuQuestionAnswer {
+  url: string;
+  excerpt: string;
+}
+
+export interface ZhihuQuestionAnswers {
+  source: 'live' | 'fallback';
+  answers: ZhihuQuestionAnswer[];
+  degradedReason?: ZhihuDegradedReason;
 }
 
 export type ZhihuDegradedReason = 'unconfigured' | 'credentials' | 'quota' | 'empty' | 'upstream';
@@ -223,6 +236,7 @@ export interface ZhihuInsightPack {
   activeQuery: string;
   suggestedQueries: string[];
   items: ZhihuReference[];
+  matchScope?: 'target' | 'product-only' | 'none';
   zhidaBrief?: string;
   zhidaLocale?: Locale;
   zhidaSource?: 'live' | 'fallback';
@@ -261,6 +275,7 @@ export interface CopilotMessage {
   retryInstruction?: string;
   retryRequestId?: string;
   retryTargetCritique?: CopilotTargetCritique;
+  retryEvidenceSource?: ZhihuSourceRef;
 }
 
 export type WorkflowState =

@@ -58,3 +58,115 @@ test('Zhihu topic routing, source ranking and date regression', async () => {
  assert.equal(me.suggestedQueries[1],'中东 跨境电商 选品 禁忌');
 
 });
+
+test('scoped search ranks USA power banks, falls back to product only and rejects off-topic results', async () => {
+  process.env.ZHIHU_ACCESS_SECRET = 'scoped-fixture';
+  const calls = [];
+  const rows = (id, title, text, extra = {}) => ({
+    ContentID: id, Title: title, ContentText: text, Url: `https://www.zhihu.com/question/774/answer/${id}`, ...extra,
+  });
+  let mode = 'target';
+  global.fetch = async input => {
+    const query = new URL(input).searchParams.get('Query');
+    calls.push(query);
+    const irrelevant = [
+      rows(900, '美国耳机使用体验', '这是一篇美国耳机的测评，和充电产品无关。'),
+      rows(901, '英国充电宝购买指南', '这篇记录伦敦的选购经历，最后提到了美国价格。'),
+      rows(902, '美国墙充测评', '测试的是墙充，配件栏目顺便带到了充电宝。这里不讨论便携充电。'),
+      rows(903, '美国共享充电宝出海好生意', '分析美国共享设备的运营方案和商业场景，不涉及用户购买。'),
+      rows(904, '美国充电宝高单价快速回本', '分享代理商如何用加盟套餐拓展业务，面向项目投资方。'),
+      rows(905, '第一次去美国要带什么行李', `${'签证与衣物请按通用旅行清单准备。'.repeat(10)}最后也可以准备充电宝。`),
+      rows(906, '民航新规出炉，什么充电宝能带上飞机', '我国民航管理部门发布新规，文中也提及美国航班和安检要求。'),
+    ];
+    let matching = [];
+    if (mode === 'target') matching = [
+      rows(909, '美国通勤怎么挑充电宝', '纽约通勤时分享双口充电实际功率分配，同时给笔记本和手机充电。', {
+        CommentInfoList: [{ Content: '双口同时充时功率怎么分配？' }],
+      }),
+      rows(911, '出行移动电源体验', '实测体积，放进随身袋里比较方便。'),
+    ];
+    if (mode === 'backup' && query === '充电宝') matching = [
+      rows(912, '便携移动电源双口测试', 'Connect us for details. 评价包含双口功率及实测的发热。'),
+    ];
+    return Response.json({ Code: 0, Data: { Items: [...irrelevant, ...matching] } });
+  };
+  try {
+    const target = await search({ query: '美国通勤 使用体验 验收', productNameZh: '快充充电宝' });
+    assert.equal(target.matchScope, 'target');
+    assert.deepEqual(target.items.map(row => row.id), ['909']);
+    assert.deepEqual(target.items[0].featuredComments, ['双口同时充时功率怎么分配？']);
+    assert.equal(target.items[0].relevanceText, undefined);
+    assert.match(calls[0], /充电宝.*美国/);
+    assert.equal(calls.length, 1);
+
+    mode = 'backup';
+    const backup = await search({ query: '美国留学 验收', productNameZh: '快充充电宝' });
+    assert.equal(backup.matchScope, 'product-only');
+    assert.deepEqual(backup.items.map(row => row.id), ['912']);
+    assert.equal(backup.items[0].marketMatch, 'product-only');
+    assert.equal(calls.at(-1), '充电宝');
+
+    mode = 'none';
+    const empty = await search({ query: '美国极端边界测试', marketId: 'us', productNameZh: '便携咖啡机' });
+    assert.equal(empty.matchScope, 'none');
+    assert.deepEqual(empty.items, []);
+  } finally {
+    delete process.env.ZHIHU_ACCESS_SECRET;
+  }
+});
+
+test('question excerpts stay within the canonical question and are cached', async () => {
+  const { getZhihuAngles, weeklyZhihuPlan, publicDiscussionUrl } = require('../src/domain/zhihu-recommendations.ts');
+  process.env.ZHIHU_ACCESS_SECRET = 'answers-fixture';
+  let calls = 0;
+  global.fetch = async input => {
+    calls++;
+    const endpoint = new URL(input);
+    assert.equal(endpoint.origin, 'https://developer.zhihu.com');
+    assert.equal(endpoint.pathname, '/api/v1/content/question_answers');
+    assert.equal(endpoint.searchParams.get('QuestionUrl'), 'https://www.zhihu.com/question/998');
+    return Response.json({ Code: 0, Data: { Items: [
+      { Url: 'https://www.zhihu.com/question/998/answer/1?x=y', Summary: '<b>这家航司允许吗？登机实测没问题。</b>' },
+      { Url: 'https://www.zhihu.com/question/998/answer/2', Summary: '我在安检时被扣，不能带这一类。' },
+      { Url: 'https://www.zhihu.com/question/999/answer/3', Summary: '不同问题的回答' },
+      { Url: 'https://evil.test/question/998/answer/4', Summary: '不同平台的回答' },
+    ] } });
+  };
+  const request = url => POST(new Request(origin, {
+    method: 'POST', headers: { origin, 'content-type': 'application/json' },
+    body: JSON.stringify({ stage: 'answers', url }),
+  }));
+  try {
+    assert.equal((await request('https://www.zhihu.com.evil.test/question/998')).status, 400);
+    assert.equal((await request('https://www.zhihu.com@evil.test/question/998')).status, 400);
+    const question = 'https://www.zhihu.com/question/998';
+    const response = await request(`${question}/answer/1?tracking=true`);
+    assert.equal(response.status, 200);
+    const { result } = await response.json();
+    assert.equal(result.answers.length, 2);
+    assert.equal(result.answers[0].excerpt, '这家航司允许吗？登机实测没问题。');
+    await request(question);
+    assert.equal(calls, 1);
+
+    const source = {
+      id: '1', url: `${question}/answer/1`, title: '美国充电宝', marketMatch: 'target',
+      excerpt: '登机实测没问题。', featuredComments: ['双口同时充功率怎么分配？', '这家航司可以带充电宝吗？'],
+    };
+    const onlyComments = getZhihuAngles([source], {}, ['Website', 'TikTok'], true);
+    assert.ok(onlyComments.every(angle => angle.origin.kind === 'comment' && source.featuredComments.includes(angle.origin.excerpt)));
+    const withAnswers = getZhihuAngles([source], { [question]: result.answers }, ['Website', 'TikTok'], true);
+    assert.equal(withAnswers[0].id, 'carry');
+    assert.equal(withAnswers[0].channel, 'TikTok');
+    assert.equal(withAnswers[0].hasDisagreement, true);
+    assert.equal(withAnswers[0].comparison.length, 2);
+    const plan = weeklyZhihuPlan(withAnswers);
+    assert.equal(plan.length, 5);
+    assert.equal(plan.filter(slot => slot.angle).length, 2);
+    assert.ok(weeklyZhihuPlan([]).every(slot => slot.angle === undefined));
+    assert.equal(publicDiscussionUrl('https://reddit.com.evil.test/r/powerbank'), undefined);
+    assert.equal(publicDiscussionUrl('http://reddit.com/r/powerbank'), undefined);
+    assert.ok(publicDiscussionUrl('https://www.reddit.com/r/powerbank/comments/abc'));
+  } finally {
+    delete process.env.ZHIHU_ACCESS_SECRET;
+  }
+});

@@ -5738,5 +5738,215 @@
     "A avaliação do produto é inferida a partir de discussões públicas",
     "製品への反応は公開議論から推定しています",
     "제품에 대한 의견은 공개 토론을 바탕으로 추론했습니다"
+  ],
+  "Local source added by you": [
+    "Manuell hinzugefügte lokale Quelle",
+    "Source locale ajoutée manuellement",
+    "Fuente local añadida manualmente",
+    "Fonte locale aggiunta manualmente",
+    "Lokal kilde tilføjet manuelt",
+    "Fonte local adicionada manualmente",
+    "手動で追加した現地の情報源",
+    "직접 추가한 현지 출처"
+  ],
+  "Check target-market discussion": [
+    "Diskussionen im Zielmarkt prüfen",
+    "Vérifier les discussions du marché cible",
+    "Revisar debates del mercado objetivo",
+    "Verifica le discussioni nel mercato di destinazione",
+    "Tjek diskussioner på målmarkedet",
+    "Verificar discussões no mercado-alvo",
+    "対象市場の投稿を確認",
+    "목표 시장의 토론 확인"
+  ],
+  "Search Reddit discussions": [
+    "Reddit-Diskussionen suchen",
+    "Chercher des discussions sur Reddit",
+    "Buscar debates en Reddit",
+    "Cerca discussioni su Reddit",
+    "Søg efter diskussioner på Reddit",
+    "Pesquisar discussões no Reddit",
+    "Reddit の投稿を検索",
+    "Reddit 토론 검색"
+  ],
+  "Open source": [
+    "Quelle öffnen",
+    "Ouvrir la source",
+    "Abrir fuente",
+    "Apri la fonte",
+    "Åbn kilden",
+    "Abrir fonte",
+    "出典を開く",
+    "원문 열기"
+  ],
+  "Public discussion URL": [
+    "URL einer öffentlichen Diskussion",
+    "URL d’une discussion publique",
+    "URL de un debate público",
+    "URL di una discussione pubblica",
+    "URL til offentlig diskussion",
+    "URL de uma discussão pública",
+    "公開投稿の URL",
+    "공개 토론 URL"
+  ],
+  "Relevant excerpt": [
+    "Relevanter Auszug",
+    "Extrait pertinent",
+    "Extracto pertinente",
+    "Estratto pertinente",
+    "Relevant uddrag",
+    "Trecho relevante",
+    "関連箇所の抜粋",
+    "관련 발췌문"
+  ],
+  "Use a public discussion link and excerpt.": [
+    "Gib einen öffentlichen Diskussionslink und einen Auszug an.",
+    "Ajoutez le lien d’une discussion publique et un extrait.",
+    "Añade el enlace de un debate público y un extracto.",
+    "Aggiungi il link a una discussione pubblica e un estratto.",
+    "Tilføj et offentligt diskussionslink og et uddrag.",
+    "Adicione o link de uma discussão pública e um trecho.",
+    "公開投稿のリンクと抜粋を入力してください。",
+    "공개 토론 링크와 발췌문을 입력하세요."
+  ],
+  "Zhihu content recommendations": [
+    "Zhihu-Empfehlungen für Inhalte",
+    "Recommandations de contenu Zhihu",
+    "Recomendaciones de contenido de Zhihu",
+    "Idee per contenuti da Zhihu",
+    "Anbefalinger til indhold fra Zhihu",
+    "Recomendações de conteúdo do Zhihu",
+    "Zhihu に基づくコンテンツ案",
+    "Zhihu 기반 콘텐츠 추천"
+  ],
+  "Target market mentioned in the source": [
+    "Zielmarkt in der Quelle erwähnt",
+    "Le marché cible est mentionné dans la source",
+    "El mercado objetivo se menciona en la fuente",
+    "Il mercato di destinazione è citato nella fonte",
+    "Målmarkedet er nævnt i kilden",
+    "O mercado-alvo é mencionado na fonte",
+    "出典に対象市場への言及あり",
+    "출처에 목표 시장이 언급됨"
+  ],
+  "Product match · market unconfirmed": [
+    "Produkt passt · Markt unbestätigt",
+    "Produit pertinent · marché non confirmé",
+    "Producto pertinente · mercado sin confirmar",
+    "Prodotto pertinente · mercato non confermato",
+    "Produktmatch · marked ubekræftet",
+    "Produto correspondente · mercado não confirmado",
+    "商品は一致 · 市場は未確認",
+    "상품 일치 · 시장 미확인"
+  ],
+  "Compare answers": [
+    "Antworten vergleichen",
+    "Comparer les réponses",
+    "Comparar respuestas",
+    "Confronta le risposte",
+    "Sammenlign svar",
+    "Comparar respostas",
+    "回答を比較",
+    "답변 비교"
+  ],
+  "Loading": [
+    "Wird geladen",
+    "Chargement",
+    "Cargando",
+    "Caricamento",
+    "Indlæser",
+    "Carregando",
+    "読み込み中",
+    "불러오는 중"
+  ],
+  "Answer excerpts": [
+    "Antwortauszüge",
+    "Extraits de réponses",
+    "Extractos de respuestas",
+    "Estratti delle risposte",
+    "Svaruddrag",
+    "Trechos de respostas",
+    "件の回答抜粋",
+    "건의 답변 발췌"
+  ],
+  "No answer excerpts available": [
+    "Keine Antwortauszüge verfügbar",
+    "Aucun extrait de réponse disponible",
+    "No hay extractos de respuestas",
+    "Nessun estratto delle risposte disponibile",
+    "Ingen svaruddrag tilgængelige",
+    "Nenhum trecho de resposta disponível",
+    "利用できる回答の抜粋がありません",
+    "사용 가능한 답변 발췌문이 없습니다"
+  ],
+  "Five-post weekly plan": [
+    "Wochenplan mit fünf Beiträgen",
+    "Planning de cinq publications par semaine",
+    "Plan semanal de cinco publicaciones",
+    "Piano settimanale di cinque post",
+    "Ugeplan med fem opslag",
+    "Plano semanal de cinco publicações",
+    "週5本の投稿プラン",
+    "주간 게시물 5개 계획"
+  ],
+  "Featured comment": [
+    "Hervorgehobener Kommentar",
+    "Commentaire mis en avant",
+    "Comentario destacado",
+    "Commento in evidenza",
+    "Fremhævet kommentar",
+    "Comentário em destaque",
+    "注目コメント",
+    "추천 댓글"
+  ],
+  "Different reported experiences": [
+    "Unterschiedliche Erfahrungen",
+    "Expériences divergentes",
+    "Experiencias distintas",
+    "Esperienze diverse",
+    "Forskellige erfaringer",
+    "Experiências diferentes",
+    "異なる体験談",
+    "서로 다른 사용 경험"
+  ],
+  "Repeated topic in answers": [
+    "Thema in mehreren Antworten",
+    "Sujet récurrent dans les réponses",
+    "Tema recurrente en las respuestas",
+    "Tema ricorrente nelle risposte",
+    "Emne nævnt i flere svar",
+    "Tema recorrente nas respostas",
+    "複数の回答で言及された話題",
+    "여러 답변에 등장한 주제"
+  ],
+  "Verify before publishing": [
+    "Vor der Veröffentlichung prüfen",
+    "À vérifier avant publication",
+    "Verificar antes de publicar",
+    "Verifica prima di pubblicare",
+    "Tjek før udgivelse",
+    "Verificar antes de publicar",
+    "公開前に確認",
+    "게시 전 확인"
+  ],
+  "Use in copy assistant": [
+    "Im Textassistenten verwenden",
+    "Utiliser dans l’assistant de rédaction",
+    "Usar en el asistente de redacción",
+    "Usa nell’assistente di scrittura",
+    "Brug i skriveassistenten",
+    "Usar no assistente de texto",
+    "文章アシスタントで使う",
+    "문구 작성 도우미에서 사용"
+  ],
+  "Research needed": [
+    "Weitere Recherche nötig",
+    "Recherche à compléter",
+    "Falta investigar",
+    "Ricerca necessaria",
+    "Kræver mere research",
+    "Pesquisa necessária",
+    "追加調査が必要",
+    "추가 조사 필요"
   ]
 }

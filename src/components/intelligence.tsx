@@ -467,6 +467,10 @@ export function Intelligence({
                 ))}
               </div>
 
+              {zhihuInsights.matchScope === 'target'
+                && <p>{t('Target market mentioned in the source', '来源提及目标市场')} · {marketLabel}</p>}
+              {zhihuInsights.matchScope === 'product-only'
+                && <p>{t('Product match · market unconfirmed', '商品匹配 · 市场未确认')}</p>}
               <div className="zhihu-list">
                 {zhihuInsights.items.map(item => {
                   const isFallback = zhihuInsights.source === 'fallback';

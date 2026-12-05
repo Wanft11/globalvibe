@@ -18,7 +18,7 @@ import type {
   Channel,
   CopilotEdit,
   CopilotMessage,
-  CopilotTargetCritique,
+  CopilotTargetCritique, ZhihuSourceRef,
   Locale,
   PlatformAsset,
   VisualTheme,
@@ -76,6 +76,7 @@ export function CopyCopilot({
     instruction: string,
     requestId?: string,
     targetCritique?: CopilotTargetCritique,
+    evidenceSource?: ZhihuSourceRef,
   ) => void;
   onApply: (messageId: string, edits: CopilotEdit[]) => void;
   onUndo: () => void;
@@ -270,6 +271,7 @@ export function CopyCopilot({
                                     msg.retryInstruction!,
                                     msg.retryRequestId,
                                     msg.retryTargetCritique,
+                                    msg.retryEvidenceSource,
                                   )
                                 }
                               >

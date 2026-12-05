@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { buildDimensionQueries, extractProductNoun } from '@/lib/zhihu-query-matrix';
 import { languageCodes, languages } from '@/lib/languages';
 import { z } from 'zod';
+import { productSearchScope, relevantZhihuItems } from '@/lib/zhihu-relevance';
+import { zhihuQuestionUrl } from '@/lib/zhihu-question-url';
 import { signZhihuSource } from '@/domain/zhihu-source-token';
 import type {
   Channel,
@@ -10,11 +12,13 @@ import type {
   ZhihuInsightPack,
   ZhihuLivedContext,
   ZhihuReference,
+  ZhihuQuestionAnswers,
 } from '@/domain/types';
 
 export const maxDuration = 30;
 
 const ZHIHU_SEARCH_URL = 'https://developer.zhihu.com/api/v1/content/zhihu_search';
+const ZHIHU_ANSWERS_URL = 'https://developer.zhihu.com/api/v1/content/question_answers';
 const ZHIHU_ZHIDA_URL = 'https://developer.zhihu.com/v1/chat/completions';
 
 const channelEnum = z.enum(['TikTok', 'Instagram', 'Reddit', 'Website', 'B2B Email']);
@@ -51,10 +55,16 @@ const zhidaInputSchema = z.object({
   risksSummary: z.string().trim().min(1).max(1200),
 });
 
-const requestSchema = z.discriminatedUnion('stage', [searchInputSchema, zhidaInputSchema]);
+const answersInputSchema = z.object({
+  stage: z.literal('answers'),
+  url: z.string().trim().max(400),
+});
+
+const requestSchema = z.discriminatedUnion('stage', [searchInputSchema, zhidaInputSchema, answersInputSchema]);
 
 const cacheTtlMs = 15 * 60 * 1000;
 const searchCache = new Map<string, { expiresAt: number; items: ZhihuReference[] }>();
+const answersCache = new Map<string, { expiresAt: number; result: ZhihuQuestionAnswers }>();
 const zhidaCache = new Map<string, { expiresAt: number; summary: string }>();
 
 const ipWindowMs = 60 * 60 * 1000;
@@ -213,7 +223,8 @@ function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
   // Slot #1: Target Market + Product + Lived Usage Scene.
   if (/充电宝|移动电源|毫安时|毫安|power\s*bank|\d\s*(?:mAh|Wh)\b/i.test(corpus)) {
     const scene = audId === 'outdoor' ? '露营' : audId === 'student' ? '留学' : '通勤';
-    candidates.push(`${livedMarket}${scene} 充电宝 使用体验`);
+    const travel = /登机|上飞机|坐飞机|航班|航司|机场|安检|carry.on|flight|airline/i.test(input.description ?? '');
+    candidates.push(travel ? `${livedMarket} 充电宝 登机 安检` : `${livedMarket}${scene} 充电宝 使用体验`);
   } else if (/氮化镓|充电器|快充站|桌面充|拓展坞|耳机|音箱|键盘|鼠标|GaN|charger/i.test(corpus)) {
     const scene = audId === 'student' ? '留学' : '办公差旅';
     candidates.push(`${livedMarket}${scene} ${noun || '充电器'} 使用体验`);
@@ -540,6 +551,7 @@ function normalizeItems(rawItems: RawZhihuItem[], query: string): ZhihuReference
       id,
       title,
       excerpt,
+      relevanceText: fullText.slice(0, 1600),
       url,
       author,
       authorBadge,
@@ -559,7 +571,7 @@ function normalizeItems(rawItems: RawZhihuItem[], query: string): ZhihuReference
 
   return cleaned.sort((a, b) => b.priority - a.priority
     || (timeSensitive ? (b.reference.editedAt ?? b.reference.createdAt ?? '').localeCompare(a.reference.editedAt ?? a.reference.createdAt ?? '') : 0)
-    || a.index - b.index).slice(0, 3).map(item => item.reference);
+    || a.index - b.index).map(item => item.reference);
 }
 
 async function queryZhihuSearch(
@@ -585,7 +597,7 @@ async function queryZhihuSearch(
   try {
     const url = new URL(ZHIHU_SEARCH_URL);
     url.searchParams.set('Query', query);
-    url.searchParams.set('Count', '8');
+    url.searchParams.set('Count', '10');
 
     const res = await fetch(url, {
       method: 'GET',
@@ -628,6 +640,58 @@ async function queryZhihuSearch(
   }
 }
 
+async function queryQuestionAnswers(secret: string | undefined, questionUrl: string, signal: AbortSignal): Promise<ZhihuQuestionAnswers> {
+  const unavailable = (degradedReason: ZhihuDegradedReason): ZhihuQuestionAnswers => ({
+    source: 'fallback', answers: [], degradedReason,
+  });
+  if (!secret) return unavailable('unconfigured');
+  const cached = answersCache.get(questionUrl);
+  if (cached && cached.expiresAt > Date.now()) return cached.result;
+  if (!consumeUpstreamBudget()) return unavailable('quota');
+
+  const endpoint = new URL(ZHIHU_ANSWERS_URL);
+  endpoint.searchParams.set('QuestionUrl', questionUrl);
+  endpoint.searchParams.set('Limit', '8');
+  try {
+    const response = await fetch(endpoint, {
+      headers: {
+        Authorization: `Bearer ${secret}`,
+        'X-Request-Timestamp': String(Math.floor(Date.now() / 1000)),
+      },
+      signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
+    });
+    const body = await response.json().catch(() => null) as {
+      Code?: number;
+      Data?: { Items?: Array<{ Url?: unknown; Summary?: unknown }> };
+    } | null;
+    if (response.status === 429 || body?.Code === 30001 || body?.Code === 30002) return unavailable('quota');
+    if ([401, 403].includes(response.status) || body?.Code === 20001) return unavailable('credentials');
+    if (!response.ok || body?.Code !== 0) return unavailable('upstream');
+
+    const answers = new Map<string, { url: string; excerpt: string }>();
+    const prefix = `${questionUrl}/answer/`;
+    for (const item of Array.isArray(body.Data?.Items) ? body.Data.Items : []) {
+      if (typeof item?.Url !== 'string' || typeof item.Summary !== 'string') continue;
+      const url = item.Url.split(/[?#]/)[0].replace(/\/$/, '');
+      const excerpt = stripHtml(item.Summary).slice(0, 450);
+      if (url.startsWith(prefix) && /^\d+$/.test(url.slice(prefix.length)) && excerpt) {
+        answers.set(url, { url, excerpt });
+        if (answers.size === 8) break;
+      }
+    }
+    if (!answers.size) return unavailable('empty');
+    const result: ZhihuQuestionAnswers = { source: 'live', answers: [...answers.values()] };
+    if (answersCache.size >= 120) {
+      const first = answersCache.keys().next().value;
+      if (first) answersCache.delete(first);
+    }
+    answersCache.set(questionUrl, { expiresAt: Date.now() + cacheTtlMs, result });
+    return result;
+  } catch {
+    return unavailable('upstream');
+  }
+}
+
 export async function GET(request: Request) {
   if (!checkSameOrigin(request, 'GET')) {
     return Response.json({ error: 'origin' }, { status: 403 });
@@ -660,12 +724,26 @@ export async function POST(request: Request) {
   const secret = process.env.ZHIHU_ACCESS_SECRET?.trim();
   const payload = parsed.data;
 
+  if (payload.stage === 'answers') {
+    const questionUrl = zhihuQuestionUrl(payload.url);
+    if (!questionUrl) return Response.json({ error: 'input' }, { status: 400 });
+    return Response.json({ result: await queryQuestionAnswers(secret, questionUrl, request.signal) });
+  }
+
   if (payload.stage === 'search') {
     const suggestedQueries = buildZhihuQueries(payload);
-    const activeQuery = payload.query?.trim() || suggestedQueries[0];
-    if (!suggestedQueries.includes(activeQuery)) {
-      suggestedQueries.unshift(activeQuery);
-      suggestedQueries.splice(3);
+    const scope = productSearchScope(payload.productNameZh, payload.description);
+    const market = payload.marketId ?? 'us';
+    const requested = payload.query?.trim() || suggestedQueries[0];
+    const activeQuery = scope && !scope.pattern.test(requested)
+      ? `${scope.term} ${requested}`.slice(0, 120) : requested;
+    if (secret && !suggestedQueries.includes(activeQuery)) {
+      const index = suggestedQueries.indexOf(requested);
+      if (index >= 0) suggestedQueries[index] = activeQuery;
+      else {
+        suggestedQueries.unshift(activeQuery);
+        suggestedQueries.splice(3);
+      }
     }
 
     if (!secret) {
@@ -674,48 +752,41 @@ export async function POST(request: Request) {
         degradedReason: 'unconfigured',
         activeQuery,
         suggestedQueries,
-        items: buildFallbackReferences(activeQuery, payload.marketId),
+        items: scope ? [] : buildFallbackReferences(activeQuery, payload.marketId),
+        ...(scope ? { matchScope: 'none' as const } : {}),
       };
       return Response.json({ result: fallbackPack });
     }
 
     let searchRes = await queryZhihuSearch(secret, activeQuery, request.signal);
     let resolvedQuery = activeQuery;
-
-    // Per Zhihu Skill spec: if empty result (not auth/quota failure), shorten/rewrite once
-    if (searchRes.ok && searchRes.items.length === 0) {
-      const shortenedLived = activeQuery
-        .replace(/使用体验$/, '体验')
-        .replace(/(通勤|露营|留学|日常|办公差旅)\s*/g, '')
-        .trim();
-      const backupQuery =
-        shortenedLived && shortenedLived !== activeQuery
-          ? shortenedLived
-          : suggestedQueries[1] && suggestedQueries[1] !== activeQuery
-            ? suggestedQueries[1]
-            : '跨境电商 品牌出海 本土化 避坑';
-      if (backupQuery !== activeQuery) {
-        const retry = await queryZhihuSearch(secret, backupQuery, request.signal);
-        if (!retry.ok) {
-          searchRes = retry;
-        } else if (retry.items.length > 0) {
-          searchRes = retry;
-          resolvedQuery = backupQuery;
-          if (!suggestedQueries.includes(backupQuery)) {
-            suggestedQueries.splice(0, suggestedQueries.length, backupQuery, ...suggestedQueries.slice(0, 2));
-          }
-        }
+    let items = searchRes.ok ? relevantZhihuItems(searchRes.items, scope, market) : [];
+    if (searchRes.ok && scope && !items.some(item => item.marketMatch === 'target') && activeQuery !== scope.term) {
+      const originalItems = searchRes.items;
+      const backup = await queryZhihuSearch(secret, scope.term, request.signal);
+      if (backup.ok) {
+        const candidates = [...originalItems, ...backup.items.filter(item => !originalItems.some(first => first.id === item.id))];
+        items = relevantZhihuItems(candidates, scope, market);
+        if (items.some(item => !originalItems.some(first => first.id === item.id))) resolvedQuery = scope.term;
+      } else if (!items.length) {
+        searchRes = backup;
       }
     }
+    items = items.map(item => {
+      const { relevanceText, ...reference } = item;
+      void relevanceText;
+      return reference;
+    });
 
-    if (!searchRes.ok || searchRes.items.length === 0) {
+    if (!searchRes.ok || items.length === 0) {
       const degradedReason: ZhihuDegradedReason = !searchRes.ok ? searchRes.reason : 'empty';
       const fallbackPack: ZhihuInsightPack = {
         source: 'fallback',
         degradedReason,
         activeQuery: resolvedQuery,
         suggestedQueries,
-        items: buildFallbackReferences(activeQuery, payload.marketId),
+        items: scope ? [] : buildFallbackReferences(activeQuery, payload.marketId),
+        ...(scope ? { matchScope: 'none' as const } : {}),
       };
       return Response.json({ result: fallbackPack });
     }
@@ -724,7 +795,8 @@ export async function POST(request: Request) {
       source: 'live',
       activeQuery: resolvedQuery,
       suggestedQueries,
-      items: searchRes.items,
+      items,
+      ...(scope ? { matchScope: items[0].marketMatch ?? 'none' } : {}),
     };
     return Response.json({ result: livePack });
   }

@@ -116,3 +116,18 @@ export async function fetchZhidaSummary(
   }
   return data.result;
 }
+
+export async function fetchZhihuQuestionAnswers(
+  url: string,
+  signal: AbortSignal,
+): Promise<import('./types').ZhihuQuestionAnswers> {
+  const response = await fetch('/api/zhihu', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ stage: 'answers', url }),
+    signal,
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data?.result) throw new ZhihuClientError(mapHttpError(response.status, data?.error));
+  return data.result;
+}

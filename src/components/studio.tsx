@@ -76,6 +76,8 @@ import { CopyCopilot } from './copy-copilot';
 import { CreatorWorkspace } from './creator-workspace';
 import { CreativeWorkspace } from './creative-workspace';
 import { Intelligence } from './intelligence';
+import { ZhihuRecommendations } from './zhihu-recommendations';
+import type { ZhihuAngle } from '@/domain/zhihu-recommendations';
 import { ProductBrief } from './product-brief';
 import { productPreviewSource } from '@/lib/product-image';
 import { languages } from '@/lib/languages';
@@ -686,6 +688,8 @@ export function Studio() {
       overrideAsset?: PlatformAsset;
       overrideSnapshotKey?: string;
       forceReplace?: boolean;
+      evidenceSource?: ZhihuSourceRef;
+      evidenceEdit?: CopilotEdit;
     },
   ) {
     const trimmed = instruction.trim();
@@ -726,7 +730,11 @@ export function Studio() {
 
     const useLive = aiMode === 'live' && getrun.configured;
     if (!useLive) {
-      const sim = buildSimulatedCopilotReply(trimmed, targetAsset, locale);
+      const sim = options?.evidenceEdit
+        ? { reply: locale === 'zh' ? '已按知乎讨论提出一个开场问题。请核对差异后应用。'
+          : 'Suggested an opening question based on the Zhihu discussion. Review the diff before applying.',
+          edits: [options.evidenceEdit], blockedReason: undefined }
+        : buildSimulatedCopilotReply(trimmed, targetAsset, locale);
       setCopilotMessages(prev =>
         appendBounded(prev, {
           id: `a-${Date.now()}-${op}`,
@@ -760,7 +768,9 @@ export function Studio() {
           asset: targetAsset,
           risks: result.risks,
           zhihuInsights,
-          zhihuSources: selectedZhihuIds.map(id => knownZhihuSources[id]).filter(source => source?.proofToken),
+          zhihuSources: options?.evidenceSource
+            ? [options.evidenceSource].filter(source => source.proofToken)
+            : selectedZhihuIds.map(id => knownZhihuSources[id]).filter(source => source?.proofToken),
           feedback,
           targetCritique: options?.targetCritique,
           history: historyForModel,
@@ -781,6 +791,7 @@ export function Studio() {
             retryInstruction: trimmed,
             retryRequestId: requestId,
             retryTargetCritique: options?.targetCritique,
+            retryEvidenceSource: options?.evidenceSource,
           }),
         );
         return;
@@ -817,12 +828,44 @@ export function Studio() {
             retryInstruction: trimmed,
             retryRequestId: requestId,
             retryTargetCritique: options?.targetCritique,
+            retryEvidenceSource: options?.evidenceSource,
           }),
         );
       }
     } finally {
       if (op === copilotOp.current) setCopilotLoading(false);
     }
+  }
+
+  function useZhihuAngle(angle: ZhihuAngle) {
+    if (!result || !activeVersion) return;
+    const targetAsset = activeVersion.assets.find(asset => asset.channel === angle.channel);
+    const section = targetAsset?.sections.find(item => /hook|headline|post title|subject line/i.test(item.label))
+      ?? targetAsset?.sections[0];
+    if (!targetAsset || !section) return;
+    const copyLanguage = result.config.copyLanguage ?? 'en';
+    const hook = angle.hooks[copyLanguage === 'zh' ? 0 : 1];
+    const openingField = /hook|headline|post title|subject line/i.test(section.label);
+    const useLive = aiMode === 'live' && getrun.configured;
+    const snapshotKey = `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${angle.channel}|${assetFingerprint(targetAsset)}`;
+    handleSelectChannel(angle.channel);
+    setCopilotOpen(true);
+    const prompt = `Edit only the section "${section.label}". Address this buyer question: "${angle.hooks[1]}" Use the linked discussion only to choose the question. Preserve verified brief facts and leave any unsupported claim for checking.`;
+    void sendCopilotInstruction(prompt, undefined, {
+      overrideChannel: angle.channel,
+      overrideAsset: targetAsset,
+      overrideSnapshotKey: snapshotKey,
+      forceReplace: true,
+      evidenceSource: knownZhihuSources[angle.origin.sourceId],
+      ...(!useLive && (copyLanguage === 'en' || copyLanguage === 'zh') ? {
+        evidenceEdit: {
+          label: section.label,
+          oldText: section.text,
+          newText: openingField ? hook : `${hook} ${section.text}`,
+          reason: angle.verify,
+        },
+      } : {}),
+    });
   }
 
   function fixFeedbackWithCopilot(item: ConsumerFeedback) {
@@ -1810,6 +1853,23 @@ export function Studio() {
           onChannel={handleSelectChannel}
           onDemo={loadDemo}
         />
+        {result && activeVersion && zhihuInsights && (() => {
+          const scope = JSON.stringify([result.profile.name, result.sourceDescription ?? input.description, result.config.market.id]);
+          const code = result.config.copyLanguage ?? 'en';
+          return <ZhihuRecommendations
+            key={scope}
+            scope={scope}
+            locale={locale}
+            pack={zhihuInsights}
+            channels={activeVersion.assets.map(asset => asset.channel)}
+            product={result.profile.name}
+            market={result.config.market.name}
+            loading={zhihuLoading}
+            disabled={dirty || refining || copilotLoading || flow.status === 'testing'
+              || (code !== 'en' && code !== 'zh' && !(aiMode === 'live' && getrun.configured))}
+            onUse={useZhihuAngle}
+          />;
+        })()}
         <Intelligence
           locale={locale}
           flow={flow}
@@ -1893,11 +1953,11 @@ export function Studio() {
         visualTheme={visualTheme}
         image={productPreviewSource(result?.image)}
         onSend={instruction => void sendCopilotInstruction(copilotScope ? `Edit only the section "${copilotScope.label}"${copilotScope.text ? `, focusing on "${copilotScope.text.slice(0, 90)}"` : ''}. ${instruction}`.slice(0, 500) : instruction)}
-        onRetry={(errorMessageId, instruction, requestId, targetCritique) =>
+        onRetry={(errorMessageId, instruction, requestId, targetCritique, evidenceSource) =>
           void sendCopilotInstruction(
             instruction,
             { errorMessageId, requestId },
-            targetCritique ? { targetCritique } : undefined,
+            targetCritique || evidenceSource ? { targetCritique, evidenceSource } : undefined,
           )
         }
         onApply={applyCopilotEdits}
