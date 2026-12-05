@@ -5948,5 +5948,275 @@
     "Pesquisa necessária",
     "追加調査が必要",
     "추가 조사 필요"
+  ],
+  "Rate limited · Direct search links": [
+    "Ratenlimit erreicht · Direkte Suchlinks",
+    "Limite atteinte · Liens de recherche directe",
+    "Límite alcanzado · Enlaces de búsqueda directa",
+    "Limite raggiunto · Link di ricerca diretta",
+    "Grænse nået · Direkte søgelinks",
+    "Limite atingido · Links de busca direta",
+    "レート制限中・直接検索リンク",
+    "요청 한도 초과 · 직접 검색 링크"
+  ],
+  "No recent match · Direct search links": [
+    "Kein aktueller Treffer · Direkte Suchlinks",
+    "Aucun résultat récent · Liens de recherche directe",
+    "Sin coincidencias recientes · Enlaces directos",
+    "Nessun risultato recente · Link di ricerca diretta",
+    "Ingen nyere match · Direkte søgelinks",
+    "Sem resultados recentes · Links de busca direta",
+    "直近の一致なし・直接検索リンク",
+    "최근 일치 없음 · 직접 검색 링크"
+  ],
+  "Mirror offline · Direct search links": [
+    "Mirror offline · Direkte Suchlinks",
+    "Miroir hors ligne · Liens de recherche directe",
+    "Espejo sin conexión · Enlaces de búsqueda directa",
+    "Mirror offline · Link di ricerca diretta",
+    "Spejl offline · Direkte søgelinks",
+    "Espelho offline · Links de busca direta",
+    "ミラー一時停止・直接検索リンク",
+    "미러 오프라인 · 직접 검색 링크"
+  ],
+  "Idea Hub · Reddit + Zhihu": [
+    "Ideen-Hub · Reddit + Zhihu",
+    "Idea Hub · Reddit + Zhihu",
+    "Idea Hub · Reddit + Zhihu",
+    "Idea Hub · Reddit + Zhihu",
+    "Idé-hub · Reddit + Zhihu",
+    "Idea Hub · Reddit + Zhihu",
+    "Idea Hub · Reddit + 知乎",
+    "Idea Hub · Reddit + 즈후"
+  ],
+  "{0} live sources": [
+    "{0} Live-Quellen",
+    "{0} sources en direct",
+    "{0} fuentes en vivo",
+    "{0} fonti dal vivo",
+    "{0} livekilder",
+    "{0} fontes ao vivo",
+    "{0} 件のリアルタイム出典",
+    "실시간 출처 {0}건"
+  ],
+  "Live": [
+    "Live",
+    "En direct",
+    "En vivo",
+    "Dal vivo",
+    "Live",
+    "Ao vivo",
+    "リアルタイム",
+    "실시간"
+  ],
+  "Reddit search request did not complete.": [
+    "Die Reddit-Suchanfrage konnte nicht abgeschlossen werden.",
+    "La recherche Reddit n'a pas abouti.",
+    "La búsqueda en Reddit no se completó.",
+    "La ricerca su Reddit non è stata completata.",
+    "Reddit-søgningen blev ikke fuldført.",
+    "A busca no Reddit não foi concluída.",
+    "Reddit の検索リクエストが完了しませんでした。",
+    "Reddit 검색 요청이 완료되지 않았습니다."
+  ],
+  "Reddit topic filters": [
+    "Reddit-Themenfilter",
+    "Filtres thématiques Reddit",
+    "Filtros de temas Reddit",
+    "Filtri argomenti Reddit",
+    "Reddit-emnefiltre",
+    "Filtros de tópicos do Reddit",
+    "Reddit トピック絞り込み",
+    "Reddit 주제 필터"
+  ],
+  "Auto-retried with buyer pain/review keywords": [
+    "Automatisch mit Käuferkritik-/Test-Keywords erneut gesucht",
+    "Nouvelle recherche automatique avec des mots-clés de test/critiques",
+    "Rebúsqueda automática con palabras clave de quejas y reseñas",
+    "Nuova ricerca automatica con parole chiave di recensioni e criticità",
+    "Automatisk genindhentning med søgeord for køberkritik og tests",
+    "Nova busca automática com palavras-chave de críticas e testes",
+    "購入者の不満・実測レビュー語で自動再検索済み",
+    "구매자 불만·실사용 리뷰 키워드로 자동 재검색함"
+  ],
+  "Only shipping/general chatter matched—excluded from copy.": [
+    "Nur Versand-/Alltagsdiskussionen gefunden – von Copy ausgeschlossen.",
+    "Seules des discussions générales/livraison trouvées — exclues du texte.",
+    "Solo se encontraron temas de envío o charla general: excluidos del copy.",
+    "Trovate solo discussioni su spedizione o temi generali: escluse dal copy.",
+    "Kun fragt- eller generel snak fundet – udeladt fra teksten.",
+    "Apenas comentários gerais/envio encontrados — excluídos do texto.",
+    "配送や雑談のみがヒットしたため、コピー生成からは除外しました。",
+    "배송/일반 잡담만 검색되어 카피 반영에서 제외되었습니다."
+  ],
+  "Re-search with complaint keywords": [
+    "Mit Problem-Keywords neu suchen",
+    "Relancer avec des mots-clés d'avis critiques",
+    "Buscar de nuevo con palabras de quejas",
+    "Cerca di nuovo con parole di criticità",
+    "Søg igen med problem-søgeord",
+    "Buscar novamente com palavras de reclamação",
+    "不満・課題キーワードで再検索",
+    "불만 키워드로 다시 검색"
+  ],
+  "Background only · excluded from copy": [
+    "Nur Hintergrund · aus Copy ausgeschlossen",
+    "Contexte uniquement · exclu du texte",
+    "Solo contexto · excluido del copy",
+    "Solo contesto · escluso dal copy",
+    "Kun baggrund · udeladt fra tekst",
+    "Apenas contexto · excluído do texto",
+    "業界背景のみ・コピー除外",
+    "배경 정보 전용 · 카피 제외"
+  ],
+  "Actionable for copy": [
+    "Copy-relevant",
+    "Exploitable pour le copy",
+    "Útil para el copy",
+    "Utile per il copy",
+    "Anvendelig til tekst",
+    "Acionável para o texto",
+    "コピー反映対象",
+    "카피 반영 가능"
+  ],
+  "Top buyer comments": [
+    "Top-Käuferkommentare",
+    "Meilleurs commentaires acheteurs",
+    "Comentarios destacados de compradores",
+    "Migliori commenti degli acquirenti",
+    "Topkommentarer fra købere",
+    "Principais comentários de compradores",
+    "注目コメント",
+    "주요 구매자 댓글"
+  ],
+  "comments": [
+    "Kommentare",
+    "commentaires",
+    "comentarios",
+    "commenti",
+    "kommentarer",
+    "comentários",
+    "件のコメント",
+    "댓글"
+  ],
+  "Search on Reddit ↗": [
+    "Auf Reddit suchen ↗",
+    "Rechercher sur Reddit ↗",
+    "Buscar en Reddit ↗",
+    "Cerca su Reddit ↗",
+    "Søg på Reddit ↗",
+    "Buscar no Reddit ↗",
+    "Reddit で検索 ↗",
+    "Reddit에서 검색 ↗"
+  ],
+  "Thread ↗": [
+    "Thread ↗",
+    "Fil ↗",
+    "Hilo ↗",
+    "Discussione ↗",
+    "Tråd ↗",
+    "Tópico ↗",
+    "スレッド ↗",
+    "스레드 ↗"
+  ],
+  "Reddit buyer radar standby": [
+    "Reddit-Käuferradar bereit",
+    "Radar acheteurs Reddit en attente",
+    "Radar de compradores Reddit en espera",
+    "Radar acquirenti Reddit in attesa",
+    "Reddit-køberradar klar",
+    "Radar de compradores Reddit em espera",
+    "Reddit バイヤーレーダー待機中",
+    "Reddit 구매자 레이더 대기 중"
+  ],
+  "PM Brief exported": [
+    "PM-Briefing exportiert",
+    "Brief PM exporté",
+    "Informe para PM exportado",
+    "Brief PM esportato",
+    "PM-brief eksporteret",
+    "Brief de PM exportado",
+    "PM 向けブリーフをエクスポートしました",
+    "PM 인사이트 브리프를 내보냈습니다"
+  ],
+  "Export PM Brief (.md)": [
+    "PM-Briefing exportieren (.md)",
+    "Exporter le brief PM (.md)",
+    "Exportar informe PM (.md)",
+    "Esporta brief PM (.md)",
+    "Eksportér PM-brief (.md)",
+    "Exportar brief PM (.md)",
+    "PM 向けブリーフ出力 (.md)",
+    "PM 브리프 내보내기 (.md)"
+  ],
+  "PM / R&D action:": [
+    "PM-/F&E-Maßnahme:",
+    "Action PM / R&D :",
+    "Acción PM / I+D:",
+    "Azione PM / R&S:",
+    "PM- / R&D-tiltag:",
+    "Ação PM / P&D:",
+    "PM・開発アクション：",
+    "PM / R&D 개선 제안:"
+  ],
+  "Search link": [
+    "Suchlink",
+    "Lien de recherche",
+    "Enlace de búsqueda",
+    "Link di ricerca",
+    "Søgelink",
+    "Link de busca",
+    "検索リンク",
+    "검색 링크"
+  ],
+  "Reddit buyer discussions": [
+    "Reddit-Kaufdiskussionen",
+    "Discussions d’acheteurs sur Reddit",
+    "Debates de compradores en Reddit",
+    "Discussioni degli acquirenti su Reddit",
+    "Køberdiskussioner på Reddit",
+    "Discussões de compradores no Reddit",
+    "Reddit の購入者の投稿",
+    "Reddit 구매자 토론"
+  ],
+  "Scanning Reddit discussions…": [
+    "Reddit-Diskussionen werden gesucht…",
+    "Recherche de discussions sur Reddit…",
+    "Buscando debates en Reddit…",
+    "Ricerca di discussioni su Reddit…",
+    "Søger efter diskussioner på Reddit…",
+    "Pesquisando discussões no Reddit…",
+    "Reddit の投稿を検索中…",
+    "Reddit 토론 검색 중…"
+  ],
+  "Search Reddit for recent discussions about this product.": [
+    "Suche auf Reddit nach aktuellen Diskussionen zu diesem Produkt.",
+    "Cherchez des discussions récentes sur ce produit sur Reddit.",
+    "Busca debates recientes sobre este producto en Reddit.",
+    "Cerca discussioni recenti su questo prodotto su Reddit.",
+    "Søg efter nyere diskussioner om produktet på Reddit.",
+    "Pesquise discussões recentes sobre este produto no Reddit.",
+    "Reddit でこの商品の最近の投稿を検索します。",
+    "Reddit에서 이 상품에 관한 최근 토론을 검색하세요."
+  ],
+  "Creative angles": [
+    "Kreative Ansätze",
+    "Angles créatifs",
+    "Enfoques creativos",
+    "Spunti creativi",
+    "Kreative vinkler",
+    "Abordagens criativas",
+    "クリエイティブの切り口",
+    "콘텐츠 아이디어"
+  ],
+  "Product insights": [
+    "Produkterkenntnisse",
+    "Enseignements produit",
+    "Hallazgos de producto",
+    "Spunti sul prodotto",
+    "Produktindsigt",
+    "Insights sobre o produto",
+    "製品に関する洞察",
+    "제품 인사이트"
   ]
 }

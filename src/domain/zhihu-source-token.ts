@@ -24,6 +24,9 @@ function isRealPostUrl(rawUrl: string): boolean {
   try {
     const parsed = new URL(rawUrl.trim());
     if (parsed.protocol !== 'https:') return false;
+    if (parsed.origin === 'https://www.reddit.com' && !parsed.username && !parsed.password) {
+      return /^\/r\/[A-Za-z0-9_]{2,40}\/comments\/[a-z0-9]+(?:\/[^/]+)?\/?$/i.test(parsed.pathname);
+    }
     const validHost =
       parsed.hostname === 'www.zhihu.com' ||
       parsed.hostname === 'zhuanlan.zhihu.com' ||

@@ -5,6 +5,7 @@ import { languageCodes, languages } from '@/lib/languages';
 import { z } from 'zod';
 import { productSearchScope, relevantZhihuItems } from '@/lib/zhihu-relevance';
 import { zhihuQuestionUrl } from '@/lib/zhihu-question-url';
+import { classifyZhihuSignal } from '@/domain/community-signal';
 import { signZhihuSource } from '@/domain/zhihu-source-token';
 import type {
   Channel,
@@ -545,12 +546,15 @@ function normalizeItems(rawItems: RawZhihuItem[], query: string): ZhihuReference
         /欧洲|欧盟/.test(query) ? /欧洲|欧盟|德国|柏林|法国|巴黎|荷兰/ :
           /中东|迪拜/.test(query) ? /中东|迪拜|阿联酋|沙特|卡塔尔/ : undefined;
     const livedMatch = livedContext && (!marketHints || marketHints.test(livedContext.label));
+    const { signalTier, signalCategories } = classifyZhihuSignal({ title, fullText, contentType, livedContext });
     const priority = (livedMatch ? 2 : 0) + (marketHints?.test(`${title} ${excerpt}`) ? 1 : 0)
       + (Number(item.AuthorityLevel) >= 3 ? 0.5 : 0) - promo;
     cleaned.push({ priority, index: cleaned.length, reference: {
       id,
       title,
       excerpt,
+      signalTier,
+      signalCategories,
       relevanceText: fullText.slice(0, 1600),
       url,
       author,

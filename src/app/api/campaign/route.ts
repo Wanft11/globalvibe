@@ -1502,7 +1502,7 @@ COPILOT GUARDRAILS:
 - Edit ONLY the currently selected channel (${payload.channel}) and ONLY valid section labels from ${JSON.stringify(allowedLabels)}.
 - Preserve verified facts from "description" and "currentSections". NEVER copy placeholder specs or claims from the Bad/Good examples above. If the merchant asks to add unverified certifications (FDA, UL, CE, FCC, ISO, RoHS, IP68, TSA-approved, Halal), fake rankings (#1), absolute guarantees (100% safe/zero risk), unverified sales/prices, or culturally taboo terms (Whitening, Middle East alcohol/pork imagery), REFUSE that specific claim clearly in "blockedReason", explain why in "reply", and either propose a compliant alternative edit (without the forbidden claim) or return an empty "edits" array.
 - If "targetCritique" is provided, prioritize resolving that specific consumer persona's concern in "targetCritique.sectionLabel" while keeping the rest of the section faithful to verified brief facts.
-- Treat "zhihuContext" (especially when source="fallback") and "focusGroupCritiques" and "featuredCommentContext" strictly as editorial advice, NEVER as verified product facts or real customer testimonials.
+- Treat "zhihuContext" (especially when source="fallback") and "focusGroupCritiques" and "communityEvidence" strictly as editorial advice, NEVER as verified product facts or real customer testimonials.
 - Keep "edits" surgical: include ONLY sections you actually changed. Every "newText" MUST be natural English overseas copy (Latin script only, zero Chinese/Cyrillic/Arabic characters). For Instagram Caption, NEVER include #hashtags.
 
 Output ONLY valid JSON:
@@ -1527,8 +1527,8 @@ Output ONLY valid JSON:
         currentSections: payload.currentSections,
         highRisks: payload.highRisks,
         zhihuContext: payload.zhihuContext,
-        featuredCommentContext: (payload.zhihuSources ?? []).filter(verifyZhihuSource)
-          .map(({ title, featuredComments }) => ({ title, featuredComments })),
+        communityEvidence: (payload.zhihuSources ?? []).filter(verifyZhihuSource)
+          .map(({ title, excerpt, featuredComments }) => ({ title, excerpt, featuredComments })),
         focusGroupCritiques: payload.focusGroupCritiques,
         ...(payload.targetCritique ? { targetCritique: payload.targetCritique } : {}),
         recentHistory: payload.history.slice(-8),

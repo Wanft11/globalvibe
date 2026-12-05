@@ -46,10 +46,12 @@ import type {
   DemoCaseId,
   Locale,
   LocalizationConfig,
+  MarketingIdeaCard,
   PersonaArchetype,
   PlatformAsset,
   ProductInput,
   ProductProfile,
+  RedditPainPost,
   ColorMode,
   VisualTheme,
   WorkflowState,
@@ -76,6 +78,7 @@ import { CopyCopilot } from './copy-copilot';
 import { CreatorWorkspace } from './creator-workspace';
 import { CreativeWorkspace } from './creative-workspace';
 import { Intelligence } from './intelligence';
+import { IdeaHub } from './idea-hub';
 import { ZhihuRecommendations } from './zhihu-recommendations';
 import type { ZhihuAngle } from '@/domain/zhihu-recommendations';
 import { ProductBrief } from './product-brief';
@@ -731,8 +734,8 @@ export function Studio() {
     const useLive = aiMode === 'live' && getrun.configured;
     if (!useLive) {
       const sim = options?.evidenceEdit
-        ? { reply: locale === 'zh' ? '已按知乎讨论提出一个开场问题。请核对差异后应用。'
-          : 'Suggested an opening question based on the Zhihu discussion. Review the diff before applying.',
+        ? { reply: locale === 'zh' ? '已按社区讨论提出一个开场问题。请核对差异后应用。'
+          : 'Suggested an opening question based on the community discussion. Review the diff before applying.',
           edits: [options.evidenceEdit], blockedReason: undefined }
         : buildSimulatedCopilotReply(trimmed, targetAsset, locale);
       setCopilotMessages(prev =>
@@ -837,7 +840,7 @@ export function Studio() {
     }
   }
 
-  function useZhihuAngle(angle: ZhihuAngle) {
+  function applyCommunityAngle(angle: Pick<ZhihuAngle, 'channel' | 'hooks' | 'verify'>, evidenceSource?: ZhihuSourceRef) {
     if (!result || !activeVersion) return;
     const targetAsset = activeVersion.assets.find(asset => asset.channel === angle.channel);
     const section = targetAsset?.sections.find(item => /hook|headline|post title|subject line/i.test(item.label))
@@ -856,7 +859,7 @@ export function Studio() {
       overrideAsset: targetAsset,
       overrideSnapshotKey: snapshotKey,
       forceReplace: true,
-      evidenceSource: knownZhihuSources[angle.origin.sourceId],
+      evidenceSource,
       ...(!useLive && (copyLanguage === 'en' || copyLanguage === 'zh') ? {
         evidenceEdit: {
           label: section.label,
@@ -866,6 +869,43 @@ export function Studio() {
         },
       } : {}),
     });
+  }
+
+  function useZhihuAngle(angle: ZhihuAngle) {
+    applyCommunityAngle(angle, knownZhihuSources[angle.origin.sourceId]);
+  }
+
+  function toRedditSourceRef(post: RedditPainPost): ZhihuSourceRef {
+    return {
+      id: post.id, title: post.title, url: post.url,
+      author: `u/${post.author} · r/${post.subreddit}`,
+      excerpt: post.excerpt, proofToken: post.proofToken,
+    };
+  }
+
+  function toggleRedditSource(post: RedditPainPost) {
+    if (!post.proofToken || post.signalTier === 'background') return;
+    setKnownZhihuSources(previous => ({ ...previous, [post.id]: toRedditSourceRef(post) }));
+    setSelectedZhihuIds(previous => previous.includes(post.id)
+      ? previous.filter(id => id !== post.id)
+      : [...previous, post.id].slice(-3));
+  }
+
+  function useMarketingIdea(idea: MarketingIdeaCard, redditPost?: RedditPainPost) {
+    if (!activeVersion) return;
+    const targetAsset = activeVersion.assets.find(asset => asset.channel === idea.recommendedChannel) ?? activeAsset;
+    if (!targetAsset) return;
+    const hooks: readonly [string, string] = idea.id === 'idea-pain-flip'
+      ? ['日常使用最容易卡在哪里？看一次实际操作。', 'Where does the everyday setup get tricky? Watch it in use.']
+      : idea.seasonalContext
+        ? ['这个时节用得上吗？先看一个实际场景。', 'How would it fit this season? See one real-use scenario.']
+        : ['它适合什么场景？选购之前，先看使用条件。', 'What is it suited for? Check the conditions before choosing.'];
+    const source = idea.evidenceSources.find(item => item.platform === 'zhihu' && item.isLive && item.proofToken);
+    applyCommunityAngle({
+      channel: targetAsset.channel,
+      hooks,
+      verify: locale === 'zh' ? '核对实际场景、使用条件和产品规格。' : 'Verify the use case, conditions and product specs.',
+    }, redditPost?.proofToken ? toRedditSourceRef(redditPost) : source ? knownZhihuSources[source.id] : undefined);
   }
 
   function fixFeedbackWithCopilot(item: ConsumerFeedback) {
@@ -1870,6 +1910,21 @@ export function Studio() {
             onUse={useZhihuAngle}
           />;
         })()}
+        {result && activeVersion && <IdeaHub
+          key={JSON.stringify([result.profile.name, result.sourceDescription ?? input.description, result.config.market.id])}
+          locale={locale}
+          marketId={result.config.market.id}
+          marketLabel={result.config.market.name}
+          profile={result.profile}
+          description={result.sourceDescription ?? input.description}
+          zhihuInsights={zhihuLoading ? undefined : zhihuInsights}
+          selectedZhihuIds={selectedZhihuIds}
+          copilotLoading={dirty || refining || copilotLoading || flow.status === 'testing'
+            || ((result.config.copyLanguage ?? 'en') !== 'en' && result.config.copyLanguage !== 'zh'
+              && !(aiMode === 'live' && getrun.configured))}
+          onToggleRedditSource={toggleRedditSource}
+          onApplyMarketingIdea={useMarketingIdea}
+        />}
         <Intelligence
           locale={locale}
           flow={flow}

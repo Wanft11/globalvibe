@@ -194,6 +194,15 @@ export interface ContentVersion {
   referencedSources?: ZhihuSourceRef[];
 }
 
+export type CommunitySignalTier = 'actionable' | 'background';
+export type CommunitySignalCategory = 'pain' | 'lived_scene' | 'competitor' | 'compliance';
+
+export interface RedditCommentSnippet {
+  author: string;
+  body: string;
+  score: number;
+}
+
 export interface ZhihuReference {
   id: string;
   title: string;
@@ -212,6 +221,8 @@ export interface ZhihuReference {
   editedAt?: string;
   rankingScore?: number;
   mayBeOutdated?: boolean;
+  signalTier?: CommunitySignalTier;
+  signalCategories?: CommunitySignalCategory[];
   marketMatch?: 'target' | 'product-only';
   relevanceText?: string;
 }
@@ -241,6 +252,87 @@ export interface ZhihuInsightPack {
   zhidaLocale?: Locale;
   zhidaSource?: 'live' | 'fallback';
   zhidaDegradedReason?: ZhihuDegradedReason;
+}
+
+export type RedditDegradedReason = 'quota' | 'empty' | 'upstream';
+
+export interface RedditQuerySuggestion {
+  label: string;
+  subreddit: string;
+  query: string;
+}
+
+export interface RedditPainPost {
+  id: string;
+  subreddit: string;
+  title: string;
+  excerpt: string;
+  url: string;
+  author: string;
+  score: number;
+  numComments: number;
+  createdAt?: string;
+  isRecent30d?: boolean;
+  painSignals: string[];
+  topComments?: RedditCommentSnippet[];
+  signalTier?: CommunitySignalTier;
+  signalCategories?: CommunitySignalCategory[];
+  proofToken?: string;
+}
+
+export interface RedditRadarPack {
+  source: 'live' | 'fallback';
+  degradedReason?: RedditDegradedReason;
+  subreddit: string;
+  activeQuery: string;
+  suggestedQueries: RedditQuerySuggestion[];
+  retriedForPain?: boolean;
+  items: RedditPainPost[];
+}
+
+export interface CommunitySourceEvidence {
+  id: string;
+  platform: 'reddit' | 'zhihu';
+  title: string;
+  author: string;
+  url: string;
+  snippet: string;
+  isLive: boolean;
+  signalTier?: CommunitySignalTier;
+  topComment?: string;
+  proofToken?: string;
+}
+
+export interface MarketingIdeaCard {
+  id: string;
+  angleTag: string;
+  angleTagZh: string;
+  title: string;
+  titleZh: string;
+  hookPreview: string;
+  whyItWorks: string;
+  whyItWorksZh: string;
+  recommendedChannel: Channel;
+  seasonalContext?: string;
+  evidenceSources: CommunitySourceEvidence[];
+}
+
+export interface ProductInsightCard {
+  id: string;
+  painTitle: string;
+  painTitleZh: string;
+  userFriction: string;
+  userFrictionZh: string;
+  pmOpportunity: string;
+  pmOpportunityZh: string;
+  priority: 'P0' | 'P1';
+  evidenceSources: CommunitySourceEvidence[];
+}
+
+export interface IdeaHubPack {
+  marketingIdeas: MarketingIdeaCard[];
+  productInsights: ProductInsightCard[];
+  liveSourceCount: number;
 }
 
 export interface LocalizationResult {

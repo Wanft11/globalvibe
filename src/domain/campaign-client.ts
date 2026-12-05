@@ -6,6 +6,7 @@ import type {
   CopilotTargetCritique,
   CulturalRisk,
   Locale,
+  RedditRadarPack,
   LocalizationConfig,
   PlatformAsset,
   ProductInput,
@@ -22,6 +23,28 @@ export class CampaignError extends Error {}
 export interface GetRunStatus {
   configured: boolean;
   model: string | null;
+}
+
+export async function searchRedditRadar(
+  params: {
+    subreddit?: string;
+    query?: string;
+    marketId?: string;
+    productName?: string;
+    productNameZh?: string;
+    description?: string;
+  },
+  signal?: AbortSignal,
+): Promise<RedditRadarPack | null> {
+  const res = await fetch('/api/reddit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(params),
+    signal,
+  });
+  if (!res.ok) return null;
+  const data = (await res.json().catch(() => ({}))) as { result?: RedditRadarPack };
+  return data.result ?? null;
 }
 
 export async function checkGetRunStatus(): Promise<GetRunStatus> {
