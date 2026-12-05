@@ -5388,5 +5388,65 @@
     "Exportar rascunho da página do produto (.json)",
     "商品ページの下書きをエクスポート (.json)",
     "상품 페이지 초안 내보내기 (.json)"
+  ],
+  "Drafts are saved locally in this browser. Export the project JSON to keep a portable copy.": [
+    "Entwürfe werden in diesem Browser gespeichert. Exportieren Sie die Projekt-JSON als Kopie.",
+    "Les brouillons sont conservés dans ce navigateur. Exportez le JSON du projet pour en garder une copie.",
+    "Los borradores se guardan en este navegador. Exporta el JSON del proyecto para conservar una copia.",
+    "Le bozze vengono salvate in questo browser. Esporta il JSON del progetto per conservarne una copia.",
+    "Kladder gemmes i denne browser. Eksportér projektets JSON for at beholde en kopi.",
+    "Os rascunhos são guardados neste navegador. Exporte o JSON do projeto para guardar uma cópia.",
+    "下書きはこのブラウザーに保存されます。プロジェクトの JSON をエクスポートしてコピーを保存できます。",
+    "초안은 이 브라우저에 저장됩니다. 프로젝트 JSON을 내보내 사본을 보관하세요."
+  ],
+  "Export project JSON": [
+    "Projekt-JSON exportieren",
+    "Exporter le JSON du projet",
+    "Exportar JSON del proyecto",
+    "Esporta JSON del progetto",
+    "Eksportér projekt-JSON",
+    "Exportar JSON do projeto",
+    "プロジェクト JSON をエクスポート",
+    "프로젝트 JSON 내보내기"
+  ],
+  "Import project JSON": [
+    "Projekt-JSON importieren",
+    "Importer le JSON du projet",
+    "Importar JSON del proyecto",
+    "Importa JSON del progetto",
+    "Importér projekt-JSON",
+    "Importar JSON do projeto",
+    "プロジェクト JSON をインポート",
+    "프로젝트 JSON 가져오기"
+  ],
+  "The browser could not save this draft. Export project JSON to keep a copy.": [
+    "Der Browser konnte den Entwurf nicht speichern. Exportieren Sie eine Projekt-JSON als Kopie.",
+    "Le navigateur n’a pas pu enregistrer le brouillon. Exportez le JSON du projet pour en garder une copie.",
+    "El navegador no pudo guardar el borrador. Exporta el JSON del proyecto para conservar una copia.",
+    "Il browser non ha salvato la bozza. Esporta il JSON del progetto per conservarne una copia.",
+    "Browseren kunne ikke gemme kladden. Eksportér projektets JSON for at beholde en kopi.",
+    "O navegador não conseguiu guardar o rascunho. Exporte o JSON do projeto para guardar uma cópia.",
+    "ブラウザーに下書きを保存できませんでした。プロジェクトの JSON をエクスポートしてください。",
+    "브라우저에서 초안을 저장하지 못했습니다. 프로젝트 JSON을 내보내 사본을 보관하세요."
+  ],
+  "Language drafts": [
+    "Sprachentwürfe",
+    "Brouillons par langue",
+    "Borradores por idioma",
+    "Bozze per lingua",
+    "Kladder efter sprog",
+    "Rascunhos por idioma",
+    "言語別の下書き",
+    "언어별 초안"
+  ],
+  "Retrying": [
+    "Erneuter Versuch",
+    "Nouvelle tentative",
+    "Reintentando",
+    "Nuovo tentativo",
+    "Prøver igen",
+    "A tentar novamente",
+    "再試行中",
+    "다시 시도 중"
   ]
 }

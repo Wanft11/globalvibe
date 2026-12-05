@@ -252,7 +252,7 @@ export function exportTikTokProductionBrief(opts: {
     'Draft. Confirm product appearance, claims, and subtitle timing before publishing.',
   ].join('\n');
   triggerDownload(new Blob([content], { type: 'text/markdown;charset=utf-8' }),
-    `${slugify(productName)}-tiktok-production-v${versionNumber}.md`);
+    `${slugify(productName)}-tiktok-production-${config.copyLanguage ?? 'en'}-v${versionNumber}.md`);
 }
 
 export function exportProductPageDraft(opts: {
@@ -291,7 +291,7 @@ export function exportProductPageDraft(opts: {
     reviewWarnings,
   };
   triggerDownload(new Blob([JSON.stringify(draft, null, 2)], { type: 'application/json;charset=utf-8' }),
-    `${slugify(productName)}-product-page-v${versionNumber}.json`);
+    `${slugify(productName)}-product-page-${config.copyLanguage ?? 'en'}-v${versionNumber}.json`);
 }
 
 function drawRoundedRect(
@@ -318,9 +318,10 @@ export async function exportVisualPosterPng(opts: {
   theme: VisualTheme;
   productName: string;
   versionNumber: number;
+  copyLanguage?: Locale;
 }): Promise<boolean> {
   try {
-    const { asset, imageSrc, theme, productName, versionNumber } = opts;
+    const { asset, imageSrc, theme, productName, versionNumber, copyLanguage = 'en' } = opts;
     if (!asset.visual || !imageSrc) return false;
     const palette = themePalettes[theme];
     const isInstagram = asset.channel === 'Instagram';
@@ -411,7 +412,7 @@ export async function exportVisualPosterPng(opts: {
     if (!blob) return false;
     triggerDownload(
       blob,
-      `${slugify(productName)}-${asset.channel.toLowerCase()}-v${versionNumber}-${theme}.png`,
+      `${slugify(productName)}-${asset.channel.toLowerCase()}-${copyLanguage}-v${versionNumber}-${theme}.png`,
     );
     return true;
   } catch {
@@ -540,7 +541,7 @@ export function exportMarkdownBrief(opts: {
   const appliedSourceIds = [...new Set(feedback?.flatMap(item => item.sourceIds) ?? [])];
   if (appliedSourceIds.length) lines.push(`${t('Feedback source IDs (not proof of application)', '反馈关联来源（不代表已采纳）')}: ${appliedSourceIds.join(', ')}`, '');
   const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
-  triggerDownload(blob, `${slugify(productName)}-${activeChannel.toLowerCase().replace(/\s+/g, '-')}-v${version.number}.md`);
+  triggerDownload(blob, `${slugify(productName)}-${activeChannel.toLowerCase().replace(/\s+/g, '-')}-${config.copyLanguage ?? 'en'}-v${version.number}.md`);
 }
 
 export function exportZhihuCaseDraftMarkdown(opts: {
@@ -810,5 +811,5 @@ export function exportZhihuCaseDraftMarkdown(opts: {
   }
 
   const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
-  triggerDownload(blob, `${slugify(profile.name)}-zhihu-bilingual-draft.md`);
+  triggerDownload(blob, `${slugify(profile.name)}-${config.copyLanguage ?? 'en'}-zhihu-bilingual-draft.md`);
 }

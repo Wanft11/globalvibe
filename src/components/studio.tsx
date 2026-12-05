@@ -29,7 +29,7 @@ import {
 import { generateComplianceChecklist } from '@/domain/compliance-checklist';
 import { runDeterministicComplianceRules } from '@/domain/compliance-rules';
 import { fanoutLocales, localeStatus, type LocaleAssetMap, type LocaleViolationMap } from '@/domain/locale-fanout';
-import { defaultGlossary, type BrandGlossary } from '@/lib/brand-glossary';
+import { defaultGlossary, resolveTargetLocales, type BrandGlossary } from '@/lib/brand-glossary';
 import { LocalePanel } from './locale-panel';
 import { audiences, channels, demoList, demoPresets, findDemoPreset, markets } from '@/domain/mock-data';
 import { mockServices } from '@/domain/mock-services';
@@ -59,6 +59,17 @@ import type {
   ZhihuSourceRef,
 } from '@/domain/types';
 import { assetFingerprint } from '@/lib/campaign-editing';
+import {
+  clearPersistedCampaignDraft,
+  downloadCampaignSnapshotJson,
+  loadPersistedCampaignDraft,
+  MAX_SNAPSHOT_BYTES,
+  parsePersistedCampaignJson,
+  savePersistedCampaignDraft,
+  serializeCampaignSnapshot,
+  type LocaleDrafts,
+  type PersistedCampaignSnapshot,
+} from '@/lib/campaign-persistence';
 import { compressImageToDataUrl } from '@/lib/export-assets';
 import { translate } from './common';
 import { CopyCopilot } from './copy-copilot';
@@ -131,7 +142,12 @@ export function Studio() {
   const colorMode = useSyncExternalStore(subscribeColorMode, getColorModeSnapshot, getColorModeServerSnapshot);
   const [targetLocales, setTargetLocales] = useState<Locale[]>([copyLanguage]);
   const [glossary, setGlossary] = useState<BrandGlossary>(defaultGlossary);
-  const [localeAssets, setLocaleAssets] = useState<LocaleAssetMap>({});
+  const [localeDrafts, setLocaleDrafts] = useState<LocaleDrafts>({});
+  const [retryingLocale, setRetryingLocale] = useState<Locale>();
+  const [draftReady, setDraftReady] = useState(false);
+  const [persistenceError, setPersistenceError] = useState('');
+  const [saveFailed, setSaveFailed] = useState(false);
+  const projectFile = useRef<HTMLInputElement>(null);
   const [localeViolations, setLocaleViolations] = useState<LocaleViolationMap>({});
   const [localeFailed, setLocaleFailed] = useState<Locale[]>([]);
   const [getrun, setGetrun] = useState<GetRunStatus>({ configured: false, model: null });
@@ -196,6 +212,14 @@ export function Studio() {
   const feedback = 'feedback' in flow ? flow.feedback : undefined;
   const activeVersion = result?.versions.find(item => item.number === version);
   const activeAsset = activeVersion?.assets.find(item => item.channel === channel);
+  const activeLocale = result?.config.copyLanguage ?? copyLanguage;
+  const localeAssets: LocaleAssetMap = {};
+  for (const [code, draft] of Object.entries(localeDrafts)) {
+    localeAssets[code as Locale] = draft.flow.result.versions[0]?.assets;
+  }
+  if (result?.versions[0]?.assets.length) localeAssets[activeLocale] = result.versions[0].assets;
+  const busy = flow.status === 'analyzing' || flow.status === 'creating' || flow.status === 'testing' || refining;
+  const draftLocales = Object.keys(localeAssets) as Locale[];
   const activeMarketProfile = result?.config.market ?? (markets.find(item => item.id === market) ?? markets[0]);
   const deterministicRuleHits = runDeterministicComplianceRules({
     marketId: activeMarketProfile.id,
@@ -326,6 +350,170 @@ export function Studio() {
     setCopilotUndo(undefined);
   }
 
+  function resetZhihuState() {
+    zhihuProductEpoch.current++;
+    zhihuSearchOp.current++;
+    zhihuRequest.current?.abort();
+    zhidaRequest.current?.abort();
+    zhihuContext.current = null;
+    zhihuLastQuery.current = undefined;
+    setZhihuInsights(undefined);
+    setSelectedZhihuIds([]);
+    setKnownZhihuSources({});
+    setZhihuLoading(false);
+    setZhidaLoading(false);
+    setZhihuError(undefined);
+    setZhidaError(undefined);
+  }
+
+  function restoreDraft(snapshot: PersistedCampaignSnapshot) {
+    operation.current++;
+    campaignRequest.current?.abort();
+    resetZhihuState();
+    resetCopilotState();
+    campaignLanguage.set(snapshot.copyLanguage);
+    setWelcome(!snapshot.inStudio);
+    setInput(snapshot.input);
+    setMarket(snapshot.market);
+    setAudience(snapshot.audience);
+    setCustom(snapshot.custom);
+    setSelected(snapshot.selected);
+    setGlossary(snapshot.glossary);
+    setTargetLocales(snapshot.targetLocales ?? [snapshot.copyLanguage]);
+    setLocaleDrafts(snapshot.localeDrafts ?? {});
+    setLocaleFailed(snapshot.failedLocales ?? []);
+    setLocaleViolations({});
+    setRetryingLocale(undefined);
+    setDirty(snapshot.dirty);
+    setFlow(snapshot.flow);
+    setChannel(snapshot.channel);
+    setVersion(snapshot.version);
+    setVisualTheme(snapshot.visualTheme);
+    setRefining(false);
+    setError(undefined);
+    setCampaignError(undefined);
+    setImageError(false);
+  }
+
+  // Restore browser storage after hydration.
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const snapshot = loadPersistedCampaignDraft();
+    if (snapshot) restoreDraft(snapshot);
+    setDraftReady(true);
+    // Mount-only hydration. The stored draft supersedes initial browser preferences.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  useEffect(() => {
+    if (!draftReady || flow.status === 'analyzing' || flow.status === 'creating'
+      || flow.status === 'testing' || refining) return;
+    if (welcome && flow.status === 'empty' && !input.description && !input.image) return;
+    const snapshot = serializeCampaignSnapshot({
+      inStudio: !welcome, input, market, audience, custom, selected, copyLanguage, glossary,
+      dirty, flow, channel, version, visualTheme, targetLocales, failedLocales: localeFailed, localeDrafts,
+    });
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSaveFailed(!savePersistedCampaignDraft(snapshot));
+  }, [draftReady, welcome, input, market, audience, custom, selected, copyLanguage, glossary,
+    dirty, flow, channel, version, visualTheme, targetLocales, localeFailed, localeDrafts, refining]);
+
+  function exportProject() {
+    const snapshot = serializeCampaignSnapshot({
+      inStudio: true, input, market, audience, custom, selected, copyLanguage, glossary,
+      dirty, flow, channel, version, visualTheme, targetLocales, failedLocales: localeFailed, localeDrafts,
+    }, { stripProofTokens: true });
+    if (!downloadCampaignSnapshotJson(snapshot, result?.profile.name ?? 'globalvibe')) {
+      setPersistenceError(translate(locale)('Project exceeds the 4 MB export limit.', '项目超过 4 MB 导出限制。'));
+      return;
+    }
+    setPersistenceError('');
+  }
+
+  async function importProject(file: File) {
+    try {
+      if (file.size > MAX_SNAPSHOT_BYTES) throw new Error('Snapshot exceeds 4 MB.');
+      const parsed = parsePersistedCampaignJson(await file.text());
+      if (!parsed.ok) throw new Error(parsed.error);
+      restoreDraft({ ...parsed.snapshot, inStudio: true });
+      setPersistenceError('');
+    } catch (failure) {
+      setPersistenceError(`${translate(locale)('Project import failed', '项目导入失败')} · ${failure instanceof Error ? failure.message : 'Invalid project file.'}`);
+    }
+  }
+
+  function openLocaleDraft(code: Locale) {
+    const draft = localeDrafts[code];
+    if (code === activeLocale || !draft || !('result' in flow) || busy || retryingLocale) return;
+    const previous = activeLocale;
+    setLocaleDrafts(drafts => {
+      const next = { ...drafts };
+      delete next[code];
+      if (flow.result.versions[0]?.assets.length) next[previous] = { flow, version };
+      return next;
+    });
+    const switched = { ...draft.flow.result, image: draft.flow.result.image ?? result?.image ?? input.image };
+    setFlow({ ...draft.flow, result: switched });
+    setVersion(draft.version);
+    if (!switched.config.channels.includes(channel)) setChannel(switched.config.channels[0]);
+    resetCopilotState();
+    setCopilotOpen(false);
+    setError(undefined);
+    setCampaignError(undefined);
+  }
+
+  async function retryLocaleDraft(code: Locale) {
+    if (!result || !localeFailed.includes(code) || dirty || busy || retryingLocale || !getrun.configured || aiMode !== 'live') return;
+    const run = ++operation.current;
+    const controller = new AbortController();
+    campaignRequest.current = controller;
+    setRetryingLocale(code);
+    try {
+      const points = result.versions[0].sellingPoints;
+      const retry = await fanoutLocales({
+        profile: result.profile,
+        description: result.sourceDescription ?? input.description,
+        sellingPoints: points,
+        config: result.config,
+        targetLocales: [code],
+        glossary,
+        signal: controller.signal,
+      });
+      const assets = retry.assets[code];
+      if (run !== operation.current || !assets?.length) return;
+      const draft: LocaleDrafts[Locale] = {
+        version: 1,
+        flow: { status: 'generated', result: {
+          ...result,
+          config: { ...result.config, copyLanguage: code },
+          versions: [{ number: 1, source: 'getrun', sellingPoints: points, assets, changes: [] }],
+        } },
+      };
+      if (activeLocale === code && !activeVersion?.assets.length) {
+        setFlow(draft.flow);
+        setVersion(1);
+        resetCopilotState();
+        setCopilotOpen(false);
+      } else {
+        setLocaleDrafts(drafts => ({ ...drafts, [code]: draft }));
+      }
+      setLocaleViolations(previous => ({ ...previous, [code]: retry.violations[code] }));
+      setLocaleFailed(previous => previous.filter(failed => failed !== code));
+    } catch {
+      // Keep this locale marked failed so it can be retried again.
+    } finally {
+      if (run === operation.current) setRetryingLocale(undefined);
+    }
+  }
+
+  function clearLanguageDrafts() {
+    setLocaleDrafts({});
+    setLocaleViolations({});
+    setLocaleFailed([]);
+    setRetryingLocale(undefined);
+  }
+
   function handleSelectChannel(next: Channel) {
     setCopilotScope(undefined);
     copilotOp.current++;
@@ -384,6 +572,13 @@ export function Studio() {
       : /真诚|去营销|克制|authentic|salesy/i.test(instruction)
         ? first.text.replace(/!+/g, '.').replace(/\b(ultimate|revolutionary|best)\b/gi, 'practical')
         : first.text.replace(/!+/g, '.').replace(/\s+/g, ' ').trim();
+    const campaignLocale = result?.config.copyLanguage ?? 'en';
+    if (campaignLocale !== 'en') {
+      return {
+        reply: targetLocale === 'zh' ? '此语种的 AI 改写需要实时模式。' : 'AI rewrites for this language require live mode.',
+        edits: [],
+      };
+    }
     const finalTweaked = tweaked === first.text ? `Quick note: ${first.text}` : tweaked;
     return {
       reply:
@@ -679,22 +874,6 @@ export function Studio() {
     setCopilotUndo(undefined);
   }
 
-  function resetZhihuState() {
-    zhihuProductEpoch.current++;
-    zhihuSearchOp.current++;
-    zhihuRequest.current?.abort();
-    zhidaRequest.current?.abort();
-    zhihuContext.current = null;
-    zhihuLastQuery.current = undefined;
-    setZhihuInsights(undefined);
-    setSelectedZhihuIds([]);
-    setKnownZhihuSources({});
-    setZhihuLoading(false);
-    setZhidaLoading(false);
-    setZhihuError(undefined);
-    setZhidaError(undefined);
-  }
-
   function toSourceRef(item: ZhihuReference): ZhihuSourceRef {
     return {
       id: item.id,
@@ -844,8 +1023,10 @@ export function Studio() {
     setCampaignError(undefined);
     setError(undefined);
     setRefining(false);
+    setRetryingLocale(undefined);
     const hasBrief = Boolean(nextInput.image || nextInput.description.trim());
     if (productChanged || !result || flow.status === 'creating') {
+      clearLanguageDrafts();
       resetZhihuState();
       resetCopilotState();
       setDirty(false);
@@ -887,6 +1068,8 @@ export function Studio() {
     const preset = demoPresets[caseId];
     const presetConfig = { ...buildConfig(preset.market, preset.audience, '', preset.channels), copyLanguage: 'en' as const };
     campaignLanguage.set('en');
+    setTargetLocales(['en']);
+    clearLanguageDrafts();
     setDemoMenuOpen(false);
     operation.current++;
     campaignRequest.current?.abort();
@@ -954,6 +1137,11 @@ export function Studio() {
   }
 
   function reset() {
+    clearPersistedCampaignDraft();
+    clearLanguageDrafts();
+    setTargetLocales([copyLanguage]);
+    setSaveFailed(false);
+    setPersistenceError('');
     operation.current++;
     campaignRequest.current?.abort();
     resetZhihuState();
@@ -963,6 +1151,7 @@ export function Studio() {
     setAudience('general');
     setCustom('');
     setSelected(['TikTok', 'Instagram', 'Website']);
+    setGlossary(defaultGlossary);
     setChannel('TikTok');
     setVisualTheme('indigo');
     setDirty(false);
@@ -1013,6 +1202,7 @@ export function Studio() {
   }
 
   async function skipWaitToSample() {
+    clearLanguageDrafts();
     const run = ++operation.current;
     campaignRequest.current?.abort();
     await fallbackToPresetOrMock(run, input, buildConfig());
@@ -1022,6 +1212,7 @@ export function Studio() {
     if ((!input.image && !input.description.trim()) || !selected.length || (audience === 'custom' && !custom.trim())) return;
     const run = ++operation.current;
     const settings = buildConfig();
+    clearLanguageDrafts();
     const snapshotInput: ProductInput = {
       description: input.description,
       image: input.image ? { ...input.image } : undefined,
@@ -1085,11 +1276,6 @@ export function Studio() {
         });
         void triggerZhihuSearch(diagnosed.profile, readyInput.description, settings, diagnosed.risks);
 
-        // One request per target language, two in flight. Each locale paints as
-        // soon as it lands so a slow language cannot hold the others back.
-        setLocaleAssets({});
-        setLocaleViolations({});
-        setLocaleFailed([]);
         const fanout = await fanoutLocales({
           profile: diagnosed.profile,
           description: readyInput.description,
@@ -1098,35 +1284,33 @@ export function Studio() {
           targetLocales,
           glossary,
           signal: controller.signal,
-          onLocale: (code, assets) => {
-            if (run !== operation.current || !assets) return;
-            setLocaleAssets(prev => ({ ...prev, [code]: assets }));
-          },
         });
         if (run !== operation.current) return;
 
-        setLocaleAssets(fanout.assets);
         setLocaleViolations(fanout.violations);
         setLocaleFailed(fanout.failed);
 
-        const primaryAssets = fanout.assets[fanout.locales[0]];
-        if (!primaryAssets?.length) {
-          await fallbackToPresetOrMock(run, readyInput, settings, 'output');
-          return;
-        }
-        if (fanout.failed.length) setCampaignError('language');
-
-        setFlow({
-          status: 'generated',
-          result: {
+        const makeDraft = (code: Locale, assets: PlatformAsset[]): NonNullable<LocaleDrafts[Locale]> => ({
+          version: 1,
+          flow: { status: 'generated', result: {
             profile: diagnosed.profile,
             sourceDescription: readyInput.description,
-            config: settings,
+            config: { ...settings, copyLanguage: code },
             image: readyInput.image,
             risks: diagnosed.risks,
-            versions: [{ ...partialVersion, assets: primaryAssets }],
-          },
+            versions: [{ ...partialVersion, assets }],
+          } },
         });
+        const primary = fanout.locales[0];
+        const primaryAssets = fanout.assets[primary];
+        const active = primaryAssets?.length ? primary : fanout.locales.find(code => fanout.assets[code]?.length);
+        const drafts: LocaleDrafts = {};
+        for (const code of fanout.locales) {
+          const assets = fanout.assets[code];
+          if (assets?.length && code !== active) drafts[code] = makeDraft(code, assets);
+        }
+        setLocaleDrafts(drafts);
+        setFlow(makeDraft(active ?? primary, active ? fanout.assets[active] ?? [] : []).flow);
       } catch (failure) {
         if (run !== operation.current) return;
         const code = failure instanceof CampaignError ? failure.message : 'upstream';
@@ -1141,7 +1325,7 @@ export function Studio() {
   }
 
   async function testConsumers() {
-    if ((flow.status !== 'generated' && flow.status !== 'feedback-ready' && flow.status !== 'refined') || !result) return;
+    if ((flow.status !== 'generated' && flow.status !== 'feedback-ready' && flow.status !== 'refined') || !result || retryingLocale) return;
     const run = ++operation.current;
     const settings = result.config;
     const targetVersion = activeVersion ?? result.versions.at(-1)!;
@@ -1255,7 +1439,7 @@ export function Studio() {
   }
 
   async function refine() {
-    if (flow.status !== 'feedback-ready' || refining) return;
+    if (flow.status !== 'feedback-ready' || refining || retryingLocale) return;
     const run = ++operation.current;
     const { result: currentResult, feedback: currentFeedback } = flow;
     const settings = currentResult.config;
@@ -1427,6 +1611,17 @@ export function Studio() {
                 </div>
               )}
             </div>
+            <input ref={projectFile} type="file" accept=".json,application/json" hidden onChange={event => {
+              const file = event.currentTarget.files?.[0];
+              event.currentTarget.value = '';
+              if (file) void importProject(file);
+            }} />
+            <Button variant="ghost" onClick={exportProject} disabled={busy || flow.status === 'empty'}>
+              {t('Export project JSON', '导出项目 JSON')}
+            </Button>
+            <Button variant="ghost" onClick={() => projectFile.current?.click()} disabled={busy || Boolean(retryingLocale)}>
+              {t('Import project JSON', '导入项目 JSON')}
+            </Button>
             <Button variant="ghost" onClick={reset} aria-label={t('Reset project', '重置项目')}>
               <RotateCcw size={14} />
               <span className="reset-label">{t('Reset', '重置')}</span>
@@ -1496,6 +1691,8 @@ export function Studio() {
           <Button aria-pressed={workspaceTab === 'creators'} disabled={!result} onClick={() => { setWorkspaceTab('creators'); setCopilotOpen(false); }}>{t('Creator collaborations', '达人合作')}</Button>
         </nav>
         <div hidden={workspaceTab !== 'campaign'}>
+        {saveFailed && <p role="status">{t('The browser could not save this draft. Export project JSON to keep a copy.', '浏览器无法保存草稿，请导出项目 JSON 保留副本。')}</p>}
+        {persistenceError && <p role="alert">{persistenceError}</p>}
         <details key={result ? 'with-result' : 'without-result'} className="brief-disclosure" open={!result || undefined}>
           <summary><span>{t('Product brief', '商品简报')}{dirty && <em>{t(' · Changes need localization', ' · 修改后需重新本地化')}</em>}</span><span>{t('Edit product, audience & channels', '编辑产品、受众与渠道')} <ChevronDown size={16} /></span></summary>
         <ProductBrief
@@ -1503,7 +1700,7 @@ export function Studio() {
           onCopyLanguage={value => {
             campaignLanguage.set(value);
             // The campaign-language selector sets the primary output language.
-            setTargetLocales(prev => [value, ...prev.filter(item => item !== value)]);
+            setTargetLocales(prev => resolveTargetLocales([value, ...prev], value));
             markEdited();
           }}
           input={input}
@@ -1545,7 +1742,7 @@ export function Studio() {
             glossary={glossary}
             statuses={localeStatus(targetLocales, localeAssets, { failed: localeFailed, stale: dirty ? (Object.keys(localeAssets) as Locale[]) : [] })}
             violations={localeViolations}
-            disabled={flow.status === 'analyzing' || flow.status === 'creating' || flow.status === 'testing' || refining}
+            disabled={busy || Boolean(retryingLocale)}
             onTargetLocales={next => {
               setTargetLocales(next);
               // The primary language drives the single-locale contract downstream.
@@ -1560,6 +1757,23 @@ export function Studio() {
         </div>
         </details>
         {result && <div className="campaign-risk-notice"><span>{t(`${result.risks.filter(r => r.level === 'High').length + deterministicRuleHits.filter(h => h.severity === 'High').length} high-priority issues to review`, `${result.risks.filter(r => r.level === 'High').length + deterministicRuleHits.filter(h => h.severity === 'High').length} 项高优先级问题待审阅`)}</span><Button variant="ghost" onClick={() => { const details = document.getElementById('market-review') as HTMLDetailsElement | null; if (details) { details.open = true; details.scrollIntoView({ block: 'start' }); details.querySelector('summary')?.focus(); } }}>{t('Review issues', '审阅问题')} <ChevronDown size={14} /></Button></div>}
+        {(draftLocales.length > 1 || localeFailed.length > 0) && (
+          <div className="locale-chips" role="group" aria-label={t('Language drafts', '语种草稿')}>
+            {draftLocales.map(code => (
+              <Button key={code} variant="ghost" aria-pressed={code === activeLocale}
+                disabled={busy || Boolean(retryingLocale)} onClick={() => openLocaleDraft(code)}>
+                {languages[code].native}
+              </Button>
+            ))}
+            {localeFailed.map(code => (
+              <Button key={`retry-${code}`} variant="ghost"
+                disabled={busy || dirty || Boolean(retryingLocale) || !getrun.configured || aiMode !== 'live'}
+                onClick={() => void retryLocaleDraft(code)}>
+                {retryingLocale === code ? t('Retrying', '正在重试') : t('Retry', '重试')} {languages[code].native}
+              </Button>
+            ))}
+          </div>
+        )}
         <CreativeWorkspace
           zhihuCitations={zhihuInsights?.source === 'live' ? zhihuInsights.items : []}
           locale={locale}

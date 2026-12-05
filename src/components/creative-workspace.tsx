@@ -166,6 +166,7 @@ export function CreativeWorkspace(p: Props) {
         theme: p.visualTheme,
         productName: p.result.profile.name,
         versionNumber: p.version.number,
+        copyLanguage: p.result.config.copyLanguage,
       });
       setExportState(ok ? t('PNG poster exported', '已导出 PNG 海报') : t('Export failed', '导出失败'));
     } catch {
@@ -488,7 +489,7 @@ export function CreativeWorkspace(p: Props) {
 
                 </div>
                 <div className="editor-fields">
-                <p className="draft-disclosure">{t('Edits stay in this session; refresh clears your work. Export to keep a copy.', '编辑保留在本次会话中，刷新将清空。请导出保存。')}</p>
+                <p className="draft-disclosure">{t('Drafts are saved locally in this browser. Export the project JSON to keep a portable copy.', '草稿保存在当前浏览器。导出项目 JSON 可备份或换设备继续。')}</p>
                 {asset.channel === 'Instagram' && asset.visual && <fieldset className="poster-fields" disabled={p.editingDisabled}><legend>{t('Post artwork', '贴文画面')}</legend><label>{t('Artwork headline', '画面标题')}<textarea rows={2} value={asset.visual.headline} onChange={e => p.onAssetChange({ ...asset, visual: { ...asset.visual!, headline: e.target.value } })} /></label><label>{t('Artwork benefits (one per line)', '画面卖点（每行一条）')}<textarea rows={3} value={asset.visual.benefits.join('\n')} onChange={e => p.onAssetChange({ ...asset, visual: { ...asset.visual!, benefits: e.target.value.split('\n') } })} /></label><label>{t('Artwork call to action', '画面行动提示')}<textarea rows={2} value={asset.visual.cta} onChange={e => p.onAssetChange({ ...asset, visual: { ...asset.visual!, cta: e.target.value } })} /></label></fieldset>}
                 <dl className="asset-fields">
                   {asset.sections.map((section, index) => {
