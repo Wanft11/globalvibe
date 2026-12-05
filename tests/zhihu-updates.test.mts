@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { zhihuOAuthConfig } from '../src/lib/zhihu-oauth-config.ts';
 import { encryptSession, decryptSession } from '../src/lib/zhihu-auth.ts';
-import { fetchComplianceGlobalSearch } from '../src/lib/zhihu-global-search.ts';
 
 test('session encryption rejects tampering, expired sessions and missing production secrets', () => {
   const saved = { NODE_ENV: process.env.NODE_ENV, ZHIHU_SESSION_SECRET: process.env.ZHIHU_SESSION_SECRET, ZHIHU_ACCESS_SECRET: process.env.ZHIHU_ACCESS_SECRET };
@@ -20,25 +20,26 @@ test('session encryption rejects tampering, expired sessions and missing product
   }
 });
 
-test('global search uses host/time filters, caches default requests and removes misleading hosts', async () => {
-  const fetchBefore = globalThis.fetch;
-  const keyBefore = process.env.ZHIHU_ACCESS_KEY, secretBefore = process.env.ZHIHU_ACCESS_SECRET;
-  let calls = 0;
-  process.env.ZHIHU_ACCESS_KEY = 'test-key'; process.env.ZHIHU_ACCESS_SECRET = 'test-secret';
-  globalThis.fetch = async input => {
-    calls++;
-    const url = new URL(String(input));
-    assert.ok(url.searchParams.get('Filter')?.includes('host=="fda.gov"'));
-    assert.ok(url.searchParams.get('Filter')?.includes('publish_time>='));
-    return Response.json({ data: [{ id: 'real', title: 'Reference', url: 'https://www.fda.gov/example', snippet: 'Reference' }, { id: 'fake', url: 'https://fda.gov.example.com/fake' }, { id: 'bad', url: 'javascript:alert(1)' }] });
+test('OAuth requires separate application settings and a Zhihu HTTPS profile endpoint', () => {
+  const fixture = {
+    ZHIHU_OAUTH_APP_ID: 'test-app',
+    ZHIHU_OAUTH_APP_SECRET: 'test-key',
+    ZHIHU_OAUTH_REDIRECT_URI: 'https://demo.example/api/auth/zhihu/callback',
+    ZHIHU_OAUTH_PROFILE_URL: 'https://openapi.zhihu.com/user',
+    ZHIHU_SESSION_SECRET: 'test-session',
   };
+  const old = Object.fromEntries(Object.keys(fixture).map(key => [key, process.env[key]]));
   try {
-    const first = await fetchComplianceGlobalSearch({ market: 'US', categoryKeywords: 'test fixture' });
-    const second = await fetchComplianceGlobalSearch({ market: 'US', categoryKeywords: 'test fixture' });
-    assert.deepEqual(first.map(item => item.id), ['real']); assert.deepEqual(second, first); assert.equal(calls, 1);
+    for (const key of Object.keys(fixture)) delete process.env[key];
+    assert.equal(zhihuOAuthConfig(), undefined);
+    Object.assign(process.env, fixture);
+    assert.equal(zhihuOAuthConfig()?.appId, fixture.ZHIHU_OAUTH_APP_ID);
+    process.env.ZHIHU_OAUTH_PROFILE_URL = 'https://openapi.zhihu.com.example.org/user';
+    assert.equal(zhihuOAuthConfig(), undefined);
   } finally {
-    globalThis.fetch = fetchBefore;
-    if (keyBefore === undefined) delete process.env.ZHIHU_ACCESS_KEY; else process.env.ZHIHU_ACCESS_KEY = keyBefore;
-    if (secretBefore === undefined) delete process.env.ZHIHU_ACCESS_SECRET; else process.env.ZHIHU_ACCESS_SECRET = secretBefore;
+    for (const [key, value] of Object.entries(old)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
   }
 });

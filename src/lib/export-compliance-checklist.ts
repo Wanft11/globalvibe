@@ -8,6 +8,7 @@
 
 import {
   summarizeChecklistRisk,
+  checklistStage,
   type ComplianceChecklistItem,
   type ComplianceRiskLevel,
 } from '@/domain/compliance-checklist';
@@ -57,6 +58,7 @@ export interface MarkdownExportOptions {
   targetMarket?: string;
   /** Generation timestamp; injectable so snapshot tests stay deterministic. */
   generatedAt?: Date;
+  completedIds?: readonly string[];
 }
 
 /**
@@ -103,6 +105,8 @@ export function exportChecklistToMarkdown(
     lines.push(`## ${RISK_BADGE[level]} · ${level} (${group.length})`, '');
     for (const item of group) {
       lines.push(`### ${escapeMarkdownCell(item.requirementName)}`, '');
+      lines.push(`- [${options.completedIds?.includes(item.id) ? 'x' : ' '}] Reviewed · ${checklistStage(item.requirementName)}`);
+      if (item.trigger) lines.push(`- **Trigger:** ${escapeMarkdownCell(item.trigger)}`);
       lines.push(`- **Market:** ${escapeMarkdownCell(item.market)}`);
       lines.push(`- **Category:** ${escapeMarkdownCell(item.category)}`);
       lines.push(`- **Risk:** ${escapeMarkdownCell(item.riskLevel)}`);
@@ -131,6 +135,8 @@ const CSV_COLUMNS: Array<{ header: string; pick: (item: ComplianceChecklistItem)
   { header: 'Market', pick: item => item.market },
   { header: 'Category', pick: item => item.category },
   { header: 'Requirement', pick: item => item.requirementName },
+  { header: 'Stage', pick: item => checklistStage(item.requirementName) },
+  { header: 'Trigger', pick: item => item.trigger ?? '' },
   { header: 'Risk Level', pick: item => item.riskLevel },
   { header: 'Action Item', pick: item => item.actionItem },
   { header: 'Zhihu Source Title', pick: item => item.zhihuSourceTitle },
@@ -155,10 +161,10 @@ function escapeCsvField(value: string): string {
  * Format the checklist as a CSV string with a header row and fully quoted fields,
  * ready for Excel, Numbers or Google Sheets import.
  */
-export function exportChecklistToCSV(items: ComplianceChecklistItem[]): string {
-  const rows: string[] = [CSV_COLUMNS.map(column => escapeCsvField(column.header)).join(',')];
+export function exportChecklistToCSV(items: ComplianceChecklistItem[], completedIds: readonly string[] = []): string {
+  const rows: string[] = [[...CSV_COLUMNS.map(column => escapeCsvField(column.header)), '"Reviewed"'].join(',')];
   for (const item of items) {
-    rows.push(CSV_COLUMNS.map(column => escapeCsvField(column.pick(item))).join(','));
+    rows.push([...CSV_COLUMNS.map(column => escapeCsvField(column.pick(item))), escapeCsvField(completedIds.includes(item.id) ? 'Yes' : 'No')].join(','));
   }
   // CRLF is the RFC 4180 record separator and the safest for legacy spreadsheets.
   return `${rows.join('\r\n')}\r\n`;
@@ -208,10 +214,10 @@ export function downloadChecklistMarkdown(
 /** Download the checklist as `.csv`, BOM-prefixed for Excel. */
 export function downloadChecklistCsv(
   items: ComplianceChecklistItem[],
-  options: { productCategory?: string; targetMarket?: string; filename?: string } = {},
+  options: { productCategory?: string; targetMarket?: string; filename?: string; completedIds?: readonly string[] } = {},
 ): void {
   const filename =
     options.filename ??
     `${buildChecklistFileStem(options.productCategory ?? '', options.targetMarket ?? '')}.csv`;
-  downloadTextFile(filename, `${CSV_BOM}${exportChecklistToCSV(items)}`, 'text/csv');
+  downloadTextFile(filename, `${CSV_BOM}${exportChecklistToCSV(items, options.completedIds)}`, 'text/csv');
 }

@@ -1,5 +1,5 @@
 import { runGetRunChannels } from './campaign-client';
-import type { Locale, LocalizationConfig, PlatformAsset, ProductProfile, SellingPoint } from './types';
+import type { Locale, LocalizationConfig, PlatformAsset, ProductProfile, SellingPoint, ZhihuSourceRef } from './types';
 import {
   checkGlossary,
   normalizeGlossary,
@@ -31,6 +31,7 @@ export interface LocaleFanoutParams {
   targetLocales: unknown;
   glossary?: unknown;
   signal: AbortSignal;
+  zhihuSources?: ZhihuSourceRef[];
   /** Called per settled locale so the workspace can paint progress. */
   onLocale?: (locale: Locale, assets: PlatformAsset[] | null) => void;
 }
@@ -84,6 +85,7 @@ export async function fanoutLocales(params: LocaleFanoutParams): Promise<LocaleF
         { ...params.config, copyLanguage: locales[index] },
         locales[index],
         params.signal,
+        params.zhihuSources,
       );
       if (!assets?.length) return null;
       const found = checkGlossary(assetTexts(assets), glossary, { locale: locales[index] });

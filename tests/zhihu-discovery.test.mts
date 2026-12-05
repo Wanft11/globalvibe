@@ -6,6 +6,7 @@ const resolve=Module._resolveFilename;
 Module._resolveFilename=function(n,...a){return resolve.call(this,n.startsWith('@/')?path.join(process.cwd(),'src',n.slice(2)):n,...a)};
 require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText,f);
 const {POST}=require('../src/app/api/zhihu/route.ts');
+const {verifyZhihuSource}=require('../src/domain/zhihu-source-token.ts');
 const origin='http://localhost';
 async function search(over){const res=await POST(new Request(origin,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({stage:'search',marketId:'us',channels:['Website'],...over})})); assert.equal(res.status,200);return (await res.json()).result;}
 test('Zhihu topic routing, source ranking and date regression', async () => {
@@ -23,13 +24,17 @@ test('Zhihu topic routing, source ranking and date regression', async () => {
  global.fetch=async()=>{n++;return Response.json({Code:0,Data:{Items:[
    item(100,'美国认证服务商排行榜','美国认证代运营服务推广材料和联系方式。咨询请联系 13800000000。',{CreateTime:Date.now()}),
    item(200,'美国认证避坑亲历','我在美国工作三年，这篇分享实际遇到的出口认证文件问题。',{CreateTime:Math.floor(Date.UTC(2022,0,1)/1000),EditTime:'2023-03-02',RankingScore:'0.82',AuthorityLevel:'4'}),
-   item(201,'美国认证新经验','我在美国工作两年，这篇讨论认证申报之前应核对的材料。',{CreateTime:Date.now(),RankingScore:'0.91',AuthorityLevel:'4'}),
+   item(201,'美国认证新经验','我在美国工作两年，这篇讨论认证申报之前应核对的材料。',{CreateTime:Date.now(),RankingScore:'0.91',AuthorityLevel:'4',CommentInfoList:[{Content:'<b>接口标签难找</b>'},{Content:'接口标签难找'},{Content:'  '},{Content:'不同机型功率不同'}]}),
    item(200,'重复 ID 的另一篇','重复 ID 的帖子不应该覆盖先前的来源。'),
    item(300,'柏林经验','我在柏林工作三年，此处记载了在德国遇到的出口认证文件问题。',{CreateTime:'invalid'})
  ]}})};
  let out=await search({query:'美国 玩具认证 验收样例'});
  assert.equal(out.source,'live');
  assert.deepEqual(out.items.map(x=>x.id),['201','200','300']);
+ assert.deepEqual(out.items[0].featuredComments,['接口标签难找','不同机型功率不同']);
+ assert.ok(verifyZhihuSource(out.items[0]));
+ assert.equal(verifyZhihuSource({...out.items[0],featuredComments:['tampered']}),false);
+ assert.ok(verifyZhihuSource(out.items[1]));
  assert.equal(out.items[1].createdAt,'2022-01-01T00:00:00.000Z');
  assert.equal(out.items[1].editedAt,'2023-03-02T00:00:00.000Z');
  assert.equal(out.items[1].rankingScore,0.82);assert.equal(out.items[1].mayBeOutdated,true);

@@ -26,6 +26,16 @@ export type ComplianceRiskLevel =
   | 'Low (Warning)';
 
 /** One actionable compliance requirement with its source attribution. */
+export type ComplianceStage = 'sampling' | 'listing' | 'fulfillment' | 'publishing';
+export const complianceStages = ['sampling', 'listing', 'fulfillment', 'publishing'] as const;
+
+export function checklistStage(requirement: string): ComplianceStage {
+  if (/UN38\.3|carry-on/i.test(requirement)) return 'fulfillment';
+  if (/advertising|GDPR|vulnerability reporting/i.test(requirement)) return 'publishing';
+  if (/responsible person|registration|listing|SCPN|CPNP|document pack|labeling|warning/i.test(requirement)) return 'listing';
+  return 'sampling';
+}
+
 export interface ComplianceChecklistItem {
   /** Stable slug, unique per (market, requirement): e.g. `us-ul2056-certification`. */
   id: string;
@@ -37,6 +47,7 @@ export interface ComplianceChecklistItem {
   riskLevel: ComplianceRiskLevel;
   /** Imperative next step for the operator, e.g. `Obtain an ISO/IEC 17025 ... report`. */
   actionItem: string;
+  trigger?: string;
   /** Title of the Zhihu discussion the requirement was extracted from. */
   zhihuSourceTitle: string;
   /** Canonical https Zhihu URL of that discussion. */
@@ -447,6 +458,7 @@ export function generateComplianceChecklist(
         requirementName: rule.requirementName,
         riskLevel: rule.riskLevel,
         actionItem: rule.actionItem,
+        trigger: text.match(rule.evidence)?.[0]?.replace(/\s+/g, ' ').trim().slice(0, 160),
         zhihuSourceTitle: title || 'Zhihu discussion',
         zhihuSourceUrl: sourceUrl,
       });

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { encryptSession, ZHIHU_SESSION_COOKIE } from "@/lib/zhihu-auth";
+import { zhihuOAuthConfig } from "@/lib/zhihu-oauth-config";
 
 export async function GET(req: NextRequest) {
-  const code = req.nextUrl.searchParams.get("code");
+  const code = req.nextUrl.searchParams.get("authorization_code") ?? req.nextUrl.searchParams.get("code");
   const state = req.nextUrl.searchParams.get("state");
   const storedState = req.cookies.get("gv_zhihu_oauth_state")?.value;
 
@@ -10,26 +11,22 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(new URL("/?auth_error=invalid_state", req.nextUrl.origin));
   }
 
-  const clientId = process.env.ZHIHU_OAUTH_APP_ID;
-  const clientSecret = process.env.ZHIHU_OAUTH_APP_SECRET;
-  const redirectUri = process.env.ZHIHU_OAUTH_REDIRECT_URI || `${req.nextUrl.origin}/api/auth/zhihu/callback`;
-
-  if (!clientId || !clientSecret) {
-    return NextResponse.redirect(new URL("/?auth_error=not_configured", req.nextUrl.origin));
-  }
+  const config = zhihuOAuthConfig();
+  if (!config) return NextResponse.redirect(new URL("/?auth_error=not_configured", req.nextUrl.origin));
 
   try {
     // 1. Exchange authorization code for short-lived access token
-    const tokenRes = await fetch("https://oauth.zhihu.com/oauth/token", {
+    const tokenRes = await fetch("https://openapi.zhihu.com/access_token", {
       method: "POST",
       signal: AbortSignal.timeout(15_000),
       cache: "no-store",
+      redirect: "error",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
         grant_type: "authorization_code",
-        client_id: clientId,
-        client_secret: clientSecret,
-        redirect_uri: redirectUri,
+        app_id: config.appId,
+        app_key: config.appKey,
+        redirect_uri: config.redirectUri,
         code,
       }),
     });
@@ -45,9 +42,10 @@ export async function GET(req: NextRequest) {
     }
 
     // 2. Fetch minimal user profile and immediately discard access token
-    const userRes = await fetch("https://open.zhihu.com/api/v1/user", {
+    const userRes = await fetch(config.profileUrl, {
       signal: AbortSignal.timeout(15_000),
       cache: "no-store",
+      redirect: "error",
       headers: { Authorization: `Bearer ${accessToken}` },
     });
 

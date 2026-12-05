@@ -366,6 +366,82 @@ export function Studio() {
     setZhidaError(undefined);
   }
 
+  function toSourceRef(item: ZhihuReference): ZhihuSourceRef {
+    return {
+      id: item.id,
+      title: item.title,
+      url: item.url,
+      author: item.author || '知乎出海答主',
+      ...(item.authorBadge ? { authorBadge: item.authorBadge } : {}),
+      excerpt: item.excerpt,
+      ...(item.featuredComments?.length ? { featuredComments: item.featuredComments } : {}),
+      ...(item.livedContext ? { livedContext: item.livedContext } : {}),
+      ...(item.proofToken ? { proofToken: item.proofToken } : {}),
+    };
+  }
+
+  async function triggerZhihuSearch(
+    profile: ProductProfile,
+    description: string,
+    config: LocalizationConfig,
+    risks: CulturalRisk[],
+    customQuery?: string,
+    keepExisting = false,
+  ) {
+    if (!keepExisting) {
+      zhihuProductEpoch.current++;
+      zhidaRequest.current?.abort();
+      setZhidaLoading(false);
+      setZhidaError(undefined);
+      setZhihuInsights(undefined);
+      setSelectedZhihuIds([]);
+      setKnownZhihuSources({});
+    }
+    const searchOp = ++zhihuSearchOp.current;
+    zhihuRequest.current?.abort();
+    zhihuContext.current = { profile, description, config, risks };
+    zhihuLastQuery.current = customQuery;
+    const controller = new AbortController();
+    zhihuRequest.current = controller;
+    setZhihuError(undefined);
+    setZhihuLoading(true);
+    try {
+      const pack = await fetchZhihuInsights(
+        { profile, description, config, risks, query: customQuery },
+        controller.signal,
+      );
+      if (searchOp !== zhihuSearchOp.current) return;
+      if (pack.source === 'live' && pack.items.length > 0) {
+        const mapped = Object.fromEntries(pack.items.map(it => [it.id, toSourceRef(it)]));
+        setKnownZhihuSources(prev => (keepExisting ? { ...prev, ...mapped } : mapped));
+        setSelectedZhihuIds(prev =>
+          keepExisting && prev.length > 0 ? prev.slice(0, 3) : pack.items.map(it => it.id).slice(0, 3),
+        );
+      } else if (!keepExisting) {
+        setSelectedZhihuIds([]);
+      }
+      setZhihuInsights(prev =>
+        keepExisting && prev?.zhidaBrief
+          ? {
+              ...pack,
+              zhidaBrief: prev.zhidaBrief,
+              zhidaLocale: prev.zhidaLocale,
+              zhidaSource: prev.zhidaSource,
+              zhidaDegradedReason: prev.zhidaDegradedReason,
+            }
+          : pack,
+      );
+      return pack;
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      if (searchOp === zhihuSearchOp.current) {
+        setZhihuError(err instanceof ZhihuClientError ? err.code : 'upstream');
+      }
+    } finally {
+      if (searchOp === zhihuSearchOp.current) setZhihuLoading(false);
+    }
+  }
+
   function restoreDraft(snapshot: PersistedCampaignSnapshot) {
     operation.current++;
     campaignRequest.current?.abort();
@@ -393,6 +469,10 @@ export function Studio() {
     setError(undefined);
     setCampaignError(undefined);
     setImageError(false);
+    if ('result' in snapshot.flow) {
+      const { profile, config, risks, sourceDescription } = snapshot.flow.result;
+      void triggerZhihuSearch(profile, sourceDescription ?? snapshot.input.description, config, risks);
+    }
   }
 
   // Restore browser storage after hydration.
@@ -477,6 +557,7 @@ export function Studio() {
         sellingPoints: points,
         config: result.config,
         targetLocales: [code],
+        zhihuSources: selectedZhihuIds.map(id => knownZhihuSources[id]).filter(source => source?.proofToken),
         glossary,
         signal: controller.signal,
       });
@@ -679,6 +760,7 @@ export function Studio() {
           asset: targetAsset,
           risks: result.risks,
           zhihuInsights,
+          zhihuSources: selectedZhihuIds.map(id => knownZhihuSources[id]).filter(source => source?.proofToken),
           feedback,
           targetCritique: options?.targetCritique,
           history: historyForModel,
@@ -874,19 +956,6 @@ export function Studio() {
     setCopilotUndo(undefined);
   }
 
-  function toSourceRef(item: ZhihuReference): ZhihuSourceRef {
-    return {
-      id: item.id,
-      title: item.title,
-      url: item.url,
-      author: item.author || '知乎出海答主',
-      ...(item.authorBadge ? { authorBadge: item.authorBadge } : {}),
-      excerpt: item.excerpt,
-      ...(item.livedContext ? { livedContext: item.livedContext } : {}),
-      ...(item.proofToken ? { proofToken: item.proofToken } : {}),
-    };
-  }
-
   function toggleZhihuSource(item: ZhihuReference) {
     if (!zhihuInsights || zhihuInsights.source !== 'live') return;
     setKnownZhihuSources(prev => ({ ...prev, [item.id]: toSourceRef(item) }));
@@ -899,67 +968,6 @@ export function Studio() {
 
   function removeZhihuSourceById(id: string) {
     setSelectedZhihuIds(prev => prev.filter(existing => existing !== id));
-  }
-
-  async function triggerZhihuSearch(
-    profile: ProductProfile,
-    description: string,
-    config: LocalizationConfig,
-    risks: CulturalRisk[],
-    customQuery?: string,
-    keepExisting = false,
-  ) {
-    if (!keepExisting) {
-      zhihuProductEpoch.current++;
-      zhidaRequest.current?.abort();
-      setZhidaLoading(false);
-      setZhidaError(undefined);
-      setZhihuInsights(undefined);
-      setSelectedZhihuIds([]);
-      setKnownZhihuSources({});
-    }
-    const searchOp = ++zhihuSearchOp.current;
-    zhihuRequest.current?.abort();
-    zhihuContext.current = { profile, description, config, risks };
-    zhihuLastQuery.current = customQuery;
-    const controller = new AbortController();
-    zhihuRequest.current = controller;
-    setZhihuError(undefined);
-    setZhihuLoading(true);
-    try {
-      const pack = await fetchZhihuInsights(
-        { profile, description, config, risks, query: customQuery },
-        controller.signal,
-      );
-      if (searchOp !== zhihuSearchOp.current) return;
-      if (pack.source === 'live' && pack.items.length > 0) {
-        const mapped = Object.fromEntries(pack.items.map(it => [it.id, toSourceRef(it)]));
-        setKnownZhihuSources(prev => (keepExisting ? { ...prev, ...mapped } : mapped));
-        setSelectedZhihuIds(prev =>
-          keepExisting && prev.length > 0 ? prev.slice(0, 3) : pack.items.map(it => it.id).slice(0, 3),
-        );
-      } else if (!keepExisting) {
-        setSelectedZhihuIds([]);
-      }
-      setZhihuInsights(prev =>
-        keepExisting && prev?.zhidaBrief
-          ? {
-              ...pack,
-              zhidaBrief: prev.zhidaBrief,
-              zhidaLocale: prev.zhidaLocale,
-              zhidaSource: prev.zhidaSource,
-              zhidaDegradedReason: prev.zhidaDegradedReason,
-            }
-          : pack,
-      );
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') return;
-      if (searchOp === zhihuSearchOp.current) {
-        setZhihuError(err instanceof ZhihuClientError ? err.code : 'upstream');
-      }
-    } finally {
-      if (searchOp === zhihuSearchOp.current) setZhihuLoading(false);
-    }
   }
 
   function selectZhihuQuery(query: string) {
@@ -1274,7 +1282,16 @@ export function Studio() {
             versions: [partialVersion],
           },
         });
-        void triggerZhihuSearch(diagnosed.profile, readyInput.description, settings, diagnosed.risks);
+        const search = triggerZhihuSearch(diagnosed.profile, readyInput.description, settings, diagnosed.risks);
+        let wait: number | undefined;
+        const firstSources = await Promise.race([
+          search,
+          new Promise<undefined>(resolve => { wait = setTimeout(resolve, 2200); }),
+        ]).finally(() => clearTimeout(wait));
+        if (run !== operation.current) return;
+        const sources = firstSources?.source === 'live'
+          ? firstSources.items.filter(item => item.proofToken).map(toSourceRef).slice(0, 3)
+          : [];
 
         const fanout = await fanoutLocales({
           profile: diagnosed.profile,
@@ -1282,6 +1299,7 @@ export function Studio() {
           sellingPoints: diagnosed.sellingPoints,
           config: settings,
           targetLocales,
+          zhihuSources: sources,
           glossary,
           signal: controller.signal,
         });
@@ -1817,6 +1835,8 @@ export function Studio() {
           ruleHits={deterministicRuleHits}
           complianceChecklist={complianceChecklist}
           productCategoryLabel={productCategoryText || 'Product'}
+          reviewScope={JSON.stringify([activeMarketProfile.id, result?.sourceDescription ?? input.description, productCategoryText])}
+          marketId={activeMarketProfile.id}
           marketLabel={activeMarketProfile.name}
           onRunComplianceQuery={zhihuInsights?.suggestedQueries[1] ? () => selectZhihuQuery(zhihuInsights.suggestedQueries[1]) : undefined}
           onRetryZhihuSearch={retryZhihuSearch}

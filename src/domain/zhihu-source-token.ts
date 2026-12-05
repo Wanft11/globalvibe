@@ -9,6 +9,7 @@ export interface SignableZhihuSource {
   authorBadge?: string;
   excerpt: string;
   livedContext?: ZhihuLivedContext;
+  featuredComments?: string[];
 }
 
 function resolveSigningSecret(): string | null {
@@ -47,6 +48,7 @@ function canonicalPayload(source: SignableZhihuSource): string {
     (source.livedContext?.label ?? '').trim(),
     (source.livedContext?.labelEn ?? '').trim(),
     (source.livedContext?.snippet ?? '').trim(),
+    ...(source.featuredComments?.length ? [source.featuredComments.map(comment => comment.trim())] : []),
   ]);
 }
 

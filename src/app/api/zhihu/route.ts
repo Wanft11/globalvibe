@@ -382,6 +382,7 @@ interface RawZhihuItem {
   ContentText?: string;
   Url?: string;
   CommentCount?: number;
+  CommentInfoList?: Array<{ Content?: string }>;
   VoteUpCount?: number;
   AuthorName?: string;
   AuthorBadgeText?: string;
@@ -503,6 +504,12 @@ function normalizeItems(rawItems: RawZhihuItem[], query: string): ZhihuReference
     const author = (stripHtml(String(item.AuthorName ?? '')).trim() || '知乎出海答主').slice(0, 80);
     const rawBadge = stripHtml(String(item.AuthorBadgeText ?? '')).trim().slice(0, 120);
     const authorBadge = rawBadge || undefined;
+    const featuredComments = [...new Set((Array.isArray(item.CommentInfoList) ? item.CommentInfoList : [])
+      .slice(0, 20)
+      .flatMap(comment => typeof comment?.Content === 'string'
+        ? [stripHtml(comment.Content.slice(0, 2500)).replace(/\s+/g, ' ').trim().slice(0, 220).trim()]
+        : [])
+      .filter(Boolean))].slice(0, 3);
     const proofToken = signZhihuSource({
       id,
       title,
@@ -511,6 +518,7 @@ function normalizeItems(rawItems: RawZhihuItem[], query: string): ZhihuReference
       authorBadge,
       excerpt,
       livedContext,
+      featuredComments,
     });
 
     const createdAt = zhihuDate(item.CreateTime);
@@ -537,6 +545,7 @@ function normalizeItems(rawItems: RawZhihuItem[], query: string): ZhihuReference
       authorBadge,
       ...(livedContext ? { livedContext } : {}),
       ...(proofToken ? { proofToken } : {}),
+      ...(featuredComments.length ? { featuredComments } : {}),
       contentType,
       voteUpCount: Math.max(0, Number(item.VoteUpCount ?? 0) || 0),
       commentCount: Math.max(0, Number(item.CommentCount ?? 0) || 0),

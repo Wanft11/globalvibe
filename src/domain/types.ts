@@ -139,6 +139,7 @@ export interface ZhihuSourceRef {
   authorBadge?: string;
   excerpt: string;
   livedContext?: ZhihuLivedContext;
+  featuredComments?: string[];
   proofToken?: string;
 }
 
@@ -201,6 +202,7 @@ export interface ZhihuReference {
   author: string;
   authorBadge?: string;
   livedContext?: ZhihuLivedContext;
+  featuredComments?: string[];
   proofToken?: string;
   contentType: 'Answer' | 'Article' | 'Post';
   voteUpCount: number;

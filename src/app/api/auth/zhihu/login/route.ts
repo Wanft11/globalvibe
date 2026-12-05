@@ -1,23 +1,23 @@
 import crypto from "crypto";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
-export async function GET(req: NextRequest) {
-  const clientId = process.env.ZHIHU_OAUTH_APP_ID;
-  const redirectUri = process.env.ZHIHU_OAUTH_REDIRECT_URI || `${req.nextUrl.origin}/api/auth/zhihu/callback`;
+import { zhihuOAuthConfig } from "@/lib/zhihu-oauth-config";
 
-  if (!clientId) {
+export async function GET() {
+  const config = zhihuOAuthConfig();
+
+  if (!config) {
     return NextResponse.json(
-      { error: "Zhihu OAuth AppID is not configured." },
+      { error: "Zhihu account OAuth is unavailable. Register an app and configure its credentials, callback and profile endpoint." },
       { status: 503 }
     );
   }
 
   const state = crypto.randomBytes(16).toString("hex");
-  const authUrl = new URL("https://oauth.zhihu.com/oauth/authorize");
-  authUrl.searchParams.set("client_id", clientId);
-  authUrl.searchParams.set("redirect_uri", redirectUri);
+  const authUrl = new URL("https://openapi.zhihu.com/authorize");
+  authUrl.searchParams.set("app_id", config.appId);
+  authUrl.searchParams.set("redirect_uri", config.redirectUri);
   authUrl.searchParams.set("response_type", "code");
-  authUrl.searchParams.set("scope", "read_user");
   authUrl.searchParams.set("state", state);
 
   const res = NextResponse.redirect(authUrl.toString());

@@ -1,3 +1,7 @@
+import { ComplianceUpdates } from './compliance-updates';
+import { useState } from 'react';
+import { useReviewStorage } from './review-storage';
+import { FeedbackEvidence } from './feedback-evidence';
 import {
   AlertCircle,
   BookOpenCheck,
@@ -21,6 +25,8 @@ import {
 } from 'lucide-react';
 import {
   summarizeChecklistRisk,
+  checklistStage,
+  complianceStages,
   type ComplianceChecklistItem,
   type ComplianceRiskLevel,
 } from '@/domain/compliance-checklist';
@@ -69,6 +75,8 @@ export function Intelligence({
   ruleHits,
   complianceChecklist,
   productCategoryLabel,
+  reviewScope,
+  marketId,
   marketLabel,
   onSelectZhihuQuery,
   onToggleZhihuSource,
@@ -98,6 +106,8 @@ export function Intelligence({
   ruleHits: ComplianceRuleHit[];
   complianceChecklist: ComplianceChecklistItem[];
   productCategoryLabel: string;
+  reviewScope: string;
+  marketId: string;
   marketLabel: string;
   onSelectZhihuQuery: (query: string) => void;
   onToggleZhihuSource: (item: ZhihuReference) => void;
@@ -119,6 +129,20 @@ export function Intelligence({
   const isLive = aiMode === 'live' && getrunConfigured;
   const testedChannel = feedback[0]?.testedChannel;
   const testedSnapshotKey = feedback[0]?.testedSnapshotKey;
+  const [storedChecks, saveChecks] = useReviewStorage(`globalvibe-checklist:${reviewScope}`);
+  const [checkStorageError, setCheckStorageError] = useState(false);
+  let completedIds: string[] = [];
+  try {
+    const parsed: unknown = JSON.parse(storedChecks);
+    if (Array.isArray(parsed)) completedIds = parsed.filter((value): value is string => typeof value === 'string');
+  } catch { /* Empty storage. */ }
+  const reviewedCount = complianceChecklist.filter(item => completedIds.includes(item.id)).length;
+  const stageLabels = {
+    sampling: t('Sampling', '打样'),
+    listing: t('Listing', '上架'),
+    fulfillment: t('Fulfillment', '履约'),
+    publishing: t('Publishing', '投放'),
+  };
   const checklistSummary = summarizeChecklistRisk(complianceChecklist);
   const checklistLevels: ComplianceRiskLevel[] = [
     'High (Banned/Customs Seizure)',
@@ -291,6 +315,7 @@ export function Intelligence({
                         title: `${productCategoryLabel} · ${marketLabel}`,
                         productCategory: productCategoryLabel,
                         targetMarket: marketLabel,
+                        completedIds,
                       })
                     }
                   >
@@ -302,6 +327,7 @@ export function Intelligence({
                       downloadChecklistCsv(complianceChecklist, {
                         productCategory: productCategoryLabel,
                         targetMarket: marketLabel,
+                        completedIds,
                       })
                     }
                   >
@@ -312,8 +338,10 @@ export function Intelligence({
               )}
             </header>
 
+            {checkStorageError && <p role="alert">{t('Unable to save locally', '无法保存到此浏览器')}</p>}
             {complianceChecklist.length > 0 ? (
               <>
+                <p>{t('Reviewed', '已核查')} {reviewedCount}/{complianceChecklist.length}</p>
                 <div className="risk-overview">
                   {checklistLevels.map((lvl, idx) => (
                     <div key={lvl}>
@@ -324,8 +352,13 @@ export function Intelligence({
                     </div>
                   ))}
                 </div>
-                <div className="checklist-list">
-                  {complianceChecklist.map(item => {
+                {complianceStages.map(stage => {
+                  const items = complianceChecklist.filter(item => checklistStage(item.requirementName) === stage);
+                  if (!items.length) return null;
+                  return <section key={stage}>
+                    <h4>{stageLabels[stage]} · {items.filter(item => completedIds.includes(item.id)).length}/{items.length}</h4>
+                    <div className="checklist-list">
+                  {items.map(item => {
                     const cls = item.riskLevel.startsWith('High')
                       ? 'high'
                       : item.riskLevel.startsWith('Medium')
@@ -337,7 +370,18 @@ export function Intelligence({
                           <span className={`risk-level ${cls}`}>{item.category}</span>
                           <strong>{item.requirementName}</strong>
                         </div>
-                        <p>{item.actionItem}</p>
+                        <label className="checklist-item-head">
+                          <input type="checkbox" checked={completedIds.includes(item.id)}
+                            onChange={event => {
+                              const next = event.target.checked
+                                ? [...completedIds, item.id] : completedIds.filter(id => id !== item.id);
+                              setCheckStorageError(!saveChecks(JSON.stringify(next)));
+                            }} />
+                          {t('Reviewed', '已核查')} · {item.requirementName}
+                        </label>
+                        {item.trigger && <p><strong>{t('Trigger', '触发线索')}</strong> {item.trigger}</p>}
+                        <p><strong>{t('Consequence', '潜在后果')}</strong> {item.riskLevel}</p>
+                        <p><strong>{t('Action', '核查动作')}</strong> {item.actionItem}</p>
                         <a href={item.zhihuSourceUrl} target="_blank" rel="noopener noreferrer" className="zhihu-open-link">
                           <span>{item.zhihuSourceTitle}</span>
                           <ExternalLink size={11} aria-hidden="true" />
@@ -345,7 +389,9 @@ export function Intelligence({
                       </article>
                     );
                   })}
-                </div>
+                    </div>
+                  </section>;
+                })}
                 <p className="module-note">
                   {t(
                     'Community-sourced checklist for operational planning. Verify requirements with an accredited lab or regulator.',
@@ -369,6 +415,8 @@ export function Intelligence({
             )}
           </div>
         </details>
+
+        <ComplianceUpdates key={marketId} market={marketId} locale={locale} />
 
         <details className="support-disclosure intelligence-module zhihu-module"><summary><strong>{t('Zhihu seller references', '知乎出海实战引证')}</strong><span>{t('Sources & takeaways', '参考来源与避坑建议')} <ChevronDown size={16} /></span></summary><div className="support-content">
           <header className="module-title">
@@ -456,6 +504,12 @@ export function Intelligence({
                         </div>
                       )}
                       <p className="zhihu-card-excerpt">{item.excerpt}</p>
+                      {item.featuredComments?.length ? (
+                        <details>
+                          <summary>{t('Zhihu featured comments', '知乎精选评论')}</summary>
+                          <ul>{item.featuredComments.map(comment => <li key={comment}>{comment}</li>)}</ul>
+                        </details>
+                      ) : null}
                       <footer className="zhihu-card-meta">
                         <span className="zhihu-type">
                           {isFallback
@@ -707,9 +761,14 @@ export function Intelligence({
                     </div>
                   </header>
 
-                  <p className="simulation-disclosure">{item.groundingStatus === 'grounded'
-                    ? t(`Source-supported simulation · ${item.sourceIds.join(', ')}`, `有来源支持的模拟 · ${item.sourceIds.join('、')}`)
-                    : t('Unverified hypothesis', '待验证假设')}</p>
+                  <p className="simulation-disclosure">{t('Simulated audience feedback', '模拟客群反馈')}</p>
+                  <FeedbackEvidence
+                    key={JSON.stringify([currentSnapshotKey, item.persona.id, item.comment])}
+                    locale={locale}
+                    sources={item.groundingStatus === 'grounded' ? citedSources : []}
+                    reviewKey={currentSnapshotKey && item.testedSnapshotKey === currentSnapshotKey
+                      ? JSON.stringify([currentSnapshotKey, item.persona.id, item.comment]) : undefined}
+                  />
                   {item.scores && (
                     <div className="feedback-scores" aria-label={t('Simulated rubric scores (1-5)', '模拟评审参考分（1-5分）')}>
                       <span>
@@ -730,12 +789,12 @@ export function Intelligence({
                       <div className="feedback-source-head">
                         <span className="source-pill grounded">
                           <BookOpenCheck size={11} aria-hidden="true" />
-                          {t('Zhihu-grounded · AI inference', '知乎原帖依据 · AI 推演')}
+                          {t('Public source · AI inference', '公开来源 · AI 推演')}
                         </span>
                         <small>
                           {t(
-                            'Real author experience; product critique is AI-inferred',
-                            '答主经历真实，针对本品点评系 AI 推演',
+                            'The product critique is inferred from public discussion',
+                            '针对本品的点评由 AI 根据公开讨论推演',
                           )}
                         </small>
                       </div>

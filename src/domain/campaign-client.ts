@@ -116,10 +116,12 @@ export async function runGetRunChannels(
   config: LocalizationConfig,
   locale: Locale,
   signal: AbortSignal,
+  zhihuSources?: ZhihuSourceRef[],
 ): Promise<PlatformAsset[] | null> {
   const res = await postStage<{ assets: PlatformAsset[] }>(
     {
       stage: 'channels',
+      zhihuSources,
       locale,
       copyLanguage: config.copyLanguage ?? 'en',
       market: config.market.name,
@@ -295,6 +297,7 @@ export async function runGetRunCopilot(
     asset: PlatformAsset;
     risks: CulturalRisk[];
     zhihuInsights?: ZhihuInsightPack;
+    zhihuSources?: ZhihuSourceRef[];
     feedback?: ConsumerFeedback[];
     targetCritique?: CopilotTargetCritique;
     history: Array<{ role: 'user' | 'assistant'; content: string }>;
@@ -337,6 +340,7 @@ export async function runGetRunCopilot(
       currentSections: params.asset.sections,
       highRisks,
       zhihuContext,
+      zhihuSources: params.zhihuSources?.slice(0, 3),
       focusGroupCritiques,
       targetCritique: params.targetCritique,
       history: params.history.slice(-8).map(m => ({ role: m.role, content: m.content.slice(0, 600) })),

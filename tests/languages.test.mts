@@ -4,6 +4,7 @@ import { languageCodes, languages, languageContract, isLanguage } from '../src/l
 import { localize } from '../src/lib/i18n.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { signZhihuSource } from '../src/domain/zhihu-source-token.ts';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import ts from 'typescript';
@@ -112,4 +113,50 @@ test('the real generation route accepts every new locale, including Japanese and
     globalThis.fetch = originalFetch;
     for (const [key, value] of Object.entries(saved)) { if (value === undefined) delete process.env[key]; else process.env[key] = value; }
   }
+});
+
+
+test('live draft generation forwards featured comments only from verified Zhihu sources', async t => {
+  const POST = loadRoute();
+  const fixture = {
+    GETRUN_API_KEY: 'fixture-key', GETRUN_MODEL: 'gpt-fixture', GETRUN_BASE_URL: 'https://provider.example/v1',
+    ZHIHU_SOURCE_HMAC_SECRET: 'zhihu-signing-fixture',
+  };
+  const previous = Object.fromEntries(Object.keys(fixture).map(key => [key, process.env[key]]));
+  Object.assign(process.env, fixture);
+  t.after(() => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  const source = {
+    id: '1', author: 'Fixture', title: 'Portable power',
+    url: 'https://www.zhihu.com/question/123/answer/123', excerpt: 'Travel charging example',
+    featuredComments: ['The output label is hard to read.'],
+  };
+  const proofToken = signZhihuSource(source);
+  const call = t.mock.method(globalThis, 'fetch', async (_url, options) => {
+    const body = JSON.parse(String(options?.body));
+    const input = JSON.parse(body.messages[1].content);
+    assert.deepEqual(input.communityContext, [{
+      title: source.title, excerpt: source.excerpt, featuredComments: source.featuredComments,
+    }]);
+    return Response.json({ choices: [{ message: { content: JSON.stringify({
+      assets: { Website: ['Travel power', 'Pack light', 'USB-C support', 'Explore'] },
+      culturalNotes: { Website: ['Review specs.', 'Verify source facts.'] },
+      culturalNotesZh: { Website: ['核对规格。', '验证事实。'] },
+    }) } }] });
+  });
+  const response = await POST(new Request('http://localhost/api/campaign', {
+    method: 'POST', headers: { host: 'localhost', origin: 'http://localhost', 'sec-fetch-site': 'same-origin', 'content-type': 'application/json' },
+    body: JSON.stringify({
+      stage: 'channels', locale: 'en', copyLanguage: 'en', market: 'United States', audience: 'Travelers',
+      channels: ['Website'], productName: 'Power bank', description: 'USB-C power bank',
+      points: [{ original: 'USB-C', localized: 'USB-C' }],
+      zhihuSources: [{ ...source, proofToken }, { ...source, featuredComments: ['Unverified statement'], proofToken }],
+    }),
+  }));
+  assert.equal(call.mock.callCount(), 1);
+  assert.equal(response.status, 200);
 });

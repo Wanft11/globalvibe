@@ -37,8 +37,8 @@ function loadChecklistExporter() {
     return moduleRecord.exports;
   }
   return load(path.join(root, 'src/lib/export-compliance-checklist.ts')) as {
-    exportChecklistToMarkdown: (items: ComplianceChecklistItem[], options?: { productCategory?: string; targetMarket?: string }) => string;
-    exportChecklistToCSV: (items: ComplianceChecklistItem[]) => string;
+    exportChecklistToMarkdown: (items: ComplianceChecklistItem[], options?: { productCategory?: string; targetMarket?: string; completedIds?: string[] }) => string;
+    exportChecklistToCSV: (items: ComplianceChecklistItem[], completedIds?: string[]) => string;
   };
 }
 
@@ -162,10 +162,14 @@ test('generateComplianceChecklist extracts EU CRA/GDPR/GPSR/CE rules from live Z
   assert.ok(items.some(i => i.requirementName.includes('GDPR')));
 
   const { exportChecklistToCSV, exportChecklistToMarkdown } = loadChecklistExporter();
-  const md = exportChecklistToMarkdown(items, { productCategory: 'Robotic Mower', targetMarket: 'EU' });
+  const md = exportChecklistToMarkdown(items, { productCategory: 'Robotic Mower', targetMarket: 'EU', completedIds: [items[0].id] });
+  assert.ok(md.includes('- [x] Reviewed'));
+  assert.ok(md.includes('**Trigger:**'));
   assert.ok(md.includes('Cyber Resilience Act'));
   assert.ok(md.includes('https://www.zhihu.com/question/888888/answer/999999'));
 
-  const csv = exportChecklistToCSV(items);
+  const csv = exportChecklistToCSV(items, [items[0].id]);
+  assert.ok(csv.includes('"Reviewed"'));
+  assert.ok(csv.includes('"Yes"'));
   assert.ok(csv.includes('ID,Market,Category') || csv.includes('"ID","Market","Category"'));
 });
