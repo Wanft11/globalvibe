@@ -1,8 +1,9 @@
 import messages from '../locales/messages.json' with { type: 'json' };
+import interfaceUpdates from '../locales/interface-updates.json' with { type: 'json' };
 import type { Language } from './languages';
 
 const index: Partial<Record<Language, number>> = { de: 0, fr: 1, es: 2, it: 3, da: 4, pt: 5, ja: 6, ko: 7 };
-const catalog: Record<string, string[]> = messages;
+const catalog: Record<string, string[]> = { ...messages, ...interfaceUpdates };
 const patterns = Object.keys(catalog).filter(key => /\{\d+\}/.test(key)).map(key => {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return { key, pattern: new RegExp('^' + escaped.replace(/\\\{\d+\\\}/g, '(.*?)') + '$') };
