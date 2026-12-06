@@ -1,4 +1,5 @@
 import { ComplianceUpdates } from './compliance-updates';
+import { resolveCategoryProfile } from '@/lib/zhihu-query-matrix';
 import { useState } from 'react';
 import { useReviewStorage } from './review-storage';
 import { FeedbackEvidence } from './feedback-evidence';
@@ -121,6 +122,11 @@ export function Intelligence({
 }) {
   const t = translate(locale);
   const risks = 'result' in flow ? flow.result.risks : [];
+  const result = 'result' in flow ? flow.result : undefined;
+  const productCategory = resolveCategoryProfile([result?.profile.nameZh, productCategoryLabel].filter(Boolean).join(' ')).id;
+  const noticeCategory = productCategory === 'generic'
+    ? resolveCategoryProfile(result?.sourceDescription ?? '').id
+    : productCategory;
   const feedback = 'feedback' in flow ? flow.feedback : [];
   const testing = flow.status === 'testing';
   const canTest = flow.status === 'generated' || flow.status === 'feedback-ready' || flow.status === 'refined';
@@ -416,7 +422,7 @@ export function Intelligence({
           </div>
         </details>
 
-        <ComplianceUpdates key={marketId} market={marketId} locale={locale} />
+        <ComplianceUpdates key={`${marketId}:${noticeCategory}`} market={marketId} category={noticeCategory} locale={locale} />
 
         <details className="support-disclosure intelligence-module zhihu-module"><summary><strong>{t('Zhihu seller references', '知乎出海实战引证')}</strong><span>{t('Sources & takeaways', '参考来源与避坑建议')} <ChevronDown size={16} /></span></summary><div className="support-content">
           <header className="module-title">

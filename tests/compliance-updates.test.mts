@@ -32,3 +32,31 @@ test('official updates reject outside links and distinguish source failures', as
   assert.equal(eu.updates[0].date, '2026-12-04');
   assert.equal((await (await status('unknown')).json()).status, 'unsupported');
 });
+
+test('power bank notices omit unrelated and old rules and show the matching topic', async t => {
+  const recent = new Date().toISOString().slice(0, 10);
+  const item = (title: string, slug: string, date = recent) => ({
+    title, publication_date: date, type: 'Rule', html_url: `https://www.federalregister.gov/documents/${slug}`,
+  });
+  const request = t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL) => {
+    const url = new URL(String(input));
+    assert.equal(url.searchParams.get('conditions[term]'), 'lithium batteries');
+    assert.ok(url.searchParams.has('conditions[publication_date][gte]'));
+    return Response.json({ results: [
+      item('User Fee Airports', 'airports'),
+      item('Administrative Detention of Tobacco Products', 'tobacco'),
+      item('Medical Devices; Classification of a Catheter', 'medical'),
+      item('Safety Standard for Lithium-Ion Batteries Used in Micromobility Products', 'micromobility'),
+      item('Hazardous Materials: Transportation of Lithium Batteries', 'lithium'),
+      item('Old Rule on Transport of Lithium Batteries', 'old-rule', '2000-01-01'),
+    ] });
+  });
+  const response = await status('us&category=power-bank');
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.deepEqual(payload.updates.map((update: { title: string; topic: string[] }) => [update.title, update.topic[1]]), [
+    ['Hazardous Materials: Transportation of Lithium Batteries', '锂电池或便携充电设备'],
+  ]);
+  assert.equal(await (await status('us&category=generic')).json().then(data => data.status), 'unsupported-category');
+  assert.equal(request.mock.callCount(), 1);
+});

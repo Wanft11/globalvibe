@@ -112,7 +112,7 @@ export function getZhihuAngles(
 }
 
 export function weeklyZhihuPlan(angles: ZhihuAngle[]) {
-  return Array.from({ length: 5 }, (_, index) => ({ day: index + 1, angle: angles[index] }));
+  return angles.slice(0, 5).map((angle, index) => ({ day: index + 1, angle }));
 }
 
 export function publicDiscussionUrl(value: string): string | undefined {

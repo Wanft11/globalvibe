@@ -5469,16 +5469,6 @@
     "未確認",
     "미확인"
   ],
-  "Monitored sources refresh hourly while this panel is open. Review the original notice for applicability.": [
-    "Bei geöffnetem Bereich werden die Quellen stündlich geprüft. Prüfen Sie die Anwendbarkeit im Original.",
-    "Les sources sont actualisées chaque heure tant que ce panneau est ouvert. Vérifiez le champ d’application dans l’avis original.",
-    "Las fuentes se actualizan cada hora con el panel abierto. Comprueba el alcance en el aviso original.",
-    "Le fonti si aggiornano ogni ora a pannello aperto. Verifica l’applicabilità nell’avviso originale.",
-    "Kilder opdateres hver time, mens panelet er åbent. Se den originale meddelelse for anvendelsesområdet.",
-    "As fontes são atualizadas de hora a hora enquanto este painel estiver aberto. Consulte o aviso original para verificar a aplicabilidade.",
-    "パネルを開いている間は監視対象を毎時更新します。適用範囲は原文で確認してください。",
-    "패널이 열려 있으면 감시 출처를 매시간 갱신합니다. 적용 범위는 공지 원문을 확인하세요."
-  ],
   "Checking": [
     "Prüfung läuft",
     "Vérification en cours",
@@ -5518,16 +5508,6 @@
     "As fontes regulamentares estão indisponíveis",
     "規制情報源にアクセスできません",
     "규정 출처를 사용할 수 없습니다"
-  ],
-  "No notices returned by the monitored sources": [
-    "Die überwachten Quellen haben keine Mitteilungen geliefert",
-    "Aucun avis renvoyé par les sources suivies",
-    "Las fuentes supervisadas no devolvieron avisos",
-    "Le fonti monitorate non hanno restituito avvisi",
-    "De overvågede kilder returnerede ingen meddelelser",
-    "As fontes monitorizadas não devolveram avisos",
-    "監視対象からの通知はありません",
-    "감시 출처에서 반환한 공지가 없습니다"
   ],
   "Mark reviewed": [
     "Als geprüft markieren",
@@ -5879,15 +5859,15 @@
     "利用できる回答の抜粋がありません",
     "사용 가능한 답변 발췌문이 없습니다"
   ],
-  "Five-post weekly plan": [
-    "Wochenplan mit fünf Beiträgen",
-    "Planning de cinq publications par semaine",
-    "Plan semanal de cinco publicaciones",
-    "Piano settimanale di cinque post",
-    "Ugeplan med fem opslag",
-    "Plano semanal de cinco publicações",
-    "週5本の投稿プラン",
-    "주간 게시물 5개 계획"
+  "Weekly content plan": [
+    "Wöchentlicher Inhaltsplan",
+    "Plan de contenu hebdomadaire",
+    "Plan de contenido semanal",
+    "Piano dei contenuti settimanale",
+    "Ugentlig indholdsplan",
+    "Plano de conteúdo semanal",
+    "週間コンテンツ計画",
+    "주간 콘텐츠 계획"
   ],
   "Featured comment": [
     "Hervorgehobener Kommentar",
@@ -6218,5 +6198,175 @@
     "Insights sobre o produto",
     "製品に関する洞察",
     "제품 인사이트"
+  ],
+  "Official notices from the last 90 days that match this product category. Refreshed hourly while open.": [
+    "Amtliche Meldungen der letzten 90 Tage für diese Produktkategorie. Bei geöffnetem Bereich stündlich aktualisiert.",
+    "Avis officiels des 90 derniers jours pour cette catégorie. Actualisation toutes les heures lorsque le panneau est ouvert.",
+    "Avisos oficiales de los últimos 90 días para esta categoría. Se actualizan cada hora con el panel abierto.",
+    "Avvisi ufficiali degli ultimi 90 giorni per questa categoria. Aggiornamento ogni ora con il pannello aperto.",
+    "Officielle meddelelser fra de seneste 90 dage for denne produktkategori. Opdateres hver time, mens panelet er åbent.",
+    "Avisos oficiais dos últimos 90 dias para esta categoria. Atualização a cada hora com o painel aberto.",
+    "この商品カテゴリに該当する過去90日間の公式通知です。パネルを開いている間は1時間ごとに更新されます。",
+    "이 상품 카테고리와 관련된 최근 90일간의 공식 공지입니다. 패널을 열어 두면 매시간 갱신됩니다."
+  ],
+  "Product-specific monitoring is not available for this category yet.": [
+    "Für diese Kategorie ist noch keine produktspezifische Überwachung verfügbar.",
+    "Le suivi ciblé de cette catégorie de produits est encore indisponible.",
+    "El seguimiento específico aún no está disponible para esta categoría.",
+    "Il monitoraggio specifico non è ancora disponibile per questa categoria.",
+    "Produktspecifik overvågning er endnu ikke tilgængelig for denne kategori.",
+    "O monitoramento específico ainda não está disponível para esta categoria.",
+    "この商品カテゴリの個別モニタリングは準備中です。",
+    "이 상품 카테고리에 대한 맞춤 모니터링은 아직 지원되지 않습니다."
+  ],
+  "No matching notices in the monitored sources.": [
+    "Keine passenden Meldungen in den überwachten Quellen.",
+    "Aucun avis correspondant dans les sources suivies.",
+    "No hay avisos coincidentes en las fuentes supervisadas.",
+    "Nessun avviso corrispondente nelle fonti monitorate.",
+    "Ingen matchende meddelelser i de overvågede kilder.",
+    "Nenhum aviso correspondente nas fontes monitoradas.",
+    "監視対象の情報源に該当する通知はありません。",
+    "모니터링 중인 출처에서 일치하는 공지를 찾지 못했습니다."
+  ],
+  "Proposed rule": [
+    "Regelungsentwurf",
+    "Projet de règlement",
+    "Propuesta de norma",
+    "Proposta di regolamento",
+    "Forslag til regel",
+    "Proposta de norma",
+    "規則案",
+    "규칙안"
+  ],
+  "Final rule": [
+    "Endgültige Regelung",
+    "Règlement définitif",
+    "Norma definitiva",
+    "Regolamento definitivo",
+    "Endelig regel",
+    "Norma definitiva",
+    "最終規則",
+    "최종 규칙"
+  ],
+  "Why it is shown": [
+    "Warum diese Meldung angezeigt wird",
+    "Pourquoi cet avis est affiché",
+    "Por qué se muestra",
+    "Perché viene mostrato",
+    "Derfor vises meddelelsen",
+    "Por que este aviso aparece",
+    "表示理由",
+    "표시 이유"
+  ],
+  "First check whether it covers your battery type and shipping method.": [
+    "Prüfen Sie zuerst, ob Ihr Batterietyp und Ihre Versandart erfasst sind.",
+    "Vérifiez d’abord si votre type de batterie et votre mode d’expédition sont concernés.",
+    "Comprueba primero si afecta a tu tipo de batería y método de envío.",
+    "Verifica innanzitutto se si applica al tipo di batteria e al metodo di spedizione.",
+    "Kontrollér først, om din batteritype og forsendelsesmetode er omfattet.",
+    "Primeiro, verifique se o aviso abrange seu tipo de bateria e método de envio.",
+    "まず、ご利用の電池の種類と輸送方法が対象か確認してください。",
+    "먼저 배터리 유형과 배송 방식이 적용 대상인지 확인하세요."
+  ],
+  "Lithium batteries or portable chargers": [
+    "Lithiumbatterien oder tragbare Ladegeräte",
+    "Batteries au lithium ou chargeurs portables",
+    "Baterías de litio o cargadores portátiles",
+    "Batterie al litio o caricabatterie portatili",
+    "Litiumbatterier eller bærbare opladere",
+    "Baterias de lítio ou carregadores portáteis",
+    "リチウム電池または携帯充電器",
+    "리튬 배터리 또는 휴대용 충전기"
+  ],
+  "Chargers, power supplies or electronic equipment": [
+    "Ladegeräte, Netzteile oder Elektronik",
+    "Chargeurs, alimentations ou équipements électroniques",
+    "Cargadores, fuentes de alimentación o equipos electrónicos",
+    "Caricabatterie, alimentatori o apparecchi elettronici",
+    "Opladere, strømforsyninger eller elektronisk udstyr",
+    "Carregadores, fontes de alimentação ou equipamentos eletrônicos",
+    "充電器、電源装置または電子機器",
+    "충전기, 전원 공급 장치 또는 전자 기기"
+  ],
+  "Cosmetics or beauty products": [
+    "Kosmetik oder Schönheitsprodukte",
+    "Cosmétiques ou produits de beauté",
+    "Cosméticos o productos de belleza",
+    "Cosmetici o prodotti di bellezza",
+    "Kosmetik eller skønhedsprodukter",
+    "Cosméticos ou produtos de beleza",
+    "化粧品または美容製品",
+    "화장품 또는 미용 제품"
+  ],
+  "Household or kitchen appliances": [
+    "Haushalts- oder Küchengeräte",
+    "Appareils ménagers ou de cuisine",
+    "Electrodomésticos o aparatos de cocina",
+    "Elettrodomestici o apparecchi da cucina",
+    "Husholdnings- eller køkkenapparater",
+    "Eletrodomésticos ou aparelhos de cozinha",
+    "家庭用または調理用電化製品",
+    "가정용 또는 주방용 가전제품"
+  ],
+  "Children’s or infant products": [
+    "Kinder- oder Babyprodukte",
+    "Produits pour enfants ou nourrissons",
+    "Productos infantiles o para bebés",
+    "Prodotti per bambini o neonati",
+    "Produkter til børn eller spædbørn",
+    "Produtos infantis ou para bebês",
+    "子ども用品または乳児用品",
+    "아동용 또는 영유아용 제품"
+  ],
+  "Pet supplies": [
+    "Heimtierbedarf",
+    "Articles pour animaux de compagnie",
+    "Artículos para mascotas",
+    "Articoli per animali domestici",
+    "Kæledyrsudstyr",
+    "Artigos para animais de estimação",
+    "ペット用品",
+    "반려동물용품"
+  ],
+  "Power tools or garden equipment": [
+    "Elektrowerkzeuge oder Gartengeräte",
+    "Outils électriques ou matériel de jardinage",
+    "Herramientas eléctricas o equipos de jardinería",
+    "Utensili elettrici o attrezzature da giardino",
+    "Elværktøj eller haveudstyr",
+    "Ferramentas elétricas ou equipamentos de jardinagem",
+    "電動工具または園芸機器",
+    "전동 공구 또는 정원 장비"
+  ],
+  "Furniture or mattresses": [
+    "Möbel oder Matratzen",
+    "Meubles ou matelas",
+    "Muebles o colchones",
+    "Mobili o materassi",
+    "Møbler eller madrasser",
+    "Móveis ou colchões",
+    "家具またはマットレス",
+    "가구 또는 매트리스"
+  ],
+  "Textiles, clothing or footwear": [
+    "Textilien, Kleidung oder Schuhe",
+    "Textiles, vêtements ou chaussures",
+    "Textiles, ropa o calzado",
+    "Tessili, abbigliamento o calzature",
+    "Tekstiler, beklædning eller fodtøj",
+    "Têxteis, roupas ou calçados",
+    "繊維製品、衣類または履物",
+    "섬유, 의류 또는 신발"
+  ],
+  "Camping or outdoor equipment": [
+    "Camping- oder Outdoor-Ausrüstung",
+    "Matériel de camping ou de plein air",
+    "Equipo de acampada o de actividades al aire libre",
+    "Attrezzature da campeggio o per attività all’aperto",
+    "Camping- eller friluftsudstyr",
+    "Equipamentos de camping ou para atividades ao ar livre",
+    "キャンプ用品またはアウトドア用品",
+    "캠핑 또는 야외 활동 장비"
   ]
 }

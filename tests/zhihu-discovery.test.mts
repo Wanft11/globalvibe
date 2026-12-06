@@ -160,9 +160,9 @@ test('question excerpts stay within the canonical question and are cached', asyn
     assert.equal(withAnswers[0].hasDisagreement, true);
     assert.equal(withAnswers[0].comparison.length, 2);
     const plan = weeklyZhihuPlan(withAnswers);
-    assert.equal(plan.length, 5);
-    assert.equal(plan.filter(slot => slot.angle).length, 2);
-    assert.ok(weeklyZhihuPlan([]).every(slot => slot.angle === undefined));
+    assert.deepEqual(plan, withAnswers.map((angle, index) => ({ day: index + 1, angle })));
+    assert.deepEqual(weeklyZhihuPlan([]), []);
+    assert.equal(weeklyZhihuPlan([...withAnswers, ...withAnswers, ...withAnswers]).length, 5);
     assert.equal(publicDiscussionUrl('https://reddit.com.evil.test/r/powerbank'), undefined);
     assert.equal(publicDiscussionUrl('http://reddit.com/r/powerbank'), undefined);
     assert.ok(publicDiscussionUrl('https://www.reddit.com/r/powerbank/comments/abc'));

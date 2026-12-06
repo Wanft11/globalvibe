@@ -113,38 +113,36 @@ export function ZhihuRecommendations({ locale, pack, channels, product, market, 
             {comparison[question]?.source === 'fallback' && <span role="status">{t('No answer excerpts available', '暂无可用的同题回答摘要')}</span>}
           </div>
         ))}
-        <h3>{t('Five-post weekly plan', '每周五条内容计划')}</h3>
-        {loading ? <p role="status">{t('Loading', '加载中')}</p> : (
+        {loading ? <p role="status">{t('Loading', '加载中')}</p> : angles.length > 0 && (<>
+          <h3>{t('Weekly content plan', '每周内容计划')}</h3>
           <ol className="zhihu-weekly-plan">
             {weeklyZhihuPlan(angles).map(({ day, angle }) => (
               <li className="zhihu-card" key={day}>
-                {angle ? <>
-                  <strong>{day}. {angle.label} · {angle.channel}</strong>
-                  <p>{angle.copy}</p>
-                  <blockquote>“{angle.origin.excerpt}”</blockquote>
-                  <p>{sourceLink(angle.origin.url, angle.origin.kind === 'comment'
-                    ? t('Featured comment', '精选评论') : t('Open source', '打开原文'))}</p>
-                  {angle.comparison.length > 1 && (
-                    <details>
-                      <summary>{angle.hasDisagreement ? t('Different reported experiences', '答主反馈存在分歧')
-                        : t('Repeated topic in answers', '多条回答提及这一主题')}</summary>
-                      <ul>{angle.comparison.map((answer, index) => (
-                        <li key={answer.url}>{sourceLink(answer.url, String(index + 1))} “{answer.excerpt}”</li>
-                      ))}</ul>
-                    </details>
-                  )}
-                  <p><strong>{t('Verify before publishing', '发布前核验')}</strong> · {angle.verify}</p>
-                  <div className="zhihu-recommendation-actions">
-                    <Button disabled={disabled} onClick={() => onUse(angle)}>
-                      {t('Use in copy assistant', '带入文案助手')}
-                    </Button>
-                  </div>
-                  <LocalDiscussion key={angle.id} angle={angle} locale={locale} product={product} market={market} scope={scope} />
-                </> : <span>{day}. {t('Research needed', '待补充研究')}</span>}
+                <strong>{day}. {angle.label} · {angle.channel}</strong>
+                <p>{angle.copy}</p>
+                <blockquote>“{angle.origin.excerpt}”</blockquote>
+                <p>{sourceLink(angle.origin.url, angle.origin.kind === 'comment'
+                  ? t('Featured comment', '精选评论') : t('Open source', '打开原文'))}</p>
+                {angle.comparison.length > 1 && (
+                  <details>
+                    <summary>{angle.hasDisagreement ? t('Different reported experiences', '答主反馈存在分歧')
+                      : t('Repeated topic in answers', '多条回答提及这一主题')}</summary>
+                    <ul>{angle.comparison.map((answer, index) => (
+                      <li key={answer.url}>{sourceLink(answer.url, String(index + 1))} “{answer.excerpt}”</li>
+                    ))}</ul>
+                  </details>
+                )}
+                <p><strong>{t('Verify before publishing', '发布前核验')}</strong> · {angle.verify}</p>
+                <div className="zhihu-recommendation-actions">
+                  <Button disabled={disabled} onClick={() => onUse(angle)}>
+                    {t('Use in copy assistant', '带入文案助手')}
+                  </Button>
+                </div>
+                <LocalDiscussion key={angle.id} angle={angle} locale={locale} product={product} market={market} scope={scope} />
               </li>
             ))}
           </ol>
-        )}
+        </>)}
       </div>
     </details>
   );

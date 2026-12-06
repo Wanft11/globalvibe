@@ -6,10 +6,10 @@ import { translate } from './common';
 import { useReviewStorage } from './review-storage';
 import { Button } from './ui/button';
 
-type Update = { title: string; date: string; url: string; kind: string };
-type UpdateFeed = { status: 'ok' | 'partial' | 'unavailable'; updates: Update[] };
+type Update = { title: string; date: string; url: string; kind: string; topic?: [string, string] };
+type UpdateFeed = { status: 'ok' | 'partial' | 'unavailable' | 'unsupported-category'; updates: Update[] };
 
-export function ComplianceUpdates({ market, locale }: { market: string; locale: Locale }) {
+export function ComplianceUpdates({ market, category, locale }: { market: string; category: string; locale: Locale }) {
   const t = translate(locale);
   const supported = ['us', 'uk', 'eu', 'me'].includes(market);
   const [open, setOpen] = useState(false);
@@ -25,8 +25,10 @@ export function ComplianceUpdates({ market, locale }: { market: string; locale: 
     request.current = controller;
     setLoading(true);
     try {
-      const response = await fetch(`/api/compliance-updates?market=${market}`, { signal: controller.signal });
+      const params = new URLSearchParams({ market, category });
+      const response = await fetch(`/api/compliance-updates?${params}`, { signal: controller.signal });
       const data: UpdateFeed = await response.json();
+      if (data.updates.some(item => !item.topic)) throw new Error('Unscoped regulatory notices');
       if (!controller.signal.aborted) {
         setFeed(previous => data.status === 'unavailable' && previous
           ? { ...previous, status: 'unavailable' } : data);
@@ -52,7 +54,7 @@ export function ComplianceUpdates({ market, locale }: { market: string; locale: 
       request.current?.abort();
       request.current = undefined;
     };
-    // The component is keyed by market.
+    // The component is keyed by market and category.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [supported, open]);
 
@@ -70,14 +72,23 @@ export function ComplianceUpdates({ market, locale }: { market: string; locale: 
     <div className="support-content">
       {supported ? <>
         {market === 'me' && <p>UAE Federal Tax Authority · UAE</p>}
-        <p>{t('Monitored sources refresh hourly while this panel is open. Review the original notice for applicability.', '面板打开时每小时刷新所监测的数据源。请查阅公告原文核对适用范围。')}</p>
+        <p>{t('Official notices from the last 90 days that match this product category. Refreshed hourly while open.', '只显示近 90 天内与当前商品类别匹配的官方公告。展开时每小时刷新。')}</p>
         <Button onClick={() => void check()} disabled={loading}>{loading ? t('Checking', '正在检查') : t('Check now', '立即检查')}</Button>
         {feed?.status === 'partial' && <p role="status">{t('Some regulatory sources are unavailable', '部分法规来源暂不可用')}</p>}
         {feed?.status === 'unavailable' && <p role="status">{t('Regulatory sources are unavailable', '法规来源暂不可用')}</p>}
-        {feed?.status === 'ok' && !feed.updates.length && <p>{t('No notices returned by the monitored sources', '所监测的来源暂未返回公告')}</p>}
-        {feed?.updates.length ? <ul>{feed.updates.map(item => <li key={id(item)}>
+        {feed?.status === 'unsupported-category' && <p>{t('Product-specific monitoring is not available for this category yet.', '当前商品类别暂未接入定向监测。')}</p>}
+        {feed?.status === 'ok' && !feed.updates.length && <p>{t('No matching notices in the monitored sources.', '已监测的来源中，暂无与此商品类别匹配的公告。')}</p>}
+        {feed?.updates.length ? <ul className="regulatory-notice-list">{feed.updates.map(item => <li className="zhihu-card" key={id(item)}>
           <a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>{' '}
-          <small>{item.date.slice(0, 10)} · {item.kind}{!seenIds.has(id(item)) ? ` · ${t('Unread', '未核对')}` : ''}</small>
+          <small>{item.date.slice(0, 10)} · {
+            item.kind === 'Proposed Rule' ? t('Proposed rule', '拟议规则')
+              : item.kind === 'Rule' ? t('Final rule', '正式规则') : item.kind
+          }{!seenIds.has(id(item)) ? ` · ${t('Unread', '未核对')}` : ''}</small>
+          {item.topic && <p><strong>{t('Why it is shown', '为什么显示这条')}</strong> · {t(...item.topic)}</p>}
+          {category === 'power-bank' && <p>{t(
+            'First check whether it covers your battery type and shipping method.',
+            '先确认公告是否涉及你的电池类型和运输方式。',
+          )}</p>}
         </li>)}</ul> : null}
         {unread > 0 && <Button variant="ghost" onClick={() => {
           const ids = new Set([...(feed?.updates.map(id) ?? []), ...seenIds]);
