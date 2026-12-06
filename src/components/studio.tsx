@@ -181,7 +181,7 @@ export function Studio() {
   const [zhidaLoading, setZhidaLoading] = useState(false);
   const [zhihuError, setZhihuError] = useState<ZhihuErrorCode>();
   const [zhidaError, setZhidaError] = useState<ZhihuErrorCode>();
-  const [workspaceTab, setWorkspaceTab] = useState<'campaign' | 'creators'>('campaign');
+  const [workspaceTab, setWorkspaceTab] = useState<'campaign' | 'creators' | 'ideas'>('campaign');
   const [copilotScope, setCopilotScope] = useState<{ label: string; text?: string }>();
   const [copilotOpen, setCopilotOpen] = useState(false);
   const [copilotMessages, setCopilotMessages] = useState<CopilotMessage[]>([]);
@@ -852,6 +852,7 @@ export function Studio() {
     const useLive = aiMode === 'live' && getrun.configured;
     const snapshotKey = `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${angle.channel}|${assetFingerprint(targetAsset)}`;
     handleSelectChannel(angle.channel);
+    setWorkspaceTab('campaign');
     setCopilotOpen(true);
     const prompt = `Edit only the section "${section.label}". Address this buyer question: "${angle.hooks[1]}" Use the linked discussion only to choose the question. Preserve verified brief facts and leave any unsupported claim for checking.`;
     void sendCopilotInstruction(prompt, undefined, {
@@ -1790,6 +1791,7 @@ export function Studio() {
         <nav className="project-workspaces" aria-label={t('Project workspace', '项目工作区')}>
           <Button aria-pressed={workspaceTab === 'campaign'} onClick={() => setWorkspaceTab('campaign')}>{t('Campaign', '营销方案')}</Button>
           <Button aria-pressed={workspaceTab === 'creators'} disabled={!result} onClick={() => { setWorkspaceTab('creators'); setCopilotOpen(false); }}>{t('Creator collaborations', '达人合作')}</Button>
+          <Button aria-pressed={workspaceTab === 'ideas'} aria-controls="idea-hub-workspace" disabled={!activeVersion?.assets.length} onClick={() => { setWorkspaceTab('ideas'); setCopilotOpen(false); }}>Idea Hub</Button>
         </nav>
         <div hidden={workspaceTab !== 'campaign'}>
         {saveFailed && <p role="status">{t('The browser could not save this draft. Export project JSON to keep a copy.', '浏览器无法保存草稿，请导出项目 JSON 保留副本。')}</p>}
@@ -1897,7 +1899,7 @@ export function Studio() {
           const scope = JSON.stringify([result.profile.name, result.sourceDescription ?? input.description, result.config.market.id]);
           const code = result.config.copyLanguage ?? 'en';
           return <ZhihuRecommendations
-            key={scope}
+            key={`zhihu-recommendations:${scope}`}
             scope={scope}
             locale={locale}
             pack={zhihuInsights}
@@ -1910,21 +1912,6 @@ export function Studio() {
             onUse={useZhihuAngle}
           />;
         })()}
-        {result && activeVersion && <IdeaHub
-          key={JSON.stringify([result.profile.name, result.sourceDescription ?? input.description, result.config.market.id])}
-          locale={locale}
-          marketId={result.config.market.id}
-          marketLabel={result.config.market.name}
-          profile={result.profile}
-          description={result.sourceDescription ?? input.description}
-          zhihuInsights={zhihuLoading ? undefined : zhihuInsights}
-          selectedZhihuIds={selectedZhihuIds}
-          copilotLoading={dirty || refining || copilotLoading || flow.status === 'testing'
-            || ((result.config.copyLanguage ?? 'en') !== 'en' && result.config.copyLanguage !== 'zh'
-              && !(aiMode === 'live' && getrun.configured))}
-          onToggleRedditSource={toggleRedditSource}
-          onApplyMarketingIdea={useMarketingIdea}
-        />}
         <Intelligence
           locale={locale}
           flow={flow}
@@ -1962,6 +1949,23 @@ export function Studio() {
         />
         </div>
         {result && <div hidden={workspaceTab !== 'creators'}><CreatorWorkspace key={`${result.profile.name}|${result.config.market.id}|${result.config.audience.id}|${result.config.audience.name}`} locale={locale} result={result} asset={activeAsset} liveAi={aiMode === 'live' && getrun.configured} /></div>}
+        <div id="idea-hub-workspace" hidden={workspaceTab !== 'ideas'}>
+          {result && activeVersion && <IdeaHub
+            key={`idea-hub:${JSON.stringify([result.profile.name, result.sourceDescription ?? input.description, result.config.market.id])}`}
+            locale={locale}
+            marketId={result.config.market.id}
+            marketLabel={result.config.market.name}
+            profile={result.profile}
+            description={result.sourceDescription ?? input.description}
+            zhihuInsights={zhihuLoading ? undefined : zhihuInsights}
+            selectedZhihuIds={selectedZhihuIds}
+            copilotLoading={dirty || refining || copilotLoading || flow.status === 'testing'
+              || ((result.config.copyLanguage ?? 'en') !== 'en' && result.config.copyLanguage !== 'zh'
+                && !(aiMode === 'live' && getrun.configured))}
+            onToggleRedditSource={toggleRedditSource}
+            onApplyMarketingIdea={useMarketingIdea}
+          />}
+        </div>
       </main>
 
       <footer className="statusbar">

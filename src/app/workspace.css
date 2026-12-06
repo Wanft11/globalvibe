@@ -60,6 +60,7 @@
 /* Identical section hierarchy, whether editing a campaign or finding its partners. */
 .focused-studio .workspace-section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 28px; padding: 0; margin: 0 0 32px; border: 0; }
 .focused-studio .creative > .workspace-section-heading h2,
+.focused-studio .idea-hub-module > .workspace-section-heading h2,
 .focused-studio .creator-heading.workspace-section-heading h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; margin: 0 0 12px; }
 .focused-studio .workspace-section-heading p { max-width: 640px; font-size: 1.0625rem; line-height: 1.5; color: var(--muted); }
 .focused-studio .workspace-section-heading .pane-icon { display: none; }

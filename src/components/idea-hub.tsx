@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, Check, ChevronDown, Download, ExternalLink, Lightbulb, LoaderCircle, MessageSquareText, RotateCcw, Search, Sparkles, Wrench } from 'lucide-react';
+import { AlertCircle, Check, Download, ExternalLink, Lightbulb, LoaderCircle, MessageSquareText, RotateCcw, Search, Sparkles, Wrench } from 'lucide-react';
 import { searchRedditRadar } from '@/domain/campaign-client';
 import { buildIdeaHubPack } from '@/domain/idea-hub';
 import type { Locale, MarketingIdeaCard, ProductProfile, RedditDegradedReason, RedditPainPost, RedditRadarPack, ZhihuInsightPack } from '@/domain/types';
@@ -74,11 +74,11 @@ export function IdeaHub({
   }
 
   return (
-    <details className="support-disclosure intelligence-module idea-hub-module">
-      <summary>
-        <strong>{t('Idea Hub · Reddit + Zhihu', 'Idea Hub · Reddit + 知乎痛点雷达')}</strong>
-        <span>{t('{0} live sources', '{0} 条实时原帖', [String(ideaHub.liveSourceCount)])}<ChevronDown size={16} /></span>
-      </summary>
+    <section className="idea-hub-module" aria-labelledby="idea-hub-heading">
+      <header className="workspace-section-heading">
+        <h2 id="idea-hub-heading">{t('Idea Hub · Reddit + Zhihu', 'Idea Hub · Reddit + 知乎痛点雷达')}</h2>
+        <span className="neutral-pill">{t('{0} live sources', '{0} 条实时原帖', [String(ideaHub.liveSourceCount)])}</span>
+      </header>
       <div className="support-content">
         {!redditRadar && !redditLoading && !redditError && (
           <Button onClick={() => void search(lastQuery.current)}>{t('Search Reddit discussions', '搜索 Reddit 讨论')}</Button>
@@ -310,6 +310,6 @@ export function IdeaHub({
           </section>
         </div>
       </div>
-    </details>
+    </section>
   );
 }
