@@ -8,7 +8,7 @@ import {
   CircleHelp,
   FileInput,
   FlaskConical,
-  Globe2,
+
   Radar,
   RotateCcw,
   Sparkles,
@@ -87,6 +87,7 @@ import { productPreviewSource } from '@/lib/product-image';
 import { languages } from '@/lib/languages';
 import { languagePreference } from '@/lib/language-preferences';
 import { LanguageSelector } from './language-selector';
+import { Brand } from './brand';
 import { Welcome } from './welcome';
 import { Button } from './ui/button';
 
@@ -1753,12 +1754,7 @@ export function Studio() {
       <header className="topbar">
         <div className="topbar-inner">
           <button type="button" className="brand brand-home" onClick={() => setWelcome(true)} aria-label={t('Localchemy welcome', 'Localchemy 欢迎页')}>
-            <span className="brand-icon">
-              <Globe2 size={21} />
-            </span>
-            <strong>
-              Localchemy<span>.</span>
-            </strong>
+            <Brand />
           </button>
           <div className="breadcrumb">
             <span>{t('Localization Studio', '跨境营销本地化工作台')}</span>
