@@ -6558,5 +6558,75 @@
     "Idea Hub · Radar de experiências reais no Zhihu",
     "Idea Hub · 知乎の実体験レーダー",
     "Idea Hub · 즈후 현지 경험 레이더"
+  ],
+  "Current draft · {0}": [
+    "Aktueller Entwurf · {0}",
+    "Brouillon actuel · {0}",
+    "Borrador actual · {0}",
+    "Bozza attuale · {0}",
+    "Aktuel kladde · {0}",
+    "Rascunho atual · {0}",
+    "現在の下書き · {0}",
+    "현재 초안 · {0}"
+  ],
+  "Retry live generation": [
+    "Live-Generierung erneut versuchen",
+    "Relancer la génération en direct",
+    "Reintentar la generación en directo",
+    "Riprova la generazione in tempo reale",
+    "Prøv livegenerering igen",
+    "Tentar gerar em tempo real novamente",
+    "リアルタイム生成を再試行",
+    "실시간 생성 다시 시도"
+  ],
+  "Community lead · Unverified": [
+    "Community-Hinweis · Ungeprüft",
+    "Piste communautaire · À vérifier",
+    "Indicio de la comunidad · Sin verificar",
+    "Indizio della community · Da verificare",
+    "Tip fra fællesskabet · Ikke verificeret",
+    "Indício da comunidade · A verificar",
+    "コミュニティの手がかり · 未確認",
+    "커뮤니티 단서 · 미확인"
+  ],
+  "Risk assessment": [
+    "Risikobewertung",
+    "Évaluation du risque",
+    "Evaluación del riesgo",
+    "Valutazione del rischio",
+    "Risikovurdering",
+    "Avaliação do risco",
+    "リスク評価",
+    "위험 평가"
+  ],
+  "High risk": [
+    "Hohes Risiko",
+    "Risque élevé",
+    "Riesgo alto",
+    "Rischio elevato",
+    "Høj risiko",
+    "Risco alto",
+    "高リスク",
+    "높은 위험"
+  ],
+  "Medium risk": [
+    "Mittleres Risiko",
+    "Risque moyen",
+    "Riesgo medio",
+    "Rischio medio",
+    "Mellem risiko",
+    "Risco médio",
+    "中リスク",
+    "중간 위험"
+  ],
+  "Low risk": [
+    "Geringes Risiko",
+    "Risque faible",
+    "Riesgo bajo",
+    "Rischio basso",
+    "Lav risiko",
+    "Risco baixo",
+    "低リスク",
+    "낮은 위험"
   ]
 }

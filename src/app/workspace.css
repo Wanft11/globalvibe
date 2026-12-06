@@ -715,3 +715,72 @@ html[data-color-mode=dark] .welcome .welcome-hero h1 > span { color: var(--muted
   .linked-card { transition: none; }
   .linked-card:hover { transform: none; }
 }
+
+.zhihu-recommendation-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.zhihu-question-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.zhihu-question-row > .zhihu-open-link {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.zhihu-recommendation-content .zhihu-weekly-plan {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  align-items: start;
+  gap: 16px;
+  margin: 0;
+}
+
+.checklist-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.checklist-review {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+.checklist-item { min-width: 0; overflow-wrap: anywhere; }
+.checklist-item .checklist-source {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: fit-content;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.checklist-source > svg { flex: none; margin-block-start: .4em; }
+@media (max-width: 520px) {
+  .checklist-module .risk-overview { grid-template-columns: minmax(0, 1fr); }
+  .checklist-module .risk-overview > div + div {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+  }
+}
+
+.brief-draft-source { font-size: .8125rem; color: var(--ink); }
+.zhihu-question { display: grid; gap: 10px; }
+.zhihu-answer-results { padding: 12px 16px; border-inline-start: 2px solid var(--line); min-width: 0; }
+.zhihu-answer-results > p { color: var(--muted); font-size: var(--fs-sm); }
+.zhihu-answer-results ol { display: grid; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
+.zhihu-answer-results blockquote { margin: 0 0 4px; overflow-wrap: anywhere; }
+.zhihu-answer-results .zhihu-open-link { margin: 0; }
+.checklist-evidence { display: grid; gap: 12px; margin: 0; }
+.checklist-evidence > div { border-block-start: 1px solid var(--line); padding-block-start: 10px; }
+.checklist-evidence dt { font-weight: 600; font-size: var(--fs-sm); color: var(--ink); }
+.checklist-evidence dd { display: grid; gap: 5px; margin: 4px 0 0; font-size: var(--fs-sm); }
+.checklist-source-status { color: var(--muted); }

@@ -99,22 +99,39 @@ export function ZhihuRecommendations({ locale, pack, channels, product, market, 
   return (
     <details className="support-disclosure intelligence-module zhihu-module zhihu-recommendations" open>
       <summary><strong>{t('Zhihu content recommendations', '知乎内容推荐')}</strong><span>{angles.length} / 5 <ChevronDown size={16} /></span></summary>
-      <div className="support-content zhihu-list">
+      <div className="support-content zhihu-recommendation-content">
         {pack.matchScope === 'target' && <p>{t('Target market mentioned in the source', '来源提及目标市场')} · {market}</p>}
         {pack.matchScope === 'product-only' && <p>{t('Product match · market unconfirmed', '商品匹配 · 市场未确认')}</p>}
-        {questions.map(([question, title]) => (
-          <div className="zhihu-recommendation-actions" key={question}>
-            <Button onClick={() => void compare(question)} disabled={Boolean(pending) || comparison[question]?.source === 'live'}>
-              {t('Compare answers', '对比同题回答')}
-            </Button>
-            {sourceLink(question, title)}
-            {pending === question && <span role="status">{t('Loading', '加载中')}</span>}
-            {comparison[question]?.source === 'live' && <span role="status">
-              {comparison[question]?.answers.length} {t('Answer excerpts', '条回答摘要')}
-            </span>}
-            {comparison[question]?.source === 'fallback' && <span role="status">{t('No answer excerpts available', '暂无可用的同题回答摘要')}</span>}
-          </div>
-        ))}
+        {questions.map(([question, title]) => {
+          const result = comparison[question];
+          const answers = result?.source === 'live' ? result.answers : [];
+          return (
+            <div key={question} className="zhihu-question">
+              <div className="zhihu-question-row">
+                {sourceLink(question, title)}
+                <Button onClick={() => void compare(question)} disabled={Boolean(pending) || answers.length > 0}>
+                  {t('Compare answers', '对比同题回答')}
+                </Button>
+              </div>
+              {pending === question && <p role="status">{t('Loading', '加载中')}</p>}
+              {answers.length > 0 ? (
+                <div className="zhihu-answer-results">
+                  <p role="status">{answers.length} {t('Answer excerpts', '条回答摘要')}</p>
+                  <ol>
+                    {answers.map(answer => (
+                      <li key={answer.url}>
+                        <blockquote>{answer.excerpt}</blockquote>
+                        {sourceLink(answer.url, t('Open source', '打开原文'))}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : result && pending !== question && (
+                <p role="status">{t('No answer excerpts available', '暂无可用的同题回答摘要')}</p>
+              )}
+            </div>
+          );
+        })}
         {loading ? <p role="status">{t('Loading', '加载中')}</p> : angles.length > 0 && (<>
           <h3>{t('Weekly content plan', '每周内容计划')}</h3>
           <ol className="zhihu-weekly-plan">
@@ -126,13 +143,8 @@ export function ZhihuRecommendations({ locale, pack, channels, product, market, 
                 <p>{sourceLink(angle.origin.url, angle.origin.kind === 'comment'
                   ? t('Featured comment', '精选评论') : t('Open source', '打开原文'))}</p>
                 {angle.comparison.length > 1 && (
-                  <details>
-                    <summary>{angle.hasDisagreement ? t('Different reported experiences', '答主反馈存在分歧')
-                      : t('Repeated topic in answers', '多条回答提及这一主题')}</summary>
-                    <ul>{angle.comparison.map((answer, index) => (
-                      <li key={answer.url}>{sourceLink(answer.url, String(index + 1))} “{answer.excerpt}”</li>
-                    ))}</ul>
-                  </details>
+                  <p>{angle.hasDisagreement ? t('Different reported experiences', '答主反馈存在分歧')
+                    : t('Repeated topic in answers', '多条回答提及这一主题')}</p>
                 )}
                 <p><strong>{t('Verify before publishing', '发布前核验')}</strong> · {angle.verify}</p>
                 <div className="zhihu-recommendation-actions">

@@ -3,7 +3,7 @@
 import { ArrowUpRight, Check, ChevronDown, FastForward, FileText, ImagePlus, LoaderCircle, Sparkles, Trash2, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { audiences, channels, markets } from '@/domain/mock-data';
-import type { AiMode, Channel, Locale, ProductInput, WorkflowState } from '@/domain/types';
+import type { AiMode, Channel, ContentVersion, Locale, ProductInput, WorkflowState } from '@/domain/types';
 import { channelIcons, PaneHeading, translate } from './common';
 import { productPreviewSource } from '@/lib/product-image';
 import { LanguageSelector } from './language-selector';
@@ -28,6 +28,9 @@ interface Props {
   onAudience: (value: string) => void;
   onCustom: (value: string) => void;
   onChannel: (value: Channel) => void;
+  draftSource?: ContentVersion['source'];
+  generationError?: string;
+  onRetryLive?: () => void;
   onStart: () => void;
   onSkipToSample?: () => void;
   imageError: string;
@@ -59,7 +62,7 @@ export function ProductBrief(p: Props) {
           ? t('Brief updated — click above to refresh results.', '简报参数已更新，点击上方按钮重新生成。')
           : p.aiMode === 'live' && p.getrunConfigured
             ? t('Use AI to analyze your product brief and generate localized copy.', '使用 AI 分析商品简报并生成本地化文案。')
-            : t('Instant preset simulation mode active.', '当前为秒出模拟演示模式。');
+            : t('Simulation Mode', '模拟演示模式');
 
   return (
     <section className="pane brief" aria-label={t('Product Brief', '商品简报')}>
@@ -222,12 +225,25 @@ export function ProductBrief(p: Props) {
           {statusText}
           {!busy && <ArrowUpRight className="action-arrow" size={15} />}
         </Button>
+        {p.draftSource && (
+          <p className="brief-draft-source">
+            {t('Current draft · {0}', '当前草稿 · {0}', [
+              p.draftSource === 'getrun' ? t('Live AI', '实时 AI') : t('Demo / simulated content', '演示 / 模拟内容'),
+            ])}
+          </p>
+        )}
+        {p.generationError && <p className="field-hint" role="status">{p.generationError}</p>}
+        {p.onRetryLive && (
+          <Button type="button" variant="outline" onClick={p.onRetryLive} disabled={disabled}>
+            {t('Retry live generation', '重试实时生成')}
+          </Button>
+        )}
         {busy && p.onSkipToSample ? (
           <button type="button" className="skip-link" onClick={p.onSkipToSample}>
             <FastForward size={12} />
             {t('Skip wait & show instant preset', '跳过等待，立即展示预置方案')}
           </button>
-        ) : (
+        ) : !p.generationError && (
           <p className="field-hint">{hintText}</p>
         )}
       </div>

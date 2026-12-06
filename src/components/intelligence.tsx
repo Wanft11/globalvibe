@@ -160,6 +160,13 @@ export function Intelligence({
     'Low (Warning)',
   ];
 
+  const checklistRiskLabels = [
+    t('High risk', '高风险'),
+    t('Medium risk', '中风险'),
+    t('Low risk', '低风险'),
+  ];
+  const checklistRiskClasses = ['high', 'medium', 'low'];
+
   const formatArchetype = (archetype?: PersonaArchetype) => {
     if (archetype === 'convenience') return t('Convenience-first', '便利导向');
     if (archetype === 'skeptic') return t('Claim-skeptic', '怀疑审视');
@@ -306,51 +313,44 @@ export function Intelligence({
             <span>{t('{0} requirements extracted', '已提取 {0} 项准入核对', [String(complianceChecklist.length)])} <ChevronDown size={16} /></span>
           </summary>
           <div className="support-content">
-            <header className="module-title">
-              <div>
-                <ClipboardCheck size={16} />
-                <h3>{t('Market Entry Compliance Checklist', '目标市场合规准入清单')}</h3>
-              </div>
-              {complianceChecklist.length > 0 && (
-                <div className="checklist-export-actions">
-                  <Button
-                    onClick={() =>
-                      downloadChecklistMarkdown(complianceChecklist, {
-                        title: `${productCategoryLabel} · ${marketLabel}`,
-                        productCategory: productCategoryLabel,
-                        targetMarket: marketLabel,
-                        completedIds,
-                      })
-                    }
-                  >
-                    <Download size={13} />
-                    {t('Checklist (.md)', '导出清单 (.md)')}
-                  </Button>
-                  <Button
-                    onClick={() =>
-                      downloadChecklistCsv(complianceChecklist, {
-                        productCategory: productCategoryLabel,
-                        targetMarket: marketLabel,
-                        completedIds,
-                      })
-                    }
-                  >
-                    <Download size={13} />
-                    {t('Checklist (.csv)', '导出表格 (.csv)')}
-                  </Button>
-                </div>
-              )}
-            </header>
-
             {checkStorageError && <p role="alert">{t('Unable to save locally', '无法保存到此浏览器')}</p>}
             {complianceChecklist.length > 0 ? (
               <>
-                <p>{t('Reviewed', '已核查')} {reviewedCount}/{complianceChecklist.length}</p>
+                <header className="checklist-toolbar">
+                  <p role="status">{t('Reviewed', '已核查')} {reviewedCount}/{complianceChecklist.length}</p>
+                  <div className="checklist-export-actions">
+                    <Button
+                      onClick={() =>
+                        downloadChecklistMarkdown(complianceChecklist, {
+                          title: `${productCategoryLabel} · ${marketLabel}`,
+                          productCategory: productCategoryLabel,
+                          targetMarket: marketLabel,
+                          completedIds,
+                        })
+                      }
+                    >
+                      <Download size={13} />
+                      {t('Checklist (.md)', '导出清单 (.md)')}
+                    </Button>
+                    <Button
+                      onClick={() =>
+                        downloadChecklistCsv(complianceChecklist, {
+                          productCategory: productCategoryLabel,
+                          targetMarket: marketLabel,
+                          completedIds,
+                        })
+                      }
+                    >
+                      <Download size={13} />
+                      {t('Checklist (.csv)', '导出表格 (.csv)')}
+                    </Button>
+                  </div>
+                </header>
                 <div className="risk-overview">
                   {checklistLevels.map((lvl, idx) => (
                     <div key={lvl}>
-                      <span className={`risk-level ${['high', 'medium', 'low'][idx]}`}>
-                        {t(['High risk', 'Medium risk', 'Low warning'][idx], ['高危禁入/扣货', '注意下架风险', '提示核查'][idx])}
+                      <span className={`risk-level ${checklistRiskClasses[idx]}`}>
+                        {checklistRiskLabels[idx]}
                       </span>
                       <b>{checklistSummary[lvl]}</b>
                     </div>
@@ -363,33 +363,44 @@ export function Intelligence({
                     <h4>{stageLabels[stage]} · {items.filter(item => completedIds.includes(item.id)).length}/{items.length}</h4>
                     <div className="checklist-list">
                   {items.map(item => {
-                    const cls = item.riskLevel.startsWith('High')
-                      ? 'high'
-                      : item.riskLevel.startsWith('Medium')
-                        ? 'medium'
-                        : 'low';
+                    const riskIndex = checklistLevels.indexOf(item.riskLevel);
                     return (
                       <LinkedCard href={item.zhihuSourceUrl} linkLabel={item.zhihuSourceTitle} key={item.id} className="checklist-item">
                         <div className="checklist-item-head">
-                          <span className={`risk-level ${cls}`}>{item.category}</span>
                           <strong>{item.requirementName}</strong>
+                          <span className="module-meta">{item.category}</span>
                         </div>
-                        <label className="checklist-item-head">
+                        <label className="checklist-review">
                           <input type="checkbox" checked={completedIds.includes(item.id)}
+                            aria-label={`${t('Reviewed', '已核查')} · ${item.requirementName}`}
                             onChange={event => {
                               const next = event.target.checked
                                 ? [...completedIds, item.id] : completedIds.filter(id => id !== item.id);
                               setCheckStorageError(!saveChecks(JSON.stringify(next)));
                             }} />
-                          {t('Reviewed', '已核查')} · {item.requirementName}
+                          {t('Reviewed', '已核查')}
                         </label>
-                        {item.trigger && <p><strong>{t('Trigger', '触发线索')}</strong> {item.trigger}</p>}
-                        <p><strong>{t('Consequence', '潜在后果')}</strong> {item.riskLevel}</p>
-                        <p><strong>{t('Action', '核查动作')}</strong> {item.actionItem}</p>
-                        <a href={item.zhihuSourceUrl} target="_blank" rel="noopener noreferrer" className="zhihu-open-link">
-                          <span>{item.zhihuSourceTitle}</span>
-                          <ExternalLink size={11} aria-hidden="true" />
-                        </a>
+                        <dl className="checklist-evidence">
+                          <div>
+                            <dt>{t('Source', '来源')}</dt>
+                            <dd>
+                              <span className="checklist-source-status">{t('Community lead · Unverified', '社区线索 · 待核验')}</span>
+                              <a href={item.zhihuSourceUrl} target="_blank" rel="noopener noreferrer" className="zhihu-open-link checklist-source">
+                                <span>{item.zhihuSourceTitle}</span>
+                                <ExternalLink size={11} aria-hidden="true" />
+                              </a>
+                              {item.trigger && <p>{t('Trigger', '触发线索')} · {item.trigger}</p>}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>{t('Risk assessment', '风险判断')}</dt>
+                            <dd><span className={`risk-level ${checklistRiskClasses[riskIndex]}`}>{checklistRiskLabels[riskIndex]}</span></dd>
+                          </div>
+                          <div>
+                            <dt>{t('Action', '核查动作')}</dt>
+                            <dd>{item.actionItem}</dd>
+                          </div>
+                        </dl>
                       </LinkedCard>
                     );
                   })}

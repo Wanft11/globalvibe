@@ -176,6 +176,7 @@ export function Studio() {
   const [error, setError] = useState<'localize' | 'test' | 'refine'>();
   const [imageError, setImageError] = useState(false);
   const [campaignError, setCampaignError] = useState<string>();
+  const [localizationFailure, setLocalizationFailure] = useState<string>();
   const [zhihuInsights, setZhihuInsights] = useState<ZhihuInsightPack>();
   const [selectedZhihuIds, setSelectedZhihuIds] = useState<string[]>([]);
   const [knownZhihuSources, setKnownZhihuSources] = useState<Record<string, ZhihuSourceRef>>({});
@@ -486,6 +487,7 @@ export function Studio() {
     setRefining(false);
     setError(undefined);
     setCampaignError(undefined);
+    setLocalizationFailure(undefined);
     setImageError(false);
     if ('result' in snapshot.flow) {
       const { profile, config, risks, sourceDescription } = snapshot.flow.result;
@@ -1203,6 +1205,7 @@ export function Studio() {
     campaignRequest.current?.abort();
     resetCopilotState();
     setCampaignError(undefined);
+    setLocalizationFailure(undefined);
     setError(undefined);
     setRefining(false);
     setImageError(false);
@@ -1288,6 +1291,7 @@ export function Studio() {
     setVersion(1);
     setError(undefined);
     setCampaignError(undefined);
+    setLocalizationFailure(undefined);
     setImageError(false);
     setFlow({ status: 'empty' });
   }
@@ -1299,6 +1303,7 @@ export function Studio() {
     warningCode?: string,
   ) {
     if (settings.copyLanguage && settings.copyLanguage !== 'en') {
+      setLocalizationFailure(warningCode ? 'language' : undefined);
       setCampaignError('language');
       setFlow(prev => 'result' in prev ? { status: 'generated', result: prev.result } : { status: 'ready' });
       return;
@@ -1314,6 +1319,7 @@ export function Studio() {
     if (run !== operation.current) return;
     setDirty(false);
     setCampaignError(warningCode);
+    setLocalizationFailure(warningCode);
     setFlow({
       status: 'generated',
       result: {
@@ -1337,7 +1343,7 @@ export function Studio() {
     await fallbackToPresetOrMock(run, input, buildConfig());
   }
 
-  async function localize() {
+  async function localize(retryLive = false) {
     if ((!input.image && !input.description.trim()) || !selected.length || (audience === 'custom' && !custom.trim())) return;
     const run = ++operation.current;
     const settings = buildConfig();
@@ -1348,6 +1354,7 @@ export function Studio() {
     };
     setError(undefined);
     setCampaignError(undefined);
+    setLocalizationFailure(undefined);
     resetZhihuState();
     resetCopilotState();
     setDirty(false);
@@ -1356,12 +1363,13 @@ export function Studio() {
     if (!settings.channels.includes(channel)) setChannel(settings.channels[0]);
 
     try {
-      const useLive = aiMode === 'live' && getrun.configured;
+      const useLive = (retryLive || aiMode === 'live') && getrun.configured;
       if (!useLive) {
         await fallbackToPresetOrMock(run, snapshotInput, settings);
         return;
       }
 
+      if (retryLive) setAiMode('live');
       const baseProfile = await mockServices.analyzeProduct(snapshotInput);
       if (run !== operation.current) return;
       const seedPoints = await mockServices.localizeSellingPoints(snapshotInput, baseProfile, settings);
@@ -1381,7 +1389,7 @@ export function Studio() {
         const diagnosed = await runGetRunDiagnose(readyInput, seedPoints, settings, locale, controller.signal);
         if (run !== operation.current) return;
         if (!diagnosed) {
-          await fallbackToPresetOrMock(run, readyInput, settings);
+          await fallbackToPresetOrMock(run, readyInput, settings, 'output');
           return;
         }
 
@@ -1449,6 +1457,7 @@ export function Studio() {
           if (assets?.length && code !== active) drafts[code] = makeDraft(code, assets);
         }
         setLocaleDrafts(drafts);
+        if (!active) setLocalizationFailure('upstream');
         setFlow(makeDraft(active ?? primary, active ? fanout.assets[active] ?? [] : []).flow);
       } catch (failure) {
         if (run !== operation.current) return;
@@ -1847,7 +1856,7 @@ export function Studio() {
         <div hidden={workspaceTab !== 'campaign'}>
         {saveFailed && <p role="status">{t('The browser could not save this draft. Export project JSON to keep a copy.', '浏览器无法保存草稿，请导出项目 JSON 保留副本。')}</p>}
         {persistenceError && <p role="alert">{persistenceError}</p>}
-        <details key={result ? 'with-result' : 'without-result'} className="brief-disclosure" open={!result || undefined}>
+        <details key={result ? 'with-result' : 'without-result'} className="brief-disclosure" open={!result || Boolean(localizationFailure) || undefined}>
           <summary><span>{t('Product brief', '商品简报')}{dirty && <em>{t(' · Changes need localization', ' · 修改后需重新本地化')}</em>}</span><span>{t('Edit product, audience & channels', '编辑产品、受众与渠道')} <ChevronDown size={16} /></span></summary>
         <ProductBrief
           copyLanguage={copyLanguage}
@@ -1885,7 +1894,10 @@ export function Studio() {
             setSelected(channels.filter(item => (item === value ? !selected.includes(item) : selected.includes(item))));
             markEdited();
           }}
-          onStart={localize}
+          draftSource={activeVersion?.assets.length ? activeVersion.source : undefined}
+          generationError={localizationFailure ? campaignMessages[localizationFailure] ?? campaignMessages.upstream : undefined}
+          onRetryLive={localizationFailure && getrun.configured ? () => void localize(true) : undefined}
+          onStart={() => void localize()}
           onSkipToSample={aiMode === 'live' ? skipWaitToSample : undefined}
           imageError={imageError ? t('Choose a PNG, JPG, or WebP image.', '请选择 PNG、JPG 或 WebP 图片。') : ''}
         />
