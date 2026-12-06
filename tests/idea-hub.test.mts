@@ -144,3 +144,17 @@ test('the pain flip prefers Zhihu lived context over earlier live entries', () =
   assert.equal(pack.marketingIdeas[0].evidenceSources[0].hasLivedContext, true);
   assert.equal(pack.marketingIdeas[1].evidenceSources[0].id, generalPost.id);
 });
+
+test('R&D checks follow the quoted charging concern rather than generic battery terminology', () => {
+  const chargingPost = { ...livedZhihuPost, title: '充电宝电池与 App 使用心得', livedContext: undefined,
+    excerpt: '这个充电宝用了两周，快充频繁掉速，机身发烫明显。' };
+  const pack = buildZhihuIdeas([chargingPost]);
+  const card = pack.productInsights[0];
+  assert.match(card.painTitleZh, /充电、续航或发热/);
+  assert.match(card.pmOpportunityZh, /复现.*实测条件与结果/);
+  assert.doesNotMatch(card.pmOpportunityZh, /坡度|报修|固件/);
+  assert.equal(card.evidenceSources[0].snippet, chargingPost.excerpt);
+
+  const ordinary = buildZhihuIdeas([{ ...chargingPost, title: '便携与续航对比', excerpt: '支持双口同时充电，重量适中。' }]);
+  assert.doesNotMatch(ordinary.productInsights[0].painTitle, /runtime or heat|carrying the product on flights/);
+});

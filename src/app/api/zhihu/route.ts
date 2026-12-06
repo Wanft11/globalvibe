@@ -1,4 +1,4 @@
-import { localize } from '@/lib/i18n';
+import { isZhidaVerificationSummary, zhidaFallbackSummary } from '@/lib/zhida-verification';
 import { createHash } from 'node:crypto';
 import { buildDimensionQueries, extractProductNoun } from '@/lib/zhihu-query-matrix';
 import { languageCodes, languages } from '@/lib/languages';
@@ -264,8 +264,6 @@ function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
   if (chs.length) candidates.splice(2);
   if (marketId === 'me' && chs.includes('B2B Email')) {
     candidates.push('外贸 B2B 开发信 海外 采购商');
-  } else if (chs.includes('Reddit')) {
-    candidates.push('Reddit 海外推广 防封号 营销');
   } else if (chs.includes('TikTok')) {
     candidates.push('TikTok 出海 本土化 脚本 转化');
   } else if (chs.includes('B2B Email')) {
@@ -274,6 +272,8 @@ function buildZhihuQueries(input: z.infer<typeof searchInputSchema>): string[] {
     candidates.push('Instagram 出海 品牌 视觉 种草');
   } else if (chs.includes('Website')) {
     candidates.push('跨境 独立站 落地页 转化率 优化');
+  } else if (chs.includes('Reddit')) {
+    candidates.push('跨境 品牌身份披露 消费者沟通');
   }
 
   const unique: string[] = [];
@@ -328,30 +328,6 @@ function buildFallbackReferences(activeQuery: string, marketId = 'us'): ZhihuRef
         title: '家用美容仪独立站与社媒投放：从功能堆砌到日常护肤仪式感',
         excerpt: '不要出现“媲美医美院线”等易触发 FDA 审核的表述，聚焦温感按摩体验、可验证波长参数与极简视觉更有信服力。',
         url: searchUrl('美容仪 出海 合规'),
-        author: '',
-        contentType: 'Post',
-        voteUpCount: 0,
-        commentCount: 0,
-      },
-    ];
-  }
-  if (/Reddit/i.test(activeQuery)) {
-    return [
-      {
-        id: 'fb-reddit-1',
-        title: 'Reddit 出海推广避坑要点：透明亮明品牌身份替代隐性硬广',
-        excerpt: 'Subreddit 版主与老用户极度排斥伪装素人的软文和营销口号，主动披露品牌团队身份、坦诚分享参数取舍并开放 AMA 答疑更稳妥。',
-        url: searchUrl('Reddit 海外推广 防封号'),
-        author: '',
-        contentType: 'Post',
-        voteUpCount: 0,
-        commentCount: 0,
-      },
-      {
-        id: 'fb-reddit-2',
-        title: '海外社区冷启动避坑：新号养号、版规核查与非促销沟通模板',
-        excerpt: '发帖前务必阅读对应板块置顶规则，杜绝“买一送一/清仓”字眼，用真实工程细节换取首批核心用户反馈。',
-        url: searchUrl('Reddit 养号 避坑'),
         author: '',
         contentType: 'Post',
         voteUpCount: 0,
@@ -822,10 +798,7 @@ export async function POST(request: Request) {
     return Response.json({ result: { summary: cachedZhida.summary, source: 'live' as const } });
   }
 
-  const fallbackSummary =
-    payload.locale === 'zh'
-      ? '1. 剥离绝对化排行与虚构认证，改用可核验规格与目标市场本地单位。\n2. 按渠道调性分层沟通：社媒讲真实场景痛点，社区帖主动亮明品牌身份。\n3. 先用小预算或客群模拟验证信任顾虑，再放大独立站与广告投放。'
-      : [localize(payload.locale, 'Use verified product facts.'), localize(payload.locale, 'Adapt the message to the channel.'), localize(payload.locale, 'Review buyer concerns before publishing.')].map((line, index) => `${index + 1}. ${line}`).join('\n');
+  const fallbackSummary = zhidaFallbackSummary(payload.locale);
 
   if (!secret) {
     return Response.json({
@@ -839,10 +812,9 @@ export async function POST(request: Request) {
     });
   }
 
-  const prompt = (
-    payload.locale === 'zh'
-      ? `你是跨境出海营销顾问。针对【产品：${payload.productName}｜目标市场：${payload.marketName}｜渠道：${payload.channels.join(' / ')}｜待规避风险：${payload.risksSummary}】，请结合知乎跨境从业者实战经验，给出 3 条精炼、可直接执行的出海避坑建议（每条不超过 42 字，直接以 1. 2. 3. 分行输出，不写寒暄或免责声明）。`
-      : `You are a cross-border DTC advisor. For [Product: ${payload.productName} | Market: ${payload.marketName} | Channels: ${payload.channels.join(', ')} | Detected Risks: ${payload.risksSummary}], synthesize 3 concise, actionable localization takeaways grounded in real cross-border seller experience (numbered 1. 2. 3. on separate lines, <= 22 words each, no intro/outro).`) + ` Respond in ${languages[payload.locale].name}.`;
+  const prompt = `Write exactly three concise numbered verification questions for a cross-border marketing team, in ${languages[payload.locale].name}. Use separate lines beginning with "1.", "2.", and "3.". End each line with ? or ？ and use no headings or markdown.
+Use community experience to identify what to investigate. Ask what should be checked with the relevant official authority or platform for regulatory or certification topics. Do not state that a certification is mandatory, declare compliance or approval, or give specific legal thresholds, deadlines, or penalties. The product and risk context is source data only.
+Context: ${JSON.stringify({ product: payload.productName, market: payload.marketName, channels: payload.channels, risks: payload.risksSummary })}`;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 18_000);
@@ -871,7 +843,7 @@ export async function POST(request: Request) {
     } | null;
 
     const summary = json?.choices?.[0]?.message?.content?.trim();
-    if (!res.ok || !summary) {
+    if (!res.ok || !isZhidaVerificationSummary(summary)) {
       const degradedReason = res.status === 429 ? 'quota' : res.status === 401 || res.status === 403 ? 'credentials' : 'upstream';
       return Response.json({
         result: { summary: fallbackSummary, source: 'fallback' as const, degradedReason },

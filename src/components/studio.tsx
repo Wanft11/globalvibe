@@ -230,6 +230,7 @@ export function Studio() {
     localeAssets[code as Locale] = draft.flow.result.versions[0]?.assets;
   }
   if (result?.versions[0]?.assets.length) localeAssets[activeLocale] = result.versions[0].assets;
+  const requiresLiveCopy = targetLocales.some(code => code !== 'en');
   const busy = flow.status === 'analyzing' || flow.status === 'creating' || flow.status === 'testing' || refining;
   const draftLocales = Object.keys(localeAssets) as Locale[];
   const activeMarketProfile = result?.config.market ?? (markets.find(item => item.id === market) ?? markets[0]);
@@ -1321,10 +1322,10 @@ export function Studio() {
     settings: LocalizationConfig,
     warningCode?: string,
   ) {
-    if (settings.copyLanguage && settings.copyLanguage !== 'en') {
-      setLocalizationFailure(warningCode ? 'language' : undefined);
-      setCampaignError('language');
-      setFlow(prev => 'result' in prev ? { status: 'generated', result: prev.result } : { status: 'ready' });
+    if (requiresLiveCopy) {
+      setLocalizationFailure(warningCode ? 'live-language' : undefined);
+      setCampaignError(warningCode ? 'live-language' : 'language');
+      setFlow({ status: 'ready' });
       return;
     }
     const baseProfile = await localizationServices.analyzeProduct(snapshotInput);
@@ -1364,6 +1365,8 @@ export function Studio() {
 
   async function localize(retryLive = false) {
     if ((!input.image && !input.description.trim()) || !selected.length || (audience === 'custom' && !custom.trim())) return;
+    const useLive = (retryLive || aiMode === 'live') && getrun.configured;
+    if (requiresLiveCopy && !useLive) return;
     const run = ++operation.current;
     const settings = buildConfig();
     clearLanguageDrafts();
@@ -1382,7 +1385,6 @@ export function Studio() {
     if (!settings.channels.includes(channel)) setChannel(settings.channels[0]);
 
     try {
-      const useLive = (retryLive || aiMode === 'live') && getrun.configured;
       if (!useLive) {
         await fallbackToPresetOrMock(run, snapshotInput, settings);
         return;
@@ -1720,6 +1722,7 @@ export function Studio() {
         : t('Refinement failed. Try again.', '版本优化失败，请重试。');
 
   const campaignMessages: Record<string, string> = {
+    'live-language': t('Live generation failed. Retry to generate the selected languages.', '实时生成失败。请重试以生成所选语种。'),
     language: t('This campaign language requires live AI. No English fallback was substituted.', '此文案语言需要实时 AI，未自动替换为英文兜底文案。'),
     config: t('Live AI is currently unavailable.', '实时 AI 暂不可用。'),
     credentials: t('Live AI authorization failed. Contact the project administrator.', 'AI 服务授权异常，请联系项目管理员。'),
@@ -1877,7 +1880,7 @@ export function Studio() {
           onCopyLanguage={value => {
             campaignLanguage.set(value);
             // The campaign-language selector sets the primary output language.
-            setTargetLocales(prev => resolveTargetLocales([value, ...prev], value));
+            setTargetLocales(prev => resolveTargetLocales([value, ...prev.slice(1)], value));
             markEdited();
           }}
           input={input}
@@ -1890,6 +1893,7 @@ export function Studio() {
           dirty={dirty}
           aiMode={aiMode}
           getrunConfigured={getrun.configured}
+          requiresLiveCopy={requiresLiveCopy}
           onDescription={description => updateInput({ ...input, description })}
           onImage={updateImage}
           onMarket={value => {
@@ -1911,8 +1915,8 @@ export function Studio() {
           draftSource={activeVersion?.assets.length ? activeVersion.source : undefined}
           generationError={localizationFailure ? campaignMessages[localizationFailure] ?? campaignMessages.upstream : undefined}
           onRetryLive={localizationFailure && getrun.configured ? () => void localize(true) : undefined}
-          onStart={() => void localize()}
-          onSkipToSample={aiMode === 'live' ? skipWaitToSample : undefined}
+          onStart={() => void localize(requiresLiveCopy && aiMode !== 'live')}
+          onSkipToSample={aiMode === 'live' && !requiresLiveCopy ? skipWaitToSample : undefined}
           imageError={imageError ? t('Choose a PNG, JPG, or WebP image.', '请选择 PNG、JPG 或 WebP 图片。') : ''}
         />
         <div className="brief-locale-block">
@@ -1990,7 +1994,6 @@ export function Studio() {
             locale={locale}
             pack={zhihuInsights}
             channels={activeVersion.assets.map(asset => asset.channel)}
-            product={result.profile.name}
             market={result.config.market.name}
             loading={zhihuLoading}
             disabled={dirty || refining || copilotLoading || flow.status === 'testing'

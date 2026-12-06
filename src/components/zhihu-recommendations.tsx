@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { fetchZhihuQuestionAnswers } from '@/domain/zhihu-client';
 import {
-  getZhihuAngles, localDiscussionQuery, publicDiscussionUrl, weeklyZhihuPlan, type ZhihuAngle,
+  getZhihuAngles, publicDiscussionUrl, weeklyZhihuPlan, type ZhihuAngle,
 } from '@/domain/zhihu-recommendations';
 import { zhihuQuestionUrl } from '@/lib/zhihu-question-url';
 import type { Channel, Locale, ZhihuInsightPack, ZhihuQuestionAnswers } from '@/domain/types';
@@ -18,8 +18,8 @@ function sourceLink(url: string, label: string) {
   return <a href={url} target="_blank" rel="noopener noreferrer" className="zhihu-open-link">{label}</a>;
 }
 
-function LocalDiscussion({ locale, angle, product, market, scope }: {
-  locale: Locale; angle: ZhihuAngle; product: string; market: string; scope: string;
+function LocalDiscussion({ locale, angle, scope }: {
+  locale: Locale; angle: ZhihuAngle; scope: string;
 }) {
   const t = translate(locale);
   const [saved, write] = useReviewStorage(`globalvibe-zhihu-local:${scope}:${angle.id}`);
@@ -36,7 +36,6 @@ function LocalDiscussion({ locale, angle, product, market, scope }: {
       <summary>{evidence
         ? t('Local source added by you', '已手动添加本地参考')
         : t('Check target-market discussion', '核对目标市场讨论')}</summary>
-      <p>{sourceLink(localDiscussionQuery(product, market, angle.id), t('Search Reddit discussions', '搜索 Reddit 讨论'))}</p>
       {evidence && <p>{sourceLink(evidence.url, t('Open source', '打开原文'))} “{evidence.excerpt}”</p>}
       <form key={saved} onSubmit={event => {
         event.preventDefault();
@@ -61,8 +60,8 @@ function LocalDiscussion({ locale, angle, product, market, scope }: {
   );
 }
 
-export function ZhihuRecommendations({ locale, pack, channels, product, market, scope, loading, disabled, onUse }: {
-  locale: Locale; pack: ZhihuInsightPack; channels: Channel[]; product: string; market: string;
+export function ZhihuRecommendations({ locale, pack, channels, market, scope, loading, disabled, onUse }: {
+  locale: Locale; pack: ZhihuInsightPack; channels: Channel[]; market: string;
   scope: string; loading: boolean; disabled: boolean; onUse: (angle: ZhihuAngle) => void;
 }) {
   const t = translate(locale);
@@ -77,7 +76,7 @@ export function ZhihuRecommendations({ locale, pack, channels, product, market, 
   })).entries()];
   const angles = getZhihuAngles(items, Object.fromEntries(
     Object.entries(comparison).map(([key, result]) => [key, result?.answers]),
-  ), channels, locale === 'zh');
+  ), channels, locale);
 
   async function compare(question: string) {
     request.current?.abort();
@@ -152,7 +151,7 @@ export function ZhihuRecommendations({ locale, pack, channels, product, market, 
                     {t('Use in copy assistant', '带入文案助手')}
                   </Button>
                 </div>
-                <LocalDiscussion key={angle.id} angle={angle} locale={locale} product={product} market={market} scope={scope} />
+                <LocalDiscussion key={angle.id} angle={angle} locale={locale} scope={scope} />
               </LinkedCard>
             ))}
           </ol>

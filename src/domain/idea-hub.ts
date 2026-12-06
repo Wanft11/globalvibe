@@ -81,17 +81,17 @@ interface FrictionRule {
 
 const FRICTION_RULES: FrictionRule[] = [
   {
-    pattern: /重绘地图|地图重置|冬季收纳|\b(?:remap|remapping|zone|zones|map|rtk|winter|storage|antenna|cable\s*cap)\b/i,
-    painTitle: 'Post-update zone loss & winter RTK storage anxiety',
-    painTitleZh: '固件升级后多区域地图重置与冬季天线收纳焦虑',
+    pattern: /重绘地图|地图重置|地图丢失|\b(?:remap(?:ping)?|(?:lost|reset) (?:map|zones?))\b/i,
+    painTitle: 'Map or zone loss',
+    painTitleZh: '地图或分区丢失',
     pmOpportunity:
-      'Add one-tap cloud map backup/restore before firmware updates + ship weatherproof RTK cable caps & QR winter checklist in-box.',
+      'Reproduce the map loss and test restoring the saved map and zones.',
     pmOpportunityZh:
-      '在 App 更新前增加一键云端地图备份/恢复，并在包装内标配防尘防水 RTK 接头保护帽与冬季收纳扫码卡。',
+      '复现地图丢失的问题，并验证已保存的地图和分区能否恢复。',
     priority: 'P0',
   },
   {
-    pattern: /自带线|内置线|线材折损|接口松动|\b(?:built-?in\s*cables?|cables?|cord|usb-c\s*ports?|charging\s*ports?|loose|break|fray|wear)\b/i,
+    pattern: /线材折损|接口松动|线材断裂|(?:自带线|内置线).{0,16}(?:坏|断|松|磨|折)|\b(?:cables?|cords?|ports?)\b.{0,28}\b(?:loose|broke|break|fray|wear)\b/i,
     painTitle: 'Skepticism around built-in cable durability & single-point failure',
     painTitleZh: '海外买家担心自带线材易折损导致整机报废',
     pmOpportunity:
@@ -101,7 +101,7 @@ const FRICTION_RULES: FrictionRule[] = [
     priority: 'P0',
   },
   {
-    pattern: /磁吸|磁环|\b(?:magnetic|magsafe|slip|slipping|align|alignment|electrode|grip)\b/i,
+    pattern: /(?:磁吸|磁环).{0,20}(?:掉|滑|松|对不准|不稳)|\b(?:magnetic|magsafe)\b.{0,32}\b(?:slips?|slipping|misaligned|loose)\b/i,
     painTitle: 'Magnetic attachment slippage & alignment efficiency concerns',
     painTitleZh: '磁吸贴合稳固度与充电效率对齐顾虑',
     pmOpportunity:
@@ -111,53 +111,53 @@ const FRICTION_RULES: FrictionRule[] = [
     priority: 'P1',
   },
   {
-    pattern: /随身登机|携带上飞机|\b(?:99\.9\s*wh|100\s*wh|\bmah\b|\bwh\b|airline|tsa|carry-?on)\b/i,
-    painTitle: 'Carry-on limit confusion & sustained wattage thermal anxiety',
-    painTitleZh: '登机容量临界值认知模糊与高功率温升焦虑',
+    pattern: /登机|航司|安检|托运|上飞机|\b(?:airline|tsa|carry-?on)\b/i,
+    painTitle: 'Questions about carrying the product on flights',
+    painTitleZh: '随身登机条件待确认',
     pmOpportunity:
-      'Laser-etch "99.9Wh TSA / EASA Compliant" prominently on the chassis bottom and surface steady-state wattage vs peak boost clearly.',
+      'Check the product label and current requirements of the carrier and regulator.',
     pmOpportunityZh:
-      '在机身丝印显著标注 99.9Wh 符合航司随身规范，并区分“峰值功率”与“持续输出功率”打消虚标怀疑。',
+      '核对商品标签、对应航司和监管机构的现行要求。',
     priority: 'P0',
   },
   {
-    pattern: /续航|掉电|电池|固件|过热|\b(?:battery|recharge|drain|support|reply|firmware|overheat|thermal)\b/i,
-    painTitle: 'Real-world battery drain transparency & faster support triage',
-    painTitleZh: '复杂工况下的续航预期差与售后响应效率诉求',
+    pattern: /掉速|掉电|过热|发烫|衰减|鼓包|充不了几次|续航(?:短|差|变短|不足)|\b(?:overheat\w*|battery drain|short battery life|charging slowdown|swollen battery)\b/i,
+    painTitle: 'Reported charging, runtime or heat concerns',
+    painTitleZh: '使用中反馈的充电、续航或发热问题',
     pmOpportunity:
-      'Expose weather/terrain runtime curves in onboarding and add one-tap log diagnostics inside the support ticket flow.',
+      'Reproduce the reported issue. Record the device, test conditions and measurements before updating the specs.',
     pmOpportunityZh:
-      '在首屏指引披露不同坡度/气温下的真实续航曲线，并在 App 报修入口内置一键日志诊断以缩短响应时间。',
+      '先复现原文报告的问题，记录设备、实测条件与结果，再决定是否更新商品规格说明。',
     priority: 'P1',
   },
   {
-    pattern: /美容仪|凝胶|\b(?:wand|red[\s-]?light|sensitiv\w*|gel|serum|filter|heavy|chore|dust)\b/i,
-    painTitle: 'Expensive beauty tools abandoned due to proprietary gels & heavy grip',
-    painTitleZh: '美容仪因绑定高价专用凝胶、机身笨重导致闲置吃灰',
+    pattern: /专用凝胶|凝胶耗材|凝胶.{0,10}(?:贵|粘|不兼容)|\b(?:proprietary|required) gel\b/i,
+    painTitle: 'Questions about required gel',
+    painTitleZh: '专用凝胶的使用条件待确认',
     pmOpportunity:
-      'Formulate conductive compatibility for ordinary hydrating serums + keep ergonomic travel weight under 140g with 5-minute auto-timer.',
+      'Verify compatible consumables and document when a dedicated gel is needed.',
     pmOpportunityZh:
-      '兼容日常保湿精华导入以消除耗材捆绑感，并将机身轻量与 5 分钟自动定时设为默认核心卖点。',
+      '验证兼容耗材，并明确什么情况下需要专用凝胶。',
     priority: 'P0',
   },
   {
-    pattern: /便携咖啡|咖啡机|\b(?:portable|espresso|grinder|clean|cleanup|water|camp|campground|stove|propane)\b/i,
-    painTitle: 'Outdoor coffee cleanup friction & off-grid water heating clarity',
-    painTitleZh: '户外便携咖啡机清洗麻烦及离线加热水量/温度预期差',
+    pattern: /(?:咖啡机|粉碗|滤篮).{0,26}(?:难洗|清洗麻烦|难清洗)|\b(?:espresso|brew) (?:basket|filter)\b.{0,30}\b(?:clean(?:ing)?|rinse)\b/i,
+    painTitle: 'Coffee equipment cleaning friction',
+    painTitleZh: '咖啡设备清洗不便',
     pmOpportunity:
-      'Show one-rinse basket workflow without tools and separate "battery boil" vs "pre-heated kettle pull" shot counts clearly.',
+      'Reproduce the reported cleaning difficulty and document how to clean the affected part.',
     pmOpportunityZh:
-      '在设计与说明书中突出单手冲洗粉碗体验，并分开标注“冷水自加热杯数”与“热水直接萃取杯数”。',
+      '复现原文提到的清洗困难，并记录如何清洗对应部件。',
     priority: 'P1',
   },
   {
-    pattern: /认证|\bce\b|2023\/1230|\bul\b|\bfcc\b|\bgpsr\b|法规|合规|扣货|清单|声明|\buk\b/i,
-    painTitle: 'Cross-border compliance drift across regional SKUs (EU vs UK / US)',
-    painTitleZh: '跨站点文案与包装合规错配（如欧盟页漏写 GPSR / 串入 UK 声明）',
+    pattern: /认证|\bce\b|2023\/1230|\bul\b|\bfcc\b|\bgpsr\b|法规|合规|扣货/i,
+    painTitle: 'Regional compliance questions to verify',
+    painTitleZh: '需要核对适用地区的合规线索',
     pmOpportunity:
-      'Maintain region-locked packaging & digital disclosure templates (EU Authorised Rep + 18+ EU vs UK + CE 2023/1230 machinery/CRA checks).',
+      'Use the product category and target market to verify applicable requirements with the official authority or platform.',
     pmOpportunityZh:
-      '为欧盟/英国/北美建立独立锁区的包装与详情页模板（含欧代、CE 2023/1230 与区域声明隔离校验）。',
+      '按商品类别和目标市场，向官方机构或平台核对原文提到的适用要求。',
     priority: 'P0',
   },
 ];
@@ -172,8 +172,7 @@ function extractInsightsFromEvidence(
   const liveSources = sources.filter(s => s.isLive && s.signalTier !== 'background');
 
   for (const src of liveSources) {
-    const combined = `${src.title} ${src.snippet}`;
-    const idx = FRICTION_RULES.findIndex((rule, i) => !usedRuleIndices.has(i) && rule.pattern.test(combined));
+    const idx = FRICTION_RULES.findIndex((rule, i) => !usedRuleIndices.has(i) && rule.pattern.test(src.snippet));
     if (idx >= 0) {
       usedRuleIndices.add(idx);
       const rule = FRICTION_RULES[idx];
@@ -265,7 +264,7 @@ export function buildIdeaHubPack(opts: {
   const leadZhihu = zhihuPainLead ?? evidence.find(source => !source.isLive);
   const seasonalLead = actionable.find(source => source !== zhihuPainLead) ?? zhihuPainLead;
   const matchedRule = zhihuPainLead
-    ? FRICTION_RULES.find(rule => rule.pattern.test(`${zhihuPainLead.title} ${zhihuPainLead.snippet}`))
+    ? FRICTION_RULES.find(rule => rule.pattern.test(zhihuPainLead.snippet))
     : undefined;
 
   const zhihuAngleEn = zhihuPainLead?.hasLivedContext ? 'firsthand experience from a Zhihu contributor' : 'a pain point reported by a Zhihu contributor';

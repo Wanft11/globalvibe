@@ -22,6 +22,7 @@ interface Props {
   dirty: boolean;
   aiMode: AiMode;
   getrunConfigured: boolean;
+  requiresLiveCopy: boolean;
   onDescription: (value: string) => void;
   onImage: (file?: File) => void;
   onMarket: (value: string) => void;
@@ -42,19 +43,24 @@ export function ProductBrief(p: Props) {
   const [dragging, setDragging] = useState(false);
   const hasInput = Boolean(p.input.image || p.input.description.trim());
   const busy = p.status === 'analyzing' || p.status === 'creating';
-  const disabled = !hasInput || !p.selected.length || (p.audience === 'custom' && !p.custom.trim()) || busy || p.status === 'testing';
+  const liveCopyUnavailable = p.requiresLiveCopy && !p.getrunConfigured;
+  const disabled = liveCopyUnavailable || !hasInput || !p.selected.length || (p.audience === 'custom' && !p.custom.trim()) || busy || p.status === 'testing';
 
   const statusText = p.status === 'analyzing'
     ? t('Diagnosing & reframing…', '正在跨文化诊断与重构…')
     : p.status === 'creating'
       ? t('Generating channel copy…', '正在生成多渠道物料…')
-      : p.dirty
+      : p.requiresLiveCopy && p.aiMode !== 'live' && p.getrunConfigured
+        ? t('Generate with live AI', '使用实时 AI 生成')
+        : p.dirty
         ? t('Re-localize Brief', '重新本地化')
         : t('Start Localization', '开始本地化');
 
   const hintText = !hasInput
     ? t('Add an image or description to start.', '添加商品图片或中文卖点描述后开始。')
-    : !p.selected.length
+    : liveCopyUnavailable
+      ? t('Live AI is unavailable. Select only English to generate a simulated draft.', '实时 AI 暂不可用。只选择英语即可生成模拟草稿。')
+      : !p.selected.length
       ? t('Select at least one channel.', '请至少勾选一个推广渠道。')
       : p.audience === 'custom' && !p.custom.trim()
         ? t('Describe your target audience.', '请输入自定义受众描述。')
@@ -194,7 +200,7 @@ export function ProductBrief(p: Props) {
         <div className="form-field">
           <label htmlFor="campaign-language">{t('Campaign language', '文案语言')}</label>
           <LanguageSelector id="campaign-language" locale={p.locale} value={p.copyLanguage} onChange={p.onCopyLanguage} label="Campaign language" />
-          <p className="field-hint">{t('The language of generated copy, independent of the interface.', '生成文案的语言，与界面语言独立。')}</p>
+          <p className="field-hint">{t('The language of generated copy, independent of the interface.', '生成文案的语言，与界面语言独立。')} {t('Simulation generates English only. Other copy languages use live AI.', '模拟模式仅生成英语文案，其他语种使用实时 AI。')}</p>
         </div>
         <fieldset className="form-field channel-field">
           <legend>{t('Distribution Channels', '分发渠道')}</legend>

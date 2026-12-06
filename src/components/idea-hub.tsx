@@ -36,12 +36,34 @@ export function IdeaHub({
     title: t('Explain strengths and limits together', '同时讲清产品优势与适用边界'),
     hook: t('Where does {0} work well, and what should buyers check before choosing it?', '{0} 适合哪些场景？购买之前有哪些需要核实的细节？', [productName]),
     why: t('Clear limitations and verifiable specifications help buyers make an informed choice.', '明确适用边界与可核验参数，帮助买家作出知情选择。'),
-  } : {
-    tag: locale === 'zh' ? idea.angleTagZh : idea.angleTag,
-    title: locale === 'zh' ? idea.titleZh : idea.title,
-    hook: locale === 'zh' ? idea.hookPreviewZh ?? idea.hookPreview : idea.hookPreview,
-    why: locale === 'zh' ? idea.whyItWorksZh : idea.whyItWorks,
-  };
+  } : painFlipPresentation(idea);
+
+  function painFlipPresentation(idea: MarketingIdeaCard) {
+    if (locale === 'en' || (locale === 'zh' && idea.hookPreviewZh)) {
+      return locale === 'zh'
+        ? { tag: idea.angleTagZh, title: idea.titleZh, hook: idea.hookPreviewZh, why: idea.whyItWorksZh }
+        : { tag: idea.angleTag, title: idea.title, hook: idea.hookPreview, why: idea.whyItWorks };
+    }
+    const source = idea.evidenceSources.find(item => item.isLive);
+    const tag = t('Open with a buyer concern', '从买家痛点切入');
+    if (!source) {
+      return {
+        tag,
+        title: t('Explore an everyday pain point to verify', '找一个日常痛点，先做核验'),
+        hook: t('Show where {0} fits into a real routine.', '展示 {0} 在实际生活中的用法。', [productName]),
+        why: t('Test the scenario before presenting it as a buyer concern.', '先实测这个场景，再判断它能否代表买家顾虑。'),
+      };
+    }
+    return {
+      tag,
+      title: source.hasLivedContext
+        ? t('Open with a firsthand Zhihu account', '用知乎答主的亲历做开场')
+        : t('Open with a concern reported on Zhihu', '用知乎答主反馈的问题做开场'),
+      hook: t('What should buyers check about the issue raised in “{0}”?', '买家应该如何核验《{0}》里提到的问题？', [source.title]),
+      why: t('Use the reported experience to frame a test in the target market.', '以答主的体验为线索，在目标市场验证同样的使用场景。'),
+    };
+  }
+
   const ideaHub = buildIdeaHubPack({
     productName, description, marketId, marketName: marketLabel,
     zhihuInsights,
@@ -78,7 +100,7 @@ export function IdeaHub({
                       <small>{idea.recommendedChannel}</small>
                     </div>
                     <strong>{presentation.title}</strong>
-                    <p className="hub-hook" lang={idea.id === 'idea-pain-flip' ? (locale === 'zh' && idea.hookPreviewZh ? 'zh' : 'en') : locale}>“{presentation.hook}”</p>
+                    <p className="hub-hook">“{presentation.hook}”</p>
                     <p className="hub-why">{presentation.why}</p>
                     {idea.evidenceSources.length > 0 && (
                       <div className="hub-sources">
@@ -123,9 +145,11 @@ export function IdeaHub({
               {ideaHub.productInsights.map(card => (
                 <LinkedCard href={card.evidenceSources[0]?.url} linkLabel={card.evidenceSources[0]?.title ?? card.painTitle} key={card.id} className="hub-pm-card">
                   <div className="hub-card-top">
-                    <strong>{card.evidenceSources.some(source => source.isLive) ? t(card.painTitle, card.painTitleZh) : t('Check buyer discussions first', '先核对买家讨论')}</strong>
+                    <strong>{card.evidenceSources.some(source => source.isLive) ? (card.painTitle.startsWith('Buyer friction observed around ') && locale !== 'en' && locale !== 'zh'
+                      ? t('Buyer concern reported on Zhihu', '知乎答主反馈的买家痛点')
+                      : t(card.painTitle, card.painTitleZh)) : t('Check buyer discussions first', '先核对买家讨论')}</strong>
                   </div>
-                  <div className="hub-friction">{card.evidenceSources.some(source => source.isLive) ? <details className="hub-original"><summary>{t('Original source', '原文')}</summary>{card.userFriction}</details> : t('No verified buyer pain point is available yet.', '暂未取得经核验的买家痛点。')}</div>
+                  <div className="hub-friction">{card.evidenceSources.some(source => source.isLive) ? <details className="hub-original"><summary>{t('Original source', '原文')}</summary>{card.evidenceSources.find(source => source.isLive)?.snippet}</details> : t('No verified buyer pain point is available yet.', '暂未取得经核验的买家痛点。')}</div>
                   <p className="hub-opportunity">
                     <b>{t('PM / R&D action:', '研发/产品建议：')}</b>{' '}
                     {t(card.pmOpportunity, card.pmOpportunityZh)}

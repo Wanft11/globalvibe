@@ -27,16 +27,16 @@ export function buildProductInsightMarkdown(opts: {
     `- Date: ${timestamp}`,
     `- Live community sources attached: ${opts.ideaHub.liveSourceCount} (${hasLive ? 'live threads linked below' : 'no actionable live threads attached'})`,
     '',
-    '## Unmet Buyer Pain Points & Product Opportunities (for PM / R&D)',
+    '## Buyer reports and checks for PM / R&D',
     '',
   ];
 
   opts.ideaHub.productInsights.forEach((card: ProductInsightCard, index: number) => {
     lines.push(`### ${index + 1}. [${card.priority}] ${card.painTitle}`);
     lines.push(`- 中文摘要：${card.painTitleZh}`);
-    lines.push(`- Observed buyer/seller friction: ${card.userFriction}`);
-    lines.push(`- Suggested PM / R&D opportunity: ${card.pmOpportunity}`);
-    lines.push(`- 研发/产品优化建议：${card.pmOpportunityZh}`);
+    lines.push(`- Community report to verify: ${card.userFriction}`);
+    lines.push(`- Suggested PM / R&D check: ${card.pmOpportunity}`);
+    lines.push(`- 研发/产品核验建议：${card.pmOpportunityZh}`);
     if (card.evidenceSources.length) {
       lines.push('- Source threads:');
       for (const src of card.evidenceSources) {

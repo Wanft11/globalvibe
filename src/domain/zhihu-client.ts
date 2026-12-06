@@ -1,3 +1,4 @@
+import { isZhidaVerificationSummary, zhidaFallbackSummary } from '../lib/zhida-verification';
 import type {
   CulturalRisk,
   Locale,
@@ -113,6 +114,9 @@ export async function fetchZhidaSummary(
   } | null;
   if (!res.ok || !data?.result) {
     throw new ZhihuClientError(mapHttpError(res.status, data?.error));
+  }
+  if (data.result.source === 'live' && !isZhidaVerificationSummary(data.result.summary)) {
+    return { summary: zhidaFallbackSummary(params.locale), source: 'fallback', degradedReason: 'upstream' };
   }
   return data.result;
 }

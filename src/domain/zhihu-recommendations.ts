@@ -1,5 +1,6 @@
+import { localize } from '../lib/i18n';
 import { zhihuQuestionUrl } from '../lib/zhihu-question-url';
-import type { Channel, ZhihuQuestionAnswer, ZhihuReference } from './types';
+import type { Channel, Locale, ZhihuQuestionAnswer, ZhihuReference } from './types';
 
 const topics = [
   { id: 'carry', match: /登机|安检|托运|航司|航班|随身上飞机|carry.on|airport security|airline|flight|\bTSA\b/i,
@@ -17,7 +18,7 @@ const topics = [
   { id: 'care', match: /清洗|清洁|维护|耗材|故障|保养|maintenance|cleaning|how to clean|replacement|breaks/i,
     label: ['清洁与维护', 'Cleaning and maintenance'], hook: ['用完之后，怎么清洁和保养？', 'What does routine care look like?'],
     verify: ['按说明书实际操作，核对工具、耗材及清洁限制。', 'Follow the manual and check tools, replacement parts and cleaning limits.'], channels: ['TikTok', 'Website'] },
-  { id: 'purchase', match: /退货|售后|保修|质保|运费|价格|值不值|买贵|warranty|refund|return policy|shipping cost|worth the price/i,
+  { id: 'purchase', match: /退货|换货|售后|保修|质保|运费|配送费|下单.{0,12}价格|值不值|买贵|warranty|refund|return policy|shipping cost|worth the price/i,
     label: ['购买与售后', 'Purchase and support'], hook: ['下单前，有哪些费用和售后条件需要看清？', 'What costs and support terms should you check before ordering?'],
     verify: ['核对目标市场实际售价和适用的退换、保修及配送条款。', 'Check live pricing, returns, warranty and shipping terms for the target market.'], channels: ['Website', 'Reddit'] },
 ] as const satisfies ReadonlyArray<{
@@ -58,10 +59,10 @@ export function getZhihuAngles(
   items: ZhihuReference[],
   answers: Readonly<Record<string, ZhihuQuestionAnswer[] | undefined>>,
   enabledChannels: Channel[],
-  chinese: boolean,
+  locale: Locale,
 ): ZhihuAngle[] {
   if (!enabledChannels.length) return [];
-  const language = chinese ? 0 : 1;
+  const t = (english: string, chinese: string, values?: string[]) => localize(locale, english, chinese, values);
   return topics.flatMap(topic => {
     const evidence = items.flatMap(item => {
       const question = zhihuQuestionUrl(item.url);
@@ -93,17 +94,17 @@ export function getZhihuAngles(
         : topic.id === 'carry' && /航班|航司|登机|安检|carry.on|airline|\bTSA\b/i.test(origin.excerpt)
           ? ['带上飞机前，应该核对哪些标签和航司要求？', 'What labels and airline rules should you check before packing it for a flight?']
           : topic.hook;
-    const hook = hooks[language];
-    const verify = topic.verify[language];
+    const hook = t(hooks[1], hooks[0]);
+    const verify = t(topic.verify[1], topic.verify[0]);
     const copy = channel === 'TikTok' || channel === 'Instagram'
-      ? chinese ? `开场：「${hook}」镜头：拍真实商品与操作。结尾：展示实测结果或提醒观众查具体条件。`
-        : `Open with: “${hook}” Show the actual product in use. Close with measured results or tell viewers where to check the conditions.`
+      ? t('Open with: “{0}” Show the actual product in use. Close with measured results or tell viewers where to check the conditions.',
+        '开场：「{0}」镜头：拍真实商品与操作。结尾：展示实测结果或提醒观众查具体条件。', [hook])
       : channel === 'Reddit'
-        ? chinese ? `首行公开品牌身份。发问：「${hook}」分享有记录的测试，再请读者补充使用场景。`
-          : `Disclose your brand affiliation. Ask: “${hook}” Share documented results and invite readers to describe their setup.`
-        : chinese ? `用「${hook}」作小标题，接着给出已核验的适用条件和答复。`
-          : `Use “${hook}” as the heading and follow with the checked conditions and answer.`;
-    const angle: ZhihuAngle = { id: topic.id, label: topic.label[language], channel, copy, hooks, verify, origin,
+        ? t('Disclose your brand affiliation. Ask: “{0}” Share documented results and invite readers to describe their setup.',
+          '首行公开品牌身份。发问：「{0}」分享有记录的测试，再请读者补充使用场景。', [hook])
+        : t('Use “{0}” as the heading and follow with the checked conditions and answer.',
+          '用「{0}」作小标题，接着给出已核验的适用条件和答复。', [hook]);
+    const angle: ZhihuAngle = { id: topic.id, label: t(topic.label[1], topic.label[0]), channel, copy, hooks, verify, origin,
       comparison, hasDisagreement, marketMatch: origin.marketMatch };
     return [{ angle, score: (origin.kind === 'comment' ? 5 : origin.kind === 'post' ? 2 : 1)
       + (comparison.length > 1 ? comparison.length : 0) + (hasDisagreement ? 2 : 0)
@@ -125,12 +126,4 @@ export function publicDiscussionUrl(value: string): string | undefined {
   } catch {
     return undefined;
   }
-}
-
-export function localDiscussionQuery(product: string, market: string, topic: ZhihuAngle['id']) {
-  const terms: Record<ZhihuAngle['id'], string> = {
-    carry: 'airline carry-on', compatibility: 'compatibility setup', portability: 'size weight bag',
-    performance: 'real world performance', care: 'cleaning maintenance', purchase: 'warranty returns price',
-  };
-  return `https://www.google.com/search?q=${encodeURIComponent(`site:reddit.com ${market} ${product} ${terms[topic]}`)}`;
 }

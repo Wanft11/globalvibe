@@ -465,7 +465,7 @@ export function Intelligence({
           ) : zhihuInsights ? (
             <>
               <div className="zhihu-queries" role="group" aria-label={t('Zhihu search topics', '知乎检索主题')}>
-                {zhihuInsights.suggestedQueries.map(q => (
+                {zhihuInsights.suggestedQueries.filter(query => !/\bReddit\b/i.test(query)).map(q => (
                   <button
                     key={q}
                     type="button"
@@ -614,14 +614,18 @@ export function Intelligence({
                   <div className="zhida-head">
                     <span>
                       <Sparkles size={13} />
-                      <strong>{t('Zhihu Zhida · Actionable Playbook', '知乎直答 · 实操避坑提炼')}</strong>
+                      <strong>{t('Zhihu Zhida · Checks to verify', '知乎直答 · 待核验线索')}</strong>
                     </span>
                     <small>
                       {zhihuInsights.zhidaSource === 'live'
-                        ? 'zhida-fast-1p5'
+                        ? t('AI summary', 'AI 提炼')
                         : formatDegradedBadge(zhihuInsights.zhidaDegradedReason)}
                     </small>
                   </div>
+                  <p className="field-hint">{t(
+                    'Verify requirements with the relevant authority or platform before publishing. This summary has no independently verified official citations.',
+                    '本摘要未附独立核验的官方来源。发布前请向相应监管机构或平台核对适用要求。',
+                  )}</p>
                   <p className="zhida-text">{zhihuInsights.zhidaBrief}</p>
                   <button
                     type="button"
@@ -705,7 +709,7 @@ export function Intelligence({
             <Button disabled={!canTest || testing || refining} onClick={onTest}>
               {testing ? <LoaderCircle size={15} className="spin" /> : <FlaskConical size={15} />}{' '}
               {testing
-                ? t('Interviewing local personas…', '正在征集海外客群反馈…')
+                ? t('Simulating audience feedback…', '正在模拟海外客群反馈…')
                 : feedback.length
                   ? t('Re-run Virtual Test', '重新运行客群测试')
                   : t('Run Virtual Test', '运行虚拟客群测试')}
@@ -728,9 +732,9 @@ export function Intelligence({
 
           {!feedback.length &&
             (testing ? (
-              <Skeleton label={t('Generating 3 local consumer perspectives…', '正在生成 3 位当地目标消费者的真实看后感…')} />
+              <Skeleton label={t('Generating simulated audience reactions…', '正在生成模拟客群的反馈…')} />
             ) : (
-              <Empty icon={UsersRound} title={t('Hear from three local perspectives', '听听三位海外本土消费者的真实锐评')}>
+              <Empty icon={UsersRound} title={t('Preview simulated audience reactions', '查看模拟海外客群的反馈')}>
                 {t(
                   'Generate campaign copy to test how overseas buyers react before spending ad budget.',
                   '生成推广物料后，模拟当地消费者刷到广告的第一反应、槽点与信任顾虑。',

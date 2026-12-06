@@ -16,6 +16,6 @@ export function isLanguage(value: unknown): value is Language { return typeof va
 export function languageContract(locale: Language, copyLanguage: Language = 'en'): string {
   return `FINAL LANGUAGE CONTRACT (overrides earlier English-only writing examples, not fact/safety rules):
 Write all marketing copy in ${languages[copyLanguage].name}: sellingPoints.literal/localized/highlight, assets, instagramVisual, edits.newText, and outreach subject/body.
-Write other user-facing editorial text (productName, attributes, explanations, recommendations, reasons, culturalNotes, changes, personas, reply, blockedReason) in ${languages[locale].name}. Fields ending in Zh must still be Simplified Chinese for backwards compatibility.
+Write other user-facing editorial text (productName, attributes, explanations, recommendations, reasons, culturalNotes, changes, personas and their feedback, reply, blockedReason) in ${languages[locale].name}. Fields ending in Zh must still be Simplified Chinese for backwards compatibility.
 Keep JSON keys, platform names, enum values, section labels, source IDs and exact quoted source text unchanged. Do not change market, currency, specs, materials, certifications, numbers or evidence because the language changed. Use natural native phrasing. Preserve Arabic numerals and standard specification units. All fact, claim and cultural restrictions apply equally in every language.`;
 }

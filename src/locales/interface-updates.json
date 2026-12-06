@@ -408,5 +408,735 @@
     "Resolver a crítica de {0} sobre «{1}» ({2}): {3}",
     "{0}による「{1}」への指摘（{2}）に対応：{3}",
     "{0}의 “{1}” 관련 의견({2}) 해결: {3}"
+  ],
+  "Travel restrictions": [
+    "Reisebeschränkungen",
+    "Restrictions de voyage",
+    "Restricciones de viaje",
+    "Restrizioni di viaggio",
+    "Rejserestriktioner",
+    "Restrições de viagem",
+    "旅行時の制限",
+    "여행 시 제한 사항"
+  ],
+  "What should you check before you travel?": [
+    "Was sollten Sie vor der Reise prüfen?",
+    "Que vérifier avant de voyager ?",
+    "¿Qué debes comprobar antes de viajar?",
+    "Cosa controllare prima di partire?",
+    "Hvad bør du tjekke inden afrejse?",
+    "O que verificar antes de viajar?",
+    "旅行前に何を確認すべきですか？",
+    "여행 전에 무엇을 확인해야 할까요?"
+  ],
+  "Check the product label and current requirements of the carrier and regulator.": [
+    "Prüfen Sie das Produktetikett und die aktuellen Vorgaben des Beförderers und der Aufsichtsbehörde.",
+    "Vérifiez l’étiquette du produit et les exigences en vigueur du transporteur et des autorités.",
+    "Revisa la etiqueta del producto y los requisitos vigentes del transportista y del regulador.",
+    "Controlla l’etichetta del prodotto e i requisiti vigenti del vettore e dell’autorità.",
+    "Tjek produktmærkningen og de gældende krav fra transportøren og myndigheden.",
+    "Confira o rótulo do produto e as exigências atuais da transportadora e do órgão regulador.",
+    "製品ラベルと、運送会社および規制当局の最新要件を確認してください。",
+    "제품 라벨과 운송사 및 규제 기관의 최신 요건을 확인하세요."
+  ],
+  "Compatibility and setup": [
+    "Kompatibilität und Einrichtung",
+    "Compatibilité et configuration",
+    "Compatibilidad y configuración",
+    "Compatibilità e configurazione",
+    "Kompatibilitet og opsætning",
+    "Compatibilidade e configuração",
+    "互換性と設定",
+    "호환성과 설정"
+  ],
+  "Will this setup work with your devices?": [
+    "Funktioniert diese Konfiguration mit Ihren Geräten?",
+    "Cette configuration fonctionne-t-elle avec vos appareils ?",
+    "¿Esta configuración funciona con tus dispositivos?",
+    "Questa configurazione funziona con i tuoi dispositivi?",
+    "Virker denne opsætning med dine enheder?",
+    "Essa configuração funciona com seus dispositivos?",
+    "この設定はお使いの機器で使えますか？",
+    "이 설정이 내 기기에서 작동할까요?"
+  ],
+  "Test the shown devices, accessories or ports and record the conditions and results.": [
+    "Testen Sie die gezeigten Geräte, Zubehörteile oder Anschlüsse und dokumentieren Sie Bedingungen und Ergebnisse.",
+    "Testez les appareils, accessoires ou ports présentés et consignez les conditions et les résultats.",
+    "Prueba los dispositivos, accesorios o puertos mostrados y anota las condiciones y los resultados.",
+    "Prova i dispositivi, gli accessori o le porte mostrati e registra condizioni e risultati.",
+    "Afprøv de viste enheder, tilbehør eller porte, og notér vilkår og resultater.",
+    "Teste os dispositivos, acessórios ou portas apresentados e registre as condições e os resultados.",
+    "紹介した機器、付属品、端子を実際に試し、条件と結果を記録してください。",
+    "소개한 기기, 액세서리 또는 포트를 직접 테스트하고 조건과 결과를 기록하세요."
+  ],
+  "Size and portability": [
+    "Größe und Tragbarkeit",
+    "Taille et portabilité",
+    "Tamaño y portabilidad",
+    "Dimensioni e portabilità",
+    "Størrelse og bærbarhed",
+    "Tamanho e portabilidade",
+    "大きさと携帯性",
+    "크기와 휴대성"
+  ],
+  "How much room will it take up in your bag?": [
+    "Wie viel Platz nimmt es in Ihrer Tasche ein?",
+    "Quelle place prend-il dans votre sac ?",
+    "¿Cuánto espacio ocupa en tu bolso?",
+    "Quanto spazio occupa nella borsa?",
+    "Hvor meget plads optager det i tasken?",
+    "Quanto espaço ocupa na sua bolsa?",
+    "バッグの中でどれくらい場所を取りますか？",
+    "가방에서 얼마나 자리를 차지할까요?"
+  ],
+  "Measure the size and weight and show a familiar object for scale.": [
+    "Messen Sie Größe und Gewicht und zeigen Sie einen vertrauten Gegenstand zum Größenvergleich.",
+    "Mesurez les dimensions et le poids, puis montrez un objet courant pour donner l’échelle.",
+    "Mide las dimensiones y el peso y muestra un objeto cotidiano como referencia.",
+    "Misura dimensioni e peso e mostra un oggetto comune come riferimento.",
+    "Mål størrelse og vægt, og vis en kendt genstand som målestok.",
+    "Meça as dimensões e o peso e mostre um objeto comum para dar escala.",
+    "寸法と重量を測り、身近な物を並べて大きさを示してください。",
+    "크기와 무게를 재고 익숙한 물건을 옆에 두어 크기를 비교하세요."
+  ],
+  "Real-world performance": [
+    "Leistung im Alltag",
+    "Performances en conditions réelles",
+    "Rendimiento en condiciones reales",
+    "Prestazioni nell’uso reale",
+    "Ydeevne i praksis",
+    "Desempenho no uso real",
+    "実際の使用時の性能",
+    "실사용 성능"
+  ],
+  "What performance can you expect in everyday use?": [
+    "Welche Leistung ist im Alltag zu erwarten?",
+    "Quelles performances attendre au quotidien ?",
+    "¿Qué rendimiento puedes esperar en el uso diario?",
+    "Quali prestazioni puoi aspettarti nell’uso quotidiano?",
+    "Hvilken ydeevne kan du forvente i hverdagen?",
+    "Que desempenho esperar no uso diário?",
+    "日常使用ではどの程度の性能が期待できますか？",
+    "일상 사용에서 어떤 성능을 기대할 수 있을까요?"
+  ],
+  "Record the test setup, devices and measurements, and explain what can vary.": [
+    "Halten Sie Testaufbau, Geräte und Messwerte fest und erklären Sie mögliche Abweichungen.",
+    "Consignez le protocole, les appareils et les mesures, puis précisez ce qui peut varier.",
+    "Registra la configuración de prueba, los dispositivos y las mediciones, y explica qué puede variar.",
+    "Registra condizioni di prova, dispositivi e misure e spiega cosa può variare.",
+    "Notér testopsætning, enheder og målinger, og forklar, hvad der kan variere.",
+    "Registre a configuração do teste, os dispositivos e as medições e explique o que pode variar.",
+    "試験条件、機器、測定値を記録し、結果が変わる要因を説明してください。",
+    "시험 조건, 기기, 측정값을 기록하고 달라질 수 있는 부분을 설명하세요."
+  ],
+  "Cleaning and maintenance": [
+    "Reinigung und Wartung",
+    "Nettoyage et entretien",
+    "Limpieza y mantenimiento",
+    "Pulizia e manutenzione",
+    "Rengøring og vedligeholdelse",
+    "Limpeza e manutenção",
+    "清掃とメンテナンス",
+    "청소와 유지 관리"
+  ],
+  "What does routine care look like?": [
+    "Wie sieht die regelmäßige Pflege aus?",
+    "Comment se passe l’entretien courant ?",
+    "¿Cómo es el mantenimiento habitual?",
+    "In cosa consiste la manutenzione ordinaria?",
+    "Hvordan foregår den løbende vedligeholdelse?",
+    "Como é a manutenção de rotina?",
+    "日常のお手入れはどうしますか？",
+    "평소에는 어떻게 관리하나요?"
+  ],
+  "Follow the manual and check tools, replacement parts and cleaning limits.": [
+    "Befolgen Sie die Anleitung und prüfen Sie Werkzeuge, Ersatzteile und Reinigungsgrenzen.",
+    "Suivez le manuel et vérifiez les outils, les pièces de rechange et les limites de nettoyage.",
+    "Sigue el manual y verifica las herramientas, los repuestos y las restricciones de limpieza.",
+    "Segui il manuale e verifica utensili, ricambi e limiti di pulizia.",
+    "Følg vejledningen, og tjek værktøj, reservedele og begrænsninger for rengøring.",
+    "Siga o manual e confira as ferramentas, as peças de reposição e as restrições de limpeza.",
+    "取扱説明書に従い、工具、交換部品、清掃上の制限を確認してください。",
+    "설명서에 따라 작업하고 도구, 교체 부품, 청소 시 주의사항을 확인하세요."
+  ],
+  "Purchase and support": [
+    "Kauf und Kundendienst",
+    "Achat et service après-vente",
+    "Compra y servicio posventa",
+    "Acquisto e assistenza",
+    "Køb og kundeservice",
+    "Compra e pós-venda",
+    "購入とアフターサポート",
+    "구매와 사후 지원"
+  ],
+  "What costs and support terms should you check before ordering?": [
+    "Welche Kosten und Servicebedingungen sollten Sie vor der Bestellung prüfen?",
+    "Quels coûts et conditions d’assistance vérifier avant de commander ?",
+    "¿Qué costes y condiciones de soporte debes comprobar antes de pedir?",
+    "Quali costi e condizioni di assistenza controllare prima di ordinare?",
+    "Hvilke omkostninger og servicevilkår bør du tjekke før bestilling?",
+    "Que custos e condições de atendimento verificar antes de pedir?",
+    "注文前にどの費用やサポート条件を確認すべきですか？",
+    "주문 전에 어떤 비용과 지원 조건을 확인해야 할까요?"
+  ],
+  "Check live pricing, returns, warranty and shipping terms for the target market.": [
+    "Prüfen Sie aktuelle Preise sowie Rückgabe-, Garantie- und Versandbedingungen im Zielmarkt.",
+    "Vérifiez les prix actuels et les conditions de retour, de garantie et de livraison sur le marché cible.",
+    "Comprueba los precios vigentes y las condiciones de devolución, garantía y envío del mercado objetivo.",
+    "Verifica i prezzi attuali e le condizioni di reso, garanzia e spedizione per il mercato di destinazione.",
+    "Tjek aktuelle priser samt retur-, garanti- og leveringsvilkår på målmarkedet.",
+    "Confira preços atuais e as condições de devolução, garantia e entrega no mercado-alvo.",
+    "対象市場の現在の価格と返品、保証、配送条件を確認してください。",
+    "목표 시장의 현재 가격과 반품, 보증, 배송 조건을 확인하세요."
+  ],
+  "Why did people report different results? Compare the setups side by side.": [
+    "Warum berichten Nutzer von unterschiedlichen Ergebnissen? Vergleichen Sie die Konfigurationen direkt.",
+    "Pourquoi les résultats diffèrent-ils selon les témoignages ? Comparez les configurations côte à côte.",
+    "¿Por qué se obtuvieron resultados distintos? Compara las configuraciones en paralelo.",
+    "Perché i risultati riportati sono diversi? Confronta le configurazioni fianco a fianco.",
+    "Hvorfor rapporterer brugerne forskellige resultater? Sammenlign opsætningerne side om side.",
+    "Por que os relatos trazem resultados diferentes? Compare as configurações lado a lado.",
+    "報告された結果はなぜ異なるのでしょうか？使用条件を並べて比較してください。",
+    "왜 서로 다른 결과가 나왔을까요? 사용 조건을 나란히 비교하세요."
+  ],
+  "How much power does each port deliver with two devices plugged in?": [
+    "Wie viel Leistung liefert jeder Anschluss bei zwei angeschlossenen Geräten?",
+    "Quelle puissance chaque port fournit-il lorsque deux appareils sont branchés ?",
+    "¿Qué potencia entrega cada puerto con dos dispositivos conectados?",
+    "Quanta potenza eroga ogni porta con due dispositivi collegati?",
+    "Hvor stor effekt leverer hver port med to enheder tilsluttet?",
+    "Quanta potência cada porta fornece com dois dispositivos conectados?",
+    "2台を同時につなぐと、各ポートは何ワット出力しますか？",
+    "기기 두 대를 동시에 연결하면 각 포트는 얼마나 출력할까요?"
+  ],
+  "What labels and airline rules should you check before packing it for a flight?": [
+    "Welche Kennzeichnungen und Airline-Vorgaben sollten Sie vor dem Flug prüfen?",
+    "Quels marquages et quelles règles de la compagnie faut-il vérifier avant un vol ?",
+    "¿Qué etiquetas y normas de la aerolínea debes revisar antes de llevarlo en un vuelo?",
+    "Quali etichette e regole della compagnia aerea vanno verificate prima del volo?",
+    "Hvilken mærkning og hvilke flyselskabsregler bør du tjekke inden flyrejsen?",
+    "Que rótulos e regras da companhia aérea verificar antes de levar o produto no voo?",
+    "機内に持ち込む前に、どの表示や航空会社の規則を確認すべきですか？",
+    "비행기에 가져가기 전에 어떤 표시와 항공사 규정을 확인해야 할까요?"
+  ],
+  "Open with: “{0}” Show the actual product in use. Close with measured results or tell viewers where to check the conditions.": [
+    "Beginnen Sie mit „{0}“ und zeigen Sie das Produkt im Einsatz. Nennen Sie zum Schluss Messwerte oder erklären Sie, wo die Bedingungen stehen.",
+    "Commencez par « {0} » et montrez le produit en usage. Terminez par les mesures ou indiquez où vérifier les conditions.",
+    "Abre con «{0}» y muestra el producto en uso. Cierra con las mediciones o indica dónde comprobar las condiciones.",
+    "Apri con «{0}» e mostra il prodotto in uso. Chiudi con le misurazioni o indica dove verificare le condizioni.",
+    "Åbn med »{0}« og vis produktet i brug. Slut med måleresultaterne, eller fortæl, hvor vilkårene kan tjekkes.",
+    "Comece com “{0}” e mostre o produto em uso real. Encerre com os resultados medidos ou indique onde verificar as condições.",
+    "「{0}」から始め、実際の使用場面を撮影します。最後に測定結果か、条件の確認先を示してください。",
+    "“{0}”로 시작하고 제품을 직접 사용하는 모습을 보여 주세요. 끝에는 측정 결과나 조건을 확인할 곳을 알려 주세요."
+  ],
+  "Disclose your brand affiliation. Ask: “{0}” Share documented results and invite readers to describe their setup.": [
+    "Legen Sie Ihre Markenverbindung offen. Fragen Sie „{0}“, teilen Sie dokumentierte Ergebnisse und bitten Sie um Beispiele aus der Praxis.",
+    "Indiquez votre lien avec la marque. Posez la question « {0} », partagez les résultats documentés et invitez les lecteurs à décrire leur configuration.",
+    "Declara tu relación con la marca. Pregunta «{0}», comparte resultados documentados e invita a describir su configuración.",
+    "Dichiara il tuo legame con il marchio. Chiedi «{0}», condividi risultati documentati e invita a descrivere la propria configurazione.",
+    "Oplys din tilknytning til mærket. Spørg »{0}«, del dokumenterede resultater, og bed læserne beskrive deres opsætning.",
+    "Declare sua relação com a marca. Pergunte “{0}”, compartilhe resultados documentados e convide os leitores a descrever sua configuração.",
+    "ブランドとの関係を明示し、「{0}」と問いかけます。記録した結果を共有し、読者に使用条件を尋ねてください。",
+    "브랜드와의 관계를 밝히고 “{0}”라고 물어보세요. 기록한 결과를 공유하고 독자에게 사용 환경을 설명해 달라고 요청하세요."
+  ],
+  "Use “{0}” as the heading and follow with the checked conditions and answer.": [
+    "Verwenden Sie „{0}“ als Überschrift und nennen Sie anschließend die geprüften Bedingungen und die Antwort.",
+    "Utilisez « {0} » comme titre, puis donnez les conditions vérifiées et la réponse.",
+    "Usa «{0}» como encabezado y añade las condiciones verificadas y la respuesta.",
+    "Usa «{0}» come titolo e aggiungi le condizioni verificate e la risposta.",
+    "Brug »{0}« som overskrift, og følg op med de bekræftede vilkår og svaret.",
+    "Use “{0}” como título e apresente as condições verificadas e a resposta.",
+    "「{0}」を見出しにし、確認済みの条件と回答を続けてください。",
+    "“{0}”를 제목으로 쓰고 확인된 조건과 답변을 이어서 제시하세요."
+  ],
+  "Live generation failed. Retry to generate the selected languages.": [
+    "Die Live-Generierung ist fehlgeschlagen. Versuchen Sie es für die ausgewählten Sprachen erneut.",
+    "La génération en direct a échoué. Réessayez pour les langues sélectionnées.",
+    "Falló la generación en directo. Vuelve a intentarlo para los idiomas seleccionados.",
+    "La generazione in tempo reale non è riuscita. Riprova per le lingue selezionate.",
+    "Livegenereringen mislykkedes. Prøv igen for at generere de valgte sprog.",
+    "A geração em tempo real falhou. Tente novamente para gerar nos idiomas selecionados.",
+    "リアルタイム生成に失敗しました。選択した言語で再試行してください。",
+    "실시간 생성에 실패했습니다. 선택한 언어로 다시 생성해 보세요."
+  ],
+  "Generate with live AI": [
+    "Mit Live-KI erstellen",
+    "Générer avec l’IA en direct",
+    "Generar con IA en directo",
+    "Genera con l’IA in tempo reale",
+    "Generér med live-AI",
+    "Gerar com IA em tempo real",
+    "リアルタイムAIで生成",
+    "실시간 AI로 생성"
+  ],
+  "Live AI is unavailable. Select only English to generate a simulated draft.": [
+    "Live-KI ist nicht verfügbar. Wählen Sie für einen simulierten Entwurf nur Englisch.",
+    "L’IA en direct est indisponible. Sélectionnez uniquement l’anglais pour générer un brouillon simulé.",
+    "La IA en directo no está disponible. Selecciona solo inglés para generar un borrador simulado.",
+    "L’IA in tempo reale non è disponibile. Seleziona solo l’inglese per generare una bozza simulata.",
+    "Live-AI er ikke tilgængelig. Vælg kun engelsk for at generere et simuleret udkast.",
+    "A IA em tempo real não está disponível. Selecione apenas inglês para gerar um rascunho simulado.",
+    "リアルタイムAIは利用できません。シミュレーション原稿を作るには英語のみを選択してください。",
+    "실시간 AI를 사용할 수 없습니다. 모의 초안을 생성하려면 영어만 선택하세요."
+  ],
+  "Simulation generates English only. Other copy languages use live AI.": [
+    "Die Simulation erstellt nur englische Texte. Andere Textsprachen nutzen Live-KI.",
+    "La simulation produit uniquement du texte en anglais. Les autres langues utilisent l’IA en direct.",
+    "La simulación solo genera textos en inglés. Los demás idiomas usan IA en directo.",
+    "La simulazione genera solo testi in inglese. Le altre lingue usano l’IA in tempo reale.",
+    "Simulering laver kun engelsk tekst. Andre tekstsprog bruger live-AI.",
+    "A simulação gera textos apenas em inglês. Os demais idiomas usam IA em tempo real.",
+    "シミュレーションで生成できる文案は英語のみです。他の言語にはリアルタイムAIを使います。",
+    "모의 모드는 영어 문안만 생성합니다. 다른 문안 언어는 실시간 AI를 사용합니다."
+  ],
+  "Open with a buyer concern": [
+    "Mit einem Käuferproblem einsteigen",
+    "Commencer par une préoccupation d’achat",
+    "Abrir con una duda del comprador",
+    "Aprire con un dubbio di chi compra",
+    "Åbn med en købers bekymring",
+    "Abrir com uma dúvida de compra",
+    "購入者の悩みから始める",
+    "구매자의 고민으로 시작하기"
+  ],
+  "Explore an everyday pain point to verify": [
+    "Ein Alltagsproblem zur Überprüfung auswählen",
+    "Choisir un problème du quotidien à vérifier",
+    "Elegir un problema cotidiano para comprobarlo",
+    "Scegliere un problema quotidiano da verificare",
+    "Vælg et hverdagsproblem, der kan efterprøves",
+    "Escolher um problema do dia a dia para verificar",
+    "検証できる日常の困りごとを探す",
+    "확인할 수 있는 일상의 불편을 찾아보기"
+  ],
+  "Show where {0} fits into a real routine.": [
+    "Zeigen Sie, wie {0} im Alltag eingesetzt wird.",
+    "Montrez comment {0} s’intègre dans un usage quotidien.",
+    "Muestra cómo encaja {0} en una rutina real.",
+    "Mostra come si usa {0} nella vita quotidiana.",
+    "Vis, hvordan {0} indgår i en rigtig hverdag.",
+    "Mostre como {0} é usado no dia a dia.",
+    "{0} を実生活でどう使うか見せてください。",
+    "실제 일상에서 {0}을(를) 어떻게 쓰는지 보여 주세요."
+  ],
+  "Test the scenario before presenting it as a buyer concern.": [
+    "Testen Sie das Szenario, bevor Sie es als Käuferproblem darstellen.",
+    "Testez le scénario avant de le présenter comme une préoccupation d’achat.",
+    "Prueba el escenario antes de presentarlo como una preocupación del comprador.",
+    "Prova lo scenario prima di presentarlo come un dubbio di chi compra.",
+    "Afprøv situationen, før du præsenterer den som en købers bekymring.",
+    "Teste a situação antes de apresentá-la como uma dúvida de compra.",
+    "購入者の悩みとして紹介する前に、その場面を検証してください。",
+    "구매자의 고민으로 소개하기 전에 해당 상황을 직접 확인하세요."
+  ],
+  "Open with a firsthand Zhihu account": [
+    "Mit einem Zhihu-Erfahrungsbericht einsteigen",
+    "Ouvrir sur une expérience vécue publiée sur Zhihu",
+    "Empezar con una experiencia de primera mano en Zhihu",
+    "Aprire con un’esperienza diretta raccontata su Zhihu",
+    "Åbn med en førstehåndsberetning fra Zhihu",
+    "Começar com uma experiência em primeira mão do Zhihu",
+    "知乎の実体験から始める",
+    "즈후의 직접 경험담으로 시작하기"
+  ],
+  "Open with a concern reported on Zhihu": [
+    "Mit einem auf Zhihu geschilderten Problem einsteigen",
+    "Ouvrir sur une préoccupation signalée sur Zhihu",
+    "Empezar con un problema mencionado en Zhihu",
+    "Aprire con un problema segnalato su Zhihu",
+    "Åbn med en bekymring beskrevet på Zhihu",
+    "Começar com uma dúvida relatada no Zhihu",
+    "知乎で挙がった悩みから始める",
+    "즈후에 올라온 고민으로 시작하기"
+  ],
+  "What should buyers check about the issue raised in “{0}”?": [
+    "Was sollten Käufer zu dem in „{0}“ beschriebenen Problem prüfen?",
+    "Que doivent vérifier les acheteurs à propos du problème soulevé dans « {0} » ?",
+    "¿Qué deberían comprobar los compradores sobre el problema planteado en «{0}»?",
+    "Cosa dovrebbe verificare chi compra sul problema sollevato in «{0}»?",
+    "Hvad bør købere tjekke om problemet nævnt i »{0}«?",
+    "O que os compradores devem verificar sobre o problema citado em “{0}”?",
+    "「{0}」で挙がった問題について、購入前に何を確認すべきですか？",
+    "“{0}”에서 제기된 문제에 대해 구매 전에 무엇을 확인해야 할까요?"
+  ],
+  "Use the reported experience to frame a test in the target market.": [
+    "Nutzen Sie den Erfahrungsbericht als Ausgangspunkt für einen Test im Zielmarkt.",
+    "Appuyez-vous sur ce témoignage pour préparer un test sur le marché cible.",
+    "Usa la experiencia descrita para preparar una prueba en el mercado objetivo.",
+    "Usa l’esperienza descritta per impostare un test nel mercato di destinazione.",
+    "Brug den beskrevne erfaring til at tilrettelægge en test på målmarkedet.",
+    "Use a experiência relatada para preparar um teste no mercado-alvo.",
+    "報告された体験を手がかりに、対象市場での検証を計画してください。",
+    "제보된 경험을 바탕으로 목표 시장에서 검증할 방법을 정하세요."
+  ],
+  "Try a more specific search in Zhihu recommendations before exporting an R&D brief.": [
+    "Suchen Sie in den Zhihu-Empfehlungen genauer, bevor Sie ein Entwicklungsbriefing exportieren.",
+    "Affinez la recherche dans les recommandations Zhihu avant d’exporter une note R&D.",
+    "Afina la búsqueda en las recomendaciones de Zhihu antes de exportar un informe de I+D.",
+    "Affina la ricerca nei suggerimenti Zhihu prima di esportare un rapporto R&S.",
+    "Søg mere præcist i Zhihu-anbefalingerne, før du eksporterer et udviklingsnotat.",
+    "Refine a busca nas recomendações do Zhihu antes de exportar um resumo de P&D.",
+    "研究開発向けの概要を出力する前に、知乎のおすすめで検索条件を絞ってください。",
+    "연구개발 브리프를 내보내기 전에 즈후 추천에서 검색 범위를 좁혀 보세요."
+  ],
+  "Retry the search in Zhihu recommendations and verify the original posts before sharing an R&D brief.": [
+    "Wiederholen Sie die Suche in den Zhihu-Empfehlungen und prüfen Sie die Originalbeiträge, bevor Sie das Entwicklungsbriefing teilen.",
+    "Relancez la recherche dans les recommandations Zhihu et vérifiez les publications d’origine avant de partager la note R&D.",
+    "Repite la búsqueda en las recomendaciones de Zhihu y verifica las publicaciones originales antes de compartir el informe de I+D.",
+    "Ripeti la ricerca nei suggerimenti Zhihu e verifica i post originali prima di condividere il rapporto R&S.",
+    "Gentag søgningen i Zhihu-anbefalingerne, og tjek de oprindelige opslag, før du deler udviklingsnotatet.",
+    "Refaça a busca nas recomendações do Zhihu e confira as publicações originais antes de compartilhar o resumo de P&D.",
+    "研究開発向けの概要を共有する前に、知乎のおすすめで再検索し、元の投稿を確認してください。",
+    "연구개발 브리프를 공유하기 전에 즈후 추천에서 다시 검색하고 원문을 확인하세요."
+  ],
+  "Validate this live thread with product/hardware engineering and reflect the solution in next-gen spec cards and onboarding.": [
+    "Prüfen Sie den Beitrag mit dem Produkt- und Hardwareteam und übernehmen Sie bestätigte Lösungen in neue Datenblätter und die Einführung.",
+    "Vérifiez le fil avec les équipes produit et matériel, puis intégrez la solution aux fiches techniques et au guide de prise en main.",
+    "Valida el hilo con ingeniería de producto y hardware e incorpora la solución a las fichas técnicas y guías iniciales de la próxima versión.",
+    "Verifica la discussione con i team prodotto e hardware e riporta la soluzione nelle prossime schede tecniche e guide iniziali.",
+    "Bekræft trådens indhold med produkt- og hardwareteamet, og indarbejd løsningen i fremtidige specifikationer og introduktioner.",
+    "Valide a discussão com a engenharia de produto e hardware e incorpore a solução às fichas técnicas e aos guias iniciais da próxima versão.",
+    "製品・ハードウェア担当と投稿内容を確認し、解決策を次期製品の仕様表や初回ガイドに反映してください。",
+    "제품·하드웨어 팀과 게시물 내용을 확인하고 해결책을 차기 사양표와 초기 사용 안내에 반영하세요."
+  ],
+  "Buyer concern reported on Zhihu": [
+    "Auf Zhihu geschildertes Käuferproblem",
+    "Préoccupation d’achat signalée sur Zhihu",
+    "Preocupación del comprador mencionada en Zhihu",
+    "Dubbio di acquisto segnalato su Zhihu",
+    "Køberbekymring beskrevet på Zhihu",
+    "Dúvida de compra relatada no Zhihu",
+    "知乎で報告された購入者の悩み",
+    "즈후에 올라온 구매자 고민"
+  ],
+  "Post-update zone loss & winter RTK storage anxiety": [
+    "Verlust von Zonen nach Updates und Sorge um die RTK-Lagerung im Winter",
+    "Perte de zones après mise à jour et stockage hivernal du RTK",
+    "Pérdida de zonas tras actualizar y dudas sobre el almacenamiento del RTK en invierno",
+    "Perdita delle zone dopo gli aggiornamenti e dubbi sulla conservazione invernale dell’RTK",
+    "Zoner forsvinder efter opdatering, og RTK-opbevaring om vinteren giver bekymring",
+    "Perda de zonas após atualizações e dúvidas sobre o armazenamento de RTK no inverno",
+    "更新後のゾーン消失と冬季のRTK保管への不安",
+    "업데이트 후 구역 손실과 겨울철 RTK 보관 우려"
+  ],
+  "Add one-tap cloud map backup/restore before firmware updates + ship weatherproof RTK cable caps & QR winter checklist in-box.": [
+    "Ergänzen Sie eine Cloud-Sicherung und Wiederherstellung vor Updates sowie wetterfeste RTK-Kabelkappen und eine Winter-Checkliste per QR-Code.",
+    "Prévoyez une sauvegarde et une restauration des cartes avant les mises à jour, et incluez des capuchons étanches pour les câbles RTK et une liste hivernale via QR code.",
+    "Añade respaldo y restauración de mapas en la nube antes de actualizar e incluye tapas resistentes a la intemperie y una lista para el invierno por QR.",
+    "Aggiungi backup e ripristino delle mappe prima degli aggiornamenti e includi cappucci RTK resistenti alle intemperie e una checklist invernale via QR.",
+    "Tilføj sikkerhedskopiering og gendannelse af kort før opdatering, og medsend vejrbestandige RTK-kabelhætter og en QR-vintertjekliste.",
+    "Adicione backup e restauração de mapas antes das atualizações e inclua tampas RTK resistentes ao tempo e uma lista de verificação de inverno por QR.",
+    "更新前に地図のクラウド保存と復元をできるようにし、防水RTK端子キャップと冬季チェックリストのQRコードを同梱してください。",
+    "업데이트 전에 지도 클라우드 백업과 복원을 제공하고 방수 RTK 단자 캡과 겨울철 점검표 QR을 동봉하세요."
+  ],
+  "Skepticism around built-in cable durability & single-point failure": [
+    "Zweifel an der Haltbarkeit fest verbauter Kabel und Sorge vor einem Totalausfall",
+    "Doutes sur la durabilité du câble intégré et le risque de panne totale",
+    "Dudas sobre la durabilidad del cable integrado y el riesgo de que falle todo el dispositivo",
+    "Dubbi sulla durata del cavo integrato e sul rischio di guasto dell’intero dispositivo",
+    "Tvivl om det indbyggede kabels holdbarhed og risikoen for totalt svigt",
+    "Dúvidas sobre a durabilidade do cabo integrado e o risco de falha do aparelho",
+    "内蔵ケーブルの耐久性と、断線時に製品全体が使えなくなる懸念",
+    "내장 케이블 내구성과 케이블 고장으로 기기 전체를 못 쓸 우려"
+  ],
+  "Publish bend-cycle test counts or design a replaceable braided USB-C tether instead of permanently potted cables.": [
+    "Veröffentlichen Sie die Anzahl bestandener Biegezyklen oder entwickeln Sie ein austauschbares geflochtenes USB-C-Kabel.",
+    "Publiez le nombre de cycles de flexion testés ou concevez un câble USB-C tressé remplaçable.",
+    "Publica los ciclos de flexión probados o diseña un cable USB-C trenzado y reemplazable.",
+    "Pubblica i cicli di flessione testati o progetta un cavo USB-C intrecciato sostituibile.",
+    "Offentliggør antallet af bøjninger i testen, eller udvikl et udskifteligt flettet USB-C-kabel.",
+    "Publique a quantidade de ciclos de flexão testados ou projete um cabo USB-C trançado e substituível.",
+    "屈曲試験の回数を公開するか、交換可能な編組USB-Cケーブルを設計してください。",
+    "굽힘 시험 횟수를 공개하거나 교체 가능한 편조 USB-C 케이블을 설계하세요."
+  ],
+  "Magnetic attachment slippage & alignment efficiency concerns": [
+    "Verrutschen der Magnethalterung und Zweifel an der Ladeausrichtung",
+    "Glissement de la fixation magnétique et doutes sur l’alignement de charge",
+    "Deslizamiento del anclaje magnético y dudas sobre la alineación de carga",
+    "Slittamento dell’aggancio magnetico e dubbi sull’allineamento di ricarica",
+    "Magnetbeslaget glider, og placeringen kan påvirke opladningen",
+    "Deslizamento da fixação magnética e dúvidas sobre o alinhamento da carga",
+    "磁気固定のずれと充電位置の調整への不安",
+    "자석 부착부 미끄러짐과 충전 위치 정렬 우려"
+  ],
+  "Include thin magnetic ring alignment guide + state exact N-force retention & thermal pad clearance on spec cards.": [
+    "Legen Sie eine dünne Magnetring-Ausrichthilfe bei und nennen Sie Haltekraft in Newton und Abstand zum Wärmeleitpad im Datenblatt.",
+    "Incluez un guide fin d’alignement de l’anneau et précisez la force de maintien en newtons et le dégagement du tampon thermique.",
+    "Incluye una guía fina de alineación del anillo y especifica la fuerza de retención en newtons y la separación de la almohadilla térmica.",
+    "Includi una guida sottile per allineare l’anello e indica forza di tenuta in newton e distanza dal pad termico.",
+    "Medsend en tynd justeringsvejledning til magnetringen, og angiv holdekraft i newton samt afstand til varmepuden.",
+    "Inclua uma guia fina de alinhamento do anel e informe a força de retenção em newtons e a folga da almofada térmica.",
+    "磁気リングの位置合わせガイドを同梱し、保持力（N）と熱伝導パッドの間隔を仕様欄に記載してください。",
+    "자석 링 위치 맞춤 가이드를 동봉하고 유지력(N)과 방열 패드 여유 간격을 사양표에 표시하세요."
+  ],
+  "Carry-on limit confusion & sustained wattage thermal anxiety": [
+    "Unklarheit zur Handgepäckgrenze und Sorge vor Erwärmung bei Dauerleistung",
+    "Doutes sur la limite en cabine et l’échauffement à puissance soutenue",
+    "Dudas sobre el límite de equipaje de mano y el calor a potencia sostenida",
+    "Dubbi sul limite per il bagaglio a mano e sul calore a potenza sostenuta",
+    "Tvivl om håndbagagegrænsen og varme ved vedvarende effekt",
+    "Dúvidas sobre o limite de bagagem de mão e o calor em potência sustentada",
+    "機内持ち込み上限のわかりづらさと連続出力時の発熱への不安",
+    "기내 반입 한도 혼동과 지속 출력 시 발열 우려"
+  ],
+  "Laser-etch \"99.9Wh TSA / EASA Compliant\" prominently on the chassis bottom and surface steady-state wattage vs peak boost clearly.": [
+    "Machen Sie die Kapazität von 99,9 Wh am Gehäuse gut sichtbar und unterscheiden Sie Dauer- von Spitzenleistung. Prüfen Sie etwaige Konformitätsangaben vor der Kennzeichnung.",
+    "Affichez clairement la capacité de 99,9 Wh sur le boîtier et distinguez puissance continue et puissance de pointe. Vérifiez toute mention de conformité avant marquage.",
+    "Muestra bien la capacidad de 99,9 Wh en la carcasa y distingue la potencia sostenida de la máxima. Verifica cualquier alegación de cumplimiento antes de marcarla.",
+    "Evidenzia i 99,9 Wh sul corpo e distingui la potenza continua da quella di picco. Verifica ogni dichiarazione di conformità prima di stamparla.",
+    "Gør kapaciteten på 99,9 Wh synlig på kabinettet, og skeln mellem vedvarende effekt og spidseffekt. Tjek eventuelle overensstemmelsesudsagn før mærkning.",
+    "Destaque a capacidade de 99,9 Wh na carcaça e diferencie a potência contínua da de pico. Verifique alegações de conformidade antes da marcação.",
+    "筐体に99.9 Whを見やすく表示し、連続出力とピーク出力を区別してください。適合表示を付ける場合は事前に要件を確認してください。",
+    "본체에 99.9 Wh를 잘 보이게 표시하고 지속 출력과 최대 출력을 구분하세요. 규정 적합 표기는 근거를 먼저 확인하세요."
+  ],
+  "Real-world battery drain transparency & faster support triage": [
+    "Transparenter Akkuverbrauch im Alltag und schnellere Einordnung von Supportfällen",
+    "Transparence sur la décharge réelle et tri plus rapide des demandes d’assistance",
+    "Claridad sobre la descarga real de la batería y atención técnica más rápida",
+    "Chiarezza sul consumo reale della batteria e assistenza più rapida",
+    "Gennemsigtigt batteriforbrug i praksis og hurtigere sortering af supportsager",
+    "Transparência sobre a descarga real da bateria e triagem mais rápida do suporte",
+    "実使用時の電池消費の明示とサポート対応の迅速化",
+    "실사용 배터리 소모 공개와 지원 문의 신속 분류"
+  ],
+  "Expose weather/terrain runtime curves in onboarding and add one-tap log diagnostics inside the support ticket flow.": [
+    "Zeigen Sie in der Einführung Laufzeitkurven nach Wetter und Gelände und bieten Sie Protokolldiagnose mit einem Klick im Supportformular an.",
+    "Présentez des courbes d’autonomie selon la météo et le terrain dans le guide initial et ajoutez un diagnostic des journaux en un clic dans l’assistance.",
+    "Muestra la autonomía según el clima y el terreno en la guía inicial y añade el diagnóstico de registros con un clic a las solicitudes de soporte.",
+    "Mostra l’autonomia per meteo e terreno nella guida iniziale e aggiungi la diagnosi dei log con un clic nei ticket di assistenza.",
+    "Vis driftstid efter vejr og terræn i introduktionen, og tilføj logdiagnostik med ét klik i supportformularen.",
+    "Mostre curvas de autonomia por clima e terreno no guia inicial e ofereça diagnóstico de registros com um clique no chamado de suporte.",
+    "初回ガイドで天候や地形別の稼働時間を示し、問い合わせ画面にワンタップのログ診断を追加してください。",
+    "초기 안내에서 날씨와 지형별 작동 시간을 보여 주고, 지원 요청에 원터치 로그 진단을 추가하세요."
+  ],
+  "Expensive beauty tools abandoned due to proprietary gels & heavy grip": [
+    "Teure Beauty-Geräte bleiben wegen Spezialgel und hohem Gewicht ungenutzt",
+    "Appareils de beauté coûteux délaissés à cause du gel propriétaire et de leur poids",
+    "Aparatos de belleza caros que se dejan de usar por el gel exclusivo y el peso",
+    "Dispositivi costosi abbandonati per il gel proprietario e il peso dell’impugnatura",
+    "Dyre skønhedsapparater bliver lagt væk på grund af specialgel og høj vægt",
+    "Aparelhos de beleza caros abandonados por causa do gel exclusivo e do peso",
+    "専用ジェルと持ち手の重さで使われなくなる高価な美容機器",
+    "전용 젤과 무거운 손잡이 때문에 쓰지 않게 되는 고가 미용 기기"
+  ],
+  "Formulate conductive compatibility for ordinary hydrating serums + keep ergonomic travel weight under 140g with 5-minute auto-timer.": [
+    "Prüfen Sie die Kompatibilität mit üblichen Feuchtigkeitsseren und zielen Sie auf ein ergonomisches Reisegewicht unter 140 g und einen Fünf-Minuten-Timer.",
+    "Prévoyez la compatibilité avec des sérums hydratants courants, un poids de voyage inférieur à 140 g et une minuterie automatique de cinq minutes.",
+    "Diseña compatibilidad con sérums hidratantes comunes, un peso de viaje inferior a 140 g y un temporizador automático de cinco minutos.",
+    "Progetta la compatibilità con comuni sieri idratanti, un peso da viaggio sotto 140 g e un timer automatico di cinque minuti.",
+    "Sørg for kompatibilitet med almindelige fugtserummer, en rejsevægt under 140 g og en automatisk timer på fem minutter.",
+    "Projete compatibilidade com séruns hidratantes comuns, peso de viagem abaixo de 140 g e um temporizador automático de cinco minutos.",
+    "一般的な保湿美容液への対応を検討し、携帯時の重量140 g未満と5分の自動タイマーを目標にしてください。",
+    "일반 보습 세럼과의 호환성을 검토하고, 휴대 무게 140 g 미만과 5분 자동 타이머를 목표로 하세요."
+  ],
+  "Outdoor coffee cleanup friction & off-grid water heating clarity": [
+    "Aufwendige Reinigung und unklare Wassererhitzung bei Kaffee im Freien",
+    "Nettoyage difficile en plein air et manque de clarté sur la chauffe de l’eau hors réseau",
+    "Limpieza complicada al aire libre y dudas sobre cómo calentar agua sin conexión",
+    "Pulizia scomoda all’aperto e dubbi su come scaldare l’acqua senza rete",
+    "Besværlig rengøring og uklare muligheder for at varme vand uden strømnet",
+    "Limpeza difícil ao ar livre e dúvidas sobre aquecimento de água longe da rede",
+    "屋外での洗浄の手間と電源なしでの湯沸かし条件のわかりづらさ",
+    "야외 세척의 번거로움과 외부 전원 없이 물을 데우는 조건의 불명확함"
+  ],
+  "Show one-rinse basket workflow without tools and separate \"battery boil\" vs \"pre-heated kettle pull\" shot counts clearly.": [
+    "Zeigen Sie die Reinigung des Siebs mit einem Spülgang ohne Werkzeug und nennen Sie getrennt die Bezüge mit Akku-Erhitzung und vorgewärmtem Wasser.",
+    "Montrez le rinçage du panier sans outil et distinguez le nombre de cafés avec chauffe sur batterie de celui avec eau préchauffée.",
+    "Muestra cómo enjuagar el filtro sin herramientas y separa el número de cafés con agua calentada por batería y con agua precalentada.",
+    "Mostra come sciacquare il filtro senza attrezzi e distingui il numero di caffè con acqua scaldata a batteria e con acqua preriscaldata.",
+    "Vis, hvordan kurven skylles uden værktøj, og skeln mellem antal kopper med batteriopvarmning og med forvarmet vand.",
+    "Mostre como enxaguar o cesto sem ferramentas e diferencie o número de doses com aquecimento por bateria e com água pré-aquecida.",
+    "器具なしでバスケットをすすぐ手順を示し、バッテリーで湯を沸かす場合と温めた湯を使う場合の抽出杯数を分けて記載してください。",
+    "도구 없이 바스켓을 헹구는 방법을 보여 주고, 배터리 가열과 미리 데운 물을 쓸 때의 추출 잔 수를 구분하세요."
+  ],
+  "Cross-border compliance drift across regional SKUs (EU vs UK / US)": [
+    "Abweichende Konformitätsangaben je Produktvariante in EU, UK und USA",
+    "Écarts de conformité entre références régionales (UE, Royaume-Uni et États-Unis)",
+    "Diferencias de cumplimiento entre referencias regionales (UE, Reino Unido y EE. UU.)",
+    "Difformità di conformità tra codici prodotto regionali (UE, Regno Unito e USA)",
+    "Uoverensstemmelser i regelkrav mellem regionale varenumre (EU, Storbritannien og USA)",
+    "Divergências de conformidade entre referências regionais (UE, Reino Unido e EUA)",
+    "地域別SKUでのコンプライアンス情報の食い違い（EU・英国・米国）",
+    "지역별 SKU의 규정 준수 정보 불일치(EU·영국·미국)"
+  ],
+  "Maintain region-locked packaging & digital disclosure templates (EU Authorised Rep + 18+ EU vs UK + CE 2023/1230 machinery/CRA checks).": [
+    "Pflegen Sie getrennte Vorlagen für Verpackung und Online-Angaben pro Region und prüfen Sie jeweils Vertretung, Altersangaben und anwendbare Anforderungen.",
+    "Maintenez des modèles d’emballage et d’information en ligne distincts par région, avec contrôle du représentant, des mentions d’âge et des exigences applicables.",
+    "Mantén plantillas separadas de embalaje y avisos digitales por región y comprueba el representante, las indicaciones de edad y los requisitos aplicables.",
+    "Mantieni modelli di confezione e informative digitali separati per regione e verifica rappresentante, indicazioni d’età e requisiti applicabili.",
+    "Brug særskilte regionale skabeloner til emballage og onlineoplysninger, og tjek repræsentant, aldersmærkning og gældende krav.",
+    "Mantenha modelos regionais separados para embalagem e avisos digitais e verifique representante, indicação etária e requisitos aplicáveis.",
+    "包装とオンライン表示のひな型を地域ごとに分け、代理人、年齢表示、適用要件をそれぞれ確認してください。",
+    "포장과 온라인 고지 양식을 지역별로 분리하고 대리인, 연령 표기, 적용 요건을 각각 확인하세요."
+  ],
+  "Zhihu Zhida · Checks to verify": [
+    "Zhihu Zhida · Offene Prüfpunkte",
+    "Zhihu Zhida · Points à vérifier",
+    "Zhihu Zhida · Puntos por verificar",
+    "Zhihu Zhida · Aspetti da verificare",
+    "Zhihu Zhida · Punkter til kontrol",
+    "Zhihu Zhida · Pontos a verificar",
+    "知乎直答 · 要確認事項",
+    "즈후 직답 · 확인할 사항"
+  ],
+  "AI summary": [
+    "KI-Zusammenfassung",
+    "Synthèse IA",
+    "Resumen de IA",
+    "Sintesi IA",
+    "AI-opsummering",
+    "Resumo de IA",
+    "AIによる要約",
+    "AI 요약"
+  ],
+  "Verify requirements with the relevant authority or platform before publishing. This summary has no independently verified official citations.": [
+    "Prüfen Sie die Anforderungen vor der Veröffentlichung bei der zuständigen Behörde oder Plattform. Diese Zusammenfassung enthält keine unabhängig geprüften amtlichen Quellen.",
+    "Vérifiez les exigences auprès de l’autorité ou de la plateforme compétente avant publication. Cette synthèse ne cite aucune source officielle vérifiée de manière indépendante.",
+    "Comprueba los requisitos con la autoridad o plataforma correspondiente antes de publicar. Este resumen no incluye fuentes oficiales verificadas de forma independiente.",
+    "Prima di pubblicare, verifica i requisiti con l’autorità o la piattaforma competente. Questa sintesi non cita fonti ufficiali verificate in modo indipendente.",
+    "Tjek kravene hos den relevante myndighed eller platform før udgivelse. Denne opsummering har ingen officielt dokumenterede kilder, der er uafhængigt verificeret.",
+    "Antes de publicar, confira os requisitos com a autoridade ou plataforma responsável. Este resumo não inclui fontes oficiais verificadas de forma independente.",
+    "公開前に管轄当局やプラットフォームで適用要件を確認してください。この要約には独立に検証した公式資料の引用がありません。",
+    "게시 전에 관련 기관이나 플랫폼에 적용 요건을 확인하세요. 이 요약에는 독립적으로 검증된 공식 출처가 없습니다."
+  ],
+  "Simulating audience feedback…": [
+    "Publikumsfeedback wird simuliert…",
+    "Simulation des réactions du public…",
+    "Simulando reacciones del público…",
+    "Simulazione delle reazioni del pubblico…",
+    "Simulerer publikumsfeedback…",
+    "Simulando reações do público…",
+    "想定視聴者の反応をシミュレーション中…",
+    "가상 고객 피드백을 시뮬레이션하는 중…"
+  ],
+  "Generating simulated audience reactions…": [
+    "Simulierte Publikumsreaktionen werden erstellt…",
+    "Génération des réactions simulées du public…",
+    "Generando reacciones simuladas del público…",
+    "Generazione delle reazioni simulate del pubblico…",
+    "Genererer simulerede publikumsreaktioner…",
+    "Gerando reações simuladas do público…",
+    "模擬視聴者の反応を生成中…",
+    "가상 고객의 반응을 생성하는 중…"
+  ],
+  "Preview simulated audience reactions": [
+    "Simulierte Publikumsreaktionen ansehen",
+    "Aperçu des réactions simulées du public",
+    "Ver reacciones simuladas del público",
+    "Visualizza le reazioni simulate del pubblico",
+    "Se simulerede publikumsreaktioner",
+    "Veja as reações simuladas do público",
+    "模擬視聴者の反応を見る",
+    "가상 고객의 반응 미리 보기"
+  ],
+  "Map or zone loss": [
+    "Verlust der Karte oder Zonen",
+    "Perte de la carte ou des zones",
+    "Pérdida del mapa o las zonas",
+    "Perdita della mappa o delle zone",
+    "Kort eller zoner går tabt",
+    "Perda do mapa ou das zonas",
+    "地図やゾーンの消失",
+    "지도 또는 구역 손실"
+  ],
+  "Reproduce the map loss and test restoring the saved map and zones.": [
+    "Stellen Sie den Kartenverlust nach und testen Sie die Wiederherstellung der gespeicherten Karte und Zonen.",
+    "Reproduisez la perte et testez la restauration de la carte et des zones sauvegardées.",
+    "Reproduce la pérdida y prueba la restauración del mapa y las zonas guardadas.",
+    "Riproduci la perdita e verifica il ripristino della mappa e delle zone salvate.",
+    "Genskab korttabet, og test gendannelse af det gemte kort og zonerne.",
+    "Reproduza a perda e teste a restauração do mapa e das zonas salvas.",
+    "地図が消える状況を再現し、保存済みの地図やゾーンの復元を試してください。",
+    "지도 손실을 재현하고 저장된 지도와 구역의 복원을 시험하세요."
+  ],
+  "Questions about carrying the product on flights": [
+    "Fragen zur Mitnahme auf Flügen",
+    "Questions sur le transport en cabine",
+    "Dudas sobre el transporte en vuelos",
+    "Dubbi sul trasporto in aereo",
+    "Spørgsmål om at tage produktet med på fly",
+    "Dúvidas sobre levar o produto em voos",
+    "機内持ち込みに関する疑問",
+    "기내 반입 관련 문의"
+  ],
+  "Reported charging, runtime or heat concerns": [
+    "Gemeldete Probleme beim Laden, bei der Laufzeit oder Erwärmung",
+    "Problèmes signalés de charge, d’autonomie ou d’échauffement",
+    "Problemas reportados de carga, autonomía o temperatura",
+    "Problemi segnalati di ricarica, autonomia o surriscaldamento",
+    "Rapporterede problemer med opladning, driftstid eller varme",
+    "Problemas relatados de carga, autonomia ou aquecimento",
+    "報告された充電・稼働時間・発熱の問題",
+    "보고된 충전·사용 시간·발열 문제"
+  ],
+  "Reproduce the reported issue. Record the device, test conditions and measurements before updating the specs.": [
+    "Stellen Sie das gemeldete Problem nach. Dokumentieren Sie Gerät, Testbedingungen und Messwerte, bevor Sie die Spezifikationen aktualisieren.",
+    "Reproduisez le problème signalé. Consignez l’appareil, les conditions et les mesures avant de mettre à jour la fiche technique.",
+    "Reproduce el problema. Registra el dispositivo, las condiciones de prueba y las mediciones antes de actualizar las especificaciones.",
+    "Riproduci il problema. Registra dispositivo, condizioni di prova e misure prima di aggiornare le specifiche.",
+    "Genskab det rapporterede problem. Notér enhed, testforhold og målinger, før specifikationerne opdateres.",
+    "Reproduza o problema. Registre o dispositivo, as condições de teste e as medições antes de atualizar as especificações.",
+    "報告された問題を再現し、機器、試験条件、測定値を記録してから仕様を更新してください。",
+    "보고된 문제를 재현하고 사양을 업데이트하기 전에 기기, 시험 조건, 측정값을 기록하세요."
+  ],
+  "Questions about required gel": [
+    "Fragen zum erforderlichen Gel",
+    "Questions sur le gel nécessaire",
+    "Dudas sobre el gel necesario",
+    "Dubbi sul gel necessario",
+    "Spørgsmål om nødvendigt gel",
+    "Dúvidas sobre o gel necessário",
+    "専用ジェルに関する疑問",
+    "필요한 젤 관련 문의"
+  ],
+  "Verify compatible consumables and document when a dedicated gel is needed.": [
+    "Prüfen Sie kompatible Verbrauchsmaterialien und halten Sie fest, wann ein Spezialgel nötig ist.",
+    "Vérifiez les consommables compatibles et précisez quand un gel spécifique est nécessaire.",
+    "Verifica los consumibles compatibles y documenta cuándo hace falta un gel específico.",
+    "Verifica i consumabili compatibili e documenta quando serve un gel specifico.",
+    "Tjek kompatible forbrugsvarer, og notér, hvornår specialgel er nødvendig.",
+    "Verifique os consumíveis compatíveis e documente quando um gel específico é necessário.",
+    "対応する消耗品を確認し、専用ジェルが必要な条件を記録してください。",
+    "호환 소모품을 확인하고 전용 젤이 필요한 조건을 기록하세요."
+  ],
+  "Coffee equipment cleaning friction": [
+    "Aufwendige Reinigung von Kaffeezubehör",
+    "Difficulté de nettoyage du matériel à café",
+    "Dificultad para limpiar el equipo de café",
+    "Difficoltà di pulizia dell’attrezzatura per il caffè",
+    "Besværlig rengøring af kaffeudstyr",
+    "Dificuldade para limpar o equipamento de café",
+    "コーヒー器具の洗浄の手間",
+    "커피 기기 세척의 어려움"
+  ],
+  "Reproduce the reported cleaning difficulty and document how to clean the affected part.": [
+    "Stellen Sie das Reinigungsproblem nach und dokumentieren Sie, wie das betroffene Teil zu reinigen ist.",
+    "Reproduisez la difficulté signalée et documentez comment nettoyer la pièce concernée.",
+    "Reproduce la dificultad e indica cómo limpiar la pieza afectada.",
+    "Riproduci la difficoltà e documenta come pulire la parte interessata.",
+    "Genskab rengøringsproblemet, og beskriv, hvordan den relevante del rengøres.",
+    "Reproduza a dificuldade e documente como limpar a peça afetada.",
+    "報告された洗浄時の問題を再現し、該当部品の洗浄方法を記録してください。",
+    "보고된 세척 문제를 재현하고 해당 부품의 세척 방법을 기록하세요."
+  ],
+  "Regional compliance questions to verify": [
+    "Offene regionale Konformitätsfragen",
+    "Points de conformité régionale à vérifier",
+    "Dudas de cumplimiento regional por comprobar",
+    "Aspetti di conformità regionale da verificare",
+    "Regionale krav til efterprøvning",
+    "Questões regionais de conformidade a verificar",
+    "地域別の適合要件の確認事項",
+    "확인이 필요한 지역별 규정"
+  ],
+  "Use the product category and target market to verify applicable requirements with the official authority or platform.": [
+    "Prüfen Sie die einschlägigen Anforderungen für Produktkategorie und Zielmarkt bei der zuständigen Behörde oder Plattform.",
+    "Vérifiez auprès de l’autorité ou de la plateforme compétente les exigences applicables à la catégorie et au marché cible.",
+    "Consulta con la autoridad o plataforma oficial los requisitos aplicables a la categoría y al mercado objetivo.",
+    "Verifica con l’autorità o la piattaforma ufficiale i requisiti applicabili alla categoria e al mercato di destinazione.",
+    "Tjek kravene for produktkategorien og målmarkedet hos den relevante myndighed eller platform.",
+    "Confirme com a autoridade ou plataforma oficial os requisitos da categoria e do mercado-alvo.",
+    "製品カテゴリーと対象市場に応じて、管轄当局またはプラットフォームで適用要件を確認してください。",
+    "제품 유형과 목표 시장을 기준으로 공식 기관 또는 플랫폼에 적용 요건을 확인하세요."
   ]
 }

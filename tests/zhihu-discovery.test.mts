@@ -152,9 +152,22 @@ test('question excerpts stay within the canonical question and are cached', asyn
       id: '1', url: `${question}/answer/1`, title: '美国充电宝', marketMatch: 'target',
       excerpt: '登机实测没问题。', featuredComments: ['双口同时充功率怎么分配？', '这家航司可以带充电宝吗？'],
     };
-    const onlyComments = getZhihuAngles([source], {}, ['Website', 'TikTok'], true);
+    const onlyComments = getZhihuAngles([source], {}, ['Website', 'TikTok'], 'zh');
+    const english = getZhihuAngles([source], {}, ['Website', 'TikTok'], 'en');
+    for (const locale of ['zh', 'de', 'fr', 'es', 'it', 'da', 'pt', 'ja', 'ko']) {
+      const translated = getZhihuAngles([source], {}, ['Website', 'TikTok'], locale);
+      assert.equal(translated.length, english.length);
+      translated.forEach((angle, i) => {
+        assert.notEqual(angle.label, english[i].label, locale);
+        assert.notEqual(angle.copy, english[i].copy, locale);
+        assert.notEqual(angle.verify, english[i].verify, locale);
+        assert.deepEqual(angle.origin, english[i].origin, locale);
+        assert.deepEqual(angle.hooks, english[i].hooks, locale);
+        assert.doesNotMatch(angle.copy, /\{0\}/);
+      });
+    }
     assert.ok(onlyComments.every(angle => angle.origin.kind === 'comment' && source.featuredComments.includes(angle.origin.excerpt)));
-    const withAnswers = getZhihuAngles([source], { [question]: result.answers }, ['Website', 'TikTok'], true);
+    const withAnswers = getZhihuAngles([source], { [question]: result.answers }, ['Website', 'TikTok'], 'zh');
     assert.equal(withAnswers[0].id, 'carry');
     assert.equal(withAnswers[0].channel, 'TikTok');
     assert.equal(withAnswers[0].hasDisagreement, true);
@@ -167,6 +180,48 @@ test('question excerpts stay within the canonical question and are cached', asyn
     assert.equal(publicDiscussionUrl('http://reddit.com/r/powerbank'), undefined);
     assert.ok(publicDiscussionUrl('https://www.reddit.com/r/powerbank/comments/abc'));
   } finally {
+    delete process.env.ZHIHU_ACCESS_SECRET;
+  }
+});
+
+test('Zhihu recommendations require purchase-specific evidence and do not suggest Reddit searches', async () => {
+  const { getZhihuAngles } = require('../src/domain/zhihu-recommendations.ts');
+  const source = { id: 'qa-power', title: '充电宝实测', url: 'https://zhuanlan.zhihu.com/p/10000',
+    excerpt: '双口同时充电时会重新分配功率。', featuredComments: ['很多东西价格都在涨，零食和日用品也一样。'] };
+  assert.deepEqual(getZhihuAngles([source], {}, ['Website'], 'zh').map(angle => angle.id), ['compatibility']);
+  const withWarranty = { ...source, featuredComments: [...source.featuredComments, '这款充电宝的保修期在哪里能查到？'] };
+  assert.match(getZhihuAngles([withWarranty], {}, ['Website'], 'zh').find(angle => angle.id === 'purchase').origin.excerpt, /保修/);
+  const recommendations = await search({ productNameZh: '充电宝', channels: ['Reddit', 'TikTok'] });
+  assert.ok(recommendations.suggestedQueries.some(query => /TikTok/.test(query)));
+  assert.ok(recommendations.suggestedQueries.every(query => !/reddit/i.test(query)));
+  const community = await search({ productNameZh: '充电宝', channels: ['Reddit'] });
+  assert.ok(community.suggestedQueries.every(query => !/reddit/i.test(query)));
+});
+
+test('Zhida asks for verification questions and falls back on unsupported declarative output', async () => {
+  const previousFetch = global.fetch;
+  process.env.ZHIHU_ACCESS_SECRET = 'zhida-qa-fixture';
+  const request = productName => POST(new Request(origin, {
+    method: 'POST', headers: { origin, 'content-type': 'application/json' },
+    body: JSON.stringify({ stage: 'zhida', locale: 'zh', marketName: '美国', productName, channels: ['Website'], risksSummary: '核对认证范围' }),
+  }));
+  let content = '1. 该产品应向哪些机构确认适用要求？\n2. 平台对商品页有哪些要求？\n3. 哪些资料需要准备？';
+  global.fetch = async (_url, init) => {
+    const prompt = JSON.parse(init.body).messages[0].content;
+    assert.match(prompt, /exactly three.*verification questions/);
+    assert.match(prompt, /Do not state that a certification is mandatory/);
+    return Response.json({ choices: [{ message: { content } }] });
+  };
+  try {
+    const good = await (await request('验收充电宝')).json();
+    assert.equal(good.result.source, 'live');
+    assert.equal(good.result.summary, content);
+    content = '1. 必须取得某认证。\n2. 所有人都适用。\n3. 没有例外。';
+    const bad = await (await request('验收随行杯')).json();
+    assert.equal(bad.result.source, 'fallback');
+    assert.doesNotMatch(bad.result.summary, /必须取得某认证/);
+  } finally {
+    global.fetch = previousFetch;
     delete process.env.ZHIHU_ACCESS_SECRET;
   }
 });

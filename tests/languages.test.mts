@@ -43,7 +43,10 @@ test('dynamic UI messages interpolate into the selected language without alterin
 
 test('all built-in static interface and export labels have translations in every new language', () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src');
-  const catalog = JSON.parse(readFileSync(path.join(root, 'locales/messages.json'), 'utf8')) as Record<string, string[]>;
+  const catalog = {
+    ...JSON.parse(readFileSync(path.join(root, 'locales/messages.json'), 'utf8')),
+    ...JSON.parse(readFileSync(path.join(root, 'locales/interface-updates.json'), 'utf8')),
+  } as Record<string, string[]>;
   const missing = new Set<string>();
   function visitDirectory(dir: string) {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -96,11 +99,14 @@ test('the real generation route accepts every new locale, including Japanese and
     const body = JSON.parse(String(options?.body));
     const system = body.messages[0].content as string;
     assert.ok(system.includes(`marketing copy in ${language}`));
+    assert.ok(system.includes(`natural campaign assets in ${language}`));
+    assert.doesNotMatch(system, /English campaign assets|MUST NOT contain Chinese characters/);
+    if (language !== 'English') assert.doesNotMatch(system, /array of English strings/);
     assert.ok(system.includes('editorial text'));
     return Response.json({ choices: [{ message: { content: JSON.stringify({ assets: { Website: [currentText, currentText, currentText, currentText] }, culturalNotes: { Website: ['Review source facts.', 'Review channel tone.'] }, culturalNotesZh: { Website: ['请核查原始信息。', '请检查渠道表达。'] } }) } }] });
   };
   try {
-    for (const locale of added) {
+    for (const locale of languageCodes) {
       language = languages[locale].name;
       currentText = locale === 'ja' ? '毎日の暮らしに寄り添います。' : locale === 'ko' ? '일상에 함께하는 제품입니다.' : `Copy fixture for ${language}.`;
       const request = new Request('http://localhost/api/campaign', { method: 'POST', headers: { host: 'localhost', origin: 'http://localhost', 'sec-fetch-site': 'same-origin', 'content-type': 'application/json' }, body: JSON.stringify({ stage: 'channels', locale, copyLanguage: locale, market: 'United States', audience: 'General Consumers', channels: ['Website'], productName: 'Product', description: 'An everyday product.', points: [{ original: 'Everyday product', localized: 'Everyday product' }] }) });
