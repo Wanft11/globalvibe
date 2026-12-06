@@ -6628,5 +6628,45 @@
     "Risco baixo",
     "低リスク",
     "낮은 위험"
+  ],
+  "Audience feedback ready": [
+    "Zielgruppenfeedback bereit",
+    "Retours du public disponibles",
+    "Comentarios del público listos",
+    "Feedback del pubblico disponibile",
+    "Målgruppens feedback er klar",
+    "Comentários do público disponíveis",
+    "対象者のフィードバックが揃いました",
+    "타깃 고객 피드백이 준비되었습니다"
+  ],
+  "Searching compliance discussions…": [
+    "Compliance-Diskussionen werden gesucht…",
+    "Recherche de discussions sur la conformité…",
+    "Buscando debates sobre cumplimiento…",
+    "Ricerca di discussioni sulla conformità…",
+    "Søger efter diskussioner om overholdelse af regler…",
+    "Buscando discussões sobre conformidade…",
+    "法令適合に関する議論を検索中…",
+    "규정 준수 관련 토론을 검색 중입니다…"
+  ],
+  "No matching compliance requirements found. Try another search or review the source discussions.": [
+    "Keine passenden Compliance-Anforderungen gefunden. Suchen Sie erneut oder prüfen Sie die Quelldiskussionen.",
+    "Aucune exigence de conformité correspondante trouvée. Relancez la recherche ou consultez les discussions sources.",
+    "No se encontraron requisitos de cumplimiento coincidentes. Repite la búsqueda o revisa los debates originales.",
+    "Nessun requisito di conformità corrispondente trovato. Ripeti la ricerca o consulta le discussioni originali.",
+    "Ingen relevante krav fundet. Prøv en ny søgning, eller gennemgå kildediskussionerne.",
+    "Nenhum requisito de conformidade correspondente encontrado. Tente outra busca ou consulte as discussões originais.",
+    "該当する適合要件が見つかりませんでした。再検索するか、元の議論を確認してください。",
+    "일치하는 규정 준수 요건을 찾지 못했습니다. 다시 검색하거나 원문 토론을 확인하세요."
+  ],
+  "Checklist updated from matching discussions.": [
+    "Checkliste anhand passender Diskussionen aktualisiert.",
+    "Liste mise à jour à partir des discussions correspondantes.",
+    "Lista actualizada con los debates coincidentes.",
+    "Lista aggiornata in base alle discussioni corrispondenti.",
+    "Tjeklisten er opdateret ud fra relevante diskussioner.",
+    "Lista atualizada com as discussões correspondentes.",
+    "該当する議論をもとにチェックリストを更新しました。",
+    "일치하는 토론을 바탕으로 체크리스트를 업데이트했습니다."
   ]
 }

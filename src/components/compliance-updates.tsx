@@ -71,7 +71,7 @@ export function ComplianceUpdates({ market, category, locale }: { market: string
     if (current && supported) void check();
   }}>
     <summary><strong>{t('Regulatory updates', '规则时效提醒')}</strong>{unread > 0 && <span>{t('Unread', '未核对')} {unread}</span>}</summary>
-    <div className="support-content">
+    <div className="support-content regulatory-content">
       {supported ? <>
         {market === 'me' && <p>UAE Federal Tax Authority · UAE</p>}
         <p>{t('Official notices from the last 90 days that match this product category. Refreshed hourly while open.', '只显示近 90 天内与当前商品类别匹配的官方公告。展开时每小时刷新。')}</p>

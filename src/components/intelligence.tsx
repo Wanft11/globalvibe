@@ -1,3 +1,5 @@
+import { ComplianceSearch } from './compliance-search';
+import type { ComplianceSearchOutcome } from '@/lib/compliance-search';
 import { LinkedCard } from './linked-card';
 import { ComplianceUpdates } from './compliance-updates';
 import { resolveCategoryProfile } from '@/lib/zhihu-query-matrix';
@@ -118,7 +120,7 @@ export function Intelligence({
   onToggleZhihuSource: (item: ZhihuReference) => void;
   onRemoveZhihuSource: (id: string) => void;
   onRetryZhihuSearch: () => void;
-  onRunComplianceQuery?: () => void;
+  onRunComplianceQuery: () => Promise<ComplianceSearchOutcome>;
   onAskZhida: () => void;
   onFixWithCopilot: (item: ConsumerFeedback) => void;
   onTest: () => void;
@@ -420,14 +422,10 @@ export function Intelligence({
                   'Requirements are extracted strictly from live Zhihu compliance discussions (no fabricated rules).',
                   '准入清单严格依赖真实知乎合规讨论帖触发（绝不凭空编造认证）。可点击下方按钮检索合规经验帖。',
                 )}
-                {onRunComplianceQuery && (
-                  <Button onClick={onRunComplianceQuery} disabled={zhihuLoading}>
-                    <Search size={13} />
-                    {t('Search Zhihu compliance threads', '检索知乎跨境合规帖')}
-                  </Button>
-                )}
+
               </Empty>
             )}
+            <ComplianceSearch key={reviewScope} locale={locale} busy={zhihuLoading} onSearch={onRunComplianceQuery} />
           </div>
         </details>
 

@@ -35,8 +35,8 @@ export function FeedbackEvidence({ locale, sources, reviewKey }: {
             <label>{t('Add the method and result', '填写验证方法与结果')}
               <textarea name="note" rows={2} required maxLength={600} defaultValue={stored} />
             </label>
-            <button type="submit">{t('Save', '保存')}</button>
-            {stored && <button type="button" onClick={() => setError(!save(''))}>{t('Remove', '移除')}</button>}
+            <div className="evidence-note-actions"><button type="submit">{t('Save', '保存')}</button>
+            {stored && <button type="button" onClick={() => setError(!save(''))}>{t('Remove', '移除')}</button>}</div>
           </form>
           {error && <p role="alert">{t('Unable to save locally', '无法保存到此浏览器')}</p>}
         </details>

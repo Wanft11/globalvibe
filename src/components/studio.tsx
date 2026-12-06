@@ -26,6 +26,8 @@ import {
   runGetRunRefine,
   type GetRunStatus,
 } from '@/domain/campaign-client';
+import { buildDimensionQueries } from '@/lib/zhihu-query-matrix';
+import { complianceSearchOutcome, type ComplianceSearchOutcome } from '@/lib/compliance-search';
 import { generateComplianceChecklist } from '@/domain/compliance-checklist';
 import { runDeterministicComplianceRules } from '@/domain/compliance-rules';
 import { fanoutLocales, localeStatus, type LocaleAssetMap, type LocaleViolationMap } from '@/domain/locale-fanout';
@@ -1087,6 +1089,30 @@ export function Studio() {
     setSelectedZhihuIds(prev => prev.filter(existing => existing !== id));
   }
 
+  async function searchComplianceThreads(): Promise<ComplianceSearchOutcome> {
+    const ctx = zhihuContext.current ?? (result ? {
+      profile: result.profile, description: result.sourceDescription ?? input.description,
+      config: result.config, risks: result.risks,
+    } : undefined);
+    if (!ctx) return 'needs-brief';
+    const productEpoch = zhihuProductEpoch.current;
+    const query = buildDimensionQueries({
+      corpus: `${ctx.profile.name} ${ctx.description}`,
+      productNameZh: ctx.profile.nameZh,
+      description: ctx.description,
+      marketLabel: ctx.config.market.zh,
+      limit: 1,
+    })[0];
+    // An explicit search always runs, including retries of the currently selected query.
+    const pack = await triggerZhihuSearch(ctx.profile, ctx.description, ctx.config, ctx.risks, query, true);
+    if (productEpoch !== zhihuProductEpoch.current) return 'cancelled';
+    const requirements = pack?.source === 'live' ? generateComplianceChecklist(
+      ctx.profile.name, ctx.config.market.name,
+      pack.items.map(item => ({ title: item.title, url: item.url, content: item.excerpt })),
+    ) : [];
+    return complianceSearchOutcome(pack, requirements.length);
+  }
+
   function selectZhihuQuery(query: string) {
     const ctx = zhihuContext.current;
     if (!ctx || (query === zhihuInsights?.activeQuery && !zhihuError)) return;
@@ -1689,7 +1715,7 @@ export function Studio() {
     testing: t('Running virtual overseas focus group…', '正在模拟海外目标消费者测试…'),
     'feedback-ready': feedbackStatus === 'other-channel' ? t('This channel has not been tested', '当前渠道未测试')
       : dirty || feedbackStatus !== 'current' ? t('Retest this version before refining', '请复测当前稿件后再采纳反馈')
-      : t('Audience feedback ready — click Refine for V2', '海外受众反馈已生成，可一键精修版本 2'),
+      : t('Audience feedback ready', '客群反馈已就绪'),
     refined: t('Version 2 refined & ready for export', '版本 2 已精修完成，支持导出 PNG 海报与方案'),
   };
 
@@ -2013,7 +2039,7 @@ export function Studio() {
           reviewScope={JSON.stringify([activeMarketProfile.id, result?.sourceDescription ?? input.description, productCategoryText])}
           marketId={activeMarketProfile.id}
           marketLabel={activeMarketProfile.name}
-          onRunComplianceQuery={zhihuInsights?.suggestedQueries[1] ? () => selectZhihuQuery(zhihuInsights.suggestedQueries[1]) : undefined}
+          onRunComplianceQuery={searchComplianceThreads}
           onRetryZhihuSearch={retryZhihuSearch}
           onAskZhida={askZhida}
           onFixWithCopilot={fixFeedbackWithCopilot}

@@ -123,7 +123,6 @@ export function IdeaHub({
               {ideaHub.productInsights.map(card => (
                 <LinkedCard href={card.evidenceSources[0]?.url} linkLabel={card.evidenceSources[0]?.title ?? card.painTitle} key={card.id} className="hub-pm-card">
                   <div className="hub-card-top">
-                    <span className={`risk-level ${card.priority === 'P0' ? 'high' : 'medium'}`}>{card.priority}</span>
                     <strong>{card.evidenceSources.some(source => source.isLive) ? t(card.painTitle, card.painTitleZh) : t('Check buyer discussions first', '先核对买家讨论')}</strong>
                   </div>
                   <div className="hub-friction">{card.evidenceSources.some(source => source.isLive) ? <details className="hub-original"><summary>{t('Original source', '原文')}</summary>{card.userFriction}</details> : t('No verified buyer pain point is available yet.', '暂未取得经核验的买家痛点。')}</div>

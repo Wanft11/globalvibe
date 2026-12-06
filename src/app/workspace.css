@@ -784,3 +784,21 @@ html[data-color-mode=dark] .welcome .welcome-hero h1 > span { color: var(--muted
 .checklist-evidence dt { font-weight: 600; font-size: var(--fs-sm); color: var(--ink); }
 .checklist-evidence dd { display: grid; gap: 5px; margin: 4px 0 0; font-size: var(--fs-sm); }
 .checklist-source-status { color: var(--muted); }
+/* Consistent reading-to-action spacing without enlarging the surrounding panels. */
+.focused-studio .hub-pm-card .hub-card-top { justify-content: flex-start; text-align: start; }
+.focused-studio .hub-pm-card .hub-card-top > strong { width: 100%; text-align: start; }
+.focused-studio .hub-output-block .module-title > div { justify-content: flex-start; text-align: start; }
+.focused-studio .regulatory-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.focused-studio .regulatory-content > * { margin-block: 0; }
+.focused-studio .regulatory-content > .button { justify-self: start; }
+.focused-studio .support-content:not(.regulatory-content) > .button { margin-block: 16px; }
+.focused-studio .compliance-search-action { display: grid; justify-items: start; gap: 12px; margin-top: 20px; }
+.focused-studio .compliance-search-action > p { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.focused-studio .compliance-search-action > p:empty { display: none; }
+.focused-studio .zhihu-recommendation-actions { gap: 10px; margin-block: 14px; }
+.focused-studio .zhihu-local-discussion form { gap: 12px; margin-top: 14px; }
+.focused-studio .zhida-trigger { margin-block: 16px; }
+.focused-studio .feedback-evidence form { display: grid; gap: 12px; margin-top: 14px; }
+.focused-studio .feedback-evidence form > label { display: grid; gap: 8px; }
+.focused-studio .evidence-note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.focused-studio .evidence-note-actions button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: inherit; font-size: .875rem; color: var(--ink); cursor: pointer; }
