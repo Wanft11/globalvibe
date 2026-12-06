@@ -1,4 +1,5 @@
 'use client';
+import { translate } from './common';
 import { useEffect, useId, useRef, useState } from 'react';
 import { languageCodes, languages, type Language } from '@/lib/languages';
 import coastlines from '@/lib/globe-land.json';
@@ -20,7 +21,7 @@ export function SpinningGlobe({ locale }: { locale: Language }) {
   const gesture = useRef({ pointer: -1, x: 0, y: 0, vx: 0, vy: 0, last: 0, released: 0 });
   const [paused, setPaused] = useState(false);
   const helpId = useId();
-  const zh = locale === 'zh';
+  const t = translate(locale);
   useEffect(() => {
     const element = canvas.current;
     const ctx = element?.getContext('2d');
@@ -93,7 +94,7 @@ export function SpinningGlobe({ locale }: { locale: Language }) {
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
   };
   return <figure className="global-globe">
-    <canvas ref={canvas} tabIndex={0} role="group" aria-label={zh ? '互动地球：拖动旋转，或使用方向键' : 'Interactive globe: drag to rotate, or use the arrow keys'} aria-describedby={helpId}
+    <canvas ref={canvas} tabIndex={0} role="group" aria-label={t("Interactive globe: drag to rotate, or use the arrow keys", "互动地球：拖动旋转，或使用方向键")} aria-describedby={helpId}
       onPointerDown={event => {
         if (!event.isPrimary || event.button !== 0 || gesture.current.pointer !== -1) return;
         gesture.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, vx: 0, vy: 0, last: performance.now(), released: 0 };
@@ -123,8 +124,8 @@ export function SpinningGlobe({ locale }: { locale: Language }) {
         gesture.current.released = performance.now(); gesture.current.vx = gesture.current.vy = 0;
       }} />
     <figcaption>
-      <div className="globe-caption"><span>{zh ? '10 种语言，连接世界' : '10 languages. A world of connections.'}</span><button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} aria-label={paused ? (zh ? '继续旋转' : 'Resume globe rotation') : (zh ? '暂停旋转' : 'Pause globe rotation')}>{paused ? '▶' : 'Ⅱ'}</button></div>
-      <p id={helpId} className="globe-hint">{zh ? '拖动地球，探索世界' : 'Drag the globe to explore'}</p>
+      <div className="globe-caption"><span>{t("10 languages. A world of connections.", "10 种语言，连接世界")}</span><button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} aria-label={paused ? (t("Resume globe rotation", "继续旋转")) : (t("Pause globe rotation", "暂停旋转"))}>{paused ? '▶' : 'Ⅱ'}</button></div>
+      <p id={helpId} className="globe-hint">{t("Drag the globe to explore", "拖动地球，探索世界")}</p>
       <div className="globe-languages">{languageCodes.map(code => <span key={code} lang={languages[code].html}>{languages[code].native}</span>)}</div>
     </figcaption>
     <style jsx>{`
