@@ -13,7 +13,7 @@ export function Welcome(p: Props) {
   const upload = useRef<HTMLInputElement>(null);
   return <div className="welcome">
     <header className="welcome-nav">
-      <Link className="welcome-wordmark" href="/" aria-label="Localchemy home"><Brand /></Link>
+      <Link className="welcome-wordmark" href="/" aria-label={t('Localchemy home', 'Localchemy 首页')}><Brand /></Link>
       <div className="welcome-nav-controls">
         <button className="welcome-theme-toggle" type="button" onClick={p.onColorMode} aria-pressed={p.colorMode === 'dark'} aria-label={p.colorMode === 'dark' ? t('Switch to light mode', '切换为浅色模式') : t('Switch to dark mode', '切换为深色模式')}>{p.colorMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
         <LanguageSelector locale={p.locale} onChange={p.onLanguage} />
