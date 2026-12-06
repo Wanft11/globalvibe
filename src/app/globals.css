@@ -526,7 +526,7 @@ dialog .social-visual { margin-inline: auto; }
   .copilot-panel { inset: 0; width: 100%; max-height: 100dvh; border: 0; }
 }
 
-/* GlobalVibe · monochrome editorial system */
+/* Localchemy · monochrome editorial system */
 :root {
   --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-display: var(--font-ui);

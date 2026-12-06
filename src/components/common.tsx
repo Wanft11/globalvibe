@@ -26,21 +26,21 @@ export function formatDimension(locale: Locale, dimension: CulturalRisk['dimensi
 }
 
 const sectionLabelZh: Record<string, string> = {
-  '3-second Hook': '前 3 秒黄金钩子 (3s Hook)',
-  'Video Script': '短视频口播脚本 (Video Script)',
-  'Scene Direction': '分镜画面提示 (Scene Direction)',
-  CTA: '行动号召 (CTA)',
-  Caption: '贴文正文 (Caption)',
-  Hashtags: '分层话题标签 (Hashtags)',
-  'Post Title': '社区帖标题 (Post Title)',
-  'Transparent Brand-authored Post': '去硬广透明互动正文 (Community Post)',
-  'Community Tone Guidance': '社区防踩雷准则 (Tone Guidance)',
-  'Hero Headline': '首屏主标题 (Hero Headline)',
-  Subheadline: '首屏副标题 (Subheadline)',
-  'Product Benefits': '核心利益点 (Product Benefits)',
-  'Subject Line': '开发信主题 (Subject Line)',
-  'Email Body': '开发信正文 (Email Body)',
-  'Value Proposition': '渠道合作主张 (Value Proposition)',
+  '3-second Hook': '前 3 秒黄金钩子',
+  'Video Script': '短视频口播脚本',
+  'Scene Direction': '分镜画面提示',
+  CTA: '行动号召',
+  Caption: '贴文正文',
+  Hashtags: '分层话题标签',
+  'Post Title': '社区帖标题',
+  'Transparent Brand-authored Post': '去硬广透明互动正文',
+  'Community Tone Guidance': '社区防踩雷准则',
+  'Hero Headline': '首屏主标题',
+  Subheadline: '首屏副标题',
+  'Product Benefits': '核心利益点',
+  'Subject Line': '开发信主题',
+  'Email Body': '开发信正文',
+  'Value Proposition': '渠道合作主张',
 };
 
 export function formatSectionLabel(locale: Locale, label: string): string {

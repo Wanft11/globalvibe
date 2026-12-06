@@ -567,7 +567,7 @@ export function downloadCampaignSnapshotJson(
       .toLowerCase()
       .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '-')
       .replace(/^-+|-+$/g, '')
-      .slice(0, 36) || 'globalvibe-campaign';
+      .slice(0, 36) || 'localchemy-campaign';
   const blob = new Blob([JSON.stringify(snapshot)], {
     type: 'application/json;charset=utf-8',
   });

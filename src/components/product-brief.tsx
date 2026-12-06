@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { audiences, channels, markets } from '@/domain/mock-data';
 import type { AiMode, Channel, Locale, ProductInput, WorkflowState } from '@/domain/types';
 import { channelIcons, PaneHeading, translate } from './common';
+import { productPreviewSource } from '@/lib/product-image';
 import { LanguageSelector } from './language-selector';
 import { Button } from './ui/button';
 
@@ -107,7 +108,7 @@ export function ProductBrief(p: Props) {
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={p.input.image.src}
+                  src={productPreviewSource(p.input.image, true)}
                   alt={p.input.image.demo ? t('Demo product visual', '演示商品原图') : p.input.image.name}
                 />
                 <div className="image-toolbar">

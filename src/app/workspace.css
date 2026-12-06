@@ -660,3 +660,79 @@ html[data-color-mode=dark] .welcome .welcome-hero h1 > span { color: var(--muted
   font-size: var(--fs-xs);
   color: var(--ink);
 }
+
+
+/* Localchemy: quiet, compact editorial surfaces across research and testing. */
+.focused-studio .project-workspaces > .button { box-shadow: none; filter: none; }
+.focused-studio .project-workspaces { box-shadow: none; align-items: center; }
+.focused-studio .hub-card-list { gap: 16px; }
+.focused-studio :is(.hub-idea-card, .hub-pm-card) {
+  padding: 24px; gap: 14px; border: 0; border-radius: 20px;
+  background: var(--subtle); box-shadow: none; min-width: 0;
+}
+.focused-studio .hub-idea-card.is-selected { outline: 1px solid var(--accent); outline-offset: -1px; }
+.focused-studio .hub-card-top { gap: 12px; align-items: baseline; }
+.focused-studio .hub-tag { padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); font-size: .8125rem; font-weight: 500; }
+.focused-studio :is(.hub-idea-card, .hub-pm-card) > strong { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; }
+.focused-studio .hub-hook { margin: 0; padding: 0; border: 0; background: none; font-size: 1rem; font-style: normal; line-height: 1.6; }
+.focused-studio :is(.hub-why, .hub-friction, .hub-opportunity) { font-size: .875rem; line-height: 1.6; color: var(--muted); }
+.focused-studio .hub-sources { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.focused-studio .hub-sources a { color: var(--muted); font-size: .8125rem; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+.focused-studio :is(.hub-idea-card, .hub-pm-card) > .button { justify-self: start; width: auto; min-height: 40px; padding: 8px 16px; font-size: .875rem; }
+.focused-studio .dual-output-hub { gap: 24px; border-top-style: solid; }
+.focused-studio .feedback-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; align-items: start; }
+.focused-studio .feedback { padding: 24px; border-radius: 20px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.focused-studio .feedback > * { margin: 0; }
+.focused-studio .feedback header { align-items: flex-start; gap: 12px; }
+.focused-studio .feedback-persona-top { gap: 4px 10px; }
+.focused-studio .feedback-persona-top strong { font-size: 1rem; font-weight: 600; }
+.focused-studio .feedback :is(.persona-archetype, .source-pill, .simulation-disclosure, .feedback-quote-verified) { background: none; border: 0; padding: 0; border-radius: 0; color: var(--muted); font-size: .8125rem; font-weight: 400; }
+.focused-studio .feedback :is(header p, .feedback-issue-dir, dl, .feedback-source-note) { font-size: .875rem; line-height: 1.6; }
+.focused-studio .feedback-scores { padding: 12px 0; gap: 8px 16px; border: 0; border-block: 1px solid var(--line); background: none; border-radius: 0; font-size: .8125rem; }
+.focused-studio .feedback-scores small { display: none; }
+.focused-studio :is(.feedback-source-box, .feedback-issue) { border: 0; border-radius: 0; padding: 0; background: none; gap: 8px; }
+.focused-studio .feedback-source-box { font-size: .8125rem; }
+.focused-studio .feedback blockquote { font-size: 1rem; line-height: 1.6; letter-spacing: 0; font-weight: 400; }
+.focused-studio .feedback-issue { border-top: 1px solid var(--line); padding-top: 14px; }
+.focused-studio .feedback-issue-quote { font-size: .875rem; font-style: normal; line-height: 1.6; color: var(--muted); }
+.focused-studio .feedback .risk-level { color: var(--text); font-size: .8125rem; }
+.focused-studio .feedback .risk-level::before { display: none; }
+.focused-studio .feedback dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.focused-studio .feedback dt { font-weight: 500; }
+.focused-studio .feedback dd { margin-bottom: 8px; color: var(--muted); }
+.focused-studio .feedback-fix-btn { width: auto; align-self: flex-start; padding: 9px 14px; font-size: .875rem; min-height: 40px; }
+.focused-studio .rule-hit-list { gap: 0; }
+.focused-studio :is(.rule-hit-card, .checklist-item) { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 20px 0; background: none; gap: 10px; }
+.focused-studio .rule-id-badge { border: 0; padding: 0; background: none; color: var(--muted); font-family: inherit; font-size: .8125rem; }
+.focused-studio .rule-hit-head { gap: 8px 16px; }
+.focused-studio :is(.rule-desc, .rule-evidence, .rule-action) { font-size: .875rem; line-height: 1.6; }
+.focused-studio .rule-evidence code { background: var(--subtle); border: 0; font-family: inherit; }
+.focused-studio .risk-overview { background: var(--subtle); border-radius: 16px; padding: 0; }
+.focused-studio .risk-overview > div { padding: 16px 20px; }
+.focused-studio .risk-list { background: none; border-radius: 0; gap: 0; }
+.focused-studio .risk { border: 0; border-bottom: 1px solid var(--line); }
+.focused-studio .risk summary { padding: 20px 0; gap: 14px; }
+.focused-studio .risk-body { padding: 0 0 20px; line-height: 1.6; }
+.focused-studio .risk-body dd { line-height: 1.6; }
+.focused-studio .risk-body dt { margin-top: 16px; font-size: .875rem; }
+.focused-studio button:active:not(:disabled) { transform: scale(.98); }
+@media (max-width: 700px) {
+  .focused-studio :is(.hub-idea-card, .hub-pm-card, .feedback) { padding: 20px; }
+  .focused-studio .project-workspaces { gap: 20px; }
+  .focused-studio .project-workspaces > .button { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focused-studio button:active:not(:disabled) { transform: none; }
+}
+.focused-studio .workspace-start { padding: 28px; border-radius: 20px; background: var(--subtle); display: grid; gap: 16px; }
+.focused-studio .workspace-start h2 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -.03em; font-weight: 600; }
+.focused-studio .workspace-start p { color: var(--muted); line-height: 1.6; }
+.focused-studio .workspace-start > div { display: flex; flex-wrap: wrap; gap: 12px; }
+.focused-studio :is(.feedback-detail, .hub-original) > summary { color: var(--muted); font-size: .8125rem; cursor: pointer; }
+.focused-studio .feedback-issue > summary { font-size: .875rem; color: var(--ink); cursor: pointer; }
+.focused-studio :is(.feedback-detail, .hub-original, .feedback-issue)[open] > summary { margin-bottom: 12px; }
+.focused-studio .idea-hub-module > .support-content { padding: 0; }
+.focused-studio .idea-hub-module .zhihu-card { padding: 24px; gap: 14px; }
+.focused-studio .idea-hub-module .zhihu-card-title { font-size: 1rem; line-height: 1.5; }
+.focused-studio .hub-pm-card > .zhihu-open-link { font-size: .8125rem; color: var(--muted); font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+.focused-studio .hub-idea-card > .feedback-fix-btn { margin-top: 4px; width: auto; justify-self: start; }

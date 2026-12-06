@@ -213,6 +213,7 @@ export function Studio() {
   const zhihuSearchOp = useRef(0);
   const demoMenuRef = useRef<HTMLDivElement>(null);
   const blobUrls = useRef<Set<string>>(new Set());
+  const imageUploadEpoch = useRef(0);
   const operation = useRef(0);
 
   const t = translate(locale);
@@ -522,7 +523,7 @@ export function Studio() {
       inStudio: true, input, market, audience, custom, selected, copyLanguage, glossary,
       dirty, flow, channel, version, visualTheme, targetLocales, failedLocales: localeFailed, localeDrafts,
     }, { stripProofTokens: true });
-    if (!downloadCampaignSnapshotJson(snapshot, result?.profile.name ?? 'globalvibe')) {
+    if (!downloadCampaignSnapshotJson(snapshot, result?.profile.name ?? 'localchemy')) {
       setPersistenceError(translate(locale)('Project exceeds the 4 MB export limit.', '项目超过 4 MB 导出限制。'));
       return;
     }
@@ -1191,19 +1192,23 @@ export function Studio() {
     }
     setImageError(false);
     if (!file) {
+      imageUploadEpoch.current++;
       updateInput({ ...input, image: undefined });
       return;
     }
-    const blobUrl = URL.createObjectURL(file);
-    blobUrls.current.add(blobUrl);
-    updateInput({ ...input, image: { src: blobUrl, name: file.name } });
+    const epoch = ++imageUploadEpoch.current;
     const dataUrl = await compressImageToDataUrl(file);
-    if (dataUrl) {
-      setInput(prev => (prev.image?.src === blobUrl ? { ...prev, image: { ...prev.image, dataUrl } } : prev));
+    if (epoch !== imageUploadEpoch.current) return;
+    if (!dataUrl) {
+      setImageError(true);
+      return;
     }
+    setInput(prev => ({ ...prev, image: { src: dataUrl, dataUrl, name: file.name } }));
+    markEdited({ ...input, image: { src: dataUrl, dataUrl, name: file.name } }, true);
   }
 
   async function loadDemo(caseId: DemoCaseId = 'powerbank') {
+    imageUploadEpoch.current++;
     const preset = demoPresets[caseId];
     const presetConfig = { ...buildConfig(preset.market, preset.audience, '', preset.channels), copyLanguage: 'en' as const };
     campaignLanguage.set('en');
@@ -1277,6 +1282,7 @@ export function Studio() {
   }
 
   function reset() {
+    imageUploadEpoch.current++;
     clearPersistedCampaignDraft();
     clearLanguageDrafts();
     setTargetLocales([copyLanguage]);
@@ -1728,12 +1734,12 @@ export function Studio() {
     <div className="studio-shell focused-studio">
       <header className="topbar">
         <div className="topbar-inner">
-          <button type="button" className="brand brand-home" onClick={() => setWelcome(true)} aria-label={t('GlobalVibe welcome', 'GlobalVibe 欢迎页')}>
+          <button type="button" className="brand brand-home" onClick={() => setWelcome(true)} aria-label={t('Localchemy welcome', 'Localchemy 欢迎页')}>
             <span className="brand-icon">
               <Globe2 size={21} />
             </span>
             <strong>
-              GlobalVibe<span>.</span>
+              Localchemy<span>.</span>
             </strong>
           </button>
           <div className="breadcrumb">
@@ -1850,10 +1856,10 @@ export function Studio() {
         </header>
         <nav className="project-workspaces" aria-label={t('Project workspace', '项目工作区')}>
           <Button aria-pressed={workspaceTab === 'campaign'} onClick={() => setWorkspaceTab('campaign')}>{t('Campaign', '营销方案')}</Button>
-          <Button aria-pressed={workspaceTab === 'creators'} disabled={!result} onClick={() => { setWorkspaceTab('creators'); setCopilotOpen(false); }}>
-            {creatorSearchConfigured === false ? t('Manual creator shortlist', '达人名单（手动）') : t('Creator collaborations', '达人合作')}
+          <Button aria-pressed={workspaceTab === 'creators'} onClick={() => { setWorkspaceTab('creators'); setCopilotOpen(false); }}>
+            {t('Creator shortlist', '达人名单')}
           </Button>
-          <Button aria-pressed={workspaceTab === 'ideas'} aria-controls="idea-hub-workspace" disabled={!activeVersion?.assets.length} onClick={() => { setWorkspaceTab('ideas'); setCopilotOpen(false); }}>Idea Hub</Button>
+          <Button aria-pressed={workspaceTab === 'ideas'} aria-controls="idea-hub-workspace" onClick={() => { setWorkspaceTab('ideas'); setCopilotOpen(false); }}>{t('Idea Hub', '灵感中心')}</Button>
         </nav>
         <div hidden={workspaceTab !== 'campaign'}>
         {saveFailed && <p role="status">{t('The browser could not save this draft. Export project JSON to keep a copy.', '浏览器无法保存草稿，请导出项目 JSON 保留副本。')}</p>}
@@ -2020,6 +2026,11 @@ export function Studio() {
           onRefine={refine}
         />
         </div>
+        {!result && workspaceTab !== 'campaign' && <section className="workspace-start" aria-live="polite">
+          <h2>{workspaceTab === 'ideas' ? t('Idea Hub', '灵感中心') : t('Creator shortlist', '达人名单')}</h2>
+          <p>{t('Add a product brief to discover relevant ideas and creators.', '添加商品简报，探索相关创意与达人。')}</p>
+          <div><Button onClick={() => setWorkspaceTab('campaign')}>{t('Product brief', '商品简报')}</Button><Button variant="outline" onClick={() => void loadDemo()}>{t('Load Demo', '加载演示案例')}</Button></div>
+        </section>}
         {result && <div hidden={workspaceTab !== 'creators'}><CreatorWorkspace key={`${result.profile.name}|${result.config.market.id}|${result.config.audience.id}|${result.config.audience.name}`} locale={locale} result={result} asset={activeAsset} discoveryConfigured={creatorSearchConfigured} liveAi={aiMode === 'live' && getrun.configured} /></div>}
         <div id="idea-hub-workspace" hidden={workspaceTab !== 'ideas'}>
           {result && activeVersion && <IdeaHub
@@ -2053,7 +2064,7 @@ export function Studio() {
         </span>
         <span>
           <CircleHelp size={13} />
-          {t('GlobalVibe · Cross-Cultural Localization Engine', 'GlobalVibe · 跨境跨文化本地化引擎')}
+          {t('Localchemy · Cross-Cultural Localization Engine', 'Localchemy · 跨境跨文化本地化引擎')}
         </span>
       </footer>
 

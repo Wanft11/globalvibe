@@ -225,8 +225,8 @@ export function Intelligence({
                       <span>{t('Matched span:', '命中片段：')}</span>
                       <code>{hit.evidence_span}</code>
                     </p>
-                    <p className="rule-desc">{locale === 'zh' ? hit.explanationZh : hit.explanation}</p>
-                    <p className="rule-action">{locale === 'zh' ? hit.suggestionZh : hit.suggestion}</p>
+                    <p className="rule-desc">{t(hit.explanation, hit.explanationZh)}</p>
+                    <p className="rule-action">{t(hit.suggestion, hit.suggestionZh)}</p>
                   </article>
                 ))}
               </div>
@@ -239,7 +239,7 @@ export function Intelligence({
               </p>
             )}
             <p className="module-note">
-              {locale === 'zh' ? COMPLIANCE_RULESET_DISCLAIMER_ZH : COMPLIANCE_RULESET_DISCLAIMER_EN}
+              {t(COMPLIANCE_RULESET_DISCLAIMER_EN, COMPLIANCE_RULESET_DISCLAIMER_ZH)}
             </p>
           </div>
 
@@ -277,9 +277,9 @@ export function Intelligence({
                         <dt>{t('Source element', '命中的原文 / 视觉元素')}</dt>
                         <dd>{risk.original}</dd>
                         <dt>{t('Cross-cultural issue', '跨文化问题解析')}</dt>
-                        <dd>{locale === 'zh' ? risk.explanationZh ?? risk.explanation : risk.explanation}</dd>
+                        <dd>{t(risk.explanation, risk.explanationZh ?? risk.explanation)}</dd>
                         <dt>{t('Recommended adaptation', '本地化修改建议')}</dt>
-                        <dd>{locale === 'zh' ? risk.recommendationZh ?? risk.recommendation : risk.recommendation}</dd>
+                        <dd>{t(risk.recommendation, risk.recommendationZh ?? risk.recommendation)}</dd>
                       </dl>
                     </div>
                   </details>
@@ -752,9 +752,7 @@ export function Intelligence({
                   ? item.matchedSources
                   : (item.sourceIds ?? []).map(id => liveSourceLookup.get(id)).filter((s): s is ZhihuSourceRef => Boolean(s));
               const rationaleText =
-                locale === 'zh'
-                  ? item.sourceRationaleZh ?? item.sourceRationale
-                  : item.sourceRationale;
+                t(item.sourceRationale ?? '', item.sourceRationaleZh ?? item.sourceRationale ?? '');
               return (
                 <article key={item.persona.id} className="feedback">
                   <header>
@@ -766,7 +764,7 @@ export function Intelligence({
                         <strong>{item.persona.name}</strong>
                         {archetypeLabel && <span className="persona-archetype">{archetypeLabel}</span>}
                       </div>
-                      <p>{locale === 'zh' ? item.persona.profileZh ?? item.persona.profile : item.persona.profile}</p>
+                      <p>{t(item.persona.profile, item.persona.profileZh ?? item.persona.profile)}</p>
                     </div>
                   </header>
 
@@ -793,6 +791,7 @@ export function Intelligence({
                     </div>
                   )}
 
+                  <details className="feedback-detail"><summary>{t('Evidence and context', '依据与背景')}</summary>
                   {citedSources.length > 0 ? (
                     <div className="feedback-source-box grounded">
                       <div className="feedback-source-head">
@@ -840,11 +839,11 @@ export function Intelligence({
                     </div>
                   )}
 
-                  <blockquote lang="en">“{item.comment}”</blockquote>
-                  {locale === 'zh' && item.commentZh && <p className="feedback-zh">参考译文：{item.commentZh}</p>}
+                  </details>
+                  <blockquote lang={locale}>“{t(item.comment, item.commentZh ?? item.comment)}”</blockquote>
 
                   {item.issue && (
-                    <div className="feedback-issue">
+                    <details className="feedback-issue"><summary>{t('Suggested improvement', '改进建议')}</summary>
                       <div className="feedback-issue-head">
                         <span className={`risk-level ${item.issue.severity.toLowerCase()}`}>
                           {formatSectionLabel(locale, item.issue.sectionLabel)}
@@ -859,20 +858,18 @@ export function Intelligence({
                         </p>
                       )}
                       <p className="feedback-issue-dir">
-                        {locale === 'zh'
-                          ? item.issue.suggestedDirectionZh ?? item.issue.suggestedDirection
-                          : item.issue.suggestedDirection}
+                        {t(item.issue.suggestedDirection, item.issue.suggestedDirectionZh ?? item.issue.suggestedDirection)}
                       </p>
-                    </div>
+                    </details>
                   )}
 
                   <dl>
                     <dt>{t('Purchase interest', '购买意向')}</dt>
-                    <dd>{locale === 'zh' ? item.purchaseInterestZh ?? item.purchaseInterest : item.purchaseInterest}</dd>
+                    <dd>{t(item.purchaseInterest, item.purchaseInterestZh ?? item.purchaseInterest)}</dd>
                     <dt>{t('Message clarity', '表达清晰度')}</dt>
-                    <dd>{locale === 'zh' ? item.messageClarityZh ?? item.messageClarity : item.messageClarity}</dd>
+                    <dd>{t(item.messageClarity, item.messageClarityZh ?? item.messageClarity)}</dd>
                     <dt>{t('Trust concerns', '核心顾虑/槽点')}</dt>
-                    <dd>{locale === 'zh' ? item.trustConcernsZh ?? item.trustConcerns : item.trustConcerns}</dd>
+                    <dd>{t(item.trustConcerns, item.trustConcernsZh ?? item.trustConcerns)}</dd>
                   </dl>
 
                   <button

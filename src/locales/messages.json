@@ -59,15 +59,15 @@
     "ローカライズプロジェクト",
     "현지화 프로젝트"
   ],
-  "WELCOME TO GLOBALVIBE": [
-    "WILLKOMMEN BEI GLOBALVIBE",
-    "BIENVENUE SUR GLOBALVIBE",
-    "BIENVENIDO A GLOBALVIBE",
-    "BENVENUTO SU GLOBALVIBE",
-    "VELKOMMEN TIL GLOBALVIBE",
-    "BEM-VINDO AO GLOBALVIBE",
-    "GLOBALVIBEへようこそ",
-    "GLOBALVIBE에 오신 것을 환영합니다"
+  "WELCOME TO LOCALCHEMY": [
+    "WILLKOMMEN BEI LOCALCHEMY",
+    "BIENVENUE SUR LOCALCHEMY",
+    "BIENVENIDO A LOCALCHEMY",
+    "BENVENUTO SU LOCALCHEMY",
+    "VELKOMMEN TIL LOCALCHEMY",
+    "BEM-VINDO AO LOCALCHEMY",
+    "LOCALCHEMYへようこそ",
+    "LOCALCHEMY에 오신 것을 환영합니다"
   ],
   "PRODUCT COLLECTION": [
     "PRODUKTKOLLEKTION",
@@ -89,15 +89,15 @@
     "スタジオを開く",
     "스튜디오 열기"
   ],
-  "GlobalVibe welcome": [
-    "GlobalVibe Startseite",
-    "Accueil GlobalVibe",
-    "Inicio de GlobalVibe",
-    "Benvenuto su GlobalVibe",
-    "GlobalVibe-startside",
-    "Início do GlobalVibe",
-    "GlobalVibeホーム",
-    "GlobalVibe 홈"
+  "Localchemy welcome": [
+    "Localchemy Startseite",
+    "Accueil Localchemy",
+    "Inicio de Localchemy",
+    "Benvenuto su Localchemy",
+    "Localchemy-startside",
+    "Início do Localchemy",
+    "Localchemyホーム",
+    "Localchemy 홈"
   ],
   "Untitled project": [
     "Unbenanntes Projekt",
@@ -3599,15 +3599,15 @@
     "Zhihu Zhidaのリクエストが完了しませんでした。",
     "Zhihu Zhida 요청이 완료되지 않았습니다."
   ],
-  "GlobalVibe · Cross-Cultural Localization Engine": [
-    "GlobalVibe · Interkulturelle Lokalisierung",
-    "GlobalVibe · Localisation interculturelle",
-    "GlobalVibe · Localización intercultural",
-    "GlobalVibe · Localizzazione interculturale",
-    "GlobalVibe · Tværkulturel lokalisering",
-    "GlobalVibe · Localização intercultural",
-    "GlobalVibe・異文化ローカライズ",
-    "GlobalVibe · 문화 간 현지화"
+  "Localchemy · Cross-Cultural Localization Engine": [
+    "Localchemy · Interkulturelle Lokalisierung",
+    "Localchemy · Localisation interculturelle",
+    "Localchemy · Localización intercultural",
+    "Localchemy · Localizzazione interculturale",
+    "Localchemy · Tværkulturel lokalisering",
+    "Localchemy · Localização intercultural",
+    "Localchemy・異文化ローカライズ",
+    "Localchemy · 문화 간 현지화"
   ],
   "Powered by GetRun multimodal localization engine.": [
     "Mit multimodaler Lokalisierung von GetRun.",
@@ -5960,14 +5960,14 @@
     "미러 오프라인 · 직접 검색 링크"
   ],
   "Idea Hub · Reddit + Zhihu": [
-    "Ideen-Hub · Reddit + Zhihu",
-    "Idea Hub · Reddit + Zhihu",
-    "Idea Hub · Reddit + Zhihu",
-    "Idea Hub · Reddit + Zhihu",
-    "Idé-hub · Reddit + Zhihu",
-    "Idea Hub · Reddit + Zhihu",
-    "Idea Hub · Reddit + 知乎",
-    "Idea Hub · Reddit + 즈후"
+    "Ideenzentrale · Reddit + Zhihu",
+    "Centre d’idées · Reddit + Zhihu",
+    "Centro de ideas · Reddit + Zhihu",
+    "Centro idee · Reddit + Zhihu",
+    "Idécenter · Reddit + Zhihu",
+    "Central de ideias · Reddit + Zhihu",
+    "アイデアハブ · Reddit + 知乎",
+    "아이디어 허브 · Reddit + 즈후"
   ],
   "{0} live sources": [
     "{0} Live-Quellen",
@@ -6448,5 +6448,315 @@
     "Editar o campo manualmente",
     "フィールドを手動で編集",
     "필드 직접 편집"
+  ],
+  "Idea Hub": [
+    "Ideenzentrale",
+    "Centre d’idées",
+    "Centro de ideas",
+    "Centro idee",
+    "Idécenter",
+    "Central de ideias",
+    "アイデアハブ",
+    "아이디어 허브"
+  ],
+  "Creator shortlist": [
+    "Creator-Auswahl",
+    "Sélection de créateurs",
+    "Selección de creadores",
+    "Selezione di creator",
+    "Udvalgte indholdsskabere",
+    "Seleção de criadores",
+    "クリエイター候補",
+    "크리에이터 후보"
+  ],
+  "Add a product brief to discover relevant ideas and creators.": [
+    "Fügen Sie ein Produktbriefing hinzu, um passende Ideen und Creator zu entdecken.",
+    "Ajoutez une fiche produit pour découvrir des idées et des créateurs pertinents.",
+    "Añade una ficha de producto para descubrir ideas y creadores relevantes.",
+    "Aggiungi una scheda prodotto per scoprire idee e creator pertinenti.",
+    "Tilføj en produktbeskrivelse for at finde relevante idéer og indholdsskabere.",
+    "Adicione uma descrição do produto para descobrir ideias e criadores relevantes.",
+    "商品情報を追加して、関連するアイデアやクリエイターを探しましょう。",
+    "제품 정보를 추가하여 관련 아이디어와 크리에이터를 찾아보세요."
+  ],
+  "Evidence and context": [
+    "Belege und Kontext",
+    "Sources et contexte",
+    "Fuentes y contexto",
+    "Fonti e contesto",
+    "Kilder og kontekst",
+    "Fontes e contexto",
+    "根拠と背景",
+    "근거와 배경"
+  ],
+  "Suggested improvement": [
+    "Verbesserungsvorschlag",
+    "Amélioration proposée",
+    "Mejora sugerida",
+    "Miglioramento suggerito",
+    "Forslag til forbedring",
+    "Melhoria sugerida",
+    "改善案",
+    "개선 제안"
+  ],
+  "Everyday friction": [
+    "Alltagshürden",
+    "Difficultés du quotidien",
+    "Problemas cotidianos",
+    "Difficoltà quotidiane",
+    "Hverdagens udfordringer",
+    "Dificuldades do dia a dia",
+    "日常の困りごと",
+    "일상의 불편"
+  ],
+  "Show the problem before the specifications": [
+    "Das Problem vor den technischen Daten zeigen",
+    "Montrer le problème avant les caractéristiques",
+    "Muestra el problema antes que las especificaciones",
+    "Mostra il problema prima delle specifiche",
+    "Vis problemet før specifikationerne",
+    "Mostre o problema antes das especificações",
+    "仕様より先に課題を見せる",
+    "사양보다 문제를 먼저 보여주세요"
+  ],
+  "Show how {0} solves one everyday problem.": [
+    "Zeigen Sie, wie {0} ein Alltagsproblem löst.",
+    "Montrez comment {0} résout un problème du quotidien.",
+    "Muestra cómo {0} resuelve un problema cotidiano.",
+    "Mostra come {0} risolve un problema quotidiano.",
+    "Vis, hvordan {0} løser et hverdagsproblem.",
+    "Mostre como {0} resolve um problema cotidiano.",
+    "{0} が日常の困りごとをどう解決するか見せましょう。",
+    "{0}이 일상의 문제를 어떻게 해결하는지 보여주세요."
+  ],
+  "A concrete use case makes the value easier to understand. Check the linked discussions before using this angle.": [
+    "Ein konkreter Anwendungsfall macht den Nutzen verständlich. Prüfen Sie die verlinkten Diskussionen, bevor Sie diesen Ansatz verwenden.",
+    "Un usage concret rend la valeur plus claire. Vérifiez les discussions liées avant de retenir cet angle.",
+    "Un uso concreto ayuda a entender el valor. Revisa los debates enlazados antes de usar este enfoque.",
+    "Un caso concreto chiarisce il valore. Verifica le discussioni collegate prima di usare questo approccio.",
+    "Et konkret brugsscenarie tydeliggør værdien. Tjek de tilknyttede diskussioner, før du bruger vinklen.",
+    "Um uso concreto esclarece o valor. Confira as discussões vinculadas antes de usar esta abordagem.",
+    "具体的な利用場面で価値を伝えます。採用する前にリンク先の議論を確認してください。",
+    "구체적인 사용 사례로 가치를 전달합니다. 이 접근법을 사용하기 전에 연결된 토론을 확인하세요."
+  ],
+  "Seasonal relevance": [
+    "Saisonaler Bezug",
+    "Pertinence saisonnière",
+    "Relevancia estacional",
+    "Rilevanza stagionale",
+    "Sæsonrelevans",
+    "Relevância sazonal",
+    "季節とのつながり",
+    "계절적 연관성"
+  ],
+  "Connect the product to a timely routine": [
+    "Das Produkt mit einer aktuellen Routine verbinden",
+    "Relier le produit à un usage de saison",
+    "Relaciona el producto con una rutina de temporada",
+    "Collega il prodotto a una routine stagionale",
+    "Knyt produktet til en aktuel rutine",
+    "Relacione o produto com uma rotina da estação",
+    "今の季節の習慣と商品を結びつける",
+    "계절에 맞는 일상과 제품을 연결하세요"
+  ],
+  "Skip the elaborate unboxing. Show one realistic use of {0} in 15 seconds.": [
+    "Kein aufwendiges Auspacken. Zeigen Sie in 15 Sekunden einen realistischen Einsatz von {0}.",
+    "Évitez le déballage élaboré. Montrez un usage réaliste de {0} en 15 secondes.",
+    "Evita el desempaquetado elaborado. Muestra un uso realista de {0} en 15 segundos.",
+    "Evita un unboxing elaborato. Mostra un uso realistico di {0} in 15 secondi.",
+    "Drop den store udpakning. Vis én realistisk brug af {0} på 15 sekunder.",
+    "Dispense a abertura elaborada da embalagem. Mostre um uso realista de {0} em 15 segundos.",
+    "凝った開封動画ではなく、{0} の現実的な使い方を15秒で見せましょう。",
+    "화려한 개봉 영상 대신 {0}의 실제 사용 장면을 15초 안에 보여주세요."
+  ],
+  "Use the current season as context, then verify demand in the target market.": [
+    "Nutzen Sie die aktuelle Saison als Kontext und prüfen Sie die Nachfrage im Zielmarkt.",
+    "Appuyez-vous sur la saison actuelle, puis vérifiez la demande du marché cible.",
+    "Usa la temporada actual como contexto y verifica la demanda en el mercado objetivo.",
+    "Usa la stagione attuale come contesto e verifica la domanda nel mercato di destinazione.",
+    "Brug den aktuelle sæson som kontekst, og bekræft efterspørgslen på målmarkedet.",
+    "Use a estação atual como contexto e verifique a demanda no mercado-alvo.",
+    "今の季節を背景に、対象市場の需要を確認してください。",
+    "현재 계절을 배경으로 삼고 목표 시장의 수요를 확인하세요."
+  ],
+  "Honest tradeoffs": [
+    "Ehrliche Abwägungen",
+    "Compromis transparents",
+    "Ventajas y límites",
+    "Compromessi trasparenti",
+    "Ærlige afvejninger",
+    "Escolhas transparentes",
+    "率直なメリットと限界",
+    "솔직한 장단점"
+  ],
+  "Explain strengths and limits together": [
+    "Stärken und Grenzen gemeinsam erklären",
+    "Présenter ensemble les atouts et les limites",
+    "Explica las ventajas y los límites juntos",
+    "Spiega insieme punti di forza e limiti",
+    "Forklar styrker og begrænsninger sammen",
+    "Explique os pontos fortes e as limitações juntos",
+    "強みと限界を一緒に説明する",
+    "강점과 한계를 함께 설명하세요"
+  ],
+  "Where does {0} work well, and what should buyers check before choosing it?": [
+    "Wo funktioniert {0} gut, und was sollten Käufer vor der Entscheidung prüfen?",
+    "Dans quels cas {0} est-il utile, et que faut-il vérifier avant de choisir ?",
+    "¿Dónde funciona bien {0} y qué deben comprobar los compradores antes de elegirlo?",
+    "Dove funziona bene {0} e cosa dovrebbero verificare gli acquirenti prima di sceglierlo?",
+    "Hvor fungerer {0} godt, og hvad bør købere tjekke før valget?",
+    "Onde {0} funciona bem e o que os compradores devem verificar antes de escolher?",
+    "{0} が得意な場面と、購入前に確認すべき点は何でしょうか。",
+    "{0}은 어떤 상황에 적합하며 구매 전에 무엇을 확인해야 할까요?"
+  ],
+  "Clear limitations and verifiable specifications help buyers make an informed choice.": [
+    "Klare Grenzen und überprüfbare Daten helfen Käufern bei einer fundierten Entscheidung.",
+    "Des limites claires et des caractéristiques vérifiables aident à faire un choix éclairé.",
+    "Los límites claros y las especificaciones verificables ayudan a decidir con información.",
+    "Limiti chiari e specifiche verificabili aiutano a scegliere consapevolmente.",
+    "Klare begrænsninger og verificerbare specifikationer hjælper købere med at vælge.",
+    "Limitações claras e especificações verificáveis ajudam os compradores a decidir.",
+    "限界と検証可能な仕様を示して、納得できる選択を支えます。",
+    "명확한 한계와 검증 가능한 사양이 합리적인 선택을 돕습니다."
+  ],
+  "Check buyer discussions first": [
+    "Zuerst Käuferdiskussionen prüfen",
+    "Vérifier d’abord les discussions des acheteurs",
+    "Revisa primero las opiniones de compradores",
+    "Verifica prima le discussioni degli acquirenti",
+    "Tjek først købernes diskussioner",
+    "Confira primeiro as discussões dos compradores",
+    "まず購入者の議論を確認",
+    "구매자 토론부터 확인하세요"
+  ],
+  "No verified buyer pain point is available yet.": [
+    "Noch kein verifiziertes Käuferproblem verfügbar.",
+    "Aucun problème d’acheteur vérifié pour le moment.",
+    "Todavía no hay un problema de comprador verificado.",
+    "Non è ancora disponibile una criticità verificata degli acquirenti.",
+    "Der er endnu ingen bekræftede køberproblemer.",
+    "Ainda não há uma dificuldade de comprador verificada.",
+    "検証済みの購入者の課題はまだありません。",
+    "아직 검증된 구매자 불편 사항이 없습니다."
+  ],
+  "Verify the linked sources before sharing a product recommendation.": [
+    "Prüfen Sie die verlinkten Quellen, bevor Sie eine Produktempfehlung weitergeben.",
+    "Vérifiez les sources liées avant de partager une recommandation produit.",
+    "Verifica las fuentes enlazadas antes de compartir una recomendación de producto.",
+    "Verifica le fonti collegate prima di condividere una raccomandazione sul prodotto.",
+    "Bekræft de tilknyttede kilder, før du deler en produktanbefaling.",
+    "Verifique as fontes vinculadas antes de compartilhar uma recomendação de produto.",
+    "商品に関する提案を共有する前に、リンク先の出典を確認してください。",
+    "제품 개선안을 공유하기 전에 연결된 출처를 확인하세요."
+  ],
+  "Original source": [
+    "Originalquelle",
+    "Source originale",
+    "Fuente original",
+    "Fonte originale",
+    "Originalkilde",
+    "Fonte original",
+    "原文",
+    "원문"
+  ],
+  "Zhihu": [
+    "Zhihu",
+    "Zhihu",
+    "Zhihu",
+    "Zhihu",
+    "Zhihu",
+    "Zhihu",
+    "知乎",
+    "즈후"
+  ],
+  "Superlative or absolute guarantee lacks an inline dated third-party source or measurable test scope.": [
+    "Für die Superlative oder absolute Garantie fehlen eine datierte unabhängige Quelle oder ein messbarer Testumfang.",
+    "Le superlatif ou la garantie absolue ne dispose pas de source tierce datée ou de protocole de test mesurable.",
+    "El superlativo o la garantía absoluta carece de una fuente independiente fechada o de un alcance de prueba medible.",
+    "Il superlativo o la garanzia assoluta non ha una fonte terza datata o un ambito di prova misurabile.",
+    "Superlativet eller den absolutte garanti mangler en dateret tredjepartskilde eller et målbart testgrundlag.",
+    "O superlativo ou a garantia absoluta não tem fonte independente datada ou escopo de teste mensurável.",
+    "最上級の表現や絶対的な保証に、日付付きの第三者出典や測定可能な試験条件がありません。",
+    "최상급 표현이나 절대적 보장에 날짜가 있는 제삼자 출처 또는 측정 가능한 시험 범위가 없습니다."
+  ],
+  "Remove the superlative or attach a dated, verifiable third-party study/period and measurable specification.": [
+    "Entfernen Sie die Superlative oder ergänzen Sie eine datierte, überprüfbare unabhängige Studie mit Zeitraum und messbaren Daten.",
+    "Supprimez le superlatif ou ajoutez une étude tierce datée et vérifiable, sa période et des données mesurables.",
+    "Elimina el superlativo o adjunta un estudio independiente fechado y verificable con su periodo y datos medibles.",
+    "Rimuovi il superlativo o aggiungi uno studio terzo datato e verificabile, il periodo e dati misurabili.",
+    "Fjern superlativet, eller tilføj en dateret, verificerbar tredjepartsundersøgelse med periode og målbare data.",
+    "Remova o superlativo ou adicione um estudo independente datado e verificável, o período e dados mensuráveis.",
+    "最上級表現を削除するか、日付・対象期間の明確な検証可能な第三者調査と測定可能な仕様を添えてください。",
+    "최상급 표현을 삭제하거나 날짜와 기간이 명확한 검증 가능한 제삼자 연구 및 측정 가능한 사양을 첨부하세요."
+  ],
+  "Mixed GBP (£) and EUR (€) symbols appear in the same copy block, indicating uncleaned cross-region text.": [
+    "GBP (£) und EUR (€) stehen im selben Textblock; regionale Textreste wurden offenbar nicht bereinigt.",
+    "Les symboles GBP (£) et EUR (€) sont mélangés dans le même texte, signe de contenu régional non adapté.",
+    "El mismo bloque mezcla GBP (£) y EUR (€), lo que indica texto regional sin adaptar.",
+    "Lo stesso blocco mescola GBP (£) ed EUR (€), indicando testo regionale non adattato.",
+    "Samme tekstblok blander GBP (£) og EUR (€), hvilket tyder på urettede regionale tekstrester.",
+    "O mesmo bloco mistura GBP (£) e EUR (€), indicando conteúdo regional não adaptado.",
+    "同じ文章内に GBP（£）と EUR（€）が混在しており、他地域向けの表現が残っています。",
+    "같은 문구에 GBP(£)와 EUR(€)가 혼재하여 다른 지역용 표현이 남아 있습니다."
+  ],
+  "Standardize all currency symbols and regional disclosures to the single destination store.": [
+    "Vereinheitlichen Sie Währungen und regionale Hinweise für den Zielshop.",
+    "Uniformisez les devises et les mentions régionales selon la boutique de destination.",
+    "Unifica las monedas y los avisos regionales para la tienda de destino.",
+    "Uniforma valute e informazioni regionali al negozio di destinazione.",
+    "Tilpas alle valutaer og regionale oplysninger til destinationsbutikken.",
+    "Padronize moedas e avisos regionais para a loja de destino.",
+    "通貨記号と地域別の表示を対象店舗に統一してください。",
+    "통화 기호와 지역별 고지를 대상 스토어에 맞게 통일하세요."
+  ],
+  "Mixed European dot-thousands (€1.999) and Anglo comma-thousands (€1,999) formatting in the same copy.": [
+    "Der Text mischt Tausenderpunkte (€1.999) und Tausenderkommas (€1,999).",
+    "Le texte mélange les séparateurs de milliers européens (€1.999) et anglophones (€1,999).",
+    "El texto mezcla puntos (€1.999) y comas (€1,999) como separadores de miles.",
+    "Il testo mescola punti (€1.999) e virgole (€1,999) per le migliaia.",
+    "Teksten blander punktum (€1.999) og komma (€1,999) som tusindtalsseparator.",
+    "O texto mistura pontos (€1.999) e vírgulas (€1,999) como separadores de milhar.",
+    "同じ文章内で千区切りのピリオド（€1.999）とカンマ（€1,999）が混在しています。",
+    "같은 문구에 천 단위 구분점(€1.999)과 쉼표(€1,999)가 혼재합니다."
+  ],
+  "Pick a single locale-consistent number and currency formatting convention.": [
+    "Verwenden Sie ein einheitliches, zum Gebietsschema passendes Zahlen- und Währungsformat.",
+    "Choisissez un format de nombre et de devise cohérent avec la langue régionale.",
+    "Elige un formato único de números y moneda acorde con la región.",
+    "Scegli un unico formato di numeri e valuta coerente con la lingua locale.",
+    "Vælg ét tal- og valutaformat, der følger den lokale standard.",
+    "Escolha um único formato de números e moeda adequado à região.",
+    "対象地域に合う数値と通貨の表記に統一してください。",
+    "대상 지역에 맞는 숫자와 통화 표기 방식으로 통일하세요."
+  ],
+  "Format European prices using locale grouping (e.g., €1.999 / 1 999 €) and decimal commas.": [
+    "Formatieren Sie europäische Preise mit lokalen Tausendertrennzeichen (z. B. €1.999 / 1 999 €) und Dezimalkommas.",
+    "Formatez les prix européens avec les séparateurs locaux (par ex. €1.999 / 1 999 €) et la virgule décimale.",
+    "Usa separadores locales (p. ej., €1.999 / 1 999 €) y comas decimales en los precios europeos.",
+    "Formatta i prezzi europei con separatori locali (es. €1.999 / 1 999 €) e virgole decimali.",
+    "Brug lokal tusindtalsgruppering (f.eks. €1.999 / 1 999 €) og decimalkomma til europæiske priser.",
+    "Use agrupamento local (por exemplo, €1.999 / 1 999 €) e vírgula decimal nos preços europeus.",
+    "欧州価格は地域の桁区切り（例：€1.999 / 1 999 €）と小数点のカンマで表記してください。",
+    "유럽 가격은 지역별 천 단위 구분(예: €1.999 / 1 999 €)과 소수점 쉼표를 사용하세요."
+  ],
+  "Confirm EU Responsible Person details and destination-country safety instructions appear on packaging, manuals, and PDP footer before launch.": [
+    "Prüfen Sie vor dem Start, ob Angaben zur verantwortlichen Person in der EU und landesspezifische Sicherheitshinweise auf Verpackung, Anleitung und Produktseite stehen.",
+    "Avant le lancement, vérifiez les coordonnées du responsable dans l’UE et les consignes de sécurité locales sur l’emballage, la notice et la page produit.",
+    "Antes del lanzamiento, verifica los datos del responsable en la UE y las instrucciones de seguridad locales en el embalaje, el manual y la página del producto.",
+    "Prima del lancio, verifica i dati del responsabile UE e le istruzioni di sicurezza locali su confezione, manuale e pagina prodotto.",
+    "Bekræft før lanceringen, at oplysninger om den EU-ansvarlige og lokale sikkerhedsinstruktioner findes på emballage, i manual og på produktsiden.",
+    "Antes do lançamento, verifique os dados do responsável na UE e as instruções de segurança locais na embalagem, no manual e na página do produto.",
+    "発売前に、EU責任者の情報と販売国の安全説明が包装・説明書・商品ページにあることを確認してください。",
+    "출시 전에 EU 책임자 정보와 판매국의 안전 지침이 포장, 설명서, 제품 페이지에 있는지 확인하세요."
+  ],
+  "Deterministic pre-flight review hints for human and legal verification. Not formal legal advice or compliance certification.": [
+    "Regelbasierte Prüfhilfe für die menschliche und juristische Kontrolle. Keine Rechtsberatung oder Konformitätszertifizierung.",
+    "Aide à la vérification humaine et juridique fondée sur des règles. Ne constitue ni un avis juridique ni une certification de conformité.",
+    "Ayuda de revisión basada en reglas para verificación humana y jurídica. No es asesoramiento legal ni certificación de cumplimiento.",
+    "Supporto di verifica basato su regole per controllo umano e legale. Non costituisce consulenza legale o certificazione di conformità.",
+    "Regelbaseret kontrolhjælp til menneskelig og juridisk vurdering. Ikke juridisk rådgivning eller en overensstemmelsescertificering.",
+    "Apoio de revisão baseado em regras para verificação humana e jurídica. Não constitui aconselhamento jurídico nem certificação de conformidade.",
+    "人と法務担当者の確認を支援するルールベースの事前チェックです。法的助言や適合認証ではありません。",
+    "사람과 법무 담당자의 확인을 돕는 규칙 기반 사전 점검입니다. 법률 자문이나 적합성 인증이 아닙니다."
   ]
 }

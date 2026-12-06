@@ -38,7 +38,7 @@ export function Welcome(p: Props) {
   const upload = useRef<HTMLInputElement>(null);
   return <div className="welcome">
     <header className="welcome-nav">
-      <Link className="welcome-wordmark" href="/" aria-label="GlobalVibe"><Globe2 size={21} />GlobalVibe</Link>
+      <Link className="welcome-wordmark" href="/" aria-label="Localchemy"><Globe2 size={21} />Localchemy</Link>
       <div><span className="welcome-nav-note">{t('Made for a world of possibility', '让好产品，走向更远的世界')}</span>
         <button type="button" onClick={p.onColorMode} aria-pressed={p.colorMode === 'dark'} aria-label={p.colorMode === 'dark' ? t('Switch to light mode', '切换为浅色模式') : t('Switch to dark mode', '切换为深色模式')}>{p.colorMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
         <LanguageSelector locale={p.locale} onChange={p.onLanguage} />
@@ -48,7 +48,7 @@ export function Welcome(p: Props) {
     <main id="welcome-main">
       <section className="welcome-hero" aria-labelledby="welcome-title">
         <div className="globe-stage"><WireGlobe /><span className="globe-coordinate">{t('BEYOND BORDERS', '跨越边界')}</span></div>
-        <p className="welcome-eyebrow">{t('WELCOME TO GLOBALVIBE', '欢迎来到 GLOBALVIBE')}</p>
+        <p className="welcome-eyebrow">{t('WELCOME TO LOCALCHEMY', '欢迎来到 LOCALCHEMY')}</p>
         <h1 id="welcome-title">Go global.<br /><span>Feel local.</span></h1>
         <p className="welcome-description">{t('Your product. A new audience. The right words.', '你的产品。全新受众。恰如其分的表达。')}<br />{t('Turn local insight into marketing that connects across borders.', '以本地洞察，连接跨越边界的营销灵感。')}</p>
         <div className="welcome-actions">
@@ -66,6 +66,6 @@ export function Welcome(p: Props) {
         ].map(([number, title, description]) => <article key={number}><span>{number}</span><h2>{title}</h2><p>{description}</p></article>)}
       </section>
     </main>
-    <footer className="welcome-footer"><span>GlobalVibe © {new Date().getFullYear()}</span><p>{t('Demo workspace · Product analysis, cultural diagnostics and audience feedback are simulated. Live copy is available when configured.', '演示工作台 · 商品分析、文化诊断与受众反馈为模拟数据。配置后可使用实时 AI 文案。')}</p><span>Go global. Feel local.</span></footer>
+    <footer className="welcome-footer"><span>Localchemy © {new Date().getFullYear()}</span><p>{t('Demo workspace · Product analysis, cultural diagnostics and audience feedback are simulated. Live copy is available when configured.', '演示工作台 · 商品分析、文化诊断与受众反馈为模拟数据。配置后可使用实时 AI 文案。')}</p><span>Go global. Feel local.</span></footer>
   </div>;
 }

@@ -25,8 +25,9 @@ export function getCurrentRevisionTraces(v1?: ContentVersion, v2?: ContentVersio
 }
 
 export async function compressImageToDataUrl(srcOrFile: File | string, maxEdge = 960): Promise<string | undefined> {
+  const objectUrl = typeof srcOrFile === 'string' ? undefined : URL.createObjectURL(srcOrFile);
   try {
-    const img = await loadImage(typeof srcOrFile === 'string' ? srcOrFile : URL.createObjectURL(srcOrFile));
+    const img = await loadImage(objectUrl ?? srcOrFile as string);
     const scale = Math.min(1, maxEdge / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
     const width = Math.max(1, Math.round(img.naturalWidth * scale));
     const height = Math.max(1, Math.round(img.naturalHeight * scale));
@@ -38,10 +39,11 @@ export async function compressImageToDataUrl(srcOrFile: File | string, maxEdge =
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, width, height);
     ctx.drawImage(img, 0, 0, width, height);
-    if (typeof srcOrFile !== 'string') URL.revokeObjectURL(img.src);
     return canvas.toDataURL('image/jpeg', 0.82);
   } catch {
     return undefined;
+  } finally {
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
   }
 }
 
@@ -193,7 +195,7 @@ function slugify(name: string): string {
       .toLowerCase()
       .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '-')
       .replace(/^-+|-+$/g, '')
-      .slice(0, 36) || 'globalvibe-asset'
+      .slice(0, 36) || 'localchemy-asset'
   );
 }
 
@@ -437,7 +439,7 @@ export function exportMarkdownBrief(opts: {
   const asset = version.assets.find(a => a.channel === activeChannel) ?? version.assets[0];
 
   const lines: string[] = [
-    `# GlobalVibe ${t('Cross-Border Localization Pack', '跨境营销本地化物料包')} — ${productName}`,
+    `# Localchemy ${t('Cross-Border Localization Pack', '跨境营销本地化物料包')} — ${productName}`,
     '',
     `- **${t('Target Market', '目标市场')}**: ${isZh ? config.market.zh : config.market.name}`,
     `- **${t('Target Audience', '目标受众')}**: ${isZh ? config.audience.zh : config.audience.name}`,
@@ -600,7 +602,7 @@ export function exportZhihuCaseDraftMarkdown(opts: {
   const lines: string[] = [
     `# 【出海实战复盘】${titleZh} · ${config.market.zh}（${config.market.name}）跨文化本地化改稿全记录`,
     '',
-    `> **发布审校提示 / Editorial Note**：本双语复盘初稿由 **GlobalVibe** 自动整理，供运营团队人工审阅后发布至知乎专栏或想法。文中所引知乎答主原帖为真实社区内容（保留原帖链接与作者署名），针对本商品的虚拟消费者点评系 AI 基于目标市场语境的推演参考，无匹配原帖支撑的观点已明确标为「待验证假设」。`,
+    `> **发布审校提示 / Editorial Note**：本双语复盘初稿由 **Localchemy** 自动整理，供运营团队人工审阅后发布至知乎专栏或想法。文中所引知乎答主原帖为真实社区内容（保留原帖链接与作者署名），针对本商品的虚拟消费者点评系 AI 基于目标市场语境的推演参考，无匹配原帖支撑的观点已明确标为「待验证假设」。`,
     '',
     `- **商品 / Product**: ${titleZh}`,
     `- **目标市场与受众 / Market & Audience**: ${config.market.zh}（${config.market.name}） · ${config.audience.zh}（${config.audience.name}）`,

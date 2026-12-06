@@ -34,7 +34,23 @@ export function IdeaHub({
   const lastQuery = useRef<{ subreddit?: string; query?: string }>({});
   useEffect(() => () => request.current?.abort(), []);
 
-  const productName = profile.name;
+  const productName = locale === 'zh' ? profile.nameZh ?? profile.name : profile.name;
+  const ideaPresentation = (id: string) => id === 'idea-seasonal-moment' ? {
+    tag: t('Seasonal relevance', '季节场景'),
+    title: t('Connect the product to a timely routine', '结合当季生活场景策划内容'),
+    hook: t('Skip the elaborate unboxing. Show one realistic use of {0} in 15 seconds.', '省去繁复开箱，用 15 秒展示 {0} 的一个真实使用场景。', [productName]),
+    why: t('Use the current season as context, then verify demand in the target market.', '结合当前季节，并核实目标市场的实际需求。'),
+  } : id === 'idea-transparent-proof' ? {
+    tag: t('Honest tradeoffs', '坦诚取舍'),
+    title: t('Explain strengths and limits together', '同时讲清产品优势与适用边界'),
+    hook: t('Where does {0} work well, and what should buyers check before choosing it?', '{0} 适合哪些场景？购买之前有哪些需要核实的细节？', [productName]),
+    why: t('Clear limitations and verifiable specifications help buyers make an informed choice.', '明确适用边界与可核验参数，帮助买家作出知情选择。'),
+  } : {
+    tag: t('Everyday friction', '日常痛点'),
+    title: t('Show the problem before the specifications', '先展示生活痛点，再介绍产品参数'),
+    hook: t('Show how {0} solves one everyday problem.', '看看 {0} 如何解决一个具体的日常难题。', [productName]),
+    why: t('A concrete use case makes the value easier to understand. Check the linked discussions before using this angle.', '以具体使用场景解释产品价值，采用这一角度前请核对下方讨论。'),
+  };
   const ideaHub = buildIdeaHubPack({
     productName, productNameZh: profile.nameZh, description, marketId, marketName: marketLabel,
     zhihuInsights, redditRadar,
@@ -76,7 +92,7 @@ export function IdeaHub({
   return (
     <section className="idea-hub-module" aria-labelledby="idea-hub-heading">
       <header className="workspace-section-heading">
-        <h2 id="idea-hub-heading">{t('Idea Hub · Reddit + Zhihu', 'Idea Hub · Reddit + 知乎痛点雷达')}</h2>
+        <h2 id="idea-hub-heading">{t('Idea Hub', '灵感中心')}</h2>
         <span className="neutral-pill">{t('{0} live sources', '{0} 条实时原帖', [String(ideaHub.liveSourceCount)])}</span>
       </header>
       <div className="support-content">
@@ -185,7 +201,7 @@ export function IdeaHub({
                           ))}
                         </div>
                       )}
-                      <p className="zhihu-card-excerpt">{post.excerpt}</p>
+                      <details className="hub-original"><summary>{t('Original source', '原文')}</summary><p className="zhihu-card-excerpt">{post.excerpt}</p>
                       {!isFallback && post.topComments && post.topComments.length > 0 && (
                         <div className="reddit-comment-box">
                           <span className="reddit-comment-label">{t('Top buyer comments', '高赞评论')}</span>
@@ -197,6 +213,7 @@ export function IdeaHub({
                           ))}
                         </div>
                       )}
+                      </details>
                       <footer className="zhihu-card-meta">
                         <span className="zhihu-type">r/{post.subreddit}</span>
                         {!isFallback && post.author && <span className="zhihu-author">u/{post.author}</span>}
@@ -237,20 +254,21 @@ export function IdeaHub({
             <div className="hub-card-list">
               {ideaHub.marketingIdeas.map(idea => {
                 const active = activeMarketingIdeaId === idea.id;
+                const presentation = ideaPresentation(idea.id);
                 return (
                   <article key={idea.id} className={`hub-idea-card ${active ? 'is-selected' : ''}`}>
                     <div className="hub-card-top">
-                      <span className="hub-tag">{locale === 'zh' ? idea.angleTagZh : idea.angleTag}</span>
+                      <span className="hub-tag">{presentation.tag}</span>
                       <small>{idea.recommendedChannel}</small>
                     </div>
-                    <strong>{locale === 'zh' ? idea.titleZh : idea.title}</strong>
-                    <p className="hub-hook" lang="en">“{idea.hookPreview}”</p>
-                    <p className="hub-why">{locale === 'zh' ? idea.whyItWorksZh : idea.whyItWorks}</p>
+                    <strong>{presentation.title}</strong>
+                    <p className="hub-hook" lang={locale}>“{presentation.hook}”</p>
+                    <p className="hub-why">{presentation.why}</p>
                     {idea.evidenceSources.length > 0 && (
                       <div className="hub-sources">
                         {idea.evidenceSources.map(src => (
                           <a key={src.id} href={src.url} target="_blank" rel="noopener noreferrer" className="zhihu-open-link">
-                            <span>{src.platform === 'reddit' ? 'Reddit' : 'Zhihu'}: {src.title.slice(0, 36)}</span>
+                            <span>{src.platform === 'reddit' ? 'Reddit' : t('Zhihu', '知乎')}: {src.title.slice(0, 36)}</span>
                             <ExternalLink size={11} aria-hidden="true" />
                           </a>
                         ))}
@@ -263,7 +281,7 @@ export function IdeaHub({
                       onClick={() => {
                         setActiveMarketingIdeaId(idea.id);
                         const source = idea.evidenceSources.find(item => item.platform === 'reddit' && item.isLive && item.proofToken);
-                        onApplyMarketingIdea(idea, redditRadar?.items.find(post => post.id === source?.id));
+                        onApplyMarketingIdea({ ...idea, title: presentation.title, titleZh: presentation.title, hookPreview: presentation.hook, whyItWorks: presentation.why, whyItWorksZh: presentation.why }, redditRadar?.items.find(post => post.id === source?.id));
                       }}
                     >
                       <Sparkles size={12} />
@@ -291,12 +309,12 @@ export function IdeaHub({
                 <article key={card.id} className="hub-pm-card">
                   <div className="hub-card-top">
                     <span className={`risk-level ${card.priority === 'P0' ? 'high' : 'medium'}`}>{card.priority}</span>
-                    <strong>{locale === 'zh' ? card.painTitleZh : card.painTitle}</strong>
+                    <strong>{card.evidenceSources.some(source => source.isLive) ? t(card.painTitle, card.painTitleZh) : t('Check buyer discussions first', '先核对买家讨论')}</strong>
                   </div>
-                  <p className="hub-friction">{locale === 'zh' ? card.userFrictionZh : card.userFriction}</p>
+                  <div className="hub-friction">{card.evidenceSources.some(source => source.isLive) ? <details><summary>{t('Original source', '原文')}</summary>{card.userFriction}</details> : t('No verified buyer pain point is available yet.', '暂未取得经核验的买家痛点。')}</div>
                   <p className="hub-opportunity">
                     <b>{t('PM / R&D action:', '研发/产品建议：')}</b>{' '}
-                    {locale === 'zh' ? card.pmOpportunityZh : card.pmOpportunity}
+                    {card.evidenceSources.some(source => source.isLive) ? t(card.pmOpportunity, card.pmOpportunityZh) : t('Verify the linked sources before sharing a product recommendation.', '分享产品建议之前，请先核实链接中的来源。')}
                   </p>
                   {card.evidenceSources.map(src => (
                     <a key={src.id} href={src.url} target="_blank" rel="noopener noreferrer" className="zhihu-open-link">

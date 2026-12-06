@@ -109,7 +109,7 @@ export function CreatorWorkspace({ locale, result, asset, discoveryConfigured: c
   }
   function exportWorkspace() {
     const blob = new Blob([JSON.stringify({ campaign: result.profile.name, market, brief, records }, null, 2)], { type: 'application/json' });
-    const href = URL.createObjectURL(blob); const anchor = document.createElement('a'); anchor.href = href; anchor.download = 'globalvibe-creator-collaborations.json'; anchor.click(); setTimeout(() => URL.revokeObjectURL(href), 1000);
+    const href = URL.createObjectURL(blob); const anchor = document.createElement('a'); anchor.href = href; anchor.download = 'localchemy-creator-collaborations.json'; anchor.click(); setTimeout(() => URL.revokeObjectURL(href), 1000);
   }
   function sampleWorkflow() {
     const sample: CreatorRecord = { id: 'sample-creator', name: t('Sample creator — fictional', '示例达人 — 虚构角色'), platform, profileUrl: '', email: '', category: topic, market, evidence: t('Fictional example showing where a creator’s content evidence will appear.', '用于演示达人内容依据展示位置的虚构示例。'), evidenceUrl: '', source: 'sample', addedAt: new Date().toISOString(), stage: 'Shortlisted', notes: '', nextFollowUp: '', subject: '', body: '' };
