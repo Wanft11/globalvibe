@@ -1808,7 +1808,7 @@ export function Studio() {
               <RotateCcw size={14} />
               <span className="reset-label">{t('Reset', '重置')}</span>
             </Button>
-            <Button
+            <div className="appearance-controls" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexShrink: 0 }}><Button
               className="color-mode-toggle"
               variant="ghost"
               aria-pressed={colorMode === 'dark'}
@@ -1819,7 +1819,7 @@ export function Studio() {
               {colorMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
               <span>{colorMode === 'dark' ? t('Light', '浅色') : t('Dark', '深色')}</span>
             </Button>
-            <LanguageSelector locale={locale} onChange={setLocale} />
+            <LanguageSelector locale={locale} onChange={setLocale} /></div>
           </div>
         </div>
       </header>
