@@ -38,6 +38,9 @@
 .focused-studio .brand strong { font-size: 1.3125rem; letter-spacing: -.045em; }
 .focused-studio .breadcrumb { font-size: .75rem; border: 0; padding-left: 12px; }
 .focused-studio .top-actions { gap: 8px; }
+.focused-studio .mobile-project-tools { display: none; }
+#draft-testing { scroll-margin-top: 96px; }
+.focused-studio .draft-test-jump { margin: 0 0 20px; }
 .focused-studio .workflow-strip { background: var(--subtle); padding: 0; border: 0; }
 .focused-studio .workflow-inner { min-height: 46px; max-width: 1200px; padding: 8px 32px; }
 .focused-studio .steps { gap: 22px; }
@@ -156,10 +159,14 @@
   .focused-studio .campaign-context { align-items: flex-start; }
 }
 @media (max-width: 700px) {
-  .focused-studio .topbar-inner { padding-inline: 16px; flex-wrap: wrap; gap: 10px; padding-block: 12px; }
-  .focused-studio .breadcrumb { display: none; }
-  .focused-studio .top-actions { margin-left: auto; gap: 2px; }
+  .focused-studio .topbar-inner { min-height: 60px; padding: 8px 16px; gap: 10px; }
+  .focused-studio .breadcrumb { display: flex; flex: 1; padding-left: 0; }
+  .focused-studio .breadcrumb > :is(span, svg) { display: none; }
+  .focused-studio .mobile-project-tools { display: inline-flex; flex: none; }
+  .focused-studio .top-actions { display: none; position: absolute; inset: 100% 0 auto; justify-content: flex-start; gap: 6px 10px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .focused-studio .top-actions[data-expanded=true] { display: flex; }
   .focused-studio .top-actions .button { padding-inline: 8px; }
+  .focused-studio .top-actions .demo-menu { left: 0; right: auto; }
   .focused-studio .workflow-inner { padding-inline: 20px; gap: 12px; }
   .focused-studio .steps { gap: 14px; }
   .focused-studio .step-separator { display: none; }

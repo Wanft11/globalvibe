@@ -1,4 +1,15 @@
-import type { PlatformAsset } from '../domain/types';
+import type { Channel, ConsumerFeedback, PlatformAsset } from '../domain/types';
+
+export function draftFeedbackStatus(
+  feedback: readonly Pick<ConsumerFeedback, 'testedChannel' | 'testedSnapshotKey'>[],
+  channel: Channel,
+  snapshotKey: string,
+) {
+  if (!feedback.length) return 'untested';
+  if (feedback.some(item => item.testedChannel && item.testedChannel !== channel)) return 'other-channel';
+  return snapshotKey && feedback.every(item => item.testedChannel === channel && item.testedSnapshotKey === snapshotKey)
+    ? 'current' : 'stale';
+}
 
 /** Keep the website's exported poster and editable fields in the same draft. */
 export function editAssetSection(asset: PlatformAsset, index: number, text: string): PlatformAsset {

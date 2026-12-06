@@ -60,7 +60,7 @@ import type {
   ZhihuReference,
   ZhihuSourceRef,
 } from '@/domain/types';
-import { assetFingerprint } from '@/lib/campaign-editing';
+import { assetFingerprint, draftFeedbackStatus } from '@/lib/campaign-editing';
 import {
   clearPersistedCampaignDraft,
   downloadCampaignSnapshotJson,
@@ -156,8 +156,11 @@ export function Studio() {
   const [localeViolations, setLocaleViolations] = useState<LocaleViolationMap>({});
   const [localeFailed, setLocaleFailed] = useState<Locale[]>([]);
   const [getrun, setGetrun] = useState<GetRunStatus>({ configured: false, model: null });
+  const [creatorSearchConfigured, setCreatorSearchConfigured] = useState<boolean | null>(null);
   const [aiMode, setAiMode] = useState<AiMode>('mock');
   const [demoMenuOpen, setDemoMenuOpen] = useState(false);
+  const [projectToolsOpen, setProjectToolsOpen] = useState(false);
+  const projectToolsButton = useRef<HTMLButtonElement>(null);
   const [visualTheme, setVisualTheme] = useState<VisualTheme>('indigo');
 
   const [input, setInput] = useState<ProductInput>(emptyInput);
@@ -253,6 +256,7 @@ export function Studio() {
     result && activeVersion && activeAsset
       ? `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${channel}|${assetFingerprint(activeAsset)}`
       : '';
+  const feedbackStatus = draftFeedbackStatus(feedback ?? [], channel, copilotSnapshotKey);
   const step =
     flow.status === 'empty' || flow.status === 'ready'
       ? 0
@@ -307,6 +311,15 @@ export function Studio() {
   useEffect(() => {
     document.documentElement.lang = languages[locale].html;
   }, [locale]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/creators', { signal: controller.signal, cache: 'no-store' })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => setCreatorSearchConfigured(data?.discoveryConfigured === true))
+      .catch(() => { if (!controller.signal.aborted) setCreatorSearchConfigured(false); });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.colorMode = colorMode;
@@ -693,6 +706,7 @@ export function Studio() {
       forceReplace?: boolean;
       evidenceSource?: ZhihuSourceRef;
       evidenceEdit?: CopilotEdit;
+      communityDraft?: CopilotMessage['communityDraft'];
     },
   ) {
     const trimmed = instruction.trim();
@@ -749,6 +763,7 @@ export function Studio() {
           targetVersion: targetVersionNumber,
           snapshotKey: snapshotAtSend,
           source: 'simulation',
+          communityDraft: options?.communityDraft,
         }),
       );
       return;
@@ -791,10 +806,12 @@ export function Studio() {
             errorCode: 'config',
             targetChannel,
             targetVersion: targetVersionNumber,
+            snapshotKey: snapshotAtSend,
             retryInstruction: trimmed,
             retryRequestId: requestId,
             retryTargetCritique: options?.targetCritique,
             retryEvidenceSource: options?.evidenceSource,
+            communityDraft: options?.communityDraft,
           }),
         );
         return;
@@ -814,6 +831,7 @@ export function Studio() {
           targetVersion: targetVersionNumber,
           snapshotKey: snapshotAtSend,
           source: 'live',
+          communityDraft: options?.communityDraft,
         }),
       );
     } catch (err) {
@@ -828,10 +846,12 @@ export function Studio() {
             errorCode: code,
             targetChannel,
             targetVersion: targetVersionNumber,
+            snapshotKey: snapshotAtSend,
             retryInstruction: trimmed,
             retryRequestId: requestId,
             retryTargetCritique: options?.targetCritique,
             retryEvidenceSource: options?.evidenceSource,
+            communityDraft: options?.communityDraft,
           }),
         );
       }
@@ -840,7 +860,11 @@ export function Studio() {
     }
   }
 
-  function applyCommunityAngle(angle: Pick<ZhihuAngle, 'channel' | 'hooks' | 'verify'>, evidenceSource?: ZhihuSourceRef) {
+  function applyCommunityAngle(
+    angle: Pick<ZhihuAngle, 'channel' | 'hooks' | 'verify'>,
+    evidenceSource?: ZhihuSourceRef,
+    idea?: { title: string; url?: string },
+  ) {
     if (!result || !activeVersion) return;
     const targetAsset = activeVersion.assets.find(asset => asset.channel === angle.channel);
     const section = targetAsset?.sections.find(item => /hook|headline|post title|subject line/i.test(item.label))
@@ -849,7 +873,12 @@ export function Studio() {
     const copyLanguage = result.config.copyLanguage ?? 'en';
     const hook = angle.hooks[copyLanguage === 'zh' ? 0 : 1];
     const openingField = /hook|headline|post title|subject line/i.test(section.label);
-    const useLive = aiMode === 'live' && getrun.configured;
+    const evidenceEdit = copyLanguage === 'en' || copyLanguage === 'zh' ? {
+      label: section.label,
+      oldText: section.text,
+      newText: openingField ? hook : `${hook} ${section.text}`,
+      reason: angle.verify,
+    } : undefined;
     const snapshotKey = `${result.profile.name}|${result.config.market.id}|v${activeVersion.number}|${angle.channel}|${assetFingerprint(targetAsset)}`;
     handleSelectChannel(angle.channel);
     setWorkspaceTab('campaign');
@@ -861,14 +890,8 @@ export function Studio() {
       overrideSnapshotKey: snapshotKey,
       forceReplace: true,
       evidenceSource,
-      ...(!useLive && (copyLanguage === 'en' || copyLanguage === 'zh') ? {
-        evidenceEdit: {
-          label: section.label,
-          oldText: section.text,
-          newText: openingField ? hook : `${hook} ${section.text}`,
-          reason: angle.verify,
-        },
-      } : {}),
+      evidenceEdit,
+      communityDraft: idea && { ...idea, field: section.label, edit: evidenceEdit },
     });
   }
 
@@ -902,15 +925,39 @@ export function Studio() {
         ? ['这个时节用得上吗？先看一个实际场景。', 'How would it fit this season? See one real-use scenario.']
         : ['它适合什么场景？选购之前，先看使用条件。', 'What is it suited for? Check the conditions before choosing.'];
     const source = idea.evidenceSources.find(item => item.platform === 'zhihu' && item.isLive && item.proofToken);
+    const origin = redditPost?.url ?? source?.url ?? idea.evidenceSources.find(item => item.isLive)?.url;
     applyCommunityAngle({
       channel: targetAsset.channel,
       hooks,
       verify: locale === 'zh' ? '核对实际场景、使用条件和产品规格。' : 'Verify the use case, conditions and product specs.',
-    }, redditPost?.proofToken ? toRedditSourceRef(redditPost) : source ? knownZhihuSources[source.id] : undefined);
+    }, redditPost?.proofToken ? toRedditSourceRef(redditPost) : source ? knownZhihuSources[source.id] : undefined, {
+      title: locale === 'zh' ? idea.titleZh : idea.title,
+      url: origin && /^https:\/\//i.test(origin) ? origin : undefined,
+    });
+  }
+
+  function openManualCommunityDraft(message: CopilotMessage) {
+    const draft = message.communityDraft;
+    if (!draft || !activeAsset || copilotLoading || message.snapshotKey !== copilotSnapshotKey) return;
+    const edit = draft.edit;
+    if (edit) {
+      setCopilotMessages(previous => previous.map(item => item.id === message.id ? {
+        ...item,
+        content: t('Review this opening before applying it.', '先查看这个开场草稿，再决定是否应用。'),
+        errorCode: undefined,
+        edits: [edit],
+        source: 'simulation',
+      } : item));
+      return;
+    }
+    const index = activeAsset.sections.findIndex(section => section.label === draft.field);
+    if (index < 0) return;
+    setCopilotOpen(false);
+    requestAnimationFrame(() => document.getElementById(`edit-section-${index}`)?.focus());
   }
 
   function fixFeedbackWithCopilot(item: ConsumerFeedback) {
-    if (!result || !activeVersion) return;
+    if (!result || !activeVersion || dirty || draftFeedbackStatus([item], channel, copilotSnapshotKey) !== 'current') return;
     const targetChannel = item.testedChannel ?? channel;
     const targetAsset =
       activeVersion.assets.find(a => a.channel === targetChannel) ??
@@ -1163,6 +1210,7 @@ export function Studio() {
     setTargetLocales(['en']);
     clearLanguageDrafts();
     setDemoMenuOpen(false);
+    setProjectToolsOpen(false);
     operation.current++;
     campaignRequest.current?.abort();
     resetCopilotState();
@@ -1427,7 +1475,8 @@ export function Studio() {
   }
 
   async function testConsumers() {
-    if ((flow.status !== 'generated' && flow.status !== 'feedback-ready' && flow.status !== 'refined') || !result || retryingLocale) return;
+    if ((flow.status !== 'generated' && flow.status !== 'feedback-ready' && flow.status !== 'refined')
+      || !result || !activeAsset || dirty || refining || retryingLocale) return;
     const run = ++operation.current;
     const settings = result.config;
     const targetVersion = activeVersion ?? result.versions.at(-1)!;
@@ -1541,7 +1590,8 @@ export function Studio() {
   }
 
   async function refine() {
-    if (flow.status !== 'feedback-ready' || refining || retryingLocale) return;
+    if (flow.status !== 'feedback-ready' || dirty || refining || retryingLocale
+      || feedbackStatus !== 'current') return;
     const run = ++operation.current;
     const { result: currentResult, feedback: currentFeedback } = flow;
     const settings = currentResult.config;
@@ -1639,7 +1689,9 @@ export function Studio() {
     creating: t('Step 2/2 · Diagnostics ready, generating channel copy…', '第 2/2 步 · 卖点诊断已就绪，正在生成多渠道目标语言物料…'),
     generated: t('Campaign assets & cultural tips ready', '推广物料与跨文化提示已生成'),
     testing: t('Running virtual overseas focus group…', '正在模拟海外目标消费者测试…'),
-    'feedback-ready': t('Audience feedback ready — click Refine for V2', '海外受众反馈已生成，可一键精修版本 2'),
+    'feedback-ready': feedbackStatus === 'other-channel' ? t('This channel has not been tested', '当前渠道未测试')
+      : dirty || feedbackStatus !== 'current' ? t('Retest this version before refining', '请复测当前稿件后再采纳反馈')
+      : t('Audience feedback ready — click Refine for V2', '海外受众反馈已生成，可一键精修版本 2'),
     refined: t('Version 2 refined & ready for export', '版本 2 已精修完成，支持导出 PNG 海报与方案'),
   };
 
@@ -1689,7 +1741,15 @@ export function Studio() {
             <ChevronRight size={13} />
             <strong title={project}>{project}</strong>
           </div>
-          <div className="top-actions">
+          <Button ref={projectToolsButton} variant="ghost" className="mobile-project-tools" aria-expanded={projectToolsOpen} aria-controls="project-tools"
+            onClick={() => setProjectToolsOpen(open => !open)}>{t('More', '更多')}</Button>
+          <div id="project-tools" className="top-actions" data-expanded={projectToolsOpen} onKeyDown={event => {
+            if (event.key === 'Escape' && projectToolsOpen) {
+              setDemoMenuOpen(false);
+              setProjectToolsOpen(false);
+              projectToolsButton.current?.focus();
+            }
+          }}>
             <div className="demo-dropdown" ref={demoMenuRef}>
               <Button onClick={() => setDemoMenuOpen(open => !open)} aria-expanded={demoMenuOpen} aria-haspopup="menu">
                 <Sparkles size={14} />
@@ -1790,7 +1850,9 @@ export function Studio() {
         </header>
         <nav className="project-workspaces" aria-label={t('Project workspace', '项目工作区')}>
           <Button aria-pressed={workspaceTab === 'campaign'} onClick={() => setWorkspaceTab('campaign')}>{t('Campaign', '营销方案')}</Button>
-          <Button aria-pressed={workspaceTab === 'creators'} disabled={!result} onClick={() => { setWorkspaceTab('creators'); setCopilotOpen(false); }}>{t('Creator collaborations', '达人合作')}</Button>
+          <Button aria-pressed={workspaceTab === 'creators'} disabled={!result} onClick={() => { setWorkspaceTab('creators'); setCopilotOpen(false); }}>
+            {creatorSearchConfigured === false ? t('Manual creator shortlist', '达人名单（手动）') : t('Creator collaborations', '达人合作')}
+          </Button>
           <Button aria-pressed={workspaceTab === 'ideas'} aria-controls="idea-hub-workspace" disabled={!activeVersion?.assets.length} onClick={() => { setWorkspaceTab('ideas'); setCopilotOpen(false); }}>Idea Hub</Button>
         </nav>
         <div hidden={workspaceTab !== 'campaign'}>
@@ -1877,6 +1939,15 @@ export function Studio() {
             ))}
           </div>
         )}
+        {activeAsset && (
+          <a href="#draft-testing" className="button button-outline draft-test-jump" onClick={event => {
+            const testingPanel = document.getElementById('draft-testing');
+            if (!testingPanel) return;
+            event.preventDefault();
+            testingPanel.focus({ preventScroll: true });
+            testingPanel.scrollIntoView({ block: 'start' });
+          }}>{t('Test this draft', '测试这份草稿')}</a>
+        )}
         <CreativeWorkspace
           zhihuCitations={zhihuInsights?.source === 'live' ? zhihuInsights.items : []}
           locale={locale}
@@ -1917,6 +1988,7 @@ export function Studio() {
           flow={flow}
           activeChannel={channel}
           currentSnapshotKey={copilotSnapshotKey}
+          draftReady={Boolean(activeAsset) && !dirty && !retryingLocale}
           aiMode={aiMode}
           getrunConfigured={getrun.configured}
           refining={refining}
@@ -1948,7 +2020,7 @@ export function Studio() {
           onRefine={refine}
         />
         </div>
-        {result && <div hidden={workspaceTab !== 'creators'}><CreatorWorkspace key={`${result.profile.name}|${result.config.market.id}|${result.config.audience.id}|${result.config.audience.name}`} locale={locale} result={result} asset={activeAsset} liveAi={aiMode === 'live' && getrun.configured} /></div>}
+        {result && <div hidden={workspaceTab !== 'creators'}><CreatorWorkspace key={`${result.profile.name}|${result.config.market.id}|${result.config.audience.id}|${result.config.audience.name}`} locale={locale} result={result} asset={activeAsset} discoveryConfigured={creatorSearchConfigured} liveAi={aiMode === 'live' && getrun.configured} /></div>}
         <div id="idea-hub-workspace" hidden={workspaceTab !== 'ideas'}>
           {result && activeVersion && <IdeaHub
             key={`idea-hub:${JSON.stringify([result.profile.name, result.sourceDescription ?? input.description, result.config.market.id])}`}
@@ -2012,13 +2084,20 @@ export function Studio() {
         visualTheme={visualTheme}
         image={productPreviewSource(result?.image)}
         onSend={instruction => void sendCopilotInstruction(copilotScope ? `Edit only the section "${copilotScope.label}"${copilotScope.text ? `, focusing on "${copilotScope.text.slice(0, 90)}"` : ''}. ${instruction}`.slice(0, 500) : instruction)}
-        onRetry={(errorMessageId, instruction, requestId, targetCritique, evidenceSource) =>
+        onRetry={message => {
+          if (!message.retryInstruction || message.snapshotKey !== copilotSnapshotKey) return;
           void sendCopilotInstruction(
-            instruction,
-            { errorMessageId, requestId },
-            targetCritique || evidenceSource ? { targetCritique, evidenceSource } : undefined,
-          )
-        }
+            message.retryInstruction,
+            { errorMessageId: message.id, requestId: message.retryRequestId },
+            {
+              targetCritique: message.retryTargetCritique,
+              evidenceSource: message.retryEvidenceSource,
+              evidenceEdit: message.communityDraft?.edit,
+              communityDraft: message.communityDraft,
+            },
+          );
+        }}
+        onManualDraft={openManualCommunityDraft}
         onApply={applyCopilotEdits}
         onUndo={undoCopilotApply}
       />}

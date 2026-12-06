@@ -18,7 +18,6 @@ import type {
   Channel,
   CopilotEdit,
   CopilotMessage,
-  CopilotTargetCritique, ZhihuSourceRef,
   Locale,
   PlatformAsset,
   VisualTheme,
@@ -48,6 +47,7 @@ export function CopyCopilot({
   undoLabel,
   onSend,
   onRetry,
+  onManualDraft,
   onApply,
   onUndo,
   onDiscard,
@@ -71,13 +71,8 @@ export function CopyCopilot({
   canUndo: boolean;
   undoLabel?: string;
   onSend: (instruction: string) => void;
-  onRetry: (
-    errorMessageId: string,
-    instruction: string,
-    requestId?: string,
-    targetCritique?: CopilotTargetCritique,
-    evidenceSource?: ZhihuSourceRef,
-  ) => void;
+  onRetry: (message: CopilotMessage) => void;
+  onManualDraft: (message: CopilotMessage) => void;
   onApply: (messageId: string, edits: CopilotEdit[]) => void;
   onUndo: () => void;
   onDiscard: (id: string) => void;
@@ -254,6 +249,12 @@ export function CopyCopilot({
 
                     return (
                       <article key={msg.id} className={`copilot-msg ${msg.role}`}>
+                        {msg.communityDraft && (
+                          <p className="copilot-msg-text">
+                            <strong>{msg.communityDraft.title}</strong>{' '}
+                            {msg.communityDraft.url && <a href={msg.communityDraft.url} target="_blank" rel="noreferrer">{t('Open source', '打开原文')}</a>}
+                          </p>
+                        )}
                         {msg.errorCode ? (
                           <div className="copilot-error-card" role="alert">
                             <span>
@@ -264,20 +265,17 @@ export function CopyCopilot({
                               <button
                                 type="button"
                                 className="zhihu-retry-btn"
-                                disabled={loading}
-                                onClick={() =>
-                                  onRetry(
-                                    msg.id,
-                                    msg.retryInstruction!,
-                                    msg.retryRequestId,
-                                    msg.retryTargetCritique,
-                                    msg.retryEvidenceSource,
-                                  )
-                                }
+                                disabled={loading || isStale}
+                                onClick={() => onRetry(msg)}
                               >
                                 <RotateCcw size={11} />
                                 {t('Retry', '重试')}
                               </button>
+                            )}
+                            {msg.communityDraft && (
+                              <Button variant="outline" disabled={loading || isStale} onClick={() => onManualDraft(msg)}>
+                                {msg.communityDraft.edit ? t('Preview manual draft', '查看手动草稿') : t('Edit the field manually', '打开字段手动编辑')}
+                              </Button>
                             )}
                           </div>
                         ) : (

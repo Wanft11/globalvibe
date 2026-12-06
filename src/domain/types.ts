@@ -368,6 +368,7 @@ export interface CopilotMessage {
   retryRequestId?: string;
   retryTargetCritique?: CopilotTargetCritique;
   retryEvidenceSource?: ZhihuSourceRef;
+  communityDraft?: { title: string; url?: string; field: string; edit?: CopilotEdit };
 }
 
 export type WorkflowState =

@@ -288,6 +288,9 @@ export function CreativeWorkspace(p: Props) {
       <PaneHeading className="workspace-section-heading" icon={Layers3} title={t('Campaign editor', '营销物料编辑器')}>
         {t('Edit a channel draft and preview the result.', '编辑当前渠道文案，实时预览发布排版。')}
       </PaneHeading>
+      {p.version?.source === 'mock' && p.result?.profile.source === 'text' && (
+        <p className="simulation-disclosure">{t('The simulated draft keeps the facts in the language of your brief.', '模拟草稿保留简报中的原文规格，便于继续手动本地化。')}</p>
+      )}
       <div className="pane-scroll creative-scroll">
         {p.result && p.result.versions.length > 1 && (
           <div className="version-bar">

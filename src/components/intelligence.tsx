@@ -1,5 +1,6 @@
 import { ComplianceUpdates } from './compliance-updates';
 import { resolveCategoryProfile } from '@/lib/zhihu-query-matrix';
+import { draftFeedbackStatus } from '@/lib/campaign-editing';
 import { useState } from 'react';
 import { useReviewStorage } from './review-storage';
 import { FeedbackEvidence } from './feedback-evidence';
@@ -62,6 +63,7 @@ export function Intelligence({
   flow,
   activeChannel,
   currentSnapshotKey,
+  draftReady,
   aiMode,
   getrunConfigured,
   refining,
@@ -93,6 +95,7 @@ export function Intelligence({
   flow: WorkflowState;
   activeChannel: Channel;
   currentSnapshotKey: string;
+  draftReady: boolean;
   aiMode: AiMode;
   getrunConfigured: boolean;
   refining: boolean;
@@ -129,12 +132,12 @@ export function Intelligence({
     : productCategory;
   const feedback = 'feedback' in flow ? flow.feedback : [];
   const testing = flow.status === 'testing';
-  const canTest = flow.status === 'generated' || flow.status === 'feedback-ready' || flow.status === 'refined';
-  const canRefine = flow.status === 'feedback-ready';
+  const canTest = draftReady && (flow.status === 'generated' || flow.status === 'feedback-ready' || flow.status === 'refined');
+  const feedbackStatus = draftFeedbackStatus(feedback, activeChannel, currentSnapshotKey);
+  const canRefine = draftReady && flow.status === 'feedback-ready' && feedbackStatus === 'current';
   const levels = ['High', 'Medium', 'Low'] as const;
   const isLive = aiMode === 'live' && getrunConfigured;
   const testedChannel = feedback[0]?.testedChannel;
-  const testedSnapshotKey = feedback[0]?.testedSnapshotKey;
   const [storedChecks, saveChecks] = useReviewStorage(`globalvibe-checklist:${reviewScope}`);
   const [checkStorageError, setCheckStorageError] = useState(false);
   let completedIds: string[] = [];
@@ -155,12 +158,6 @@ export function Intelligence({
     'Medium (Listing Removal)',
     'Low (Warning)',
   ];
-  const feedbackStale = Boolean(
-    feedback.length &&
-      testedSnapshotKey &&
-      currentSnapshotKey &&
-      testedSnapshotKey !== currentSnapshotKey,
-  );
 
   const formatArchetype = (archetype?: PersonaArchetype) => {
     if (archetype === 'convenience') return t('Convenience-first', '便利导向');
@@ -654,7 +651,7 @@ export function Intelligence({
           ) : null}
         </div></details>
 
-        <section className="intelligence-module focus-group">
+        <section id="draft-testing" tabIndex={-1} className="intelligence-module focus-group">
           <header className="module-title">
             <div>
               <UsersRound size={16} />
@@ -684,9 +681,11 @@ export function Intelligence({
                   {t(`Tested: ${testedChannel}`, `已测渠道：${testedChannel}`)}
                 </span>
               )}
-              {feedback.length > 0 && feedbackStale && (
+              {(feedbackStatus === 'other-channel' || feedbackStatus === 'stale') && (
                 <span className="focus-stale-pill">
-                  {t('Copy updated — re-run to compare', '文案已更新，建议重新运行复测')}
+                  {feedbackStatus === 'other-channel'
+                    ? t('This channel has not been tested', '当前渠道未测试')
+                    : t('Retest this version before refining', '请复测当前稿件后再采纳反馈')}
                 </span>
               )}
             </div>
@@ -879,7 +878,7 @@ export function Intelligence({
                   <button
                     type="button"
                     className="feedback-fix-btn"
-                    disabled={testing || refining || copilotLoading}
+                    disabled={!draftReady || feedbackStatus !== 'current' || testing || refining || copilotLoading}
                     onClick={() => onFixWithCopilot(item)}
                   >
                     <MessageSquareText size={13} />

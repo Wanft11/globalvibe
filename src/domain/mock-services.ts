@@ -184,16 +184,10 @@ export const mockServices: LocalizationServices = {
       id: `sample-${i}`,
       original,
       literal: original,
-      localized: [
-        'Designed to simplify your everyday routine with dependable performance.',
-        'Thoughtful details built around real-world daily use.',
-        'Clean, practical design ready for home, work, or travel.',
-        'Clear specifications so you know exactly how it fits your setup.',
-        'Explore verified details and see how it works in practice.',
-      ][i % 5],
-      highlight: ['everyday routine', 'real-world daily use', 'home, work, or travel', 'Clear specifications', 'verified details'][i % 5],
-      reason: 'Reframes domestic promotional wording into concrete user-centric value.',
-      reasonZh: '将国内偏促销口号的表达重构为海外用户看重的具体生活场景与清晰参数价值。',
+      localized: original,
+      highlight: '',
+      reason: 'Keeps the product details from your brief for manual localization.',
+      reasonZh: '保留简报中的原始商品信息，供手动本地化。',
     }));
   },
 
@@ -202,7 +196,7 @@ export const mockServices: LocalizationServices = {
     if (profile.demoId && demoPresets[profile.demoId]) {
       return demoPresets[profile.demoId].assetsV1;
     }
-    return buildGenericAssets(profile, points, false);
+    return buildGenericAssets(profile, points);
   },
 
   async *simulateConsumers(profile, _version, config) {
@@ -298,46 +292,20 @@ export const mockServices: LocalizationServices = {
       };
     }
 
-    const sellingPoints = version.sellingPoints.map((point, i) => ({
-      ...point,
-      localized: [
-        'Built for everyday moments — see real-world sizing and usage upfront.',
-        'Clear, verifiable specs designed to earn confidence before you buy.',
-        'Practical design tailored to fit effortlessly into your routine.',
-      ][i % 3],
-      highlight: ['real-world sizing', 'verifiable specs', 'fit effortlessly'][i % 3],
-      reason: 'Tightens specificity and transparency based on focus group feedback.',
-      reasonZh: '结合模拟客群反馈，补充实物尺寸参照与透明参数指引，降低决策顾虑。',
-    }));
-    const v2Assets = buildGenericAssets(profile, sellingPoints, true);
-    const genericTraces: VersionRevisionTrace[] = [];
-    const beforeSub = baseline.assets.find(a => a.channel === 'Website')?.sections.find(s => s.label === 'Subheadline')?.text;
-    const afterSub = v2Assets.find(a => a.channel === 'Website')?.sections.find(s => s.label === 'Subheadline')?.text;
-    if (beforeSub && afterSub && beforeSub !== afterSub) {
-      genericTraces.push({
-        channel: 'Website',
-        sectionLabel: 'Subheadline',
-        beforeText: beforeSub,
-        afterText: afterSub,
-        reason: 'Foregrounded everyday sizing and transparent specification cues.',
-        reasonZh: '前置日常场景尺寸与透明规格提示。',
-        sourceIds: [],
-      });
-    }
+    const testedChannel = feedback[0]?.testedChannel;
+    const guidance = 'Review the product specifications before deciding.';
+    const assets = version.assets.map(asset => asset.channel !== testedChannel ? asset : {
+      ...asset,
+      sections: asset.sections.map((section, index) => index !== (asset.channel === 'Instagram' ? 0 : 1) || section.text.endsWith(guidance)
+        ? section : { ...section, text: `${section.text}\n\n${guidance}` }),
+    });
     return {
       number: 2,
       source: 'mock',
-      sellingPoints,
-      assets: v2Assets,
-      changes: [
-        'Sharpened opening hook around everyday context.',
-        'Added transparent spec and sizing cues to address buyer hesitation.',
-      ],
-      changesZh: [
-        '强化开场具体日常使用场景，提升前 3 秒停留率',
-        '补充透明规格与尺寸预期引导，消解海外买家信任顾虑',
-      ],
-      ...(genericTraces.length ? { revisionTraces: genericTraces } : {}),
+      sellingPoints: version.sellingPoints,
+      assets,
+      changes: ['Reminded buyers to check the supplied specifications.'],
+      changesZh: ['提醒买家核对已提供的规格。'],
     };
   },
 };

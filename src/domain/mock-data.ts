@@ -1550,19 +1550,20 @@ export function findDemoPreset(input: ProductInput): DemoPreset | undefined {
   return demoList.find(preset => preset.input.description === trimmed);
 }
 
-export function buildGenericAssets(profile: ProductProfile, points: SellingPoint[], refined = false): PlatformAsset[] {
-  const lead = points[0]?.localized || 'Explore how this product fits into your daily routine.';
-  const secondary = points[1]?.localized || 'Thoughtfully localized details tailored to your market.';
-  const headline = refined ? 'Refined for everyday confidence.' : 'Designed for your daily routine.';
-  const benefits = points.slice(0, 3).map(p => p.localized.slice(0, 68));
-  const cta = refined ? 'Review Verified Specs' : 'Explore Product Details';
+export function buildGenericAssets(profile: ProductProfile, points: SellingPoint[]): PlatformAsset[] {
+  const details = profile.source === 'text' ? points.map(point => point.localized) : [];
+  const lead = details[0] || 'Explore the product details.';
+  const body = details.length ? details.join('\n') : lead;
+  const headline = lead.length <= 80 ? lead : profile.name;
+  const benefits = details.length ? details : [lead];
+  const cta = 'Explore Product Details';
 
   return [
     {
       channel: 'TikTok',
       sections: sectionPairs([
-        ['3-second Hook', refined ? 'Before you scroll past — here is the everyday detail that actually matters.' : 'Looking for a simpler everyday upgrade? Take a closer look.'],
-        ['Video Script', `“${lead} ${secondary}”`],
+        ['3-second Hook', headline],
+        ['Video Script', body],
         ['Scene Direction', '[Visual] Show the real product in natural daylight, demonstrate primary use case in 3 seconds, keep text overlays concise.'],
         ['CTA', cta],
       ]),
@@ -1571,9 +1572,9 @@ export function buildGenericAssets(profile: ProductProfile, points: SellingPoint
     },
     {
       channel: 'Instagram',
-      visual: { headline, benefits: benefits.length ? benefits : ['Clean everyday utility'], cta },
+      visual: { headline, benefits, cta },
       sections: sectionPairs([
-        ['Caption', `${headline}\n\n${lead} ${secondary}`],
+        ['Caption', body],
         ['Hashtags', '#EverydayEssentials #ThoughtfulDesign #ModernLiving #ProductSpotlight'],
       ]),
       culturalNotes: ['Use generous line breaks and pair broad lifestyle tags with niche community tags.'],
@@ -1583,7 +1584,7 @@ export function buildGenericAssets(profile: ProductProfile, points: SellingPoint
       channel: 'Reddit',
       sections: sectionPairs([
         ['Post Title', `Brand team here — sharing specs on ${profile.name} and looking for honest community feedback`],
-        ['Transparent Brand-authored Post', `Hi everyone, disclosing upfront that I am with the team behind ${profile.name}. ${lead} What practical details or real-world tests would you want to see before considering it?`],
+        ['Transparent Brand-authored Post', `Hi everyone, disclosing upfront that I am with the team behind ${profile.name}.\n\n${body}\n\nWhat practical details or real-world tests would you want to see before considering it?`],
         ['Community Tone Guidance', 'Disclose brand affiliation in line one; skip exclamation marks and sales urgency.'],
       ]),
       culturalNotes: ['Upfront brand disclosure and zero hype are essential to avoid subreddit moderation removal.'],
@@ -1591,11 +1592,11 @@ export function buildGenericAssets(profile: ProductProfile, points: SellingPoint
     },
     {
       channel: 'Website',
-      visual: { headline, benefits: benefits.length ? benefits : ['Verified specifications'], cta },
+      visual: { headline, benefits, cta },
       sections: sectionPairs([
         ['Hero Headline', headline],
         ['Subheadline', lead],
-        ['Product Benefits', (benefits.length ? benefits : [lead, secondary]).join('\n')],
+        ['Product Benefits', body],
         ['CTA', cta],
       ]),
       culturalNotes: ['Keep hero headlines concise and pair metric specs with local measurement units.'],
@@ -1605,7 +1606,7 @@ export function buildGenericAssets(profile: ProductProfile, points: SellingPoint
       channel: 'B2B Email',
       sections: sectionPairs([
         ['Subject Line', `Assortment introduction: ${profile.name}`],
-        ['Email Body', `Hi [Buyer Name],\n\nI am reaching out to share ${profile.name} for your upcoming category review. ${lead}\n\nWould it be helpful to send over our specification sheet and sample terms?\n\nBest regards,\n[Name]`],
+        ['Email Body', `Hi [Buyer Name],\n\nI am reaching out to share ${profile.name} for your upcoming category review.\n\n${body}\n\nWould it be helpful to send over our specification sheet and sample terms?\n\nBest regards,\n[Name]`],
         ['Value Proposition', lead],
         ['CTA', 'Reply to request spec sheet'],
       ]),

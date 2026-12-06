@@ -10,7 +10,9 @@ import { Button } from './ui/button';
 
 const stageZh: Record<CollaborationStage, string> = { Discovered: '待评估', Shortlisted: '已入围', Drafted: '已起草', Contacted: '已联系（手动记录）', Replied: '已回复', Agreed: '已达成意向', Delivered: '已交付', Declined: '不合作' };
 
-export function CreatorWorkspace({ locale, result, asset, liveAi }: { locale: Locale; result: LocalizationResult; asset?: PlatformAsset; liveAi: boolean }) {
+export function CreatorWorkspace({ locale, result, asset, discoveryConfigured: configured, liveAi }: {
+  locale: Locale; result: LocalizationResult; asset?: PlatformAsset; discoveryConfigured: boolean | null; liveAi: boolean;
+}) {
   const t = translate(locale);
   const contentT = translate(result.config.copyLanguage ?? 'en');
   const campaignKey = `globalvibe-creators-v1:${encodeURIComponent(`${result.profile.name}|${result.config.market.id}|${result.config.audience.id}|${result.config.audience.name}`)}`;
@@ -22,7 +24,6 @@ export function CreatorWorkspace({ locale, result, asset, liveAi }: { locale: Lo
   const [view, setView] = useState<'discover' | 'shortlist' | 'pipeline'>('discover');
   const [platform, setPlatform] = useState<CreatorPlatform>('Instagram');
   const [topic, setTopic] = useState(result.profile.name);
-  const [configured, setConfigured] = useState<boolean | null>(null);
   const [busy, setBusy] = useState<'search' | 'draft'>();
   const [message, setMessage] = useState('');
   const [searchResults, setSearchResults] = useState<CreatorRecord[]>([]);
@@ -56,9 +57,7 @@ export function CreatorWorkspace({ locale, result, asset, liveAi }: { locale: Lo
       }
     } catch { setStorageProblem(true); }
     setHydrated(true);
-    const controller = new AbortController();
-    fetch('/api/creators', { signal: controller.signal, cache: 'no-store' }).then(response => response.json()).then(data => setConfigured(Boolean(data.discoveryConfigured))).catch(() => setConfigured(false));
-    return () => { controller.abort(); request.current?.abort(); };
+    return () => request.current?.abort();
   }, [campaignKey, result.profile.demoId, result.profile.name, market]);
 
   useEffect(() => {

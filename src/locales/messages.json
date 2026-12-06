@@ -6368,5 +6368,85 @@
     "Equipamentos de camping ou para atividades ao ar livre",
     "キャンプ用品またはアウトドア用品",
     "캠핑 또는 야외 활동 장비"
+  ],
+  "This channel has not been tested": [
+    "Dieser Kanal wurde noch nicht getestet",
+    "Ce canal n’a pas été testé",
+    "Este canal aún no se ha probado",
+    "Questo canale non è stato testato",
+    "Denne kanal er ikke testet",
+    "Este canal ainda não foi testado",
+    "このチャネルは未テストです",
+    "이 채널은 아직 테스트하지 않았습니다"
+  ],
+  "Retest this version before refining": [
+    "Testen Sie diese Fassung vor der Überarbeitung erneut",
+    "Retestez cette version avant de l’affiner",
+    "Vuelve a probar esta versión antes de refinarla",
+    "Riprova questa versione prima di perfezionarla",
+    "Test denne version igen før finpudsning",
+    "Teste novamente esta versão antes de refiná-la",
+    "改善前にこのバージョンを再テストしてください",
+    "개선하기 전에 이 버전을 다시 테스트하세요"
+  ],
+  "The simulated draft keeps the facts in the language of your brief.": [
+    "Der simulierte Entwurf behält die Produktdaten in der Sprache Ihres Briefings bei.",
+    "Le brouillon simulé conserve les faits dans la langue de votre brief.",
+    "El borrador simulado conserva los datos en el idioma de tu ficha.",
+    "La bozza simulata mantiene i dati nella lingua del brief.",
+    "Den simulerede kladde bevarer fakta på briefens sprog.",
+    "O rascunho simulado mantém os fatos no idioma do briefing.",
+    "シミュレーションの下書きでは、ブリーフの言語で商品情報を保持します。",
+    "모의 초안은 브리프 언어로 상품 정보를 유지합니다."
+  ],
+  "More": [
+    "Mehr",
+    "Plus",
+    "Más",
+    "Altro",
+    "Mere",
+    "Mais",
+    "その他",
+    "더 보기"
+  ],
+  "Manual creator shortlist": [
+    "Manuelle Creator-Auswahl",
+    "Liste de créateurs manuelle",
+    "Lista manual de creadores",
+    "Lista manuale dei creator",
+    "Manuel liste over indholdsskabere",
+    "Lista manual de criadores",
+    "クリエイター候補（手動）",
+    "크리에이터 후보 목록(수동)"
+  ],
+  "Review this opening before applying it.": [
+    "Prüfen Sie den Einstieg, bevor Sie ihn übernehmen.",
+    "Relisez cette accroche avant de l’appliquer.",
+    "Revisa esta apertura antes de aplicarla.",
+    "Controlla questa apertura prima di applicarla.",
+    "Gennemse denne indledning, før du anvender den.",
+    "Revise esta abertura antes de aplicá-la.",
+    "適用する前にこの書き出しを確認してください。",
+    "적용하기 전에 이 도입부를 검토하세요."
+  ],
+  "Preview manual draft": [
+    "Manuellen Entwurf ansehen",
+    "Aperçu du brouillon manuel",
+    "Ver borrador manual",
+    "Anteprima della bozza manuale",
+    "Vis manuel kladde",
+    "Prévia do rascunho manual",
+    "手動下書きをプレビュー",
+    "수동 초안 미리보기"
+  ],
+  "Edit the field manually": [
+    "Feld manuell bearbeiten",
+    "Modifier le champ manuellement",
+    "Editar el campo manualmente",
+    "Modifica il campo manualmente",
+    "Rediger feltet manuelt",
+    "Editar o campo manualmente",
+    "フィールドを手動で編集",
+    "필드 직접 편집"
   ]
 }
