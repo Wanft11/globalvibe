@@ -51,7 +51,6 @@ import type {
   PlatformAsset,
   ProductInput,
   ProductProfile,
-  RedditPainPost,
   ColorMode,
   VisualTheme,
   WorkflowState,
@@ -900,23 +899,7 @@ export function Studio() {
     applyCommunityAngle(angle, knownZhihuSources[angle.origin.sourceId]);
   }
 
-  function toRedditSourceRef(post: RedditPainPost): ZhihuSourceRef {
-    return {
-      id: post.id, title: post.title, url: post.url,
-      author: `u/${post.author} · r/${post.subreddit}`,
-      excerpt: post.excerpt, proofToken: post.proofToken,
-    };
-  }
-
-  function toggleRedditSource(post: RedditPainPost) {
-    if (!post.proofToken || post.signalTier === 'background') return;
-    setKnownZhihuSources(previous => ({ ...previous, [post.id]: toRedditSourceRef(post) }));
-    setSelectedZhihuIds(previous => previous.includes(post.id)
-      ? previous.filter(id => id !== post.id)
-      : [...previous, post.id].slice(-3));
-  }
-
-  function useMarketingIdea(idea: MarketingIdeaCard, redditPost?: RedditPainPost) {
+  function useMarketingIdea(idea: MarketingIdeaCard) {
     if (!activeVersion) return;
     const targetAsset = activeVersion.assets.find(asset => asset.channel === idea.recommendedChannel) ?? activeAsset;
     if (!targetAsset) return;
@@ -925,13 +908,13 @@ export function Studio() {
       : idea.seasonalContext
         ? ['这个时节用得上吗？先看一个实际场景。', 'How would it fit this season? See one real-use scenario.']
         : ['它适合什么场景？选购之前，先看使用条件。', 'What is it suited for? Check the conditions before choosing.'];
-    const source = idea.evidenceSources.find(item => item.platform === 'zhihu' && item.isLive && item.proofToken);
-    const origin = redditPost?.url ?? source?.url ?? idea.evidenceSources.find(item => item.isLive)?.url;
+    const source = idea.evidenceSources.find(item => item.isLive && item.proofToken);
+    const origin = source?.url ?? idea.evidenceSources.find(item => item.isLive)?.url;
     applyCommunityAngle({
       channel: targetAsset.channel,
       hooks,
       verify: locale === 'zh' ? '核对实际场景、使用条件和产品规格。' : 'Verify the use case, conditions and product specs.',
-    }, redditPost?.proofToken ? toRedditSourceRef(redditPost) : source ? knownZhihuSources[source.id] : undefined, {
+    }, source ? knownZhihuSources[source.id] : undefined, {
       title: locale === 'zh' ? idea.titleZh : idea.title,
       url: origin && /^https:\/\//i.test(origin) ? origin : undefined,
     });
@@ -1710,13 +1693,13 @@ export function Studio() {
 
   const campaignMessages: Record<string, string> = {
     language: t('This campaign language requires live AI. No English fallback was substituted.', '此文案语言需要实时 AI，未自动替换为英文兜底文案。'),
-    config: t('Check GetRun model configuration in .env.local.', '请检查 .env.local 中的 GetRun 模型配置。'),
-    credentials: t('Check GetRun API key permissions.', '请检查 GetRun API Key 权限或有效性。'),
-    quota: t('GetRun rate limit or quota reached.', 'GetRun 触发速率或额度限制。'),
-    timeout: t('GetRun response timed out.', 'GetRun 响应超时。'),
-    output: t('GetRun returned an unexpected format.', 'GetRun 返回结构解析异常。'),
-    integrity: t('GetRun copy contained unsupported product or market compliance claims.', '已拦截 GetRun 文案中缺少依据的商品或地区合规声明。'),
-    upstream: t('GetRun live request did not complete.', 'GetRun 实时请求未完成。'),
+    config: t('Live AI is currently unavailable.', '实时 AI 暂不可用。'),
+    credentials: t('Live AI authorization failed. Contact the project administrator.', 'AI 服务授权异常，请联系项目管理员。'),
+    quota: t('AI usage limit reached.', 'AI 服务已达到使用上限。'),
+    timeout: t('AI request timed out.', 'AI 请求超时。'),
+    output: t('The AI response could not be processed.', '未能处理 AI 返回的结果。'),
+    integrity: t('AI-generated copy contained unsupported product or market compliance claims.', '已拦截 AI 文案中缺少依据的商品或地区合规声明。'),
+    upstream: t('Live AI request did not complete.', '实时 AI 请求未完成。'),
   };
   const campaignMessage = campaignError
     ? `${campaignMessages[campaignError] ?? campaignMessages.upstream} ${
@@ -1834,14 +1817,14 @@ export function Studio() {
             onClick={handleToggleAiMode}
             title={
               getrun.configured
-                ? t('Click to switch between GetRun Live AI and Instant Simulation', '点击切换「GetRun 实时 AI 生成」与「秒出模拟演示」')
-                : t('Add GETRUN_API_KEY in .env.local to enable live mode', '在 .env.local 配置 GETRUN_API_KEY 即可启用实时 AI')
+                ? t('Switch between live AI and instant simulation', '切换实时 AI 与模拟演示')
+                : t('Live AI is currently unavailable.', '实时 AI 暂不可用。')
             }
           >
             {aiMode === 'live' && getrun.configured ? <Zap size={13} /> : <FlaskConical size={13} />}
             <span>
               {aiMode === 'live' && getrun.configured
-                ? t('GetRun AI Live', 'GetRun AI 实时模式')
+                ? t('Live AI mode', 'AI 实时模式')
                 : t('Simulation Mode', '模拟演示模式')}
             </span>
           </button>
@@ -2041,11 +2024,9 @@ export function Studio() {
             profile={result.profile}
             description={result.sourceDescription ?? input.description}
             zhihuInsights={zhihuLoading ? undefined : zhihuInsights}
-            selectedZhihuIds={selectedZhihuIds}
             copilotLoading={dirty || refining || copilotLoading || flow.status === 'testing'
               || ((result.config.copyLanguage ?? 'en') !== 'en' && result.config.copyLanguage !== 'zh'
                 && !(aiMode === 'live' && getrun.configured))}
-            onToggleRedditSource={toggleRedditSource}
             onApplyMarketingIdea={useMarketingIdea}
           />}
         </div>

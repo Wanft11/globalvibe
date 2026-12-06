@@ -443,7 +443,8 @@ export function exportMarkdownBrief(opts: {
     '',
     `- **${t('Target Market', '目标市场')}**: ${isZh ? config.market.zh : config.market.name}`,
     `- **${t('Target Audience', '目标受众')}**: ${isZh ? config.audience.zh : config.audience.name}`,
-    `- **${t('Version', '当前版本')}**: V${version.number} (${version.source === 'getrun' ? 'GetRun AI' : 'Preset Demo'})`,
+    `- **${t('Version', '当前版本')}**: V${version.number} (${version.source === 'getrun'
+      ? t('Live AI', '实时 AI') : t('Demo / simulated content', '演示 / 模拟内容')})`,
     `- **${t('Primary Channel', '导出渠道')}**: ${activeChannel}`,
     `- **${t('Campaign language', '文案语言')}**: ${languages[config.copyLanguage ?? 'en'].native}`,
     '',

@@ -197,12 +197,6 @@ export interface ContentVersion {
 export type CommunitySignalTier = 'actionable' | 'background';
 export type CommunitySignalCategory = 'pain' | 'lived_scene' | 'competitor' | 'compliance';
 
-export interface RedditCommentSnippet {
-  author: string;
-  body: string;
-  score: number;
-}
-
 export interface ZhihuReference {
   id: string;
   title: string;
@@ -254,52 +248,16 @@ export interface ZhihuInsightPack {
   zhidaDegradedReason?: ZhihuDegradedReason;
 }
 
-export type RedditDegradedReason = 'quota' | 'empty' | 'upstream';
-
-export interface RedditQuerySuggestion {
-  label: string;
-  subreddit: string;
-  query: string;
-}
-
-export interface RedditPainPost {
-  id: string;
-  subreddit: string;
-  title: string;
-  excerpt: string;
-  url: string;
-  author: string;
-  score: number;
-  numComments: number;
-  createdAt?: string;
-  isRecent30d?: boolean;
-  painSignals: string[];
-  topComments?: RedditCommentSnippet[];
-  signalTier?: CommunitySignalTier;
-  signalCategories?: CommunitySignalCategory[];
-  proofToken?: string;
-}
-
-export interface RedditRadarPack {
-  source: 'live' | 'fallback';
-  degradedReason?: RedditDegradedReason;
-  subreddit: string;
-  activeQuery: string;
-  suggestedQueries: RedditQuerySuggestion[];
-  retriedForPain?: boolean;
-  items: RedditPainPost[];
-}
-
 export interface CommunitySourceEvidence {
   id: string;
-  platform: 'reddit' | 'zhihu';
+  platform: 'zhihu';
   title: string;
   author: string;
   url: string;
   snippet: string;
   isLive: boolean;
   signalTier?: CommunitySignalTier;
-  topComment?: string;
+  hasLivedContext?: boolean;
   proofToken?: string;
 }
 
@@ -310,6 +268,7 @@ export interface MarketingIdeaCard {
   title: string;
   titleZh: string;
   hookPreview: string;
+  hookPreviewZh?: string;
   whyItWorks: string;
   whyItWorksZh: string;
   recommendedChannel: Channel;

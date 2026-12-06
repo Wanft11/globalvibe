@@ -663,7 +663,7 @@ export function Intelligence({
           <p className="focus-label">
             <FlaskConical size={13} />
             {isLive
-              ? t(`GetRun live persona simulation · ${activeChannel}`, `GetRun 实时海外客群内测 · 当前渠道：${activeChannel}`)
+              ? t('AI audience simulation · {0}', 'AI 模拟海外客群 · 当前渠道：{0}', [activeChannel])
               : t(`Simulated local consumer personas · ${activeChannel}`, `目标市场典型消费者画像反馈 · 当前渠道：${activeChannel}`)}
           </p>
 

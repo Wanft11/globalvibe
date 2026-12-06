@@ -58,7 +58,7 @@ export function ProductBrief(p: Props) {
         : p.dirty
           ? t('Brief updated — click above to refresh results.', '简报参数已更新，点击上方按钮重新生成。')
           : p.aiMode === 'live' && p.getrunConfigured
-            ? t('Powered by GetRun multimodal localization engine.', '已连接 GetRun 多模态跨文化改写引擎。')
+            ? t('Use AI to analyze your product brief and generate localized copy.', '使用 AI 分析商品简报并生成本地化文案。')
             : t('Instant preset simulation mode active.', '当前为秒出模拟演示模式。');
 
   return (

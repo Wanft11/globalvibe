@@ -1,7 +1,6 @@
 import type {
   CommunitySignalCategory,
   CommunitySignalTier,
-  RedditCommentSnippet,
   ZhihuLivedContext,
 } from './types';
 
@@ -43,44 +42,6 @@ export function classifyZhihuSignal(input: {
     categories.length > 0 && !(isPrNoise && !hasStrongUserSignal) ? 'actionable' : 'background';
 
   return { signalTier, signalCategories: categories, isPrNoise };
-}
-
-const REDDIT_PAIN_RE =
-  /\b(?:issue|problem|bug|error|fail|failing|broken|brick|defect|regret|annoying|hate|frustrat\w*|disappoint\w*|return\w*|refund|stopped\s+working|remap|overheat\w*|drain|slip|wear|fray|disconnect\w*|wish\s+it|complaint|trouble|worse|bad|jam(?:ming|med)?|stuck|malfunction\w*)\b/i;
-const REDDIT_SCENE_RE =
-  /\b(?:winter|storage|commut\w*|carry-?on|airport|flight|camp\w*|wet\s+grass|slope|daily\s+driver|in\s+my\s+pocket|bag|after\s+\d+\s+(?:weeks?|months?|years?)|routine|setup)\b/i;
-const REDDIT_COMPETITOR_RE =
-  /\b(?:vs|versus|compar\w*|alternative|switch(?:ed|ing)?|navimow|husqvarna|worx|segway|anker|ugreen|ecoflow|sharge|dreame|outin|omni|better\s+than)\b/i;
-const REDDIT_COMPLIANCE_RE =
-  /\b(?:airline|tsa|easa|faa|\bwh\b|ul\b|ce\b|fcc|gpsr|warranty|recall|safety|regulation|ban(?:ned)?|prohibited|uk\s+only|eu\b)\b/i;
-const REDDIT_SHIPPING_NOISE_RE =
-  /\b(?:shipping|tracking|order\s+status|delivered\s+today|just\s+ordered|dispatch\w*|estimated\s+delivery|fedex|ups|dhl)\b/i;
-
-export function classifyRedditSignal(input: {
-  title: string;
-  body: string;
-  painSignals?: string[];
-  topComments?: RedditCommentSnippet[];
-}): {
-  signalTier: CommunitySignalTier;
-  signalCategories: CommunitySignalCategory[];
-  isShippingOnly: boolean;
-} {
-  const commentsText = (input.topComments ?? []).map(c => c.body).join(' ');
-  const corpus = `${input.title} ${input.body} ${commentsText}`;
-  const categories: CommunitySignalCategory[] = [];
-
-  const nonGenericPainSignals = (input.painSignals ?? []).filter(s => s !== 'Buyer hesitation / Q&A' && s !== 'Direct subreddit search');
-  if (REDDIT_PAIN_RE.test(corpus) || nonGenericPainSignals.length > 0) categories.push('pain');
-  if (REDDIT_SCENE_RE.test(corpus)) categories.push('lived_scene');
-  if (REDDIT_COMPETITOR_RE.test(corpus)) categories.push('competitor');
-  if (REDDIT_COMPLIANCE_RE.test(corpus)) categories.push('compliance');
-
-  const isShippingOnly =
-    categories.length === 0 && REDDIT_SHIPPING_NOISE_RE.test(`${input.title} ${input.body}`);
-
-  const signalTier: CommunitySignalTier = categories.length > 0 ? 'actionable' : 'background';
-  return { signalTier, signalCategories: categories, isShippingOnly };
 }
 
 export function extractBriefFacts(description: string): string[] {

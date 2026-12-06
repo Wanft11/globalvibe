@@ -259,16 +259,6 @@
     "検証",
     "검증"
   ],
-  "GetRun AI Live": [
-    "GetRun KI live",
-    "IA GetRun en direct",
-    "IA GetRun en vivo",
-    "IA GetRun in tempo reale",
-    "GetRun AI live",
-    "IA GetRun em direto",
-    "GetRun AI ライブ",
-    "GetRun AI 실시간"
-  ],
   "Simulation Mode": [
     "Simulationsmodus",
     "Mode simulation",
@@ -788,16 +778,6 @@
     "Texto localizado",
     "ローカライズした文案",
     "현지화 문안"
-  ],
-  "Localized Copy (GetRun AI)": [
-    "Lokalisierter Text (GetRun KI)",
-    "Texte localisé (IA GetRun)",
-    "Texto localizado (IA GetRun)",
-    "Testo localizzato (IA GetRun)",
-    "Lokaliseret tekst (GetRun AI)",
-    "Texto localizado (IA GetRun)",
-    "ローカライズ文案（GetRun AI）",
-    "현지화 문안(GetRun AI)"
   ],
   "Localized Copy (Market-ready)": [
     "Marktgerechter Text",
@@ -3129,76 +3109,6 @@
     "ローカライズに失敗しました。再実行してください。",
     "현지화에 실패했습니다. 다시 시작하세요."
   ],
-  "Check GetRun API key permissions.": [
-    "GetRun-API-Berechtigungen prüfen.",
-    "Vérifiez les droits de la clé API GetRun.",
-    "Comprueba los permisos de la clave API GetRun.",
-    "Verifica i permessi della chiave API GetRun.",
-    "Kontrollér GetRun API-nøglens tilladelser.",
-    "Verifique as permissões da chave API GetRun.",
-    "GetRun APIキーの権限を確認してください。",
-    "GetRun API 키 권한을 확인하세요."
-  ],
-  "Check GetRun model configuration in .env.local.": [
-    "GetRun-Modell in .env.local prüfen.",
-    "Vérifiez le modèle GetRun dans .env.local.",
-    "Comprueba el modelo GetRun en .env.local.",
-    "Verifica il modello GetRun in .env.local.",
-    "Kontrollér GetRun-modellen i .env.local.",
-    "Verifique o modelo GetRun em .env.local.",
-    ".env.localのGetRunモデル設定を確認してください。",
-    ".env.local의 GetRun 모델 설정을 확인하세요."
-  ],
-  "GetRun rate limit or quota reached.": [
-    "GetRun-Limit oder Kontingent erreicht.",
-    "Limite ou quota GetRun atteint.",
-    "Límite o cuota de GetRun alcanzado.",
-    "Limite o quota GetRun raggiunta.",
-    "GetRun-grænse eller kvote nået.",
-    "Limite ou quota GetRun atingido.",
-    "GetRunの回数・利用枠の制限です。",
-    "GetRun 요청 또는 할당량 한도에 도달했습니다."
-  ],
-  "GetRun response timed out.": [
-    "GetRun-Zeitüberschreitung.",
-    "Délai GetRun dépassé.",
-    "Tiempo de GetRun agotado.",
-    "Tempo GetRun scaduto.",
-    "GetRun-tidsgrænse overskredet.",
-    "Tempo GetRun esgotado.",
-    "GetRunがタイムアウトしました。",
-    "GetRun 응답 시간이 초과되었습니다."
-  ],
-  "GetRun returned an unexpected format.": [
-    "Unerwartetes GetRun-Format.",
-    "Format GetRun inattendu.",
-    "Formato GetRun inesperado.",
-    "Formato GetRun inatteso.",
-    "Uventet GetRun-format.",
-    "Formato GetRun inesperado.",
-    "GetRunの応答形式が不正です。",
-    "GetRun 응답 형식이 올바르지 않습니다."
-  ],
-  "GetRun live request did not complete.": [
-    "GetRun-Anfrage unvollständig.",
-    "Requête GetRun inachevée.",
-    "Solicitud GetRun incompleta.",
-    "Richiesta GetRun incompleta.",
-    "GetRun-anmodning blev ikke fuldført.",
-    "Pedido GetRun incompleto.",
-    "GetRunのリクエストが完了しませんでした。",
-    "GetRun 요청이 완료되지 않았습니다."
-  ],
-  "GetRun copy contained unsupported product or market compliance claims.": [
-    "Unbelegte Produkt- oder Konformitätsangaben blockiert.",
-    "Allégations produit ou conformité non étayées bloquées.",
-    "Afirmaciones de producto o conformidad sin respaldo bloqueadas.",
-    "Dichiarazioni prodotto o conformità non documentate bloccate.",
-    "Udokumenterede produkt- eller regelpåstande blokeret.",
-    "Alegações de produto ou conformidade sem fundamento bloqueadas.",
-    "根拠のない商品・適合性の主張を検出してブロックしました。",
-    "근거 없는 제품 또는 규정 준수 주장을 차단했습니다."
-  ],
   "Showing fallback copy.": [
     "Ersatztext wird angezeigt.",
     "Texte de secours affiché.",
@@ -3228,26 +3138,6 @@
     "Ignorar espera e mostrar demo",
     "待機をスキップしてデモ表示",
     "대기 건너뛰고 데모 표시"
-  ],
-  "Click to switch between GetRun Live AI and Instant Simulation": [
-    "Zwischen Live-KI und Demo wechseln",
-    "Basculer entre IA en direct et simulation",
-    "Alternar entre IA en vivo y simulación",
-    "Passa tra IA in tempo reale e simulazione",
-    "Skift mellem live-AI og simulation",
-    "Alternar entre IA em direto e simulação",
-    "ライブAIと即時シミュレーションを切り替え",
-    "실시간 AI와 즉시 시뮬레이션 전환"
-  ],
-  "Add GETRUN_API_KEY in .env.local to enable live mode": [
-    "GETRUN_API_KEY in .env.local für Live-Modus eintragen",
-    "Ajoutez GETRUN_API_KEY à .env.local pour activer l’IA",
-    "Añade GETRUN_API_KEY a .env.local para activar IA",
-    "Aggiungi GETRUN_API_KEY in .env.local per attivare l’IA",
-    "Tilføj GETRUN_API_KEY i .env.local for live-AI",
-    "Adicione GETRUN_API_KEY a .env.local para ativar IA",
-    ".env.localにGETRUN_API_KEYを設定してライブモードを有効化",
-    ".env.local에 GETRUN_API_KEY를 설정하여 실시간 모드 활성화"
   ],
   "Demo workspace · Product analysis, cultural diagnostics and audience feedback are simulated. Live copy is available when configured.": [
     "Demo: Produktanalyse, Kulturprüfung und Feedback simuliert. Live-Texte nach Einrichtung.",
@@ -3328,16 +3218,6 @@
     "A gerar textos por canal…",
     "チャネル別文案を生成中…",
     "채널별 문안 생성 중…"
-  ],
-  "Diagnostics ready! Generating native channel copy via GetRun…": [
-    "Diagnose fertig. GetRun erstellt Kanaltexte…",
-    "Diagnostic prêt. GetRun génère les textes…",
-    "Diagnóstico listo. GetRun genera los textos…",
-    "Diagnosi pronta. GetRun genera i testi…",
-    "Diagnose klar. GetRun genererer tekst…",
-    "Diagnóstico pronto. GetRun gera os textos…",
-    "診断完了。GetRunがチャネル別文案を生成中…",
-    "진단 완료. GetRun에서 채널별 문안 생성 중…"
   ],
   "Preparing channel assets…": [
     "Kanalmaterial wird vorbereitet…",
@@ -3608,16 +3488,6 @@
     "Localchemy · Localização intercultural",
     "Localchemy・異文化ローカライズ",
     "Localchemy · 문화 간 현지화"
-  ],
-  "Powered by GetRun multimodal localization engine.": [
-    "Mit multimodaler Lokalisierung von GetRun.",
-    "Propulsé par la localisation multimodale GetRun.",
-    "Con localización multimodal de GetRun.",
-    "Con localizzazione multimodale GetRun.",
-    "Drevet af GetRuns multimodale lokalisering.",
-    "Com localização multimodal GetRun.",
-    "GetRunのマルチモーダルローカライズを利用。",
-    "GetRun 멀티모달 현지화 엔진 제공."
   ],
   "Review issues": [
     "Probleme prüfen",
@@ -4268,16 +4138,6 @@
     "Referência da campanha · {0}",
     "キャンペーン参考・{0}",
     "캠페인 참고 · {0}"
-  ],
-  "GetRun live persona simulation · {0}": [
-    "GetRun-Personasimulation · {0}",
-    "Simulation de profils GetRun · {0}",
-    "Simulación de perfiles GetRun · {0}",
-    "Simulazione profili GetRun · {0}",
-    "GetRun-personasimulation · {0}",
-    "Simulação de perfis GetRun · {0}",
-    "GetRunのライブ模擬ペルソナ・{0}",
-    "GetRun 실시간 페르소나 시뮬레이션 · {0}"
   ],
   "Simulated local consumer personas · {0}": [
     "Simulierte lokale Verbraucher · {0}",
@@ -5929,46 +5789,6 @@
     "追加調査が必要",
     "추가 조사 필요"
   ],
-  "Rate limited · Direct search links": [
-    "Ratenlimit erreicht · Direkte Suchlinks",
-    "Limite atteinte · Liens de recherche directe",
-    "Límite alcanzado · Enlaces de búsqueda directa",
-    "Limite raggiunto · Link di ricerca diretta",
-    "Grænse nået · Direkte søgelinks",
-    "Limite atingido · Links de busca direta",
-    "レート制限中・直接検索リンク",
-    "요청 한도 초과 · 직접 검색 링크"
-  ],
-  "No recent match · Direct search links": [
-    "Kein aktueller Treffer · Direkte Suchlinks",
-    "Aucun résultat récent · Liens de recherche directe",
-    "Sin coincidencias recientes · Enlaces directos",
-    "Nessun risultato recente · Link di ricerca diretta",
-    "Ingen nyere match · Direkte søgelinks",
-    "Sem resultados recentes · Links de busca direta",
-    "直近の一致なし・直接検索リンク",
-    "최근 일치 없음 · 직접 검색 링크"
-  ],
-  "Mirror offline · Direct search links": [
-    "Mirror offline · Direkte Suchlinks",
-    "Miroir hors ligne · Liens de recherche directe",
-    "Espejo sin conexión · Enlaces de búsqueda directa",
-    "Mirror offline · Link di ricerca diretta",
-    "Spejl offline · Direkte søgelinks",
-    "Espelho offline · Links de busca direta",
-    "ミラー一時停止・直接検索リンク",
-    "미러 오프라인 · 직접 검색 링크"
-  ],
-  "Idea Hub · Reddit + Zhihu": [
-    "Ideenzentrale · Reddit + Zhihu",
-    "Centre d’idées · Reddit + Zhihu",
-    "Centro de ideas · Reddit + Zhihu",
-    "Centro idee · Reddit + Zhihu",
-    "Idécenter · Reddit + Zhihu",
-    "Central de ideias · Reddit + Zhihu",
-    "アイデアハブ · Reddit + 知乎",
-    "아이디어 허브 · Reddit + 즈후"
-  ],
   "{0} live sources": [
     "{0} Live-Quellen",
     "{0} sources en direct",
@@ -5978,136 +5798,6 @@
     "{0} fontes ao vivo",
     "{0} 件のリアルタイム出典",
     "실시간 출처 {0}건"
-  ],
-  "Live": [
-    "Live",
-    "En direct",
-    "En vivo",
-    "Dal vivo",
-    "Live",
-    "Ao vivo",
-    "リアルタイム",
-    "실시간"
-  ],
-  "Reddit search request did not complete.": [
-    "Die Reddit-Suchanfrage konnte nicht abgeschlossen werden.",
-    "La recherche Reddit n'a pas abouti.",
-    "La búsqueda en Reddit no se completó.",
-    "La ricerca su Reddit non è stata completata.",
-    "Reddit-søgningen blev ikke fuldført.",
-    "A busca no Reddit não foi concluída.",
-    "Reddit の検索リクエストが完了しませんでした。",
-    "Reddit 검색 요청이 완료되지 않았습니다."
-  ],
-  "Reddit topic filters": [
-    "Reddit-Themenfilter",
-    "Filtres thématiques Reddit",
-    "Filtros de temas Reddit",
-    "Filtri argomenti Reddit",
-    "Reddit-emnefiltre",
-    "Filtros de tópicos do Reddit",
-    "Reddit トピック絞り込み",
-    "Reddit 주제 필터"
-  ],
-  "Auto-retried with buyer pain/review keywords": [
-    "Automatisch mit Käuferkritik-/Test-Keywords erneut gesucht",
-    "Nouvelle recherche automatique avec des mots-clés de test/critiques",
-    "Rebúsqueda automática con palabras clave de quejas y reseñas",
-    "Nuova ricerca automatica con parole chiave di recensioni e criticità",
-    "Automatisk genindhentning med søgeord for køberkritik og tests",
-    "Nova busca automática com palavras-chave de críticas e testes",
-    "購入者の不満・実測レビュー語で自動再検索済み",
-    "구매자 불만·실사용 리뷰 키워드로 자동 재검색함"
-  ],
-  "Only shipping/general chatter matched—excluded from copy.": [
-    "Nur Versand-/Alltagsdiskussionen gefunden – von Copy ausgeschlossen.",
-    "Seules des discussions générales/livraison trouvées — exclues du texte.",
-    "Solo se encontraron temas de envío o charla general: excluidos del copy.",
-    "Trovate solo discussioni su spedizione o temi generali: escluse dal copy.",
-    "Kun fragt- eller generel snak fundet – udeladt fra teksten.",
-    "Apenas comentários gerais/envio encontrados — excluídos do texto.",
-    "配送や雑談のみがヒットしたため、コピー生成からは除外しました。",
-    "배송/일반 잡담만 검색되어 카피 반영에서 제외되었습니다."
-  ],
-  "Re-search with complaint keywords": [
-    "Mit Problem-Keywords neu suchen",
-    "Relancer avec des mots-clés d'avis critiques",
-    "Buscar de nuevo con palabras de quejas",
-    "Cerca di nuovo con parole di criticità",
-    "Søg igen med problem-søgeord",
-    "Buscar novamente com palavras de reclamação",
-    "不満・課題キーワードで再検索",
-    "불만 키워드로 다시 검색"
-  ],
-  "Background only · excluded from copy": [
-    "Nur Hintergrund · aus Copy ausgeschlossen",
-    "Contexte uniquement · exclu du texte",
-    "Solo contexto · excluido del copy",
-    "Solo contesto · escluso dal copy",
-    "Kun baggrund · udeladt fra tekst",
-    "Apenas contexto · excluído do texto",
-    "業界背景のみ・コピー除外",
-    "배경 정보 전용 · 카피 제외"
-  ],
-  "Actionable for copy": [
-    "Copy-relevant",
-    "Exploitable pour le copy",
-    "Útil para el copy",
-    "Utile per il copy",
-    "Anvendelig til tekst",
-    "Acionável para o texto",
-    "コピー反映対象",
-    "카피 반영 가능"
-  ],
-  "Top buyer comments": [
-    "Top-Käuferkommentare",
-    "Meilleurs commentaires acheteurs",
-    "Comentarios destacados de compradores",
-    "Migliori commenti degli acquirenti",
-    "Topkommentarer fra købere",
-    "Principais comentários de compradores",
-    "注目コメント",
-    "주요 구매자 댓글"
-  ],
-  "comments": [
-    "Kommentare",
-    "commentaires",
-    "comentarios",
-    "commenti",
-    "kommentarer",
-    "comentários",
-    "件のコメント",
-    "댓글"
-  ],
-  "Search on Reddit ↗": [
-    "Auf Reddit suchen ↗",
-    "Rechercher sur Reddit ↗",
-    "Buscar en Reddit ↗",
-    "Cerca su Reddit ↗",
-    "Søg på Reddit ↗",
-    "Buscar no Reddit ↗",
-    "Reddit で検索 ↗",
-    "Reddit에서 검색 ↗"
-  ],
-  "Thread ↗": [
-    "Thread ↗",
-    "Fil ↗",
-    "Hilo ↗",
-    "Discussione ↗",
-    "Tråd ↗",
-    "Tópico ↗",
-    "スレッド ↗",
-    "스레드 ↗"
-  ],
-  "Reddit buyer radar standby": [
-    "Reddit-Käuferradar bereit",
-    "Radar acheteurs Reddit en attente",
-    "Radar de compradores Reddit en espera",
-    "Radar acquirenti Reddit in attesa",
-    "Reddit-køberradar klar",
-    "Radar de compradores Reddit em espera",
-    "Reddit バイヤーレーダー待機中",
-    "Reddit 구매자 레이더 대기 중"
   ],
   "PM Brief exported": [
     "PM-Briefing exportiert",
@@ -6148,36 +5838,6 @@
     "Link de busca",
     "検索リンク",
     "검색 링크"
-  ],
-  "Reddit buyer discussions": [
-    "Reddit-Kaufdiskussionen",
-    "Discussions d’acheteurs sur Reddit",
-    "Debates de compradores en Reddit",
-    "Discussioni degli acquirenti su Reddit",
-    "Køberdiskussioner på Reddit",
-    "Discussões de compradores no Reddit",
-    "Reddit の購入者の投稿",
-    "Reddit 구매자 토론"
-  ],
-  "Scanning Reddit discussions…": [
-    "Reddit-Diskussionen werden gesucht…",
-    "Recherche de discussions sur Reddit…",
-    "Buscando debates en Reddit…",
-    "Ricerca di discussioni su Reddit…",
-    "Søger efter diskussioner på Reddit…",
-    "Pesquisando discussões no Reddit…",
-    "Reddit の投稿を検索中…",
-    "Reddit 토론 검색 중…"
-  ],
-  "Search Reddit for recent discussions about this product.": [
-    "Suche auf Reddit nach aktuellen Diskussionen zu diesem Produkt.",
-    "Cherchez des discussions récentes sur ce produit sur Reddit.",
-    "Busca debates recientes sobre este producto en Reddit.",
-    "Cerca discussioni recenti su questo prodotto su Reddit.",
-    "Søg efter nyere diskussioner om produktet på Reddit.",
-    "Pesquise discussões recentes sobre este produto no Reddit.",
-    "Reddit でこの商品の最近の投稿を検索します。",
-    "Reddit에서 이 상품에 관한 최근 토론을 검색하세요."
   ],
   "Creative angles": [
     "Kreative Ansätze",
@@ -6758,5 +6418,145 @@
     "Apoio de revisão baseado em regras para verificação humana e jurídica. Não constitui aconselhamento jurídico nem certificação de conformidade.",
     "人と法務担当者の確認を支援するルールベースの事前チェックです。法的助言や適合認証ではありません。",
     "사람과 법무 담당자의 확인을 돕는 규칙 기반 사전 점검입니다. 법률 자문이나 적합성 인증이 아닙니다."
+  ],
+  "Live AI mode": [
+    "Live-KI-Modus",
+    "Mode IA en direct",
+    "Modo IA en vivo",
+    "Modalità IA in tempo reale",
+    "Live AI-tilstand",
+    "Modo de IA em tempo real",
+    "リアルタイムAIモード",
+    "실시간 AI 모드"
+  ],
+  "Localized Copy (AI)": [
+    "Lokalisierter Text (KI)",
+    "Texte localisé (IA)",
+    "Texto localizado (IA)",
+    "Testo localizzato (IA)",
+    "Lokaliseret tekst (AI)",
+    "Texto localizado (IA)",
+    "AI ローカライズ文案",
+    "AI 현지화 문안"
+  ],
+  "Live AI authorization failed. Contact the project administrator.": [
+    "Die Live-KI konnte nicht autorisiert werden. Wenden Sie sich an die Projektverwaltung.",
+    "L’autorisation de l’IA en direct a échoué. Contactez l’administrateur du projet.",
+    "Falló la autorización de la IA en tiempo real. Contacta con la administración del proyecto.",
+    "Autorizzazione dell’IA in tempo reale non riuscita. Contatta chi amministra il progetto.",
+    "Godkendelse af live AI mislykkedes. Kontakt projektadministratoren.",
+    "A autorização da IA em tempo real falhou. Entre em contato com a administração do projeto.",
+    "リアルタイムAIの認証に失敗しました。プロジェクト管理者に連絡してください。",
+    "실시간 AI 인증에 실패했습니다. 프로젝트 관리자에게 문의하세요."
+  ],
+  "Live AI is currently unavailable.": [
+    "Live-KI ist derzeit nicht verfügbar.",
+    "L’IA en direct est actuellement indisponible.",
+    "La IA en tiempo real no está disponible.",
+    "L’IA in tempo reale non è al momento disponibile.",
+    "Live AI er midlertidigt utilgængelig.",
+    "A IA em tempo real está indisponível no momento.",
+    "リアルタイムAIは現在利用できません。",
+    "실시간 AI를 현재 사용할 수 없습니다."
+  ],
+  "AI usage limit reached.": [
+    "KI-Nutzungslimit erreicht.",
+    "Limite d’utilisation de l’IA atteinte.",
+    "Se alcanzó el límite de uso de la IA.",
+    "Limite di utilizzo dell’IA raggiunto.",
+    "Brugsgrænsen for AI er nået.",
+    "Limite de uso da IA atingido.",
+    "AIの利用上限に達しました。",
+    "AI 사용 한도에 도달했습니다."
+  ],
+  "AI request timed out.": [
+    "Zeitüberschreitung bei der KI-Anfrage.",
+    "La requête IA a expiré.",
+    "La solicitud de IA agotó el tiempo de espera.",
+    "Tempo scaduto per la richiesta IA.",
+    "AI-anmodningen tog for lang tid.",
+    "A solicitação de IA excedeu o tempo limite.",
+    "AIリクエストがタイムアウトしました。",
+    "AI 요청 시간이 초과되었습니다."
+  ],
+  "The AI response could not be processed.": [
+    "Die KI-Antwort konnte nicht verarbeitet werden.",
+    "La réponse de l’IA n’a pas pu être traitée.",
+    "No se pudo procesar la respuesta de la IA.",
+    "Non è stato possibile elaborare la risposta dell’IA.",
+    "AI-svaret kunne ikke behandles.",
+    "Não foi possível processar a resposta da IA.",
+    "AIの応答を処理できませんでした。",
+    "AI 응답을 처리할 수 없습니다."
+  ],
+  "Live AI request did not complete.": [
+    "Die Live-KI-Anfrage wurde nicht abgeschlossen.",
+    "La requête IA en direct n’a pas abouti.",
+    "La solicitud de IA en tiempo real no se completó.",
+    "La richiesta all’IA in tempo reale non è stata completata.",
+    "Anmodningen om live AI blev ikke gennemført.",
+    "A solicitação de IA em tempo real não foi concluída.",
+    "リアルタイムAIのリクエストが完了しませんでした。",
+    "실시간 AI 요청이 완료되지 않았습니다."
+  ],
+  "AI-generated copy contained unsupported product or market compliance claims.": [
+    "Der KI-Text enthielt unbelegte Produkt- oder Konformitätsaussagen.",
+    "Le texte généré par l’IA contenait des affirmations non étayées sur le produit ou la conformité.",
+    "El texto generado por IA incluía afirmaciones sin respaldo sobre el producto o su conformidad.",
+    "Il testo generato dall’IA conteneva affermazioni non supportate sul prodotto o sulla conformità.",
+    "Den AI-genererede tekst indeholdt udokumenterede påstande om produkt eller overholdelse.",
+    "O texto gerado por IA continha alegações sem respaldo sobre o produto ou sua conformidade.",
+    "AI生成文案に、根拠のない製品または規制適合性の主張が含まれていました。",
+    "AI 생성 문안에 근거 없는 제품 또는 규정 준수 주장이 포함되어 있었습니다."
+  ],
+  "Switch between live AI and instant simulation": [
+    "Zwischen Live-KI und Sofortsimulation wechseln",
+    "Basculer entre l’IA en direct et la simulation instantanée",
+    "Alternar entre la IA en tiempo real y la simulación instantánea",
+    "Passa tra IA in tempo reale e simulazione istantanea",
+    "Skift mellem live AI og øjeblikkelig simulering",
+    "Alternar entre IA em tempo real e simulação instantânea",
+    "リアルタイムAIと即時シミュレーションを切り替える",
+    "실시간 AI와 즉시 시뮬레이션 전환"
+  ],
+  "Analysis complete. AI is generating copy for the selected channels…": [
+    "Analyse abgeschlossen. Die KI erstellt Texte für die ausgewählten Kanäle…",
+    "Analyse terminée. L’IA rédige les textes pour les canaux sélectionnés…",
+    "Análisis completo. La IA está generando textos para los canales seleccionados…",
+    "Analisi completata. L’IA sta generando i testi per i canali selezionati…",
+    "Analysen er færdig. AI genererer tekst til de valgte kanaler…",
+    "Análise concluída. A IA está gerando textos para os canais selecionados…",
+    "分析が完了しました。AIが選択したチャネル向けの文案を生成中です…",
+    "분석이 끝났습니다. AI가 선택한 채널의 문안을 생성하고 있습니다…"
+  ],
+  "Use AI to analyze your product brief and generate localized copy.": [
+    "Die KI analysiert Ihr Produktbriefing und erstellt lokalisierte Texte.",
+    "Utilisez l’IA pour analyser votre brief produit et créer des textes localisés.",
+    "Usa la IA para analizar tu ficha de producto y generar textos localizados.",
+    "Usa l’IA per analizzare il brief del prodotto e generare testi localizzati.",
+    "Brug AI til at analysere produktbriefen og generere lokaliseret tekst.",
+    "Use IA para analisar o briefing do produto e criar textos localizados.",
+    "AIで商品ブリーフを分析し、現地向けの文案を生成します。",
+    "AI로 상품 브리프를 분석하고 현지화 문안을 생성하세요."
+  ],
+  "AI audience simulation · {0}": [
+    "KI-Zielgruppensimulation · {0}",
+    "Simulation d’audience par IA · {0}",
+    "Simulación de audiencia con IA · {0}",
+    "Simulazione del pubblico con IA · {0}",
+    "AI-simulering af målgruppen · {0}",
+    "Simulação de público com IA · {0}",
+    "AIによるオーディエンスシミュレーション · {0}",
+    "AI 고객 시뮬레이션 · {0}"
+  ],
+  "Idea Hub · Zhihu Lived-Experience Radar": [
+    "Ideen-Hub · Zhihu-Radar für Praxiserfahrungen",
+    "Idea Hub · Radar des expériences vécues sur Zhihu",
+    "Idea Hub · Radar de experiencias de primera mano en Zhihu",
+    "Idea Hub · Radar delle esperienze dirette su Zhihu",
+    "Idé-hub · Radar for førstehåndserfaringer på Zhihu",
+    "Idea Hub · Radar de experiências reais no Zhihu",
+    "Idea Hub · 知乎の実体験レーダー",
+    "Idea Hub · 즈후 현지 경험 레이더"
   ]
 }

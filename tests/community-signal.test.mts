@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { classifyZhihuSignal, classifyRedditSignal, extractBriefFacts } from '../src/domain/community-signal.ts';
+import { classifyZhihuSignal, extractBriefFacts } from '../src/domain/community-signal.ts';
 import { buildIdeaHubPack } from '../src/domain/idea-hub.ts';
 
 test('classifyZhihuSignal filters PR market reports as background and keeps lived/pain/compliance actionable', () => {
@@ -30,34 +30,7 @@ test('classifyZhihuSignal filters PR market reports as background and keeps live
   assert.ok(livedPain.signalCategories.includes('compliance'));
 });
 
-test('classifyRedditSignal demotes shipping chatter to background and upgrades comment-backed posts to actionable', () => {
-  const shippingOnly = classifyRedditSignal({
-    title: 'Ordered yesterday, FedEx tracking says delivered today!',
-    body: 'Order status finally updated to dispatched, waiting at my door.',
-    painSignals: ['Buyer hesitation / Q&A'],
-    topComments: [],
-  });
-  assert.equal(shippingOnly.signalTier, 'background');
-  assert.equal(shippingOnly.isShippingOnly, true);
-
-  const commentUpgraded = classifyRedditSignal({
-    title: 'Just unboxed my new espresso maker',
-    body: 'Finally arrived this afternoon.',
-    painSignals: ['Buyer hesitation / Q&A'],
-    topComments: [
-      {
-        author: 'barista_ben',
-        body: 'Watch out for thermal drain vs Outin Nano; cold water extraction takes 4 minutes.',
-        score: 14,
-      },
-    ],
-  });
-  assert.equal(commentUpgraded.signalTier, 'actionable');
-  assert.ok(commentUpgraded.signalCategories.includes('competitor'));
-  assert.ok(commentUpgraded.signalCategories.includes('pain'));
-});
-
-test('buildIdeaHubPack handles backgroundOnly feeds honestly, surfaces topComments in PM insights, and pairs brief specs', () => {
+test('buildIdeaHubPack excludes background-only Zhihu sources and pairs brief specs', () => {
   const facts = extractBriefFacts('Equipped with 99.9Wh TSA carry-on battery, 140W USB-C PD 3.1, Tri-Fusion LiDAR, IPX6 waterproofing.');
   assert.ok(facts.some((f: string) => /99\.9Wh/i.test(f)));
   assert.ok(facts.some((f: string) => /140W/i.test(f)));
@@ -67,28 +40,6 @@ test('buildIdeaHubPack handles backgroundOnly feeds honestly, surfaces topCommen
     description: '140W fast dock, IPX6 deck wash',
     marketId: 'de',
     marketName: 'Germany',
-    redditRadar: {
-      source: 'live',
-      subreddit: 'lawncare',
-      activeQuery: '',
-      suggestedQueries: [],
-      items: [
-        {
-          id: 'rd-bg1',
-          subreddit: 'lawncare',
-          author: 'shipper99',
-          title: 'Tracking says delivered today',
-          excerpt: 'Estimated delivery was Friday.',
-          url: 'https://www.reddit.com/r/lawncare/comments/bg1/tracking/',
-          score: 3,
-          numComments: 0,
-          createdAt: '2026-12-01T00:00:00.000Z',
-          painSignals: ['Direct subreddit search'],
-          signalTier: 'background',
-          proofToken: 'tok-bg1',
-        },
-      ],
-    },
     zhihuInsights: {
       source: 'live',
       activeQuery: 'AeroMow',
@@ -109,51 +60,9 @@ test('buildIdeaHubPack handles backgroundOnly feeds honestly, surfaces topCommen
     },
   });
 
-  // Output B must honestly declare background-only status and never pretend PR/shipping is buyer pain
   assert.equal(backgroundHub.productInsights[0].id, 'pm-insight-fallback-1');
   assert.match(backgroundHub.productInsights[0].painTitle, /background/i);
-  // Output A keeps verified spec pairing even in hypothesis mode
+  assert.deepEqual(backgroundHub.productInsights[0].evidenceSources, []);
+  assert.deepEqual(backgroundHub.marketingIdeas[0].evidenceSources, []);
   assert.match(backgroundHub.marketingIdeas[0].whyItWorks, /140W|IPX6/);
-
-  const commentBackedHub = buildIdeaHubPack({
-    productName: 'LUBA 3 AWD',
-    description: 'Tri-Fusion LiDAR + NetRTK with 80% slope AWD climb',
-    marketId: 'de',
-    marketName: 'Germany',
-    redditRadar: {
-      source: 'live',
-      subreddit: 'MammotionTechnology',
-      activeQuery: 'wet grass',
-      suggestedQueries: [],
-      items: [
-        {
-          id: 'rd-live1',
-          subreddit: 'MammotionTechnology',
-          author: 'hans_de',
-          title: 'First week experience in heavy rain',
-          excerpt: 'Got it out on the lawn yesterday afternoon.',
-          url: 'https://www.reddit.com/r/MammotionTechnology/comments/live1/rain/',
-          score: 18,
-          numComments: 5,
-          createdAt: '2026-12-02T00:00:00.000Z',
-          painSignals: ['Setup / mapping / firmware pain'],
-          signalTier: 'actionable',
-          topComments: [
-            {
-              author: 'mow_vet',
-              body: 'Remap zone edges after firmware update if wet grass slips on the 75% slope.',
-              score: 9,
-            },
-          ],
-          proofToken: 'tok-live1',
-        },
-      ],
-    },
-  });
-
-  assert.notEqual(commentBackedHub.productInsights[0].id, 'pm-insight-fallback-1');
-  assert.match(
-    `${commentBackedHub.productInsights[0].userFriction} ${commentBackedHub.marketingIdeas[0].whyItWorks}`,
-    /Tri-Fusion|NetRTK|80%|remap|wet grass/i,
-  );
 });

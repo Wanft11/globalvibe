@@ -363,7 +363,7 @@ export function CreativeWorkspace(p: Props) {
               <Skeleton
                 label={
                   p.status === 'creating'
-                    ? t('Diagnostics ready! Generating native channel copy via GetRun…', '诊断已完成！正在通过 GetRun 生成所选渠道原生文案…')
+                    ? t('Analysis complete. AI is generating copy for the selected channels…', '分析已完成，正在使用 AI 生成所选渠道文案…')
                     : t('Preparing channel assets…', '正在准备多平台推广物料…')
                 }
               />
@@ -690,7 +690,7 @@ export function CreativeWorkspace(p: Props) {
                 <span>{t('Literal Translation (Risky)', '字面直译（易踩雷）')}</span>
                 <span>
                   {liveCopy
-                    ? t('Localized Copy (GetRun AI)', '海外本土化重构（GetRun AI）')
+                    ? t('Localized Copy (AI)', 'AI 本地化文案')
                     : t('Localized Copy (Market-ready)', '海外本土化重构（目标语言）')}
                 </span>
               </div>

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
+import type { ZhihuInsightPack } from '../src/domain/types.ts';
 import { buildIdeaHubPack } from '../src/domain/idea-hub.ts';
 
 function loadBuildProductInsightMarkdown(): typeof import('../src/lib/export-product-insights.ts').buildProductInsightMarkdown {
@@ -16,55 +17,12 @@ function loadBuildProductInsightMarkdown(): typeof import('../src/lib/export-pro
   return mod.exports.buildProductInsightMarkdown;
 }
 
-test('buildIdeaHubPack converts live Reddit + Zhihu posts into Output A marketing angles and Output B PM insights', () => {
+test('Zhihu drives creative evidence, R&D pain sources and the exported brief', () => {
   const pack = buildIdeaHubPack({
     productName: 'LUBA 3 AWD',
-    productNameZh: '全驱割草机器人',
     marketId: 'eu',
     marketName: 'Europe (EU)',
     nowDate: new Date('2026-12-04T12:00:00Z'),
-    redditRadar: {
-      source: 'live',
-      subreddit: 'MammotionTechnology',
-      activeQuery: '',
-      suggestedQueries: [],
-      items: [
-        {
-          id: 'rd-1ybsczl',
-          subreddit: 'MammotionTechnology',
-          title: 'Quick tip that saved me from remapping 6 zones after updating the app',
-          excerpt: 'Lost custom perimeter zones right after firmware update unless backed up carefully.',
-          url: 'https://www.reddit.com/r/MammotionTechnology/comments/1ybsczl/quick_tip/',
-          author: 'No-Juggernaut-3309',
-          score: 8,
-          numComments: 5,
-          painSignals: ['Setup / Signal friction'],
-          proofToken: 'tok-reddit',
-        },
-        {
-          id: 'rd-1yc641o',
-          subreddit: 'MammotionTechnology',
-          title: 'Rtk antenna winter storage',
-          excerpt: 'Should I disconnect the RTK cable caps before snow and freezing weather?',
-          url: 'https://www.reddit.com/r/MammotionTechnology/comments/1yc641o/rtk_antenna_winter_storage/',
-          author: 'bigalmccabe',
-          score: 1,
-          num_comments: 10,
-          painSignals: ['Seasonal / Storage'],
-        },
-        {
-          id: 'rd-1y4c52t',
-          subreddit: 'MammotionTechnology',
-          title: 'Drop mow battery question',
-          excerpt: 'Does mowing wet grass affect overall battery drain on steep slopes?',
-          url: 'https://www.reddit.com/r/MammotionTechnology/comments/1y4c52t/drop_mow_battery_question/',
-          author: 'hillside_user',
-          score: 3,
-          numComments: 7,
-          painSignals: ['Battery / Thermal'],
-        },
-      ],
-    },
     zhihuInsights: {
       source: 'live',
       activeQuery: '欧盟 割草机器人 产品认证 检测报告 出口合规',
@@ -85,15 +43,10 @@ test('buildIdeaHubPack converts live Reddit + Zhihu posts into Output A marketin
     },
   });
 
-  assert.equal(pack.liveSourceCount, 4);
+  assert.equal(pack.liveSourceCount, 1);
   assert.equal(pack.marketingIdeas.length, 3);
   assert.equal(pack.marketingIdeas[0].recommendedChannel, 'TikTok');
-  assert.match(pack.marketingIdeas[0].hookPreview, /6 saved lawn zones|remapping/i);
   assert.equal(pack.marketingIdeas[1].seasonalContext, 'Holiday Gifting & Winter Storage');
-
-  assert.ok(pack.productInsights.length >= 2);
-  assert.equal(pack.productInsights[0].priority, 'P0');
-  assert.match(pack.productInsights[0].painTitle, /zone loss|winter/i);
   assert.ok(pack.productInsights.some(card => card.evidenceSources.some(s => s.platform === 'zhihu')));
   assert.ok(!pack.productInsights.some(card => /99\.9Wh TSA/i.test(card.pmOpportunity)));
 
@@ -105,7 +58,11 @@ test('buildIdeaHubPack converts live Reddit + Zhihu posts into Output A marketin
     generatedAt: '2026-12-04T00:00:00Z',
   });
   assert.match(md, /LUBA 3 AWD — Product & R&D Insight Brief/);
-  assert.match(md, /https:\/\/www\.reddit\.com\/r\/MammotionTechnology\/comments\/1ybsczl\/quick_tip\//);
+  const painFlip = pack.marketingIdeas.find(idea => idea.id === 'idea-pain-flip');
+  assert.deepEqual(painFlip?.evidenceSources.map(source => source.platform), ['zhihu']);
+  assert.ok(pack.marketingIdeas.every(idea => idea.evidenceSources.every(source => source.platform === 'zhihu')));
+  assert.ok(pack.productInsights.every(card => card.evidenceSources.every(source => source.platform === 'zhihu')));
+  assert.doesNotMatch(md, /reddit/i);
   assert.match(md, /https:\/\/zhuanlan\.zhihu\.com\/p\/2110796893261505072/);
 });
 
@@ -115,31 +72,75 @@ test('buildIdeaHubPack never mislabels fallback links as live pain points or aut
     marketId: 'eu',
     marketName: 'Europe (EU)',
     nowDate: new Date('2026-12-04T12:00:00Z'),
-    redditRadar: {
+    zhihuInsights: {
       source: 'fallback',
       degradedReason: 'upstream',
-      subreddit: 'MammotionTechnology',
-      activeQuery: '',
+      activeQuery: '割草机器人',
       suggestedQueries: [],
-      items: [
-        {
-          id: 'rd-fb-mammotiontechnology-1',
-          subreddit: 'MammotionTechnology',
-          title: 'Search r/MammotionTechnology recent 30-day buyer discussions (setup & issues)',
-          excerpt: 'Live Reddit mirror temporarily degraded (upstream). Open r/MammotionTechnology directly.',
-          url: 'https://www.reddit.com/r/MammotionTechnology/search/?q=issue&restrict_sr=1&t=month',
-          author: 'r/MammotionTechnology',
-          score: 0,
-          numComments: 0,
-          painSignals: ['Direct subreddit search'],
-        },
-      ],
+      items: [{
+        id: 'zh-search',
+        title: '知乎搜索：割草机器人',
+        excerpt: '查找割草机器人使用经验。',
+        url: 'https://www.zhihu.com/search?type=content&q=割草机器人',
+        author: '知乎',
+        contentType: 'Article',
+        voteUpCount: 0,
+      }],
     },
   });
 
   assert.equal(pack.liveSourceCount, 0);
   assert.equal(pack.productInsights.length, 1);
   assert.equal(pack.productInsights[0].id, 'pm-insight-fallback-1');
+  assert.equal(pack.productInsights[0].evidenceSources[0].isLive, false);
   assert.ok(!/真实一线痛点|validate this live thread/i.test(pack.productInsights[0].painTitleZh + pack.productInsights[0].pmOpportunity));
   assert.ok(!/authentic buyer objection|真实讨论痛点/i.test(pack.marketingIdeas[0].whyItWorks + pack.marketingIdeas[0].whyItWorksZh));
+});
+
+const livedZhihuPost: ZhihuInsightPack['items'][number] = {
+  id: 'zh-lived',
+  title: '在新加坡试用自带线充电宝的两周',
+  excerpt: '对比日常通勤体验。',
+  url: 'https://www.zhihu.com/question/123/answer/456',
+  author: '在新加坡实测的答主',
+  contentType: 'Answer',
+  voteUpCount: 8,
+  commentCount: 2,
+  livedContext: {
+    label: '亲历',
+    labelEn: 'Firsthand',
+    snippet: '我每天通勤用自带线充电宝，两周后发现接口松动。',
+  },
+};
+
+function buildZhihuIdeas(items: ZhihuInsightPack['items']) {
+  return buildIdeaHubPack({
+    productName: 'Power bank',
+    marketId: 'sg',
+    marketName: 'Singapore',
+    zhihuInsights: { source: 'live', activeQuery: '', suggestedQueries: [], items },
+  });
+}
+
+test('firsthand Zhihu friction powers the localized pain flip', () => {
+  const pack = buildZhihuIdeas([livedZhihuPost]);
+  const idea = pack.marketingIdeas[0];
+  assert.equal(idea.id, 'idea-pain-flip');
+  assert.deepEqual(idea.evidenceSources.map(source => source.id), [livedZhihuPost.id]);
+  assert.match(idea.title, /firsthand experience from a Zhihu contributor/);
+  assert.match(idea.titleZh, /知乎在地答主的亲历吐槽/);
+  assert.match(idea.hookPreview, /built-in cable durability/);
+  assert.match(idea.hookPreviewZh ?? '', /自带线材易折损/);
+  assert.match(idea.whyItWorksZh, /在新加坡实测的答主/);
+  assert.match(pack.productInsights[0].painTitle, /built-in cable durability/);
+});
+
+test('the pain flip prefers Zhihu lived context over earlier live entries', () => {
+  const generalPost = {
+    ...livedZhihuPost, id: 'zh-general', title: '充电宝参数对比', livedContext: undefined,
+  };
+  const pack = buildZhihuIdeas([generalPost, livedZhihuPost]);
+  assert.deepEqual(pack.marketingIdeas[0].evidenceSources.map(source => source.id), [livedZhihuPost.id]);
+  assert.equal(pack.marketingIdeas[0].evidenceSources[0].hasLivedContext, true);
+  assert.equal(pack.marketingIdeas[1].evidenceSources[0].id, generalPost.id);
 });
