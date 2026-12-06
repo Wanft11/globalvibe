@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import type { ColorMode, Locale } from '@/domain/types';
 import { Brand } from './brand';
-import { LocalchemyMark } from './localchemy-mark';
+import { SpinningGlobe } from './spinning-globe';
 import { LanguageSelector } from './language-selector';
 import { translate } from './common';
 interface Props { locale: Locale; colorMode: ColorMode; onColorMode: () => void; onLanguage: (value: Locale) => void; onEnter: () => void; onUpload: (file: File) => void; onDemo: () => void; }
@@ -23,7 +23,7 @@ export function Welcome(p: Props) {
     <main id="welcome-main">
       <section className="welcome-hero" aria-labelledby="welcome-title">
         <div className="welcome-hero-left">
-          <LocalchemyMark className="welcome-brand-mark" />
+          <SpinningGlobe locale={p.locale} />
           <h1 id="welcome-title" className="welcome-company-name">Localchemy</h1>
           <p className="welcome-slogan">Go global. Feel local.</p>
           <p className="welcome-description">{t('Your product. A new audience. The right words.', '你的产品。全新受众。恰如其分的表达。')}<br />{t('Turn local insight into marketing that connects across borders.', '以本地洞察，连接跨越边界的营销灵感。')}</p>
