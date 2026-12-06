@@ -646,6 +646,7 @@ export function Studio() {
     targetAsset: PlatformAsset,
     targetLocale: Locale,
   ): { reply: string; blockedReason?: string; edits: CopilotEdit[] } {
+    const t = translate(targetLocale);
     const blockedMatch =
       /\b(?:FDA|UL|CE|FCC|TSA|halal|whitening|bleaching|wines?|champagnes?|cocktails?)\b|(?:^|[^\d.])100\s*%|(?:^|\s)#\s*1\b|绝对|销冠|第一|美白|红酒|酒精/i.test(
         instruction,
@@ -655,19 +656,15 @@ export function Studio() {
     if (blockedMatch) {
       return {
         reply:
-          targetLocale === 'zh'
-            ? '当前处于模拟模式：已拦截未核验认证或敏感违规词请求，仅保留符合海外平台规范的既有表达。'
-            : 'Simulation mode: blocked unverified certification or sensitive wording and kept the copy compliant.',
+          t('Simulation mode: blocked unverified certification or sensitive wording and kept the copy compliant.', '当前处于模拟模式：已拦截未核验认证或敏感违规词请求，仅保留符合海外平台规范的既有表达。'),
         blockedReason:
-          targetLocale === 'zh'
-            ? '合规护栏：原商品简报未提供对应认证或绝对化依据，严禁直接写入海外推广文案。'
-            : 'Compliance guardrail: unverified certifications or absolute claims cannot be added without brief evidence.',
+          t('Compliance guardrail: unverified certifications or absolute claims cannot be added without brief evidence.', '合规护栏：原商品简报未提供对应认证或绝对化依据，严禁直接写入海外推广文案。'),
         edits: [],
       };
     }
     if (!first) {
       return {
-        reply: targetLocale === 'zh' ? '当前渠道暂无可修改字段。' : 'No editable sections available for this channel.',
+        reply: t('No editable sections available for this channel.', '当前渠道暂无可修改字段。'),
         edits: [],
       };
     }
@@ -679,22 +676,20 @@ export function Studio() {
     const campaignLocale = result?.config.copyLanguage ?? 'en';
     if (campaignLocale !== 'en') {
       return {
-        reply: targetLocale === 'zh' ? '此语种的 AI 改写需要实时模式。' : 'AI rewrites for this language require live mode.',
+        reply: t('AI rewrites for this language require live mode.', '此语种的 AI 改写需要实时模式。'),
         edits: [],
       };
     }
     const finalTweaked = tweaked === first.text ? `Quick note: ${first.text}` : tweaked;
     return {
       reply:
-        targetLocale === 'zh'
-          ? `已按你的要求（模拟模式）微调 ${targetAsset.channel} 的「${first.label}」，请核对下方 Diff 后点击应用。`
-          : `Refined "${first.label}" for ${targetAsset.channel} (Simulation Mode). Review the diff below before applying.`,
+        t(`Refined "${first.label}" for ${targetAsset.channel} (Simulation Mode). Review the diff below before applying.`, `已按你的要求（模拟模式）微调 ${targetAsset.channel} 的「${first.label}」，请核对下方 Diff 后点击应用。`),
       edits: [
         {
           label: first.label,
           oldText: first.text,
           newText: finalTweaked,
-          reason: targetLocale === 'zh' ? '按指令调整表达语态（模拟模式示例）' : 'Adjusted tone per instruction (simulation preview)',
+          reason: t('Adjusted tone per instruction (simulation preview)', '按指令调整表达语态（模拟模式示例）'),
         },
       ],
     };
@@ -753,8 +748,7 @@ export function Studio() {
     const useLive = aiMode === 'live' && getrun.configured;
     if (!useLive) {
       const sim = options?.evidenceEdit
-        ? { reply: locale === 'zh' ? '已按社区讨论提出一个开场问题。请核对差异后应用。'
-          : 'Suggested an opening question based on the community discussion. Review the diff before applying.',
+        ? { reply: t('Suggested an opening question based on the community discussion. Review the diff before applying.', '已按社区讨论提出一个开场问题。请核对差异后应用。'),
           edits: [options.evidenceEdit], blockedReason: undefined }
         : buildSimulatedCopilotReply(trimmed, targetAsset, locale);
       setCopilotMessages(prev =>
@@ -918,7 +912,7 @@ export function Studio() {
     applyCommunityAngle({
       channel: targetAsset.channel,
       hooks,
-      verify: locale === 'zh' ? '核对实际场景、使用条件和产品规格。' : 'Verify the use case, conditions and product specs.',
+      verify: t('Verify the use case, conditions and product specs.', '核对实际场景、使用条件和产品规格。'),
     }, source ? knownZhihuSources[source.id] : undefined, {
       title: locale === 'zh' ? idea.titleZh : idea.title,
       url: origin && /^https:\/\//i.test(origin) ? origin : undefined,
@@ -968,9 +962,7 @@ export function Studio() {
         ? item.issue?.suggestedDirectionZh ?? item.issue?.suggestedDirection ?? concern
         : item.issue?.suggestedDirection ?? concern;
     const prompt =
-      locale === 'zh'
-        ? `请针对海外消费者「${item.persona.name}」对「${sectionLabel}」的槽点（${concern}）进行定向优化：${suggestedDirection}`
-        : `Resolve ${item.persona.name}'s critique on "${sectionLabel}" (${concern}): ${suggestedDirection}`;
+      t(`Resolve ${item.persona.name}'s critique on "${sectionLabel}" (${concern}): ${suggestedDirection}`, `请针对海外消费者「${item.persona.name}」对「${sectionLabel}」的槽点（${concern}）进行定向优化：${suggestedDirection}`);
 
     const targetCritique: CopilotTargetCritique = {
       personaName: item.persona.name,
