@@ -1,5 +1,7 @@
 'use client';
 
+import { LinkedCard } from './linked-card';
+
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { fetchZhihuQuestionAnswers } from '@/domain/zhihu-client';
@@ -117,7 +119,7 @@ export function ZhihuRecommendations({ locale, pack, channels, product, market, 
           <h3>{t('Weekly content plan', '每周内容计划')}</h3>
           <ol className="zhihu-weekly-plan">
             {weeklyZhihuPlan(angles).map(({ day, angle }) => (
-              <li className="zhihu-card" key={day}>
+              <LinkedCard as="li" href={angle.origin.url} linkLabel={angle.label} className="zhihu-card" key={day}>
                 <strong>{day}. {angle.label} · {angle.channel}</strong>
                 <p>{angle.copy}</p>
                 <blockquote>“{angle.origin.excerpt}”</blockquote>
@@ -139,7 +141,7 @@ export function ZhihuRecommendations({ locale, pack, channels, product, market, 
                   </Button>
                 </div>
                 <LocalDiscussion key={angle.id} angle={angle} locale={locale} product={product} market={market} scope={scope} />
-              </li>
+              </LinkedCard>
             ))}
           </ol>
         </>)}

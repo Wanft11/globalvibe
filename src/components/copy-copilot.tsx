@@ -1,5 +1,7 @@
 'use client';
 
+import { LinkedCard } from './linked-card';
+
 import {
   AlertCircle,
   Check,
@@ -248,7 +250,7 @@ export function CopyCopilot({
                     const selectedEdits = msg.edits?.filter(edit => chosen.includes(edit.label)) ?? [];
 
                     return (
-                      <article key={msg.id} className={`copilot-msg ${msg.role}`}>
+                      <LinkedCard href={msg.communityDraft?.url} linkLabel={msg.communityDraft?.title ?? t('Open source', '打开原文')} key={msg.id} className={`copilot-msg ${msg.role}`}>
                         {msg.communityDraft && (
                           <p className="copilot-msg-text">
                             <strong>{msg.communityDraft.title}</strong>{' '}
@@ -345,7 +347,7 @@ export function CopyCopilot({
                             )}
                           </>
                         )}
-                      </article>
+                      </LinkedCard>
                     );
                   })}
 

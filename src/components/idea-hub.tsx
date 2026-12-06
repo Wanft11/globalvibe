@@ -1,5 +1,7 @@
 'use client';
 
+import { LinkedCard } from './linked-card';
+
 import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, Check, Download, ExternalLink, Lightbulb, LoaderCircle, MessageSquareText, RotateCcw, Search, Sparkles, Wrench } from 'lucide-react';
 import { searchRedditRadar } from '@/domain/campaign-client';
@@ -171,7 +173,7 @@ export function IdeaHub({
                   const isSelected = !isFallback && selectedZhihuIds.includes(post.id);
                   const isBackground = !isFallback && post.signalTier === 'background';
                   return (
-                    <article key={post.id} className={`zhihu-card ${isSelected ? 'is-selected' : ''}`}>
+                    <LinkedCard href={post.url} linkLabel={post.title} key={post.id} className={`zhihu-card ${isSelected ? 'is-selected' : ''}`}>
                       <div className="zhihu-card-top">
                         <a href={post.url} target="_blank" rel="noopener noreferrer" className="zhihu-card-title">
                           <span>{post.title}</span>
@@ -229,7 +231,7 @@ export function IdeaHub({
                           {isFallback ? t('Search on Reddit ↗', '去 Reddit 查看 ↗') : t('Thread ↗', '原帖 ↗')}
                         </a>
                       </footer>
-                    </article>
+                    </LinkedCard>
                   );
                 })}
               </div>
@@ -256,7 +258,7 @@ export function IdeaHub({
                 const active = activeMarketingIdeaId === idea.id;
                 const presentation = ideaPresentation(idea.id);
                 return (
-                  <article key={idea.id} className={`hub-idea-card ${active ? 'is-selected' : ''}`}>
+                  <LinkedCard href={idea.evidenceSources[0]?.url} linkLabel={idea.evidenceSources[0]?.title ?? presentation.title} key={idea.id} className={`hub-idea-card ${active ? 'is-selected' : ''}`}>
                     <div className="hub-card-top">
                       <span className="hub-tag">{presentation.tag}</span>
                       <small>{idea.recommendedChannel}</small>
@@ -287,7 +289,7 @@ export function IdeaHub({
                       <Sparkles size={12} />
                       <span>{t('Use in copy assistant', '带入文案助手')}</span>
                     </button>
-                  </article>
+                  </LinkedCard>
                 );
               })}
             </div>
@@ -306,7 +308,7 @@ export function IdeaHub({
             </header>
             <div className="hub-card-list">
               {ideaHub.productInsights.map(card => (
-                <article key={card.id} className="hub-pm-card">
+                <LinkedCard href={card.evidenceSources[0]?.url} linkLabel={card.evidenceSources[0]?.title ?? card.painTitle} key={card.id} className="hub-pm-card">
                   <div className="hub-card-top">
                     <span className={`risk-level ${card.priority === 'P0' ? 'high' : 'medium'}`}>{card.priority}</span>
                     <strong>{card.evidenceSources.some(source => source.isLive) ? t(card.painTitle, card.painTitleZh) : t('Check buyer discussions first', '先核对买家讨论')}</strong>
@@ -322,7 +324,7 @@ export function IdeaHub({
                       <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   ))}
-                </article>
+                </LinkedCard>
               ))}
             </div>
           </section>

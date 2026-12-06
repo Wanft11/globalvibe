@@ -736,3 +736,57 @@ html[data-color-mode=dark] .welcome .welcome-hero h1 > span { color: var(--muted
 .focused-studio .idea-hub-module .zhihu-card-title { font-size: 1rem; line-height: 1.5; }
 .focused-studio .hub-pm-card > .zhihu-open-link { font-size: .8125rem; color: var(--muted); font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
 .focused-studio .hub-idea-card > .feedback-fix-btn { margin-top: 4px; width: auto; justify-self: start; }
+
+/* Source cards: the primary source covers the card; controls remain independent. */
+.linked-card { position: relative; isolation: isolate; }
+.linked-card > .card-surface-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  border-radius: inherit;
+  corner-shape: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.linked-card :is(a:not(.card-surface-link), button, input, select, textarea, summary, label) {
+  position: relative;
+  z-index: 2;
+}
+/* Keep the entire interactive disclosure above the surface link when expanded. */
+.linked-card :is(details[open], [contenteditable=true]) { position: relative; z-index: 2; }
+.linked-card > .card-surface-link:focus-visible { outline: 2px solid var(--accent, #0071e3); outline-offset: 4px; }
+.linked-card { transition: transform 180ms ease-out, box-shadow 180ms ease-out; transform-origin: center; }
+@media (hover: hover) and (pointer: fine) {
+  .linked-card:hover { transform: translateY(-2px) scale(1.008); box-shadow: 0 8px 24px rgb(0 0 0 / 6%); }
+}
+/* Squircle corners have continuous curvature at the straight-edge joins.
+   Rounded corners remain the fallback in engines without corner-shape. */
+.focused-studio :is(.campaign-editor, .creator-record, .creator-collaboration, .feedback,
+  .comparison, .risk-list, .zhihu-card, .hub-idea-card, .hub-pm-card, .checklist-item,
+  .rule-hit-card, .copilot-msg, .copilot-diff-card, .copilot-error-card, .v2-trace-card,
+  .empty-block, .creator-empty, .workspace-start, .brief-disclosure, .collaboration-brief),
+.welcome-grid article { border-radius: 22px; corner-shape: superellipse(2); }
+.focused-studio :is(.checklist-item, .rule-hit-card) { padding: 20px; background: var(--subtle); border: 0; }
+.focused-studio :is(.checklist-list, .rule-hit-list) { gap: 12px; }
+/* Sources read left-to-right beneath the editorial content, never auto-push right. */
+.focused-studio .hub-sources { justify-items: start; text-align: start; width: 100%; }
+.focused-studio :is(.hub-sources, .hub-pm-card) > .zhihu-open-link {
+  margin-inline: 0;
+  justify-self: start;
+  justify-content: flex-start;
+  text-align: start;
+}
+/* Let the navigation wrap as groups while its message stays intact. */
+.welcome-nav { flex-wrap: wrap; }
+.welcome-wordmark { flex-shrink: 0; white-space: nowrap; }
+.welcome-nav > div { min-width: 0; flex-wrap: wrap; margin-inline-start: auto; gap: 14px; }
+.welcome-nav .welcome-nav-note { display: block; flex-shrink: 0; white-space: nowrap; line-height: 1.4; }
+@media (max-width: 720px) {
+  .welcome-nav > div { flex: 1 1 100%; justify-content: space-between; }
+  .welcome-nav .welcome-nav-note { order: -1; flex: 1 0 100%; font-size: clamp(.625rem, 2.4vw, .75rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linked-card { transition: none; }
+  .linked-card:hover { transform: none; }
+}

@@ -1,5 +1,7 @@
 'use client';
 
+import { LinkedCard } from './linked-card';
+
 import {
   ArrowDownToLine,
   ArrowLeftRight,
@@ -385,7 +387,7 @@ export function CreativeWorkspace(p: Props) {
                             .map(id => traceSourceLookup.get(id))
                             .filter((s): s is ZhihuSourceRef => Boolean(s));
                           return (
-                            <div key={`${trace.channel}-${trace.sectionLabel}`} className="v2-trace-card">
+                            <LinkedCard as="div" href={traceRefs[0]?.url} linkLabel={traceRefs[0]?.title ?? trace.sectionLabel} key={`${trace.channel}-${trace.sectionLabel}`} className="v2-trace-card">
                               <div className="v2-trace-head">
                                 <button
                                   type="button"
@@ -433,7 +435,7 @@ export function CreativeWorkspace(p: Props) {
                                   ))}
                                 </div>
                               )}
-                            </div>
+                            </LinkedCard>
                           );
                         })}
                       </div>

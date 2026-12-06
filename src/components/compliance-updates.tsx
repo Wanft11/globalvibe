@@ -1,5 +1,7 @@
 'use client';
 
+import { LinkedCard } from './linked-card';
+
 import { useEffect, useRef, useState } from 'react';
 import type { Locale } from '@/domain/types';
 import { translate } from './common';
@@ -78,7 +80,7 @@ export function ComplianceUpdates({ market, category, locale }: { market: string
         {feed?.status === 'unavailable' && <p role="status">{t('Regulatory sources are unavailable', '法规来源暂不可用')}</p>}
         {feed?.status === 'unsupported-category' && <p>{t('Product-specific monitoring is not available for this category yet.', '当前商品类别暂未接入定向监测。')}</p>}
         {feed?.status === 'ok' && !feed.updates.length && <p>{t('No matching notices in the monitored sources.', '已监测的来源中，暂无与此商品类别匹配的公告。')}</p>}
-        {feed?.updates.length ? <ul className="regulatory-notice-list">{feed.updates.map(item => <li className="zhihu-card" key={id(item)}>
+        {feed?.updates.length ? <ul className="regulatory-notice-list">{feed.updates.map(item => <LinkedCard as="li" href={item.url} linkLabel={item.title} className="zhihu-card" key={id(item)}>
           <a href={item.url} target="_blank" rel="noreferrer">{item.title}</a>{' '}
           <small>{item.date.slice(0, 10)} · {
             item.kind === 'Proposed Rule' ? t('Proposed rule', '拟议规则')
@@ -89,7 +91,7 @@ export function ComplianceUpdates({ market, category, locale }: { market: string
             'First check whether it covers your battery type and shipping method.',
             '先确认公告是否涉及你的电池类型和运输方式。',
           )}</p>}
-        </li>)}</ul> : null}
+        </LinkedCard>)}</ul> : null}
         {unread > 0 && <Button variant="ghost" onClick={() => {
           const ids = new Set([...(feed?.updates.map(id) ?? []), ...seenIds]);
           setStorageError(!markSeen([...ids].slice(0, 100).join('\n')));

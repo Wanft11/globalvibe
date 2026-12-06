@@ -1,3 +1,4 @@
+import { LinkedCard } from './linked-card';
 import { ComplianceUpdates } from './compliance-updates';
 import { resolveCategoryProfile } from '@/lib/zhihu-query-matrix';
 import { draftFeedbackStatus } from '@/lib/campaign-editing';
@@ -368,7 +369,7 @@ export function Intelligence({
                         ? 'medium'
                         : 'low';
                     return (
-                      <article key={item.id} className="checklist-item">
+                      <LinkedCard href={item.zhihuSourceUrl} linkLabel={item.zhihuSourceTitle} key={item.id} className="checklist-item">
                         <div className="checklist-item-head">
                           <span className={`risk-level ${cls}`}>{item.category}</span>
                           <strong>{item.requirementName}</strong>
@@ -389,7 +390,7 @@ export function Intelligence({
                           <span>{item.zhihuSourceTitle}</span>
                           <ExternalLink size={11} aria-hidden="true" />
                         </a>
-                      </article>
+                      </LinkedCard>
                     );
                   })}
                     </div>
@@ -479,7 +480,7 @@ export function Intelligence({
                   const isFallback = zhihuInsights.source === 'fallback';
                   const isSelected = !isFallback && selectedZhihuIds.includes(item.id);
                   return (
-                    <article key={item.id} className={`zhihu-card ${isSelected ? 'is-selected' : ''}`}>
+                    <LinkedCard href={item.url} linkLabel={item.title} key={item.id} className={`zhihu-card ${isSelected ? 'is-selected' : ''}`}>
                       <div className="zhihu-card-top">
                         <a href={item.url} target="_blank" rel="noopener noreferrer" className="zhihu-card-title">
                           <span>{item.title}</span>
@@ -551,7 +552,7 @@ export function Intelligence({
                           {isFallback ? t('Search on Zhihu ↗', '到知乎搜索 ↗') : t('Post ↗', '原帖 ↗')}
                         </a>
                       </footer>
-                    </article>
+                    </LinkedCard>
                   );
                 })}
               </div>
@@ -754,7 +755,7 @@ export function Intelligence({
               const rationaleText =
                 t(item.sourceRationale ?? '', item.sourceRationaleZh ?? item.sourceRationale ?? '');
               return (
-                <article key={item.persona.id} className="feedback">
+                <LinkedCard href={citedSources[0]?.url} linkLabel={citedSources[0]?.title ?? item.persona.name} key={item.persona.id} className="feedback">
                   <header>
                     <span className="avatar" aria-hidden="true">
                       {item.persona.initials}
@@ -881,7 +882,7 @@ export function Intelligence({
                     <MessageSquareText size={13} />
                     {t('Fix this critique with Copy Copilot', '让文案助手修复此槽点')}
                   </button>
-                </article>
+                </LinkedCard>
               );
             })}
           </div>
